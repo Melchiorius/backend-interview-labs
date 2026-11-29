@@ -414,15 +414,15 @@ getRecordComponents возвращает компоненты в порядке 
 | RF-12 | P0 | §5: NoSuchMethodException runtime vs unhandled checked compiler negative |
 | RF-13 | P0 | §3/8: IllegalAccessException vs InaccessibleObjectException |
 | RF-14 | P0 | §6: getReturnType vs getGenericReturnType, RF22/23 |
-| RF-15 | P0 | §6: Type/ParameterizedType is declaration metadata, RF24 |; legal return Type matrix, nested wildcard и actual Bound
+| RF-15 | P0 | §6: Type/ParameterizedType is declaration metadata, RF24; legal return Type matrix, nested wildcard и actual Bound |
 | RF-16 | P0 | §1: primitive/array Class and component type, RF25–28 |
 | RF-17 | P0 | §7: method order unspecified; explicit sorted RF32 |
 | RF-18 | P0 | §8: JDK21 strong encapsulation String.value, RF30/31 |
-| RF-19 | P1 | §7: Parameter/-parameters and synthetic/bridge — not independently run |
-| RF-20 | P1 | §9: record/sealed reflection API, own courses elsewhere |; Bound: порядок/null/empty и множество permits
+| RF-19 | P1 | §7: Parameter/-parameters and synthetic/bridge — исторически not independently run; D-A20b Bound и Names в двух режимах |
+| RF-20 | P1 | §9: record/sealed reflection API, own courses elsewhere; Bound: порядок/null/empty и множество permits |
 | RF-21 | P1 | §5: varargs/invoke conversions & receiver edge — исторически beyond example NOT RUN; D-A20b bounded Bound: conversions/packing/receiver/cause |
 | RF-22 | P1 | §9: declaredAnnotationsByType vs annotationsByType исторически complex inheritance NOT RUN; accepted A20a §5.1 + Bound D-A20b |
-| RF-23 | P1 | §3–4/8: setAccessible vs trySetAccessible, specific cases observed, no full graph |; D-A20b per-object flag/receiver/final; дополнительные module conditions нормативны
+| RF-23 | P1 | §3–4/8: setAccessible vs trySetAccessible, specific cases observed, no full graph; D-A20b per-object flag/receiver/final; дополнительные module conditions нормативны |
 | RF-24 | P2 | §1/4: classloader identities, service loaders, JPMS full graph NOT RUN |
 | RF-25 | P2 | §8: JIT/JMH/GC reflection performance internals NOT RUN |
 | RF-26 | P2 | §8: agents/instrumentation/security historical access NOT RUN |
