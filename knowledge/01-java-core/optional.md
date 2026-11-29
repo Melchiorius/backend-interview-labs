@@ -24,7 +24,7 @@ class RepositoryExample {
 
 В `Optional<String>` **может храниться ненулевая строка либо отсутствие строки**. Сам контейнер в корректном API-контракте **не должен быть `null`**: метод, обещающий `Optional<T>`, но возвращающий `null`, нарушает ожидания вызывающей стороны.
 
-Важно различать ссылку на контейнер и его содержимое. Запись Optional<String> broken = null; законна для компилятора; вызов broken.isEmpty() даст NPE, а не true. Рекомендация API Note держать ссылку ненулевой — соглашение об API, не встроенная в Java проверка nullable-типов. Не следует автоматически преобразовывать ошибочный null wrapper в отсутствие результата. Optional.of("") (пустая строка), Optional.of(0), Optional.of(List.of()) (пустая коллекция) — всё это **present**, поскольку значение существует. В новой временной пробе Bound проверены три случая и точный класс исключения при null wrapper.
+Важно различать ссылку на контейнер и его содержимое. Запись `Optional<String> broken = null;` законна для компилятора; вызов `broken.isEmpty()` даст NPE, а не true. Рекомендация API Note держать ссылку ненулевой — соглашение об API, не встроенная в Java проверка nullable-типов. Не следует автоматически преобразовывать ошибочный null wrapper в отсутствие результата. Optional.of("") (пустая строка), Optional.of(0), Optional.of(List.of()) (пустая коллекция) — всё это **present**, поскольку значение существует. В новой временной пробе Bound проверены три случая и точный класс исключения при null wrapper.
 
 Три фабрики различаются:
 
@@ -121,7 +121,7 @@ System.out.println(inStorage.orElse("none")); // storage
 
 ### 4.1 Точные типы callback
 
-В сигнатурах ниже T — параметр Optional<T>, U — выводимый параметр метода. В отличие от самой обёртки Optional, типы аргументов допускают variance:
+В сигнатурах ниже T — параметр `Optional<T>`, U — выводимый параметр метода. В отличие от самой обёртки Optional, типы аргументов допускают variance:
 
 ~~~java
 <U> Optional<U> map(Function<? super T, ? extends U> mapper)
@@ -133,7 +133,7 @@ Optional<T> or(Supplier<? extends Optional<? extends T>> supplier)
 T orElseGet(Supplier<? extends T> supplier)
 ~~~
 
-Это сигнатуры API, не отдельный компилируемый класс. Входной callback может принимать более общий тип, а производитель — возвращать более конкретный. В flatMap и or важен также внутренний wildcard у Optional. При этом сам Optional<Integer> не подтип Optional<Number>; для чтения может быть полезен Optional<? extends Number>, но это другой тип. Пример с target type:
+Это сигнатуры API, не отдельный компилируемый класс. Входной callback может принимать более общий тип, а производитель — возвращать более конкретный. В flatMap и or важен также внутренний wildcard у Optional. При этом сам `Optional<Integer>` не подтип `Optional<Number>`; для чтения может быть полезен `Optional<? extends Number>`, но это другой тип. Пример с target type:
 
 ~~~java
 Function<Object, Integer> number = x -> 67;
@@ -144,7 +144,7 @@ Optional<Number> b = word.flatMap(lookupNumber);
 Optional<Number> c = Optional.<Number>empty().or(() -> Optional.of(67));
 ~~~
 
-В Bound все три результата содержали 67, отдельно использованы Predicate<Object>, Consumer<Object> и Supplier с Integer-результатом в контексте Number. Изолированное присваивание Optional<Integer> к Optional<Number> отклонено по compiler.err.prob.found.req / inconvertible.types. См. [generics](generics.md) и [функциональные интерфейсы](functions.md).
+В Bound все три результата содержали 67, отдельно использованы `Predicate<Object>`, `Consumer<Object>` и Supplier с Integer-результатом в контексте Number. Изолированное присваивание `Optional<Integer>` к `Optional<Number>` отклонено по compiler.err.prob.found.req / inconvertible.types. См. [generics](generics.md) и [функциональные интерфейсы](functions.md).
 
 ## 5. `map` и `flatMap`: разные типы и разные правила `null` (OT-08, OT-09, OT-17; OT-19 P1)
 
@@ -156,7 +156,7 @@ Optional<Integer> length = word.map(String::length); // Optional<Integer> с 4
 Optional<String> mappedNull = word.map(s -> null);   // Optional.empty()
 ~~~
 
-`flatMap` (схематично T → Optional<U>) ожидает, что mapper *сам* вернёт `Optional<U>`. Это не постобработка вложенного контейнера магией: если функция возвращает `null` вместо `Optional`, будет **runtime NPE**.
+`flatMap` (схематично `T → Optional<U>`) ожидает, что mapper *сам* вернёт `Optional<U>`. Это не постобработка вложенного контейнера магией: если функция возвращает `null` вместо `Optional`, будет **runtime NPE**.
 
 ~~~java
 static Optional<String> lookup(String input) {
@@ -245,7 +245,7 @@ System.out.println(actions); // Java-empty
 
 ## 8. Мост к потокам: `Optional.stream()` (OT-13)
 
-`stream()` возвращает **Stream<T> с нулём или одним элементом**. Это позволяет обрабатывать поток результатов поиска, не писать ручную проверку `isPresent`:
+`stream()` возвращает **`Stream<T>` с нулём или одним элементом**. Это позволяет обрабатывать поток результатов поиска, не писать ручную проверку `isPresent`:
 
 ~~~java
 import java.util.List;
@@ -265,7 +265,7 @@ class StreamBridge {
 
 G1 `OT25=[A, B]`, `OT26=1:0` для `present.stream().count()` и `empty.stream().count()`. `stream()` возвращает **Stream**, а не Optional — попытка присвоить `Optional<String> v = Optional.of("A").stream();` проваливает компиляцию (O-N09). Устройство ленивого Stream, encounter order, collector и parallel execution рассматриваются в [CORE-STREAMS](streams.md) и [CORE-STREAM-ADV](stream-advanced.md), не здесь.
 
-Сам Optional.stream() создаёт последовательный поток; это не гарантия, что внешний конвейер последовательный или что любой терминальный метод сохранит порядок. Если внешний источник имеет encounter order и выбранная операция его сохраняет (как toList в показанной последовательной трассе), присутствующие элементы идут в соответствующем порядке. Обязательное предусловие: каждый элемент Stream<Optional<T>> — ненулевой контейнер. Если в потоке есть null wrapper, flatMap(Optional::stream) при его фактическом обходе бросит NPE; empty контейнер такого исключения не вызывает. В Bound проверены sequential для present/empty, counts 1/0, [Java, B] после flatten и точный NPE для traversed null wrapper. Это не полный опыт с parallel, findFirst или collectors; [границы потоков](stream-advanced.md).
+Сам Optional.stream() создаёт последовательный поток; это не гарантия, что внешний конвейер последовательный или что любой терминальный метод сохранит порядок. Если внешний источник имеет encounter order и выбранная операция его сохраняет (как toList в показанной последовательной трассе), присутствующие элементы идут в соответствующем порядке. Обязательное предусловие: каждый элемент `Stream<Optional<T>>` — ненулевой контейнер. Если в потоке есть null wrapper, flatMap(Optional::stream) при его фактическом обходе бросит NPE; empty контейнер такого исключения не вызывает. В Bound проверены sequential для present/empty, counts 1/0, [Java, B] после flatten и точный NPE для traversed null wrapper. Это не полный опыт с parallel, findFirst или collectors; [границы потоков](stream-advanced.md).
 
 ## 9. `OptionalInt`, `OptionalLong`, `OptionalDouble` (OT-14; OT-23 P1)
 
@@ -302,7 +302,7 @@ List<Integer> found = Stream.of(OptionalInt.of(67), OptionalInt.empty())
         .toList();
 ~~~
 
-Без boxed() результат flatten — IntStream, а не Stream<Integer>; boxing добавляют явно, если нужен список ссылочных значений. В Bound получен [67]. Для OptionalDouble контракт equals сравнивает присутствующие значения через Double.compare(a,b)==0: NaN равны, +0.0 и -0.0 различаются. Проверены две разные NaN bit patterns и signed zero; это узкие наблюдения, не полный numeric P2. См. [числа](numbers.md), [равенство](equality.md). Нельзя обещать отсутствие аллокаций или ускорение только по выбору специализированного API.
+Без boxed() результат flatten — IntStream, а не `Stream<Integer>`; boxing добавляют явно, если нужен список ссылочных значений. В Bound получен [67]. Для OptionalDouble контракт equals сравнивает присутствующие значения через Double.compare(a,b)==0: NaN равны, +0.0 и -0.0 различаются. Проверены две разные NaN bit patterns и signed zero; это узкие наблюдения, не полный numeric P2. См. [числа](numbers.md), [равенство](equality.md). Нельзя обещать отсутствие аллокаций или ускорение только по выбору специализированного API.
 
 Источники: [OptionalInt Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/OptionalInt.html), [OptionalLong](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/OptionalLong.html), [OptionalDouble](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/OptionalDouble.html).
 
@@ -312,7 +312,7 @@ List<Integer> found = Stream.of(OptionalInt.of(67), OptionalInt.empty())
 
 Два пустых Optional равны даже при разных параметрах generic-типа; два present равны по equals их содержимого, а empty и present — нет. hashCode() пустого равен 0, присутствующего — hashCode значения. Поэтому Optional.of(0) и Optional.empty() имеют один hash 0, но не равны. В Bound проверены эти три отношения. Не используйте System.identityHashCode или == как семантический ключ для value-based Optional; это не контракт идентичности.
 
-Неизменяемость обёртки не делает неизменяемым содержимое. Например, List<Integer> list = new ArrayList<>(List.of(67)); Optional<List<Integer>> alias = Optional.of(list); Optional<List<Integer>> snapshot = Optional.of(List.of(67)); до list.add(68) они равны. После добавления alias.get() по-прежнему возвращает ту же ссылку list, размер 2, equals со snapshot уже false; в Bound hashCode alias тоже изменился. Не каждая мутация меняет hash, но mutable payload делает Optional плохим стабильным ключом хеш-таблицы. Подробнее: [equals/hashCode](equality.md), [immutability](immutability.md), [хеш-коллекции](../02-collections/hash-collections.md). toString годится для диагностики, формат не фиксирован для версий/реализаций; это не формат сериализации.
+Неизменяемость обёртки не делает неизменяемым содержимое. Например, `List<Integer> list = new ArrayList<>(List.of(67));` `Optional<List<Integer>> alias = Optional.of(list);` `Optional<List<Integer>> snapshot = Optional.of(List.of(67));` до list.add(68) они равны. После добавления alias.get() по-прежнему возвращает ту же ссылку list, размер 2, equals со snapshot уже false; в Bound hashCode alias тоже изменился. Не каждая мутация меняет hash, но mutable payload делает Optional плохим стабильным ключом хеш-таблицы. Подробнее: [equals/hashCode](equality.md), [immutability](immutability.md), [хеш-коллекции](../02-collections/hash-collections.md). toString годится для диагностики, формат не фиксирован для версий/реализаций; это не формат сериализации.
 
 В API Note рекомендуется использовать `Optional` **преимущественно как тип возвращаемого результата** для ответа «значение может отсутствовать». Это **не запрет языка Java на поле, параметр или вложенную generic-структуру** с `Optional`. Для persistence/serialization/JSON/ORM выбор зависит от конкретной версии и правил инструмента; этот набор интеграций не исследован.
 
@@ -355,9 +355,9 @@ throw new IllegalStateException("missing");
 | `orElseGet(() -> fallback())` | Supplier **не** вызывается | Supplier вызывается, возвращает T | null supplier при present допустим, при empty — NPE |
 | `or(() -> Optional.of("x"))` | Supplier **не** вызывается | Supplier вызывается, возвращается Optional | null *аргумент* supplier недопустим; null result — NPE |
 | `map(f)` | f вызывается; null result → empty | f не вызывается | null *аргумент* f → NPE даже empty |
-| `flatMap(f)` | f вызывается; null result → NPE | f не вызывается | Ожидает Optional<U> |
+| `flatMap(f)` | f вызывается; null result → NPE | f не вызывается | Ожидает `Optional<U>` |
 | `filter(p)` | p вызывается; false → empty | p не вызывается | Пустой `filter` продемонстрирован в §6 |
-| `ifPresentOrElse(a,e)` | Выполняется a | Выполняется e | `void`, не Optional<T> |
+| `ifPresentOrElse(a,e)` | Выполняется a | Выполняется e | `void`, не `Optional<T>` |
 | `stream()` | Stream из 1 элемента | Пустой Stream | Конвейер Stream — другая тема |
 | `orElseThrow()` | Возвращает T | Бросает NSEE | Runtime, не compile-negative |
 
@@ -402,7 +402,7 @@ throw new IllegalStateException("missing");
 
 ### 13.1 Самопроверка: кэш и хранилище
 
-Для двух отдельных сценариев cache = Optional.of("hit") или Optional.empty(), storage() увеличивает счётчик s и возвращает Optional.empty(), missing() увеличивает счётчик m и возвращает IOException. Предскажите результат цепочки cache.or(() -> storage()).orElseThrow(() -> missing()) при исходных s=m=0; метод объявляет throws IOException. Что изменится, если вместо supplier для or передать null, а вместо exceptionSupplier — (Supplier<IOException>)null? Что означает отсутствие записи, а что — сбой запроса к хранилищу?
+Для двух отдельных сценариев cache = Optional.of("hit") или Optional.empty(), storage() увеличивает счётчик s и возвращает Optional.empty(), missing() увеличивает счётчик m и возвращает IOException. Предскажите результат цепочки cache.or(() -> storage()).orElseThrow(() -> missing()) при исходных s=m=0; метод объявляет throws IOException. Что изменится, если вместо supplier для or передать null, а вместо exceptionSupplier — `(Supplier<IOException>)null`? Что означает отсутствие записи, а что — сбой запроса к хранилищу?
 
 > [!note]- Ответ
 > - При hit получим "hit", s=0,m=0. При empty s=1, storage возвращает empty, затем m=1 и исходный IOException выброшен; это два синхронных callback.
@@ -415,13 +415,13 @@ throw new IllegalStateException("missing");
 
 | ID | P | Раздел, механизм и доказательная граница |
 |---|---|---|
-| OT-01 | P0 | §1: Optional<T> non-null value/absence, OT01–03; wrapper vs payload, null-wrapper probe |
+| OT-01 | P0 | §1: `Optional<T>` non-null value/absence, OT01–03; wrapper vs payload, null-wrapper probe |
 | OT-02 | P0 | §1: of(null) NPE runtime vs ofNullable, OT03/04 |
 | OT-03 | P0 | §1: isPresent/isEmpty, OT01/02 |
 | OT-04 | P0 | §2: get/orElseThrow empty → NSEE, OT05–07 |
 | OT-05 | P0 | §3: eager orElse, OT09; abrupt eager argument |
 | OT-06 | P0 | §3: lazy orElseGet, OT10/11/22/23; factory/receiver vs synchronous get, nullable result |
-| OT-07 | P0 | §4: or(Supplier<Optional>), OT18–21; точная variance сигнатура |
+| OT-07 | P0 | §4: `or(Supplier<Optional>)`, OT18–21; точная variance сигнатура |
 | OT-08 | P0 | §5: map null-return → empty, OT12/13/17/33; variance, nested map, immediate callback |
 | OT-09 | P0 | §5: flatMap Optional result and null-return NPE, OT14/20; nested wildcard и flattened empty |
 | OT-10 | P0 | §6: present.filter OT15/16 + **new empty.filter true:0 trace**; OT17 is absent.map |
@@ -451,7 +451,7 @@ throw new IllegalStateException("missing");
 
 **Доказательная граница:** исторически в G1/04 два исходника проверены на OpenJDK 21.0.12.1: 15+15 stdout для `AssertProbe`, 36 для `OptionalProbe`; отдельно проверены **11 compile-negative** вне CI. Теперь [общий committed Java21 runner](../../examples/core/assert-optional/README.md) опубликован с [AssertProbe.java](../../examples/core/assert-optional/src/AssertProbe.java), [OptionalProbe.java](../../examples/core/assert-optional/src/OptionalProbe.java), тремя эталонами и [verify.sh](../../examples/core/assert-optional/verify.sh). [Технический CI #45013874726](https://github.com/Melchiorius/backend-interview-labs/actions/runs/45013874726) завершён **SUCCESS** именно на technical HEAD `1af5db80e394fedb6ed908df83331997b8cbc7b5`; [Исторический G5 PR #164](https://github.com/Melchiorius/backend-interview-labs/pull/164) опубликован после G3/G4 по [решению G5 #7078307645](https://github.com/Melchiorius/backend-interview-labs/pull/164#issuecomment-7078307645), HEAD 8be6b54fb68685e762b2bc9f2a6816d47bb411dd, merge a05ac57f70d906d3679ff36be72470fc7edff06c; технический CI не заменяет проверку нового HEAD. На BASE D-A19b b37383e0a2608b9f9970211bac690cec1bd571e0 [push CI #46253100077](https://github.com/Melchiorius/backend-interview-labs/actions/runs/46253100077) completed/success. Это **66 наблюдений трёх отдельных JVM, не 66 JUnit-тестов**. Историческая отдельная локальная `FilterDemo`-проба §6 успешно вывела `true` / `Java` / `true:0` для исправления G1-N2. Другая временная локальная проба 02 подтвердила null-аргументы mapper/predicate, `or(null)` и `orElseGet(null)`; эти два дополнительных source **не включены** в committed runner. **Исторические NOT RUN в обычном CI:** 11 compiler-negative, компиляция всех Markdown inline-фрагментов, 7 scoped JVM flags, ранняя class initialization, реальные assertions JDK-классов при `-esa`, альтернативные JDK/OS, ORM/JSON/JPMS/JMM/JIT/GC/JMH, IDE/Obsidian GUI, внешние HTTP URL/anchors и P2. Историческое ограничение обновления статуса до публикации не является текущим поручением: COVERAGE/CURRICULUM ведутся отдельным G6.
 
-**Фактическая проверка D-A19b (02).** [Временные исходники, команды, результаты и хеши](https://github.com/Melchiorius/backend-interview-labs/issues/390#issuecomment-7254758656). OpenJDK 21.0.12.1, Debian, отдельный временный Bound.java (34 строки LF / 7512 байт), javac --release 21 -encoding UTF-8 -Xlint:all -Werror -XDrawDiagnostics и отдельная JVM exit 0, compiler stdout/stderr и JVM stderr пусты. 44 строки stdout / 1267 байт — наблюдения с проверками, не 44 теста. Проверяющий помощник вызывает задачу внутри capture, проверяет результат снаружи и использует IllegalStateException для ошибки проверки; намеренный no-op при ожидаемом AssertionError отвергнут, oracle=rejects-missing, must-not-print отсутствует. Проверены точные классы и тождество переданных FAIL/IO, выбранный get и Optional.map в вызывающем потоке, контрасты §§1–10. Три отдельные отрицательные компиляции без Werror exit 1, stdout пуст, одна диагностика каждая: checked IOException даже при present, инвариантность Optional<Integer> → Optional<Number>, checked IOException в mapper; ключи compiler.err.unreported.exception.need.to.catch.or.throw и compiler.err.prob.found.req (inconvertible.types) прочитаны вручную, JVM не запускалась. Исторические девять OT и два AS, эти три и штатные 24 CI expected-rejection — разные области, не сумма.
+**Фактическая проверка D-A19b (02).** [Временные исходники, команды, результаты и хеши](https://github.com/Melchiorius/backend-interview-labs/issues/390#issuecomment-7254758656). OpenJDK 21.0.12.1, Debian, отдельный временный Bound.java (34 строки LF / 7512 байт), javac --release 21 -encoding UTF-8 -Xlint:all -Werror -XDrawDiagnostics и отдельная JVM exit 0, compiler stdout/stderr и JVM stderr пусты. 44 строки stdout / 1267 байт — наблюдения с проверками, не 44 теста. Проверяющий помощник вызывает задачу внутри capture, проверяет результат снаружи и использует IllegalStateException для ошибки проверки; намеренный no-op при ожидаемом AssertionError отвергнут, oracle=rejects-missing, must-not-print отсутствует. Проверены точные классы и тождество переданных FAIL/IO, выбранный get и Optional.map в вызывающем потоке, контрасты §§1–10. Три отдельные отрицательные компиляции без Werror exit 1, stdout пуст, одна диагностика каждая: checked IOException даже при present, инвариантность `Optional<Integer> → Optional<Number>`, checked IOException в mapper; ключи compiler.err.unreported.exception.need.to.catch.or.throw и compiler.err.prob.found.req (inconvertible.types) прочитаны вручную, JVM не запускалась. Исторические девять OT и два AS, эти три и штатные 24 CI expected-rejection — разные области, не сумма.
 
 Роль 02 воспроизвела общий неизменённый runner на шести восстановленных входах с точными Git blob SHA и режимами (не клон), bash verify.sh в одном унаследованном окружении exit 0, внешний stderr пуст, stdout только маркер 1 строка/108 байт. Отдельная компиляция двух исходников с javac --release 21 -Xlint:all и три JVM (default AssertProbe, -ea AssertProbe, default OptionalProbe) exit 0, compiler stdout/stderr и JVM stderr пусты, отдельные cmp трёх эталонов exit 0: A0 15/190, A1 15/219, OT36/427 (строки/байты); cmp инвентарей до/после exit 0. Runner сам выполняет одну компиляцию, три JVM, проверки exit/stderr/три diff -u, trap и marker; не отдельные внутренние Werror/encoding/hash/count/compiler stdout assertions. Отдельно захваченные stdout — не внутренний вывод runner или сырые строки CI. 66 наблюдений, не тесты. Исторический аудит A19.2 проверял en/tr через JVM properties, не нативные OS locales; эти режимы не повторялись здесь.
 
