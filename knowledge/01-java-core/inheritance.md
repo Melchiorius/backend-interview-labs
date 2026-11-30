@@ -34,7 +34,11 @@ class Report extends Document implements Exportable, Auditable {
 
 **Исключение, которое часто забывают:** у самого `java.lang.Object` **нет суперкласса**. Если у обычного объявления класса нет `extends` (и это не `Object`), его непосредственным суперклассом считается `Object`. Следовательно, фраза «каждый класс явно расширяет другой класс» неверна. Например, у `class Document {}` непосредственный суперкласс — `Object` без явной записи `extends Object` ([JLS 21 §8.1.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.1.4)).
 
+Здесь речь об обычных классах; специальные правила enum и record рассмотрены в [CORE-ENUMS](enums.md) и [CORE-RECORDS](records.md).
+
 При наследовании класс получает доступные для наследования члены в соответствии с правилами JLS §8.2: важны модификаторы, пакет и объявления самого подкласса. `private` член родителя **не наследуется**, а package-private член из чужого пакета не становится наследуемым доступным API. **Конструкторы не наследуются вообще**: у подкласса собственные конструкторы, которые вызывают конструктор суперкласса по правилам цепочки создания. Не следует отождествлять наследование и простое копирование текста родительского класса.
+
+**Член класса, доступ к имени и состояние объекта — разные вещи.** Например, `class Parent { private int code = 67; public int code(){return code;} }` и `class Child extends Parent {}`: поле `Parent.code` не является унаследованным членом Child, но экземпляр Child содержит и состояние Parent; `new Child().code()` возвращает 67. Доступ к private определяется ещё и лексическим контекстом (например, внутри общего охватывающего объявления), а не только отношением подтипов. Другой пример: в пакете api объявлены `class Hidden { public int code(){return 67;} }` и в отдельном Facade.java `public class Facade extends Hidden {}`. Клиент другого пакета может вызвать `new api.Facade().code()`, хотя имя `api.Hidden` ему недоступно: public член унаследован доступным типом Facade. Это уточнение A05-B01 из [CORE-ACCESS](access.md), не правило о доступе к любому private/package-private члену. Норма: [JLS §6.6](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.6), §8.2. В самостоятельном многофайловом Probe (см. [фактическое приложение 02 от 30.11.2026 UTC](https://github.com/Melchiorius/backend-interview-labs/issues/406#issuecomment-7292502610)) состояние Origin и доступ через Facade дали по 67; Probe — временный Java-код автора, не опубликованный InheritanceDemo.
 
 Отдельные понятия создания экземпляра и инициализации подробно рассматриваются в [CORE-CLASSES](classes.md); правила `private`, `protected` и пакетов — в [CORE-ACCESS](access.md).
 
@@ -48,7 +52,7 @@ Document ref = new Report();
 
 Статический тип ограничивает **какие члены можно выбрать и вызвать из исходного кода**. Например, если только `Report` объявляет `specialReport()`, строка `ref.specialReport()` не скомпилируется. Компилятор не выводит наличие этого метода из выражения `new Report()`, записанного справа при первоначальном присваивании: значение переменной впоследствии может стать ссылкой на другой допустимый подтип.
 
-Явное приведение `((Report) ref).specialReport()` позволяет компилятору рассматривать выражение как `Report`. Оно допустимо к исполнению лишь тогда, когда фактический объект совместим с `Report`; иначе возможен `ClassCastException`. Подробнее о преобразованиях — [CORE-CONVERSIONS](conversions.md).
+Явное приведение `((Report) ref).specialReport()` позволяет компилятору рассматривать выражение как `Report`, если такое преобразование допустимо по статическим типам. При исполнении проверяется фактическая ненулевая ссылка: совместимый объект сохраняется, несовместимый вызывает `ClassCastException`. Приведение `null` к ссылочному типу возвращает `null`; только последующий экземплярный вызов через него приводит к `NullPointerException`. Это не правило о примитивном преобразовании или unboxing. Для обычных классов в Probe `Parent p = new Child();` и вызов после `(Child) p` дали 68, `(Child) nil == null` при `Parent nil = null` истинно, вызов `((Child) nil).only()` дал точный NPE, `((Child) new Parent()).only()` — точный CCE. Напротив, `(Integer) "67"` и вызов `p.only()` при статическом Parent, не объявляющем only, отвергнуты раздельно компилятором (Impossible/ChildOnly). См. [CORE-CONVERSIONS](conversions.md), принятый A02-N06, [JLS §5.1.6.1–3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.6.1) и §5.5.
 
 ## Главный пример: сначала выбирается метод, потом — реализация
 
@@ -115,7 +119,7 @@ java Dispatch
 
 ## Overloading и overriding — различие на уровне объявлений
 
-**Перегрузка (overloading)** — несколько методов с одним именем, но различающимися списками параметров / сигнатурами. Она может существовать даже без наследования. Метод `describe(String)` не переопределяет `describe(Object)`, а образует другую перегрузку. Тип результата сам по себе не является новым списком параметров:
+**Перегрузка (overloading)** — методы с одним именем, но сигнатурами, не являющимися override-equivalent. Она может существовать даже без наследования. Метод `describe(String)` не переопределяет `describe(Object)`, а образует другую перегрузку. Тип результата сам по себе не является новым списком параметров:
 
 ```java
 // НЕ КОМПИЛИРУЕТСЯ, отдельный самостоятельный пример:
@@ -125,9 +129,11 @@ class Wrong {
 }
 ```
 
-**Переопределение (overriding)** — объявление экземплярного метода в подклассе, соответствующего наследуемому методу по правилам сигнатуры (*subsignature*) и совместимости результата, доступа и исключений. `Derived.describe(Object)` — переопределение. Аннотация `@Override` помогает обнаружить ошибку соответствия.
+**Переопределение (overriding)** — отношение экземплярного метода, объявленного или унаследованного классом C, к объявлению метода в предке по условиям JLS §8.4.8.1. Среди этих условий: C не наследует именно переопределённое объявление, сигнатура метода C является subsignature сигнатуры метода предка как члена соответствующего супертипа, выполняются условия доступа/цепочки override; затем проверяются совместимость результата, доступа и исключений. `Derived.describe(Object)` — переопределение, а не второй унаследованный `Base.describe(Object)` в Derived. Аннотация `@Override` помогает обнаружить ошибку соответствия.
 
-Сигнатура в терминах Java не определяется только именем и типом возвращаемого значения. Для сложных обобщённых методов действует понятие subsignature из JLS §8.4.2; глубокие случаи стирания типов остаются в [CORE-ERASURE](erasure.md).
+По [JLS §8.4.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.2) одинаковая сигнатура означает одинаковое имя, параметры типа (если есть) и типы формальных параметров после согласованной адаптации параметров типа; имена формальных параметров, return type и throws в неё не входят. Subsignature метода m1 по отношению к m2 — либо такая же сигнатура, либо сигнатура m1 совпадает со стиранием сигнатуры m2. Направление важно: `class Generic { <T> void accept(T v){} }` и `class Erased extends Generic { @Override void accept(Object v){} }` допустимы, обратное направление не становится override от одного совпадения erasure (ErasureReverse: name.clash.same.erasure.no.override). В Probe вызов через Generic на Erased увеличил счётчик один раз. Глубокие случаи стирания, unchecked и bridge остаются в [CORE-ERASURE](erasure.md).
+
+Не обязательно объявлять реализацию прямо в C. Например, `interface Contract { int value(); }`, `class Parent { public int value(){return 67;} }`, `class Child extends Parent implements Contract {}`: унаследованный конкретный Parent.value реализует Contract.value в контексте Child; `Contract c = new Child();` и `c.value()` дают 67 (Probe). Само абстрактное объявление Contract.value не наследуется Child при наличии подходящего конкретного метода. Основание: [JLS §8.4.8](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8), [§8.4.8.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.1).
 
 ## Почему static методы не переопределяются
 
@@ -227,6 +233,17 @@ public class Child extends api.Base {
 
 Почему типы и пакеты имеют значение, подробно раскрыто в [CORE-ACCESS](access.md), включая ограничения `protected` в другом пакете. Вывод о пакетном методе здесь относится к показанной прямой двухклассовой иерархии. Для более длинной цепочки необходимо учитывать переопределения в промежуточных классах и возвращение в исходный пакет: одного различия пакетов недостаточно для общего вывода об отсутствии override ([JLS 21 §8.4.8.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.1)).
 
+**Две цепочки, в которых пакетный метод всё-таки переопределяется.** В следующих самостоятельных файлах `api/Origin.java` объявляет `public class Origin { int hook(){return 1;} public int run(){return hook();} }`. Для краткости поле состояния из Probe здесь опущено; все классы объявляются в отдельных файлах с указанным package.
+
+| Файл и пакет | Объявление | Что происходит |
+|---|---|---|
+| `api/Middle.java`, api | `public class Middle extends Origin { @Override public int hook(){return 2;} }` | Middle объявляет override в том же пакете, расширяя доступ до public. |
+| `client/Chain.java`, client | `public class Chain extends api.Middle { @Override public int hook(){return 67;} }` | Chain переопределяет public Middle.hook, а через него — Origin.hook. |
+| `client/Transit.java`, client | `public class Transit extends api.Origin {}` | Transit не наследует package-private hook и не объявляет override. |
+| `api/Back.java`, api | `public class Back extends client.Transit { @Override int hook(){return 67;} }` | Back снова в пакете Origin и сам объявляет override. |
+
+При `Origin first = new client.Chain(); Origin second = new Back();` оба `run()` возвращают 67. Случай Chain удовлетворяет транзитивному условию §8.4.8.1: Chain.hook overrides from Chain метод Middle.hook, который overrides from Middle исходный Origin.hook. Случай Back удовлетворяет отдельному условию same package: Back находится в пакете A и **сам объявляет** mC, хотя mA не является членом прямого суперкласса Transit. В обоих случаях C — подкласс A, не наследует исходное объявление, а сигнатура является subsignature. В прямом `client.Direct extends api.Origin` одноимённый public hook возвращает 68, но `new Direct().run()` возвращает 1; добавленный @Override отклонён (DirectOverride). Это не вывод из одной лишь недоступности или ненаследования. Probe проверил обе цепочки и прямой контраст отдельно от прежних `child` результатов [аудита A06](../../docs/audits/java-core-full-2026-11-24/A06-CORE-INHERITANCE.md). В историческом [G1, L53/L71, IH-09](../../docs/plans/CORE-INHERITANCE.md) краткое «нет» относится к прямому контрасту, а не ко всем цепочкам. См. также пакетный контраст A05-N04 в [CORE-ACCESS](access.md); принятый [G1 #7028108300](https://github.com/Melchiorius/backend-interview-labs/pull/42#issuecomment-7028108300) и исторический план остаются без изменений.
+
 ### Когда static и instance с одинаковой сигнатурой допустимы
 
 У `private` метода родителя нет переопределения или скрытия в смысле JLS. Даже `final` у такого метода не запрещает подклассу объявить собственный метод с той же сигнатурой, если нет другого применимого ограничения. Проверим обе стороны: `private final` экземплярный метод и `private static final` метод родителя, а в подклассе — методы противоположной формы.
@@ -285,7 +302,7 @@ public class InstanceChild extends api.StaticBase {
 
 ## @Override: проверка, а не переключатель
 
-Аннотация `@Override` сообщает компилятору, что метод должен действительно переопределять метод надтипа или реализовывать подходящий интерфейсный метод по применимым правилам. Если это не так, будет **ошибка компиляции**.
+Аннотация `@Override` проверяется компилятором. Обычный случай — метод действительно переопределяет объявление надтипа или реализует интерфейсный метод. Кроме него есть два специальных условия, описанные ниже. Если ни одно условие не выполняется, возникает **ошибка компиляции**.
 
 ```java
 class Base { void act(Object arg) {} }
@@ -304,6 +321,8 @@ class Derived extends Base {
 ```
 
 Без `@Override` такое объявление `act(String)` было бы допустимо как перегрузка. Поэтому аннотация ловит ошибку намерения автора. Она **не меняет** правила динамической диспетчеризации; корректный override работает и без неё. Кроме того, `@Override` допускается при реализации метода интерфейса; полный разбор интерфейсных контрактов приведён в [CORE-INTERFACES](interfaces.md). Источник — [Java SE 21 API Override](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Override.html).
+
+Точные три альтернативы из [JLS §9.6.4.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.6.4.4): действительный override метода надтипа; сигнатура, override-equivalent публичному методу Object; явно объявленный accessor компонента собственного record. Поэтому `interface Hash { @Override int hashCode(); }` допустим, а `interface Bad { @Override Object clone(); }` без подходящего надтипа — нет (Object.clone protected, не public). `record Rec(int value) { @Override public int value(){return value;} }` допустим и `new Rec(67).value()` даёт 67. В Probe Hash компилировался, Rec проверен при исполнении, CloneAnnotation отклонён отдельно. Аннотация имеет SOURCE retention, не runtime переключатель и не обязательное условие override. См. [CORE-RECORDS](records.md) и [CORE-INTERFACES](interfaces.md).
 
 ## Ограничения переопределения: final, доступ, результат, исключения
 
@@ -337,6 +356,8 @@ class Child extends Base {
 ### Нельзя уменьшать доступность
 
 Если родительский метод `protected`, переопределение не может стать package-private или `private`. Допустимо расширить доступ до `public`.
+
+[JLS §8.4.8.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.3) устанавливает требования к действительному override **и hiding**: public → public, protected → protected/public, package access → не private (при существовании самого отношения). Для независимых объявлений из предыдущего раздела нельзя механически применять эту таблицу; B2b остаётся отдельным принятым контрастом.
 
 ```java
 class Base { protected void run() {} }
@@ -381,6 +402,8 @@ class Child extends Base {
 
 При примитивных результатах такие «ковариантные» послабления не действуют. И нельзя перегрузить методы **только** различием результата.
 
+Совместимость результата требуется и при static hiding. Для обычных необобщённых методов void должен оставаться void, примитивный результат — тем же типом (не widening/boxing); ссылочный результат может быть более узким совместимым типом. В generics применяются точные правила return-type-substitutability §8.4.5, включая специальные случаи unchecked; см. [CORE-ERASURE](erasure.md).
+
 ### Checked throws не разрешается произвольно расширять
 
 Пусть родитель объявляет проверяемое исключение `IOException`. Подкласс может сузить объявленное checked исключение до `FileNotFoundException` или вообще не объявлять проверяемых исключений:
@@ -410,6 +433,8 @@ class Child extends Base {
 
 Ограничение касается **checked exceptions**. Можно объявлять подходящие unchecked исключения без того же ограничения; это не освобождает от проектного контракта и не означает, что исключение будет обязательно выброшено. Вызвавший метод через ссылку `NumberSource` компилятор проверяет согласно объявлению метода, выбранному **по статическому типу**: даже если конкретный override не бросает `IOException`, вызывающему коду может потребоваться обработать или объявить его. Иерархия исключений и статическая проверка `throws` подробно разобраны в [CORE-EXCEPTIONS](exceptions.md).
 
+Требование не о количестве исключений: для обычного необобщённого метода каждое checked исключение нового объявления должно совпадать с некоторым разрешённым родителем типом или быть его подтипом. Даже два подтипа IOException могут быть допустимы вместо одного IOException, а одно постороннее checked — нет. Для generic throws §8.4.8.3 учитывает erasure и отдельные unchecked warnings. Эти требования распространяются на static hiding: в Probe `protected static Number get() throws IOException` в StaticParent и `public static Integer get() throws FileNotFoundException` в StaticChild компилируются, отдельный StaticNoThrows вовсе не объявляет checked. Вызовы через имена классов дали 1,67,68. Три независимые ошибки: StaticThrows расширяет FileNotFoundException до IOException, StaticAccess снижает public до protected, StaticResult расширяет Number до Object; javac отверг все. CheckedCaller с `P p` и `p.f()` при P.f throws IOException не компилируется без обработки, даже если C.f не объявляет checked. При обращении через C.f требование зависит уже от выбранного объявления C. Это проверка языка, а не гарантия фактического поведения реализации.
+
 ## Перегрузки в наследовании и неоднозначный null
 
 Подкласс может одновременно **переопределить** одну унаследованную сигнатуру и **добавить** новую перегрузку, не отменяя остальных. Компилятор ищет наиболее подходящий метод среди допустимых кандидатов. Поэтому важно не только родство классов, но и статические типы параметров:
@@ -433,6 +458,8 @@ class Printer {
 
 `abstract class` может содержать реализованные методы, поля и конструкторы, но нельзя напрямую создать его обычным `new AbstractBase()`. `abstract` метод объявляет контракт без реализации; конкретный подкласс должен обеспечить реализацию применимых абстрактных методов либо сам остаться абстрактным.
 
+Абстрактный класс не обязан иметь абстрактные методы: `abstract class NoAbstract { int value(){return 67;} }` корректен. `new NoAbstract()` запрещён, а `new NoAbstract() {}` создаёт экземпляр конкретного анонимного подкласса (Probe получил 67, AbstractNew отвергнут). Не путайте abstract с обязательным отсутствием реализации.
+
 ```java
 abstract class Formatter {
     abstract String format(int value);
@@ -455,6 +482,8 @@ class Child extends Parent implements Named {}
 ```
 
 А два конфликтующих унаследованных `default` метода разных интерфейсов без разрешения конфликта вызывают ошибку компиляции. Возможны тонкие дополнительные ограничения, поэтому эту тему не заменяем здесь упрощённой формулой «интерфейсы никогда не конфликтуют». Подробности — в [CORE-INTERFACES](interfaces.md).
+
+Даже **абстрактный** метод суперкласса может вытеснить подходящий default интерфейса. Если `interface Default { default int code(){return 1;} }`, `abstract class AbstractCode { public abstract int code(); }`, то `class Missing extends AbstractCode implements Default {}` не компилируется: default не предоставляет реализацию вместо абстрактного метода класса. `class Concrete extends AbstractCode implements Default { @Override public int code(){return 67;} }` допустим; вызов даёт 67. Можно также оставить сам подкласс abstract. Probe подтвердил конкретный вариант, AbstractBeatsDefault отклонён отдельно. Норма [JLS §8.4.8.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.4); общую матрицу default-конфликтов см. в CORE-INTERFACES.
 
 ## Опасность виртуального вызова из конструктора
 
@@ -510,18 +539,20 @@ final class OptionalSaver {
     private final MessageStore delegate;
 
     OptionalSaver(MessageStore delegate) {
-        this.delegate = delegate;
+        this.delegate = java.util.Objects.requireNonNull(delegate);
     }
 
     boolean trySave(String message, boolean enabled) {
         if (!enabled) return false; // клиент видит, что записи не было
-        delegate.save(message);     // контракт MessageStore сохраняется
+        delegate.save(message);     // рассчитываем на соблюдение контракта делегатом
         return true;
     }
 }
 ```
 
 `OptionalSaver` **содержит** `MessageStore`, но **не выдаёт себя** за такой же подтип; клиент вызывает отдельную операцию `trySave` и проверяет результат. Смысл не в том, что композиция всегда лучше наследования, а в том, что у разных контрактов должны быть разные явные границы.
+
+Предпосылка: делегат ненулевой (конструктор проверяет это) и соблюдает оговорённый контракт MessageStore. `trySave` возвращает true, когда enabled и делегат завершил save нормально, **но не измеряет факт записи**. С обычным `MessageStore good = new MessageStore();` после `new OptionalSaver(good).trySave("67", true)` результат true и count=1; с `MessageStore bad = new SilentStore();` тот же вызов возвращает true, а count=0. Вызов с enabled=false возвращает false без делегирования. В отдельном Probe с упрощённым счётчиком Store/Silent/Saver получены именно true:1/true:0/disabled=false, а null delegate отвергнут NPE. Это не буквальная компиляция листингов MessageStore/OptionalSaver, а проверка того же поведенческого контраста. Композиция сама по себе не восстанавливает нарушенный контракт; клиенту нужна договорённость с зависимостью, либо явная дополнительная проверка/иной контракт. Она также не устраняет всякую связанность.
 
 Связанная проблема — *fragile superclass*: подкласс переопределяет `protected` метод, на частоту/порядок вызова которого полагается. Если родитель позже начинает вызывать этот hook дважды вместо одного раза, поведение наследника неожиданно меняется, хотя его исходник не трогали. При композиции взаимодействия с внедрённым зависимым компонентом формулируются отдельным интерфейсом/контрактом, и изменения внутренней реализации родителя не становятся скрытым расширением точек вызова подкласса. Документированные template-method контракты могут, напротив, оправдывать наследование. Подробный выбор между подходами — в [CORE-COMPOSITION](composition.md).
 
@@ -538,7 +569,7 @@ final class OptionalSaver {
 - Вызов `super.method()` из статического контекста.
 - Неоднозначный вызов `print(null)` при `print(String)` и `print(Integer)`.
 
-Это **разные причины отказа** на этапе компиляции; нельзя трактовать любой ненулевой код завершения `javac` как доказательство нужного правила. Полный рабочий пример роли 03 уже включён в эту интеграционную ветку: [README, исходники и 12 отдельных negative cases](../../examples/core/inheritance/README.md), работа — [Issue #39](https://github.com/Melchiorius/backend-interview-labs/issues/39) / [PR #44](https://github.com/Melchiorius/backend-interview-labs/pull/44). Входная точка — `client.InheritanceDemo`, файлы находятся в `examples/core/inheritance/` и **не входят** в текстовые одноклассовые фрагменты выше.
+Это **разные причины отказа** на этапе компиляции; нельзя трактовать любой ненулевой код завершения `javac` как доказательство нужного правила. Полный рабочий пример роли 03 опубликован в main (историческая интеграция через [PR #43](https://github.com/Melchiorius/backend-interview-labs/pull/43)): [README, исходники и 12 отдельных negative cases](../../examples/core/inheritance/README.md), работа — [Issue #39](https://github.com/Melchiorius/backend-interview-labs/issues/39) / [PR #44](https://github.com/Melchiorius/backend-interview-labs/pull/44). Входная точка — `client.InheritanceDemo`, файлы находятся в `examples/core/inheritance/` и **не входят** в текстовые одноклассовые фрагменты выше.
 
 На JDK 21 из корня репозитория можно запустить все положительные и отрицательные проверки:
 
@@ -546,7 +577,7 @@ final class OptionalSaver {
 bash examples/core/inheritance/verify.sh
 ```
 
-Скрипт должен вывести `CHECK PASSED`, затем 12 строк `EXPECTED REJECTION` с диагностикой компилятора и закончить `ALL EXPECTED OUTCOMES OBSERVED`. Каждый отрицательный файл компилируется отдельно. Команды для одиночного положительного запуска без Bash, точный stdout и пояснения каждого отрицательного файла даны в [README](../../examples/core/inheritance/README.md). Результаты CI **для объединённого HEAD** необходимо сверять отдельно: старый зелёный CI PR #44 относится к другой версии дерева.
+Скрипт должен вывести `CHECK PASSED`, затем 12 строк `EXPECTED REJECTION` с диагностикой компилятора и закончить `ALL EXPECTED OUTCOMES OBSERVED`. Каждый отрицательный файл компилируется отдельно. Команды для одиночного положительного запуска без Bash, точный stdout и пояснения каждого отрицательного файла даны в [README](../../examples/core/inheritance/README.md). В текущем опубликованном примере 16 исходных check-вызовов + 6 B2b = 22 на успешном пути, не 22 JUnit-теста; 12 отрицательных файлов — отдельная часть runner. `Base.frozenKind()` проверяет вызов final static через объявляющий Base, не доступ через наследника. Другие отрицательные фрагменты статьи не входят автоматически в эти 12. Исторический CI PR #44 относится к другой версии дерева; [публикация #43](https://github.com/Melchiorius/backend-interview-labs/pull/43#issuecomment-7030273603), [B2b final](https://github.com/Melchiorius/backend-interview-labs/pull/272#issuecomment-7155867310) и [push CI #46509712379](https://github.com/Melchiorius/backend-interview-labs/actions/runs/46509712379) на BASE `db40969f60290c83ffd8d563f95f57adeb785d6e` — раздельные свидетельства. Последний job142169412925 завершился success34/34, содержит 9 строк успешной трассы + CHECK PASSED, 12 ожидаемых отказов с причинами и ALL EXPECTED OUTCOMES OBSERVED; 24 отказа workflow-wide не равно 12 inheritance.
 
 ## Как отвечать на нестандартный фрагмент кода
 
@@ -573,3 +604,7 @@ bash examples/core/inheritance/verify.sh
 - [Java SE 21 @Override](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Override.html). Нормативная матрица с внешними интервью-подборками — [план исследования](../../docs/plans/CORE-INHERITANCE.md).
 
 Проверки на конкретном JDK помогают ловить ошибки примеров, но не заменяют спецификацию и независимое ревью.
+
+**D-A06: фактическая проверка 02 (I).** [фактическое приложение 02 от 30.11.2026 UTC](https://github.com/Melchiorius/backend-interview-labs/issues/406#issuecomment-7292502610) содержит полные исходники восьми файлов Probe, команды, SHA-256, 11 отдельных отрицательных компиляций и полный локальный runner stdout. BASE `db40969f60290c83ffd8d563f95f57adeb785d6e`; 30.11.2026 UTC, Debian 13.3/OpenJDK21.0.12.1. Probe.java 37 LF/3352 bytes SHA-256 `978218a46e74f944cf0558150b6b4ac3c367dcd86f761c6b13dafb164368bf2f`, stdout6 LF/171 bytes SHA-256 `54d41b778109d0c27b58142cafb4d8d4ceffb465575a2d74b2836d162e4799e7`. Восьмифайловый strict javac release21/UTF-8/Xlint:all/Werror/XDrawDiagnostics и JVM exit0, compiler stdout/stderr и JVM stderr пусты, без suppression/preview. Exact-class oracle проверяет класс вне catch и отдельно no-op failure. Шесть групп наблюдений не JUnit-тесты. Отдельные javac release21/UTF-8/XDrawDiagnostics (без Werror) для 11 negative sources дали exit1/stdout0 и предметные ключи; проверка строк ключей выполнена после запуска, не предварительная автоматическая регистрация. Исторические G1 35 авторских/38 независимых сценариев и аудит A06, B2b, новые 11 и runner12/CI24 не суммируются.
+
+**Runner I:** DNS не позволил clean clone, 18 исполняемых входов восстановлены и сверены по Git blob/mode, README прочитан удалённо. Единственная Java-дельта — сообщение assertion N09, local Git blob `bc4cc9f6d223cd12a7a46bd604740b840086a71b`; предикат, Base.frozenKind() и успешная трасса неизменны. Runner exit0, stdout81 LF/4091 bytes SHA-256 `6d4304f3656dfe652b4a5572ac22cd870bddea5126d291fcf7618bcac65f2591`, external stderr0; все 12 причин и пустые внутренние negative stdout проверены. Перед/после updated inventory совпал; 10 строк положительной трассы совпали с документированным ожидаемым выводом README (внешняя сверка, не fixture runner). Внутри скрипта одна javac release21/-sourcepath/-d без strict lint/Werror/explicit encoding, JVM, отдельные negative javac/grep английских причин, без внутреннего wc/hash/diff stdout. No clean clone/local Gradle/JUnit/all-inline, полная матрица доступов/throws/generics, binary evolution/classloader/JPMS/JIT/JVM/proxy/ORM/bench/stress/другие JDK/ОС/GUI/anchors, новый C-поиск/P2 expansion. Исторические C-источники — происхождение вопросов, не частота и не нормативная гарантия.

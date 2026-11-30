@@ -30,7 +30,7 @@ public final class InheritanceDemo {
         check(ref.code == 67 && derived.code == 68 && derived.parentCode() == 67, "field hiding");
         check(Base.kind().equals("base:static") && Derived.kind().equals("derived:static"), "static hiding");
         check(ref.kind().equals("base:static"), "static call through reference uses declared type");
-        check(Base.frozenKind().equals("base:final-static"), "final static method inherited");
+        check(Base.frozenKind().equals("base:final-static"), "final static method callable via declaring class");
         check(ref.contract().equals("base:final"), "final instance method inherited");
         check(ref.result().equals(68) && ref.result() instanceof Integer, "covariant override");
         check(ref.read().equals("derived:read"), "override with narrower checked throws");
