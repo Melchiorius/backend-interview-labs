@@ -10,6 +10,8 @@
 
 Условие `if` должно иметь тип boolean или Boolean с соответствующим unboxing; числовое `67` не является истинным значением, как в некоторых других языках. Проверка выполняется перед соответствующей ветвью. При `if (condition) A else B` выполняется **ровно одна** из ветвей, если условие вычислено нормально. Если выражение бросит исключение, ни одна ветвь не начнётся.
 
+При `Boolean b = null; if (b) ...` происходит unboxing **до выбора ветви**, поэтому возникает NPE, а не выполнение else как при primitive false. В Probe проверен точный класс исключения; `Boolean.FALSE` при распаковке даёт false. См. [CORE-TYPES](types.md).
+
 ~~~java
 class DanglingElseDemo {
     static String choose(boolean outer, boolean inner) {
@@ -45,7 +47,7 @@ class ExplicitBracesDemo {
 
 ## 2. while и do-while: ноль итераций или хотя бы одна (C-02)
 
-`while (test) body` проверяет test **до** каждой итерации. Если test изначально false, тело не исполняется вообще. `do body while (test);` выполняет тело **до первой проверки**: если тело завершается обычным образом (без break/return/exception), оно исполняется хотя бы один раз.
+`while (test) body` проверяет test **до** каждой итерации. Если test изначально false, тело не исполняется вообще. `do body while (test);` входит в тело до первой проверки test независимо от того, как тело затем завершится; при break/return/exception до условия можно вообще не дойти. Continue с целью этого do-while ведёт к проверке test, а не непосредственно к следующему телу. В Extra `do { x++; break; } while (++x < 2);` при x=0 завершился с x=1 — условие не вычислялось.
 
 ~~~java
 class WhileOrder {
@@ -70,6 +72,8 @@ class WhileOrder {
 ## 3. Basic for: init, test, body, update и тонкости continue (C-03)
 
 Обычный `for (init; condition; update) body` работает в определённом порядке: **init один раз → condition → body → update → condition → ...**. При первой false-condition тело вообще не выполняется. Пустое condition у basic for эквивалентно `true`. Не путайте update-часть после тела с условием перед телом.
+
+Если init/update содержат список выражений, они выполняются слева направо, пока вычисление завершается нормально. Для объявления нескольких переменных инициализаторы также вычисляются по порядку. В Extra инициализация `i=t.append('i').length(), j=t.append('j').length()`, затем тело добавляет j=2, continue запускает `i++, j=t.append('u').length()`: получается `ij2u`, после этого условие false. В Probe while/do/basic for с continue получили `wwdd01`: while и do повторно вычисляют test, basic for сначала update (порядок k++, l=k). Нельзя гарантировать следующее тело: test может стать false или бросить исключение, update тоже может завершиться abrupt; intervening finally способен заменить continue (§5).
 
 ~~~java
 class ForOrder {
@@ -118,6 +122,8 @@ class EnhancedForDemo {
 
 **Ограничение:** поведение Iterator для произвольной коллекции и модификация её структуры во время обхода — тема [коллекционных контрактов](../../docs/CURRICULUM.md), а не гарантия именно enhanced for. Здесь достаточно понимать, когда и откуда берётся очередной элемент.
 
+Уточнение JLS §14.14.2: выражение source вычисляется один раз. Для массива модель — сохранить ссылку в скрытой локальной переменной, затем обходить индексы; для Iterable — получить iterator() один раз, проверять hasNext() и читать next(), создавая локальную переменную элемента для каждой итерации. В зависимости от типа элемента выполняются применимые cast/преобразования, в том числе unboxing. Null source приводит к NPE при получении итератора или длины массива, null-элемент при распаковке в int также вызывает NPE. В Probe источник массива вызван один раз, sum=3, arr[0]=1 после переназначения v; mutable StringBuilder в list изменился на AB, переназначение локальной ссылки не заменило элемент; оба NPE проверены. Extra подтвердил один вызов Iterable source и sum=3. Enhanced-for не предоставляет индекс или сам Iterator.remove(); для структурного изменения выбирайте API с подходящим контрактом (Iterator.remove необязателен), см. [COL-CONTRACTS](../02-collections/contracts.md) и [COL-ITER](../02-collections/iteration.md). Не обещаем обязательный CME или универсальную безопасность мутации.
+
 ## 5. break, continue, метки и вложенные циклы (C-05, C-06, C-18)
 
 Без метки `break` завершает ближайший содержащий его **loop или switch statement**; `continue` пропускает оставшееся тело текущей итерации ближайшего **loop** и переходит к следующему цикловому шагу. С меткой `break label` завершает соответствующий **помеченный оператор**, если он является допустимой окружающей областью. Для `continue label` цель должна быть именно **помеченным циклом**, а не произвольным блоком.
@@ -165,6 +171,8 @@ class LabeledContinueDemo {
 
 **Компиляционные ограничения:** `break;` вне цикла/switch statement (N18), `continue;` вне цикла (N19), `break absent;` без доступной метки (N21) и `continue block;` для обычного помеченного блока (N20) **не компилируются**. Это не `IllegalStateException` во время выполнения: javac знает о неправильной цели до запуска.
 
+Метка имеет лексическую область видимости, не является goto. Помечать можно обычный блок: `block: { n++; if (n==1) break block; n=67; }` при n=0 оставит 1. Нельзя перепрыгнуть границы метода/конструктора/инициализатора/lambda или выйти наружу из switch expression через break/continue/return; разрешены собственные внутренние loop targets в expression (§9). В отдельном LambdaBreak javac отклонил break outer из lambda с undef.label. `break`, `continue`, `return`, `yield` инициируют передачу управления, но intervening finally выполняется на пути выхода из try и может заменить её. В Probe continue в for заменён break в finally (одна итерация), `try{return 1;} finally{return 67;}` дал 67; в Extra finally заменил yield 1 на yield 67. Это намеренные маленькие контрпримеры с локальным подавлением lint finally, не рекомендация писать return в finally; полный набор abrupt/DA-правил не проверялся. См. [CORE-EXCEPTIONS](exceptions.md).
+
 ## 6. Порядок вычисления и короткое замыкание && / || (C-07, C-16)
 
 Java вычисляет выражения в определённом порядке по спецификации: в частности, условный AND `&&` вычисляет правую часть **лишь если** левая true, условный OR `||` — лишь если левая false. Такие «пропущенные» операнды могут содержать изменения состояния, и тогда результат заметен.
@@ -186,7 +194,9 @@ class ShortCircuitDemo {
 }
 ~~~
 
-**C13=11:** первая левая проверка увеличивает x до 1, затем `&&` действительно вычисляет правую и увеличивает y до 1. Во второй проверке `x>2` ложна, инкремент y пропускается; `x*10+y = 11`. **C21=0:** `true || ...` не вычисляет правую часть. Если на интервью ответить «обе части вычисляются, потому что оператор бинарный», вы перепутаете `&&/||` с другими операторами. Полная таблица операторов, битовые `&/|`, precedence и conversions — отдельная будущая тема `CORE-OPERATORS`.
+**C13=11:** первая левая проверка увеличивает x до 1, затем `&&` действительно вычисляет правую и увеличивает y до 1. Во второй проверке `x>2` ложна, инкремент y пропускается; `x*10+y = 11`. **C21=0:** `true || ...` не вычисляет правую часть. Если на интервью ответить «обе части вычисляются, потому что оператор бинарный», вы перепутаете `&&/||` с другими операторами. Полная таблица операторов, битовые `&/|`, precedence и conversions — отдельная опубликованная тема [CORE-OPERATORS](operators.md).
+
+Операнды проверяются слева направо с необходимым unboxing. Для `Boolean b=null` выражение `false && b` возвращает false, а `true && b` бросает NPE. `false & b` тоже бросает NPE: булевы & и | вычисляют оба операнда, если левый завершился нормально; если левое выражение/распаковка бросили исключение, правое не вычисляется. Практический guard `s != null && s.length()>0` при s=null безопасен, обратный порядок `s.length()>0 && s!=null` падает до проверки. Это наблюдалось в Probe, а не универсальная гарантия порядка для произвольных изменений состояния.
 
 **Selector у switch вычисляется один раз** перед сопоставлением с case labels. Это не список независимых `if (selector()==case)`, где выражение selector вызывается заново для каждой ветви.
 
@@ -240,9 +250,13 @@ class LegacySwitchDemo {
 
 Аннотация `@SuppressWarnings("fallthrough")` здесь подавляет предупреждение выбранного компилятора при учебном намеренном fall-through, но **не** отменяет семантику языка и не должна быть общей практикой «скрывать предупреждения».
 
+Colon-метки сами по себе не открывают новый блок: объявленная локальная переменная может находиться в области видимости последующих групп, но ещё не быть определённо присвоенной. Используйте фигурные скобки в case-группе для локальной области, если одинаковые имена или изоляция важны. В традиционном switch default может стоять до обычной case constant label; вход определяется подходящей меткой, а не порядком default (Extra: default перед case K, выбран K=67). Для pattern/null labels действуют ограничения порядка: default не должен предшествовать pattern или null, `case null, default` должен быть последним. См. JLS §14.11.1. Константные метки подробно в §11.
+
 ## 8. Arrow switch statement: без fall-through, но это ещё не expression (C-09, C-23, C-24)
 
 Синтаксис стрелок есть и у switch **statement**, и у switch **expression**. В statement стрелочная ветвь может вызывать метод типа `void`, менять переменную или выполняться как блок; **в отличие от expression**, statement не обязан порождать значение, которое присваивается переменной.
+
+Справа от стрелки в **statement** допускается statement expression (например, вызов, присваивание, инкремент, создание объекта), блок или throw statement. Вызов с nonvoid результатом также допустим, результат просто отбрасывается (`case 1 -> call();` в Probe). `case 1 -> 67;` и `case 1 -> n+1;` в statement — не statement expressions, отклонены ArrowLiteral/ArrowCalc (`not.stmt`), хотя в expression соответствующее вычисление допустимо. В Extra присваивание `case K -> n+=1` дало 68.
 
 ~~~java
 class ArrowStatementDemo {
@@ -272,6 +286,8 @@ class ArrowStatementDemo {
 ## 9. Switch expression: значение, exhaustiveness и yield (C-11, C-12, C-19)
 
 Когда нужно **вычислить результат** по конечному набору состояний, используйте switch expression: `String text = switch (stage) { ... };`. Он обязан быть **exhaustive** — компилятор должен видеть покрытие допустимых значений. Для enum это может быть перечисление всех констант без default, как в примере ниже. Если написать switch expression над int с одним case и без default, javac отвергнет его (N16).
+
+Исчерпываемость — покрытие selector, не гарантия результата каждой ветви. Для enum `E{A,B}` отсутствие B в expression отклонено (MissingEnum); традиционный statement с A возможен, а statement с case null и A без B — enhanced и тоже отклонён (EnhancedMissing, §10). В expression arrow block не может завершиться нормально без результата, последняя colon-группа тоже не может нормально закончиться; нужна хотя бы одна result expression (arrow expression или выражение yield). Поэтому `switch(n){case 1 -> {} default -> 67;}` отклоняется (MissingYield), и даже exhaustive `switch(n){default -> throw new IllegalArgumentException();}` без единого result expression — ошибка AllThrow. В Extra `return switch(n){case 1->67;default->throw new IllegalArgumentException();};` дал 67 и точный IAE на другом входе. Это не требование выполнить yield в ветви, которая бросает исключение.
 
 ~~~java
 enum Stage { NEW, RUNNING, DONE }
@@ -305,7 +321,7 @@ class YieldDemo {
 
 **C07/C08:** переключение по Stage exhaustiveness доказано тремя константами NEW/RUNNING/DONE. В arrow block для RUNNING `yield "run:"+code` возвращает **значение из switch expression**, а не из окружающего метода. **C16:** в colon-форме switch expression значение тоже отдаётся через `yield 67`. Внутри выражения это **не** старый `break 67` из исторических preview-версий языка.
 
-**Нельзя пересекать границу switch expression оператором break/continue:** G1 N30 — `break;` в switch-expression body с попыткой выйти наружу, N31 — `continue;` без допустимого loop в этой конструкции; компилятор отвергнет эти изолированные исходники. Не путайте с `break` классического switch **statement**, который законно завершает сам statement. `yield` вне switch expression — compiler-negative N17. `throw` как резко завершающее выполнение выражение/блок имеет отдельную семантику: подробная модель abrupt completion разобрана в [CORE-EXCEPTIONS](exceptions.md).
+**Нельзя пересекать границу switch expression оператором break/continue/return:** G1 N30 — `break;` в switch-expression body с попыткой выйти наружу, N31 — `continue;` без допустимого loop в этой конструкции; компилятор отвергнет эти изолированные исходники. При этом внутренний loop в блоке expression может иметь собственные break/continue: в Probe счётчик увеличился для k=0, continue при k=1, break внутреннего for при k=2, затем yield 1. `yield` относится к ближайшему содержащему switch expression, не к окружающему методу; yield вне expression — compiler-negative N17, nonlocal return — NonlocalReturn. `throw` в Java — **оператор**, не выражение: switch rule допускает `-> throw ...` непосредственно по грамматике, а вычисление выражения может завершаться abruptly из-за исключения. `return throw ...` отклонено ThrowExpr. Подробнее [CORE-EXCEPTIONS](exceptions.md).
 
 ## 10. Null selector, enhanced statement и набор допустимых типов (C-14, C-15, C-20–C-22)
 
@@ -341,9 +357,15 @@ class NullSwitchDemo {
 
 **Поддерживаемые типы selector в Java21 (C-20 P1):** классические `byte/short/char/int` и их обёртки, `String`, enum; плюс допустимые reference types для pattern switch с правилами §14.11. Java21 без preview **не** позволяет просто написать `switch(long)`, `switch(boolean)`, `switch(float)` или `switch(double)`. Это отличается от возможностей отдельных более поздних preview. Не переносите возможности новых релизов в Java SE21 задним числом.
 
+Примитивный тип selector и ссылочный boxed-тип не одно и то же: `Long n=67L; switch(n){case Long x -> x.intValue();}` законен, как и `Boolean b=true; switch(b){case Boolean x -> x?1:0;}`. В Probe получены 67 и 1. Это reference pattern switch, не разрешение case 67L или primitive long selector и не доказательство одинакового покрытия null.
+
 **String switch (C-21 P1):** метки сопоставляют значения строк по определённой языкoм семантике, а не сравнивают их адреса `==`. Однако default всё равно не обязан перехватывать null; нужен отдельный `case null`, если это ожидаемый вход. Глубокий pattern switch по String и guards уже есть в CORE-PATTERNS.
 
+Сопоставление String constant label использует равенство строк по содержимому: `String s = new String("A"); switch(s){case "A"->67;default->0;}` даёт 67, несмотря на отдельный объект (Probe). Объединённая `case null, default -> 0` в reference switch законна и обрабатывает null и остальные непокрытые значения; она должна быть последней. Отдельная default без case null не делает null обработанным.
+
 **Квалифицированные enum case (C-22 P1):** в Java21 `case Status.NEW` **компилируется** — реальный положительный результат G1 EnumProbe **E26**. Его нельзя включать в список compile-negative как «N27». В некоторых более старых заметках по Java приведён иной запрет: здесь ориентируемся на [JLS Java21 §14.11](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11) и на успешную пробу конкретного `--release 21`.
+
+Квалифицированное имя полезно, когда selector имеет более общий тип: `interface Mark {}; enum Tagged implements Mark { A,B }`, `Mark m=Tagged.A; switch(m){case Tagged.A->67;case null, default->0;}` допустим в SE21 и проверен в Probe, поскольку enum-константа совместима с типом Mark; это не разрешение любой несвязанной константы. Подробнее [CORE-ENUMS](enums.md).
 
 ## 11. Статические проверки компилятора: reachability и definite assignment (C-13, C-17, C-25)
 
@@ -365,7 +387,7 @@ class DefiniteAssignmentGood {
 
 Здесь любой путь, доходящий до return, присвоил `result` значение, значит чтение корректно. Если переменная присваивалась лишь внутри `if (b)` **без else**, путь b=false оставил бы её неинициализированной: javac отклоняет *всю программу* (G1 N23). Это не runtime «случайное значение в стеке».
 
-**Reachability:** безусловный `return 67;` завершает выполнение метода. Любой последующий исполняемый оператор в том же блоке после него недостижим и отвергается компилятором: в G1 N22 это отдельная корректно оформленная *отрицательная* проба `return 67; System.out.println(1);`. Это **статическая диагностика**, а не предположение о том, что JVM «никогда туда не дойдёт». Положительный вариант с ранним возвратом из одной ветви:
+**Reachability:** безусловный `return 67;` завершает выполнение метода. Следующий оператор в обычном последовательном блоке после него недостижим и отвергается компилятором: в G1 N22 это отдельная корректно оформленная *отрицательная* проба `return 67; System.out.println(1);`. Но в switch block новая case label является самостоятельной точкой входа: `switch(x){case 1:return 1;case 2:return 67;default:return 0;}` допустим, при x=2 Probe получил 67. Это техническая статическая проверка JLS §14.22, а не общий анализ всех невозможных runtime paths. В частности, `if(false){...}` допускается, `while(false){...}` отклоняется (FalseWhile), `boolean b=false; while(b){...}` допускается, поскольку b не constant variable. Положительный вариант с ранним возвратом из одной ветви:
 
 ~~~java
 class ReachabilityPositive {
@@ -377,6 +399,8 @@ class ReachabilityPositive {
 ~~~
 
 Требования к меткам switch тоже статические: два `case 1` в одном switch (N14), два `default` (N28) или `case dynamicVariable`, где требуется constant expression (N15), — compiler errors. Употребление `return` и `throw` ведёт к abrupt completion, но не заменяет объяснение типов исключений: [CORE-EXCEPTIONS](exceptions.md).
+
+Для обычной constant label требуется константное выражение допустимого типа, совместимое с selector: `final int K=67; byte b=67; switch(b){case K->67;default->0;}` допустимо (Extra). `final Integer K=67` не constant variable, динамическое int значение также не подходит (исторический N15, новый BoxedConstant); `case 128` при byte selector отклонён ByteRange, даже если значение — compile-time constant. DA локальной переменной — отдельное правило: local int без присваивания нельзя читать; поля получают default при создании/подготовке, а blank final требует определённого присваивания и неприсвоенности по JLS §16. Не переносить это объяснение на все графы путей finally; см. [CORE-TYPES](types.md) и [CORE-SYNTAX](syntax.md).
 
 ## 12. Предметная программа G1: C01–C21 без догадок
 
@@ -394,9 +418,11 @@ class ReachabilityPositive {
 
 **Читательская проверка:** C09=6 можно получить ручным счётом в двух первых i-итерациях; C20=3 — по одному увеличению в каждой внешней итерации; C13=11 — по двум коротким замыканиям; C03=onetwo — без ошибочного «selector сменился». Это 21 stdout-строка **одного Java-процесса**, а в связанной программе enum — 30 строк **второго** процесса; **51 наблюдение ≠ 51 unit-тест**.
 
+**Задача на прогноз.** Пусть n=0, обходим массив `{null,"A","B","C",""}`. В теле сначала `if (s==null || s.isEmpty()) continue;`, затем традиционный switch: `case "A": n+=1; break; case "B": continue; default: n+=67;`. После switch внутри цикла `n+=10;`. Каков итог? Null и пустая строка пропущены (OR не обращается к null); A добавляет 1 и 10 (break выходит лишь из switch), B ничего не добавляет (continue пропускает остаток тела цикла), C добавляет 67 и 10. Итого 88, что подтвердил Probe 02. Это самостоятельная задача, а не переименованная строка G1.
+
 ## 13. P2: где мы намеренно останавливаемся (C-26–C-29)
 
-**C-26 P2 — вложенные try/finally, сложный DA и reachability:** спецификация имеет дополнительные ограничения для abrupt completion и definite assignment сквозь finally и вложенные циклы. Проверенные N22/N23 *не* доказывают все эти комбинации. Расширенный набор compiler-contrasts не выполнялся.
+**C-26 P2 — вложенные try/finally, сложный DA и reachability:** спецификация имеет дополнительные ограничения для abrupt completion и definite assignment сквозь finally и вложенные циклы. Проверенные N22/N23 *не* доказывают все эти комбинации. Отдельные ограниченные контрасты D-A17 приведены в §§2–5/9/11, полный набор combinations не выполнялся.
 
 **C-27 P2 — separate compilation/binary evolution:** изменение набора permitted/enum-констант после компиляции старого клиента может влиять на фактическое поведение exhaustive switch. **Двухверсионный JVM эксперимент не проводился**. Не выдавайте P20 из [CORE-PATTERNS](patterns.md) за доказательство бинарной эволюции enum.
 
@@ -442,6 +468,8 @@ class ReachabilityPositive {
 
 **Нормативные спецификации Java21:** [JLS §14.9/§14.12–14.14](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html), [JLS §14.7/§14.15–14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html), [JLS §14.11 switch](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11), [JLS §14.22 reachability](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.22), [§15.28 switch expression](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.28), [§16 definite assignment](https://docs.oracle.com/javase/specs/jls/se21/html/jls-16.html), [§15.7/§15.23/§15.24 evaluation/short circuit](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html). [Oracle Java21 switch guide](https://docs.oracle.com/en/java/javase/21/language/switch-expressions-and-statements.html) поясняет, не заменяет JLS. C1–C4 из [G1 §3](../../docs/plans/CORE-ENUMS-CONTROL.md) — реальные вопросы, **не** нормативные гарантии.
 
-**Подтверждение G1 и независимая проверка 04:** на OpenJDK `javac/java 21.0.12.1` оба полных исходника собирались через `javac --release 21 -Xlint:all`, их вывод **30+21 строк** совпал с эталонами. Отдельно проверены **31 изолированный отрицательный пример компиляции** N01–N26/N28–N32 по ожидаемым диагностическим категориям; N11 — намеренная синтаксическая ошибка `enum extends` с каскадным сообщением о конце файла, N27 исключён как допустимый `case Status.NEW`. **Интегрированный G2 CI** [#44978108366](https://github.com/Melchiorius/backend-interview-labs/actions/runs/44978108366) на HEAD `c6c4bfe822130db220aeffd390798a52e2cc9992` успешно скомпилировал два опубликованных Java-файла и сравнил два вывода по [скрипту проверки](../../examples/core/enums-control/verify.sh). Новый HEAD требует нового CI. Все отдельные Java-блоки статьи **не** компилируются автоматически, 31 отрицательный пример **не** входит в штатный CI.
+**Подтверждение G1 и независимая проверка 04:** на OpenJDK `javac/java 21.0.12.1` оба полных исходника собирались через `javac --release 21 -Xlint:all`, их вывод **30+21 строк** совпал с эталонами. Отдельно проверены **31 изолированный отрицательный пример компиляции** N01–N26/N28–N32 по ожидаемым диагностическим категориям; N11 — намеренная синтаксическая ошибка `enum extends` с каскадным сообщением о конце файла, N27 исключён как допустимый `case Status.NEW`. **Интегрированный G2 CI** [#44978108366](https://github.com/Melchiorius/backend-interview-labs/actions/runs/44978108366) на HEAD `c6c4bfe822130db220aeffd390798a52e2cc9992` успешно скомпилировал два опубликованных Java-файла и сравнил два вывода по [скрипту проверки](../../examples/core/enums-control/verify.sh). Это исторический CI на указанном HEAD, не свидетельство для последующих редакций. Все отдельные Java-блоки статьи **не** компилируются автоматически, 31 отрицательный пример **не** входит в штатный CI.
 
-**NOT RUN:** компиляция всех отдельных Java-блоков этой статьи в CI, 31 отрицательный пример в CI, отдельные курсы CORE-OPERATORS, CORE-SYNTAX и COL-CONTRACTS, многопоточные проверки, бинарная эволюция enum после раздельной компиляции, внутренние механизмы Reflection/Serialization, реальный запуск JPMS, GC/JIT/JMH, другие JDK/ОС, GUI Obsidian/IntelliJ и Markdown-якоря. До G5 реестры `COVERAGE/CURRICULUM` не изменяются.
+**NOT RUN:** компиляция всех отдельных Java-блоков этой статьи в CI, 31 отрицательный пример в CI, многопоточные проверки, бинарная эволюция enum после раздельной компиляции, внутренние механизмы Reflection/Serialization, реальный запуск JPMS, GC/JIT/JMH, другие JDK/ОС, GUI Obsidian/IntelliJ и Markdown-якоря. Отдельные опубликованные CORE-OPERATORS, CORE-SYNTAX и COL-CONTRACTS не проверяются заново в этой статье. Реестры изменяются только по координационным решениям.
+
+**Actual D-A17 (02):** в [отчёте #403](https://github.com/Melchiorius/backend-interview-labs/issues/403) полный Probe.java и Extra.java, SHA-256/команды/выводы приведены также в [CORE-ENUMS](enums.md). В отдельных строгих javac SE21 и двух JVM exit0 проверены восемь и две группы наблюдений, включая short-circuit/null, loop transfer, once source, labelled block, internal loop, reference switch, constant label, yield/finally и комбинированную задачу; это не JUnit-тесты. 21 новый compiler-negative в свежих отдельных каталогах — exit1, точные diagnostic keys, не повтор 31 G1 negatives, исторических A17.1/2 negative probes или 24 CI rejections. Fresh runner 3/3 default/en_US/tr_TR на точных пяти исполняемых входах, README проверен удалённо, чистый clone блокирован DNS. Runner — одна javac release21/Xlint:all без Werror/explicit encoding/compiler stdout assertion, две JVM exit/stderr/diff, trap, marker; внешняя сверка fixture count/hash/Props отдельно, не raw51. Исторические [A17.2](../../docs/audits/java-core-full-2026-11-24/A17.2-CORE-CONTROL.md) и G1 C-источники — происхождение вопросов, не новые исследования работодателей. Не выполнялись новые binary evolution, JPMS, JMM/bench, полная DA/finally/preview/другие JDK/ОС, GUI/HTTP/anchor matrix и отдельные inline в целом.
