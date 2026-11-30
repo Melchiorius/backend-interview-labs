@@ -25,7 +25,7 @@ javac --release 21 -d examples/core/access/build/classes -sourcepath examples/co
 java -cp examples/core/access/build/classes client.AccessDemo
 ```
 
-Ожидаются две строки (девять прежних и три дополнительные проверки выполняются до итогового маркера):
+Ожидаются две строки (девять прежних и три дополнительные B2a проверки, всего 12 вызовов check на успешном пути, не JUnit-тесты):
 
 ```text
 public_inherited=67:67:Visible
@@ -38,7 +38,7 @@ CHECK PASSED
 
 ## Независимые отрицательные случаи
 
-Каждый из десяти файлов каталога `negative/` содержит одно намеренно **недопустимое** обращение. Они никогда не включаются в общую успешную компиляцию. Проверять по одному, читать диагностику по смыслу, не сравнивать её точный текст с шаблоном.
+Каждый из десяти файлов каталога `negative/` содержит одно намеренно **недопустимое** обращение. Они никогда не включаются в общую успешную компиляцию. Проверять по одному, читать диагностику по смыслу; runner не утверждает конкретный diagnostic key, точную причину или numeric exit1.
 
 | Файл | Запрещённое выражение | Объяснение |
 |---|---|---|
@@ -71,7 +71,7 @@ javac --release 21 -cp examples/core/access/build/classes -d examples/core/acces
 bash examples/core/access/verify.sh
 ```
 
-Скрипт запускает положительный пример, затем отдельный `javac` для **каждого** отрицательного файла, выводит фактическую диагностику и проверяет ненулевой exit code. Сверка причины ошибки с JLS остаётся содержательной, а не машинной проверкой точной локализованной строки ошибки. В PowerShell без Bash можно повторять указанную команду с разными именами файлов и проверять `$LASTEXITCODE` после каждой.
+Скрипт выполняет нестрогую положительную компиляцию `javac --release 21 -sourcepath ... -d ...` (без strict lint/Werror/явной encoding) и JVM, затем отдельный `javac` с -cp/-d для **каждого** отрицательного файла. Проверяет ненулевой exit code и непустой stderr, выводит фактическую диагностику, но не проверяет автоматически точную причину/ключ или numeric exit1. В build/classes и build/negative остаются классы и отдельные NAME.stdout/NAME.stderr отрицательных компиляций; заголовки, положительная трасса и диагностика идут в консоль. Весь stdout скрипт сам не сохраняет, не сравнивает положительный stdout с fixture и не считает wc/hash. Сверка причины ошибки с JLS остаётся содержательной, а не машинной проверкой точной локализованной строки ошибки. В PowerShell без Bash можно повторять указанную команду с разными именами файлов и проверять `$LASTEXITCODE` после каждой.
 
 Для двух новых случаев после положительной компиляции можно дополнительно получить категории диагностик javac:
 
@@ -80,8 +80,10 @@ javac --release 21 -XDrawDiagnostics -cp examples/core/access/build/classes -d e
 javac --release 21 -XDrawDiagnostics -cp examples/core/access/build/classes -d examples/core/access/build/negative/BadHiddenVisible examples/core/access/negative/BadHiddenVisible.java
 ```
 
-Создайте соответствующие выходные каталоги заранее (runner уже создаёт их). На javac 21.0.12.1 отдельно наблюдались exit=1 и `compiler.err.not.def.public.cant.access` (Hidden не public), `compiler.err.not.def.access.class.intf.cant.access` (Hidden.Visible назван через недоступный Hidden). Это разные причины, не отсутствие классов или синтаксическая ошибка. Точный текст/ключ диагностики зависит от компилятора. Полный runner сохраняет восемь прежних отрицательных случаев и проверяет десять отдельных компиляций; итоговый маркер — `ALL EXPECTED OUTCOMES OBSERVED`. Как и ранее, причины диагностики проверяются содержательно.
+Создайте соответствующие выходные каталоги заранее (runner уже создаёт их). В историческом цикле B2a на javac 21.0.12.1 отдельно наблюдались exit=1 и `compiler.err.not.def.public.cant.access` (Hidden не public), `compiler.err.not.def.access.class.intf.cant.access` (Hidden.Visible назван через недоступный Hidden). Это разные причины, не отсутствие классов или синтаксическая ошибка. Точный текст/ключ диагностики зависит от компилятора. Полный runner сохраняет восемь прежних отрицательных случаев и проверяет десять отдельных компиляций; итоговый маркер — `ALL EXPECTED OUTCOMES OBSERVED`. Как и ранее, причины диагностики проверяются содержательно. [решение B2a #7155224420](https://github.com/Melchiorius/backend-interview-labs/pull/267#issuecomment-7155224420) — принятое историческое решение, не новый эксперимент. P1/P2 в историческом G1 L98/118 обозначают сценарии неоднозначно, не приоритеты требований. Token выше в статье не запускался отдельно.
 
 ## Границы
 
 Сценарии — обычная Java 21 без явных именованных модулей. JPMS, reflection, nestmates, полное overriding и runtime dispatch не исследуются в этом примере. Инварианты предметного API уже разобраны в [ClassesAndObjectsDemo.java](../ClassesAndObjectsDemo.java), не дублируются. Прохождение проверок **не доказывает всю спецификацию Java**.
+
+**D-A05, проверка 02:** [фактическое приложение 02 #7295010847](https://github.com/Melchiorius/backend-interview-labs/issues/409#issuecomment-7295010847) — самостоятельный Probe (7 файлов, 5 групп наблюдений), 14 отдельными компиляциями отвергнутых случаев, буквальный исправленный Tasks с обёрткой и неизменный runner; эти временные пробы не часть десяти negative runner. [published push CI #46532266121](https://github.com/Melchiorius/backend-interview-labs/actions/runs/46532266121) на BASE `a1a40e2d83fbf419877b2fd32d4d8d082a1ada74`, job142248995892 success34/34, access55 строк и 10 причин, не все workflow24. DNS блокировал clean clone; 19 исполняемых входов восстановлены с точными Git blobs/modes, README отдельно, before/after exact. Bash -n/runner exit0, stdout55 LF/2372 bytes SHA-256 `f17c6673544414cf23df92ce60c77db26fbdab13cdb33f9a8ec3a741d08f399a`, внешний stderr0; каждый из10 внутренних negative stdout пуст, все10 фактических причин проверены отдельно, numeric exit каждого не записан. Две документированные строки выше совпали, сравнение полной трассы с baseline после удаления только префикса пути — длина2212/FNV1a32 `1f7f7f05` и смысловая сверка. Подробные границы — в [доказательном разделе статьи](../../../knowledge/01-java-core/access.md#d-a05-фактическая-проверка-02). No new runner changes; local Gradle/JUnit/all-inline/GUI/HTTP/anchors и новая независимая 03/04 NOT RUN.
