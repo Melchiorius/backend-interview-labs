@@ -1,0 +1,20 @@
+article	body_lines	language	FNV1a32_UTF16	context	javac_exit	observed_execution
+syntax.md	14–21	java	cf4bbe0d	Example	0	2
+syntax.md	41–52	java	e67d2c42	ImportDemo + Harness	0	7;67
+syntax.md	76–88	java	667dde10	ScopeDemo + Harness	0	18
+syntax.md	114–121	java	a1c20566	AssignmentFlow + Harness	0	67;0
+syntax.md	133–139	java	35d72146	LocalInference + Harness	0	67
+syntax.md	153–161	java	224bf214	CaptureDemo + Harness	0	68
+syntax.md	173–178	java	2ae12e30	p/Helper.java, paired with PackageProbe	0	PK01–PK03 joint
+syntax.md	184–195	java	798764fb	demo/PackageProbe.java, paired with Helper	0	hello:67;67;2
+syntax.md	201–203	bash	625d03d8	exact documented command with two files	0	PK01=hello:67;PK02=67;PK03=2
+operators.md	18–29	java	1685bcfc	OrderDemo + Harness	0	67:LR
+operators.md	41–52	java	f221953f	IncrementDemo + Harness	0	67:69:69;4
+operators.md	66–80	java	0ac90d22	AssignmentDemo + Harness	0	4;3:3;-32768
+operators.md	100–109	java	ef773708	PromotionDemo + Harness	0	-2147483648;1;32768
+operators.md	123–135	java	9facd7ba	DivisionDemo + Harness	0	2:1;-2:-1;ArithmeticException
+operators.md	149–156	java	63a38b21	ShiftDemo + Harness	0	2;2;2147483647;-1
+operators.md	168–187	java	e62a35db	BooleanEval + Harness	0	false:0;false:1;true:0;true:1
+operators.md	199–211	java	dbc42c96	ConditionalDemo + Harness	0	67:0;1.0:Double;1
+operators.md	223–231	java	6deae0b7	ConcatDemo + Harness	0	3x;x12;value=3;ref=null
+operators.md	247–253	java	98ee8181	FloatingEquality + Harness	0	false;true;-1

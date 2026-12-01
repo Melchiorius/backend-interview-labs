@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q17 COMPLETE, 298/499 historical findings RESOLVED_PASS, 494/925 original rows assessed (422 OK-equivalent +72 BOUND), 193/375 mandatory OK. New P2 notes tracked separately. Next Q18 / A18 CORE-SYNTAX + CORE-OPERATORS after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q18 COMPLETE, 325/499 historical findings RESOLVED_PASS, 550/925 original rows assessed (471 OK-equivalent +79 BOUND), 222/375 mandatory OK. New P2 notes tracked separately. Next Q19 / A19 CORE-ASSERT + CORE-OPTIONAL after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
@@ -106,3 +106,5 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 - Q16 COMPLETE — PASS: [report](Q16-A16-report.md), [72 verdicts](Q16-A16-verdicts.tsv), [29 fences](Q16-A16-code.tsv), [execution](Q16-A16-probes.md), [positive sources](Q16-A16-positive-sources.md), [82 adapted negatives](Q16-A16-negatives.tsv), [55 retrospective entries](Q16-A16-retrospective.tsv). All24 historical findings resolved,48 rows,21 mandatory OK. No new finding; next Q17.
 
 - Q17 COMPLETE — PASS: [report](Q17-A17-report.md), [80 verdicts](Q17-A17-verdicts.tsv), [25 fences](Q17-A17-code.tsv), [execution](Q17-A17-probes.md), [positive sources](Q17-A17-positive-sources.md), [66 negatives](Q17-A17-negatives.tsv), [82 retrospective entries](Q17-A17-retrospective.tsv). All26 historical findings resolved incl B4b,54 rows,25 mandatory OK. No new finding; next Q18.
+
+- Q18 COMPLETE — PASS: [report](Q18-A18-report.md), [83 verdicts](Q18-A18-verdicts.tsv), [19 fences](Q18-A18-code.tsv), [execution](Q18-A18-probes.md), [positive sources](Q18-A18-positive-sources.md), [multi sources](Q18-A18-multi-sources.md), [72 negatives](Q18-A18-negatives.tsv), [77 retrospective entries](Q18-A18-retrospective.tsv). All27 historical findings resolved,56 rows,29 mandatory OK incl4 ERROR. No new finding; next Q19.

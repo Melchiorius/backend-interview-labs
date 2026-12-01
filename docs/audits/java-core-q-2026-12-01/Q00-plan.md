@@ -320,3 +320,9 @@ Cumulative272/499,440/925 (375 OK-equivalent+65 BOUND),168/375 mandatory OK. Nex
 - Q17 COMPLETE — PASS: [report](Q17-A17-report.md), [80 verdicts](Q17-A17-verdicts.tsv), [25 fences](Q17-A17-code.tsv), [execution](Q17-A17-probes.md), [positive sources](Q17-A17-positive-sources.md), [66 negatives](Q17-A17-negatives.tsv), [82 retrospective entries](Q17-A17-retrospective.tsv). All26 historical findings resolved incl B4b,54 rows,25 mandatory OK. No new finding; next Q18.
 
 Cumulative298/499,494/925 (422 OK-equivalent+72 BOUND),193/375 mandatory OK. Next Q18 syntax.md L1–317/operators.md L1–394,27/56/29,examples/core/syntax-operators; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q18 — A18 / CORE-SYNTAX + CORE-OPERATORS COMPLETE — PASS
+
+- Q18 COMPLETE — PASS: [report](Q18-A18-report.md), [83 verdicts](Q18-A18-verdicts.tsv), [19 fences](Q18-A18-code.tsv), [execution](Q18-A18-probes.md), [positive sources](Q18-A18-positive-sources.md), [multi sources](Q18-A18-multi-sources.md), [72 negatives](Q18-A18-negatives.tsv), [77 retrospective entries](Q18-A18-retrospective.tsv). All27 historical findings resolved,56 rows,29 mandatory OK incl4 ERROR. No new finding; next Q19.
+
+Cumulative325/499,550/925 (471 OK-equivalent+79 BOUND),222/375 mandatory OK. Next Q19 assertions.md L1–339/optional.md L1–468,22/49/18,examples/core/assert-optional; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
