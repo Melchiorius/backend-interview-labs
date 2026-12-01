@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q22 COMPLETE, 431/499 historical findings RESOLVED_PASS, 766/925 original rows assessed (655 OK-equivalent +111 BOUND), 309/375 mandatory OK. New P2 notes tracked separately. Next Q23 / A23 CORE-REGEX + CORE-UTILITIES after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q23 COMPLETE, 463/499 historical findings RESOLVED_PASS, 848/925 original rows assessed (728 OK-equivalent +120 BOUND), 343/375 mandatory OK. New P2 notes tracked separately. Next Q24 / A24 CORE-I18N + CORE-SERIAL after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
@@ -122,3 +122,7 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q22 — A22 CORE-NUMBERS + CORE-DATETIME COMPLETE / PASS
 
 [Report](Q22-A22-report.md) · [verdicts](Q22-A22-verdicts.tsv) · [code](Q22-A22-code.tsv) · [probes](Q22-A22-probes.md) · [source](Q22-A22-positive-source.md) · [negatives](Q22-A22-negatives.tsv) · [retrospective](Q22-A22-retrospective.tsv). All32 historical findings resolved,61 rows (53 OK+8 BOUND),29 mandatory OK incl DT22 ERROR; NM14 controlling DEPTH. No new finding. Cumulative431/499,766/925 (655 OK-equivalent+111 BOUND),309/375 mandatory OK. Next Q23 regex.md L1–465/utilities.md L1–464,32/82/34,examples/core/regex-util; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q23 — A23 CORE-REGEX + CORE-UTIL COMPLETE / PASS
+
+[Report](Q23-A23-report.md) · [verdicts](Q23-A23-verdicts.tsv) · [code](Q23-A23-code.tsv) · [probes](Q23-A23-probes.md) · [source](Q23-A23-positive-source.md) · [negatives](Q23-A23-negatives.tsv) · [retrospective](Q23-A23-retrospective.tsv). All32 historical findings resolved,82 rows (73 OK+9 BOUND),34 mandatory OK incl RG21/UT32/UT35. No new finding. Cumulative463/499,848/925 (728 OK-equivalent+120 BOUND),343/375 mandatory OK. Next Q24 internationalization.md L1–424/serialization.md L1–326,36/77/32,examples/core/i18n-serialization; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.

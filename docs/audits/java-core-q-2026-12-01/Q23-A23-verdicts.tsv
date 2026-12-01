@@ -1,0 +1,115 @@
+kind	stable_key	priority	original_verdict	q_verdict	mandatory	owner	locus	evidence
+requirement	A23/CORE-REGEX-UTIL.md/RG-01	P0	DEPTH	OK	yes	D-A23a	regex.md 15–51	R01/R02, Q23 valid Java escapes and exact PatternSyntaxException; RG_N01/02 illegal source.
+requirement	A23/CORE-REGEX-UTIL.md/RG-02	P0	OK	OK	no	Q/04	regex.md 26,53–89,379	Q23 shared Pattern independent regions and prefix; API thread-safety, no stress.
+requirement	A23/CORE-REGEX-UTIL.md/RG-03	P0	OK	OK	no	Q/04	regex.md 55–69	R01/R03, Q23 whole String vs search.
+requirement	A23/CORE-REGEX-UTIL.md/RG-04	P0	OK	OK	no	Q/04	regex.md 55–74	Q23 region matches1:3 despite surrounding text.
+requirement	A23/CORE-REGEX-UTIL.md/RG-05	P0	OK	OK	no	Q/04	regex.md 55–69	Q23 prefix true/full false, exact RG05.
+requirement	A23/CORE-REGEX-UTIL.md/RG-06	P0	OK	OK	no	Q/04	regex.md 60–72	R03 67@1-3 and68@5-7; UTF16 positions.
+requirement	A23/CORE-REGEX-UTIL.md/RG-07	P0	DEPTH	OK	yes	D-A23a	regex.md 72–89	R04 reset/new input/find(start)/bounds, exact failure classes; Q23 state.
+requirement	A23/CORE-REGEX-UTIL.md/RG-08	P0	OK	OK	no	Q/04	regex.md 72,93,329	Q23 before/reset/failed search exact ISE; RG07.
+requirement	A23/CORE-REGEX-UTIL.md/RG-09	P0	DEPTH	OK	yes	D-A23a	regex.md 93–128	R05/R06, Q23 absent/empty/nonempty/named, invalid indices/name, immutable named map/snapshot, repeated capture b.
+requirement	A23/CORE-REGEX-UTIL.md/RG-10	P0	OK	OK	no	Q/04	regex.md 93–103	R05 noncapturing count0, Q23.
+requirement	A23/CORE-REGEX-UTIL.md/RG-11	P0	DEPTH	OK	yes	D-A23a	regex.md 130–154	R08 greedy/reluctant concrete spans, Q23 ordering alternatives.
+requirement	A23/CORE-REGEX-UTIL.md/RG-12	P0	OK	OK	no	Q/04	regex.md 130–139	R07 a++a false, Q23 a+a true; no global complexity.
+requirement	A23/CORE-REGEX-UTIL.md/RG-13	P0	DEPTH	OK	yes	D-A23a	regex.md 135–156	R07/R08 zero spans including final2:2, Q23 supplementary empty positions.
+requirement	A23/CORE-REGEX-UTIL.md/RG-14	P0	DEPTH	OK	yes	D-A23a	regex.md 158–171,274–283	R09, Q23 final LF/find vs matches, A/Z/z, CR MULTILINE vs UNIX, four region combos.
+requirement	A23/CORE-REGEX-UTIL.md/RG-15	P0	OK	OK	no	Q/04	regex.md 160–171	R09 and Q23 DOTALL line terminators.
+requirement	A23/CORE-REGEX-UTIL.md/RG-16	P0	DEPTH	OK	yes	D-A23a	regex.md 173–198	R10 and Q23 five case flag combos, Unicode not full folding.
+requirement	A23/CORE-REGEX-UTIL.md/RG-17	P0	OK	OK	no	Q/04	regex.md 173,202–211	R11 quoted dot, Q23 literal containing escaped quote terminator.
+requirement	A23/CORE-REGEX-UTIL.md/RG-18	P0	DEPTH	OK	yes	D-A23a	regex.md 202–243	R11/R12 group order, $0/$12/named/absent/function replacements, Q23.
+requirement	A23/CORE-REGEX-UTIL.md/RG-19	P0	OK	OK	no	Q/04	regex.md 202–211,243	R11 exact literal $1\\path; Q23 intentional group plus quoted suffix.
+requirement	A23/CORE-REGEX-UTIL.md/RG-20	P0	OK	OK	no	Q/04	regex.md 26,323–331	Q23 invalid Pattern syntax runtime exact class; RG22.
+requirement	A23/CORE-REGEX-UTIL.md/RG-21	P0	ERROR	OK	yes	D-A23a	regex.md 213–243,330	ERROR resolved: Q23 four invalid replacement forms × first/all × matched/nonmatch, exact classes; R12.
+requirement	A23/CORE-REGEX-UTIL.md/RG-22	P0	DEPTH	OK	yes	D-A23a	regex.md 245–257	R13 two matches and lost region, Q23 appendTail whole input.
+requirement	A23/CORE-REGEX-UTIL.md/RG-23	P0	DEPTH	OK	yes	D-A23a	regex.md 185,285–294	R10/R15 and Q23 ASCII vs UCC Arabic digit and range.
+requirement	A23/CORE-REGEX-UTIL.md/RG-24	P0	DEPTH	OK	yes	D-A23a	regex.md 74–89	R04 reset/new input/absolute start; Q23 bounds retained.
+requirement	A23/CORE-REGEX-UTIL.md/RG-25	P0	OK	OK	no	Q/04	regex.md 261–283	R14 lookbehind; actual RG28 word boundary, different observation; Q23 four combos.
+requirement	A23/CORE-REGEX-UTIL.md/RG-26	P0	DEPTH	OK	yes	D-A23a	regex.md 173–198	R10 LITERAL retains CI/UC; RG29, Q23.
+requirement	A23/CORE-REGEX-UTIL.md/RG-27	P0	OK	OK	no	Q/04	regex.md 173	Q23 COMMENTS inside char class and escaped space; RG30.
+requirement	A23/CORE-REGEX-UTIL.md/RG-28	P0	DEPTH	OK	yes	D-A23a	regex.md 296–307	R15 and Q23 positive/zero/negative limits, leading/empty/no match, splitWithDelimiters.
+requirement	A23/CORE-REGEX-UTIL.md/RG-29	P0	OK	OK	no	Q/04	regex.md 269–271,309–321	R14/R16, Q23 emoji2 units/1 point, combining dot vs X.
+requirement	A23/CORE-REGEX-UTIL.md/RG-30	P0	OK	OK	no	Q/04	regex.md 135–141	Q23 lookahead + consuming digit0:1; RG33.
+requirement	A23/CORE-REGEX-UTIL.md/RG-31	P0	OK	OK	no	Q/04	regex.md 323–333,465	Pattern API and article bounds; no ReDoS stress/timeout guarantee.
+requirement	A23/CORE-REGEX-UTIL.md/UT-01	P0	DEPTH	OK	yes	D-A23b	utilities.md 13–35	U01 and Q23 same ref/null, mixed primitive types, nested arrays, non-graph contract.
+requirement	A23/CORE-REGEX-UTIL.md/UT-02	P0	DEPTH	OK	yes	D-A23b	utilities.md 36–54	U02/U03, Q23 hash 67/98 and null array/single null0/31.
+requirement	A23/CORE-REGEX-UTIL.md/UT-03	P0	OK	OK	no	Q/04	utilities.md 39–54	Q23 explicit fallback/null alternative, U02 missing.
+requirement	A23/CORE-REGEX-UTIL.md/UT-04	P0	OK	OK	no	Q/04	utilities.md 58–82	Exact UT06, U04 and Q23 NPE/identity.
+requirement	A23/CORE-REGEX-UTIL.md/UT-05	P0	DEPTH	OK	yes	D-A23b	utilities.md 58–82	U04 and Q23 factory/get1:0→2:1, null casts and FAIL; AmbiguousNull negative.
+requirement	A23/CORE-REGEX-UTIL.md/UT-06	P0	OK	OK	no	Q/04	utilities.md 84–96	U05, Q23 valid/invalid int/long bounds.
+requirement	A23/CORE-REGEX-UTIL.md/UT-07	P0	DEPTH	OK	yes	D-A23b	utilities.md 84–96	Q23 both forms end-empty, negatives/overflow; U05.
+requirement	A23/CORE-REGEX-UTIL.md/UT-08	P0	OK	OK	no	Q/04	utilities.md 100–113	U06 and Q23 composed sort.
+requirement	A23/CORE-REGEX-UTIL.md/UT-09	P0	DEPTH	OK	yes	D-A23b	utilities.md 115–142	U08 both directions and secondary only; Q23.
+requirement	A23/CORE-REGEX-UTIL.md/UT-10	P0	OK	OK	no	Q/04	utilities.md 117–125	Q23 nullable element; historical UT15/16.
+requirement	A23/CORE-REGEX-UTIL.md/UT-11	P0	OK	OK	no	Q/04	utilities.md 125	Q23 reversed nullsFirst, exact UT17.
+requirement	A23/CORE-REGEX-UTIL.md/UT-12	P0	DEPTH	OK	yes	D-A23b	utilities.md 117–142	U07/U08, Q23 two null levels, exact NPE if missing wrapper.
+requirement	A23/CORE-REGEX-UTIL.md/UT-13	P0	DEPTH	OK	yes	D-A23b	utilities.md 144–169	U09/U10 and Q23 collapse/contains/remove and asymmetric equals.
+requirement	A23/CORE-REGEX-UTIL.md/UT-14	P0	OK	OK	no	Q/04	utilities.md 125,144–146	Q23 compare A/B==0 for null inner, exact UT20.
+requirement	A23/CORE-REGEX-UTIL.md/UT-15	P0	DEPTH	OK	yes	D-A23b	utilities.md 173,220	Q23 NaN raw payload and signed-zero arrays, exact UT21.
+requirement	A23/CORE-REGEX-UTIL.md/UT-16	P0	OK	OK	no	Q/04	utilities.md 15–34,173	Q23 nested equality and primitive deep compile negative; U01.
+requirement	A23/CORE-REGEX-UTIL.md/UT-17	P0	OK	OK	no	Q/04	utilities.md 175–181	U11 and Q23 mismatch -1/first/shorter prefix.
+requirement	A23/CORE-REGEX-UTIL.md/UT-18	P0	DEPTH	OK	yes	D-A23b	utilities.md 175–186	Q23 prefix/null-array/null-element/comparator nullsLast and signed/unsigned.
+requirement	A23/CORE-REGEX-UTIL.md/UT-19	P0	DEPTH	OK	yes	D-A23b	utilities.md 190–203,220	U12, Q23 int and FP sort/search special order.
+requirement	A23/CORE-REGEX-UTIL.md/UT-20	P0	DEPTH	OK	yes	D-A23b	utilities.md 203–220	U13 and Q23 absolute -3→2, descending comparator hit not equals and duplicate range; no unsorted claims.
+requirement	A23/CORE-REGEX-UTIL.md/UT-21	P0	DEPTH	OK	yes	D-A23b	utilities.md 228–258	U14/U15 and Q23 backed both directions, covariance exact ASE.
+requirement	A23/CORE-REGEX-UTIL.md/UT-22	P0	DEPTH	OK	yes	D-A23b	utilities.md 230–258	Q23 resizing UOE vs absent remove false, independent ArrayList.
+requirement	A23/CORE-REGEX-UTIL.md/UT-23	P0	DEPTH	OK	yes	D-A23b	utilities.md 244–270	U16, Q23 primitive single/reference spread, boxed stream, PrimitiveList negative; bare List.of(null) warning/runtime.
+requirement	A23/CORE-REGEX-UTIL.md/UT-24	P0	OK	OK	no	Q/04	utilities.md 272–297	Q23 List.of null and set failure, original UT33/34.
+requirement	A23/CORE-REGEX-UTIL.md/UT-25	P0	DEPTH	OK	yes	D-A23b	utilities.md 274–299	U17, Q23 copyOf live wrapper structural snapshot and null rejection.
+requirement	A23/CORE-REGEX-UTIL.md/UT-26	P0	OK	OK	no	Q/04	utilities.md 288–299	U18, Q23 shared mutable StringBuilder identity.
+requirement	A23/CORE-REGEX-UTIL.md/UT-27	P0	DEPTH	OK	yes	D-A23b	utilities.md 144–169	U09/U10, Q23 different Set contracts/asymmetry.
+requirement	A23/CORE-REGEX-UTIL.md/UT-28	P0	DEPTH	OK	yes	D-A23b	utilities.md 190,224–226	Q23 null comparator natural, CCE both overloads, explicit comparator.
+requirement	A23/CORE-REGEX-UTIL.md/UT-29	P0	DEPTH	OK	yes	D-A23b	utilities.md 190,226	Q23 distinguishable stable ties A67,A1,B1; no algorithm guarantee.
+requirement	A23/CORE-REGEX-UTIL.md/RG-32	P1	DEPTH	OK	no	D-A23a	regex.md 337–359	R17 A-B-c, Q23 numeric/group() null after usePattern, invalid index, never-matched ISE, three hitEnd cases.
+requirement	A23/CORE-REGEX-UTIL.md/RG-33	P1	DEPTH	OK	no	D-A23a	regex.md 130,261–283,361	Q23 atomic vs ordinary, lookbehind opaque/transparent; R08/R14.
+requirement	A23/CORE-REGEX-UTIL.md/RG-34	P1	DEPTH	OK	no	D-A23a	regex.md 175–198,309–321,363	R10/R16, Q23 Unicode flags/properties/CANON_EQ, grapheme examples.
+requirement	A23/CORE-REGEX-UTIL.md/RG-35	P1	DEPTH	OK	no	D-A23a	regex.md 365–377	R18 and Q23 lazy results after find, saved snapshot, predicate and splitAsStream.
+requirement	A23/CORE-REGEX-UTIL.md/RG-36	P1	OK	OK	no	Q/04	regex.md 26,74,379	Pattern immutable and Matcher mutable per API; Q23 separate matchers; no stress.
+requirement	A23/CORE-REGEX-UTIL.md/RG-37	P1	DEPTH	OK	no	D-A23a	regex.md 259–283,381	Q23 four combinations independently checked incl RG28 exact word boundary.
+requirement	A23/CORE-REGEX-UTIL.md/UT-30	P1	DEPTH	OK	no	D-A23b	utilities.md 303	Q23 associative prefix [1,3,6,10] and small parallelSort [1,2,67]; no speed/actual parallel assertion.
+requirement	A23/CORE-REGEX-UTIL.md/UT-31	P1	DEPTH	OK	no	D-A23b	utilities.md 305	Q23 fill/shared and setAll/fresh, own exception identity and observed partial state; no rollback guarantee.
+requirement	A23/CORE-REGEX-UTIL.md/UT-32	P1	ERROR	OK	yes	D-A23b	utilities.md 307–317	ERROR resolved: Q23 both primary branches/three selected-null NPE/eager FAIL/selected supplier FAIL.
+requirement	A23/CORE-REGEX-UTIL.md/UT-33	P1	DEPTH	OK	no	D-A23b	utilities.md 96,319	Q23 int/long overflow/empty endpoint/negative bounds.
+requirement	A23/CORE-REGEX-UTIL.md/UT-34	P1	DEPTH	OK	no	D-A23b	utilities.md 220,321	Q23 comparingDouble signed zero/NaN, locale separate.
+requirement	A23/CORE-REGEX-UTIL.md/UT-35	P1	ERROR	OK	yes	D-A23b	utilities.md 323,327–347	ERROR resolved: API distinguishes overloads; Q23 three law violations, natural CCE, U19; bad comparators never passed to sort.
+requirement	A23/CORE-REGEX-UTIL.md/UT-36	P1	DEPTH	OK	no	D-A23b	utilities.md 325	Q23 pad/truncate/runtime type/explicit newType/range/boundaries.
+requirement	A23/CORE-REGEX-UTIL.md/RG-38	P2	BOUND	BOUND	no	Q/04	regex.md 333,426,465	BOUND: actual ReDoS benchmark and timeout experiments not run.
+requirement	A23/CORE-REGEX-UTIL.md/RG-39	P2	BOUND	BOUND	no	Q/04	regex.md 321,427,465	BOUND: no full Unicode/CLDR/I18N matrix.
+requirement	A23/CORE-REGEX-UTIL.md/RG-40	P2	BOUND	BOUND	no	Q/04	regex.md 359,428,465	BOUND: no complete backreference or streaming parser.
+requirement	A23/CORE-REGEX-UTIL.md/RG-41	P2	BOUND	BOUND	no	Q/04	regex.md 429,465	BOUND: no alternate engines or lint.
+requirement	A23/CORE-REGEX-UTIL.md/UT-37	P2	BOUND	BOUND	no	Q/04	utilities.md 303,426,462	BOUND: no parallel sort stress/JMM/perf.
+requirement	A23/CORE-REGEX-UTIL.md/UT-38	P2	BOUND	BOUND	no	Q/04	utilities.md 190,427,462	BOUND: no sorting algorithm/vendor experiment.
+requirement	A23/CORE-REGEX-UTIL.md/UT-39	P2	BOUND	BOUND	no	Q/04	utilities.md 157,428,462	BOUND: full COL-SORTED not assessed here.
+requirement	A23/CORE-REGEX-UTIL.md/UT-40	P2	BOUND	BOUND	no	Q/04	utilities.md 321,429,464	BOUND: no locale sorting/Collator audit here.
+requirement	A23/CORE-REGEX-UTIL.md/UT-41	P2	BOUND	BOUND	no	Q/04	utilities.md 34,430,462	BOUND: no deep graph copy/serialization/cyclic arrays.
+finding	JC-A23-N01	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 15–51	R01/R02, Q23 valid Java escapes and exact PatternSyntaxException; RG_N01/02 illegal source.
+finding	JC-A23-N02	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 72–89	R04 reset/new input/find(start)/bounds, exact failure classes; Q23 state.
+finding	JC-A23-N03	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 93–128	R05/R06, Q23 absent/empty/nonempty/named, invalid indices/name, immutable named map/snapshot, repeated capture b.
+finding	JC-A23-N04	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 130–154	R08 greedy/reluctant concrete spans, Q23 ordering alternatives.
+finding	JC-A23-N05	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 135–156	R07/R08 zero spans including final2:2, Q23 supplementary empty positions.
+finding	JC-A23-N06	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 158–171,274–283	R09, Q23 final LF/find vs matches, A/Z/z, CR MULTILINE vs UNIX, four region combos.
+finding	JC-A23-N07	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 173–198	R10 and Q23 five case flag combos, Unicode not full folding.
+finding	JC-A23-N08	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 213–243,330	ERROR resolved: Q23 four invalid replacement forms × first/all × matched/nonmatch, exact classes; R12.
+finding	JC-A23-N09	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 245–257	R13 two matches and lost region, Q23 appendTail whole input.
+finding	JC-A23-N10	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 296–307	R15 and Q23 positive/zero/negative limits, leading/empty/no match, splitWithDelimiters.
+finding	JC-A23-N11	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 337–359	R17 A-B-c, Q23 numeric/group() null after usePattern, invalid index, never-matched ISE, three hitEnd cases.
+finding	JC-A23-N12	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 365–377	R18 and Q23 lazy results after find, saved snapshot, predicate and splitAsStream.
+finding	JC-A23-N13	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 269–271,309–321	R14/R16, Q23 emoji2 units/1 point, combining dot vs X.
+finding	JC-A23-N14	P2	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 383–465	Historical observation IDs differentiated from requirement IDs; exact G1 RG08/RG28, CI raw marker vs own replay.
+finding	JC-A23-N15	P2	HIST_FIXED	RESOLVED_PASS	no	D-A23a	regex.md 431–442	Worked transfer answers checked in Q23 including reset, absent/empty groups, quoted suffix, split limits.
+finding	JC-A23-N16	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 13–35	U01 and Q23 same ref/null, mixed primitive types, nested arrays, non-graph contract.
+finding	JC-A23-N17	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 58–82	U04 and Q23 factory/get1:0→2:1, null casts and FAIL; AmbiguousNull negative.
+finding	JC-A23-N18	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 115–142	U08 both directions and secondary only; Q23.
+finding	JC-A23-N19	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 144–169	U09/U10 and Q23 collapse/contains/remove and asymmetric equals.
+finding	JC-A23-N20	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 173,220	Q23 NaN raw payload and signed-zero arrays, exact UT21.
+finding	JC-A23-N21	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 175–186	Q23 prefix/null-array/null-element/comparator nullsLast and signed/unsigned.
+finding	JC-A23-N22	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 203–220	U13 and Q23 absolute -3→2, descending comparator hit not equals and duplicate range; no unsorted claims.
+finding	JC-A23-N23	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 228–258	U14/U15 and Q23 backed both directions, covariance exact ASE.
+finding	JC-A23-N24	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 244–270	U16, Q23 primitive single/reference spread, boxed stream, PrimitiveList negative; bare List.of(null) warning/runtime.
+finding	JC-A23-N25	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 274–299	U17, Q23 copyOf live wrapper structural snapshot and null rejection.
+finding	JC-A23-N26	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 190,226	Q23 distinguishable stable ties A67,A1,B1; no algorithm guarantee.
+finding	JC-A23-N27	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 303	Q23 associative prefix [1,3,6,10] and small parallelSort [1,2,67]; no speed/actual parallel assertion.
+finding	JC-A23-N28	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 305,325	Q23 fill/shared, setAll fresh/exception identity, copy runtime type/padding/range; normative indeterminate state.
+finding	JC-A23-N29	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 307–317	ERROR resolved: Q23 both primary branches/three selected-null NPE/eager FAIL/selected supplier FAIL.
+finding	JC-A23-N30	P1	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 323,327–347	ERROR resolved: API distinguishes overloads; Q23 three law violations, natural CCE, U19; bad comparators never passed to sort.
+finding	JC-A23-N31	P2	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 432–464	Historical runner/negative/probe boundaries and links reviewed; fresh Q evidence separate.
+finding	JC-A23-N32	P2	HIST_FIXED	RESOLVED_PASS	no	D-A23b	utilities.md 365–382	Worked transfer tasks corroborated by own Q23 range/overflow/stable ties/view/snapshot/null levels.

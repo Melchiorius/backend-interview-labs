@@ -1,0 +1,38 @@
+article	body_lines	FNV1a32_UTF16	context	observed_stdout
+regex.md	18–23	788e94d2	method fragment; imports lifted	true;false
+regex.md	46–50	abaa820c	method fragment; imports lifted	false;true;true;true;true
+regex.md	58–69	a6529328	method fragment; imports lifted	false;false;67@1-3;68@5-7;true
+regex.md	77–86	c0c7378a	method fragment; imports lifted	2;0:5;false:true;4;1
+regex.md	96–102	2a094043	method fragment; imports lifted	user;67;2;0
+regex.md	114–125	349314ca	method fragment; imports lifted	3;false;2;a;null
+regex.md	133–138	27aa2141	method fragment; imports lifted	true;false;0:0;1:1
+regex.md	144–153	16d3825e	method fragment; imports lifted	a1b2b/a1b;true;false;0:0;1:1;2:2
+regex.md	163–170	c9c05cc8	method fragment; imports lifted	true;false;true;true
+regex.md	188–197	580234df	method fragment; imports lifted	false;true;false;true;true
+regex.md	205–210	84e7d190	method fragment; imports lifted	67:user;a:b;$1\path
+regex.md	226–238	c9d4ffcc	method fragment; imports lifted	IndexOutOfBoundsException;x;a/a/a2;a;<>;a!;$9
+regex.md	248–254	e389113b	method fragment; imports lifted	aXb68;aXbX;aXb68;aXbX
+regex.md	264–271	82b077bb	method fragment; imports lifted	false;true;2;1
+regex.md	288–293	fc0d651a	method fragment; imports lifted	false;true;[a, b];[a, b, ]
+regex.md	312–318	527246b9	method fragment; imports lifted	0:1;1:2;0:2
+regex.md	340–348	2c3c6ce7	method fragment; imports lifted	A-B-c
+regex.md	368–374	be38067f	method fragment; imports lifted	true;false;[a, b];67;[68, 69]
+utilities.md	18–29	7a855524	method fragment; imports lifted	true;false;true;true;false;true
+utilities.md	39–41	0354324c	method fragment; imports lifted	67;98;missing
+utilities.md	47–49	4dd30cd8	method fragment; imports lifted	0;0;31
+utilities.md	61–77	ed40b4f2	method fragment; imports lifted	ready:0;missing:1
+utilities.md	87–91	c4ad15b4	method fragment; imports lifted	2;1;1;outside
+utilities.md	103–112	4d8224f0	method fragment; imports lifted	[User[name=anna, rank=3], User[name=bob, rank=1], User[name=bob, rank=2]]
+utilities.md	120–122	1d5767d6	method fragment; imports lifted; prior User record; supplemental observation	-1
+utilities.md	130–139	869cff18	method fragment; imports lifted; prior User record; supplemental observation	[User[name=A, rank=67], User[name=A, rank=1], User[name=B, rank=1]];[User[name=B, rank=1], User[name=A, rank=67], User[name=A, rank=1]];true
+utilities.md	149–154	ed3cfb8e	method fragment; imports lifted	2;1
+utilities.md	162–166	cf3db004	method fragment; imports lifted	true;false
+utilities.md	178–181	b3f7247c	method fragment; imports lifted	1;-1;true
+utilities.md	193–200	333bafe5	method fragment; imports lifted	1;-2;[a, cc, bbb]
+utilities.md	210–215	fc8b2837	method fragment; imports lifted; supplemental observation	-3:2:1
+utilities.md	233–241	f4d6415b	method fragment; imports lifted	[C, B];[C, D];fixed-size
+utilities.md	249–255	25754fac	method fragment; imports lifted; supplemental observation	[C, null];[C, null, 67];ArrayStoreException
+utilities.md	263–267	0f81bee3	method fragment; imports lifted; supplemental observation	2:1:2:1:true:true
+utilities.md	277–285	aa4b272e	method fragment; imports lifted	[B];[A];read-only
+utilities.md	291–294	2f391da3	method fragment; imports lifted	A67
+utilities.md	338–344	a37ccceb	method fragment; imports lifted; supplemental observation	2147483647:-1:0:-1:1

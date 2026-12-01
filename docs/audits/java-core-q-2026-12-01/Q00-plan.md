@@ -344,3 +344,7 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q22 — A22 CORE-NUMBERS + CORE-DATETIME COMPLETE / PASS
 
 [Report](Q22-A22-report.md) · [verdicts](Q22-A22-verdicts.tsv) · [code](Q22-A22-code.tsv) · [probes](Q22-A22-probes.md) · [source](Q22-A22-positive-source.md) · [negatives](Q22-A22-negatives.tsv) · [retrospective](Q22-A22-retrospective.tsv). All32 historical findings resolved,61 rows (53 OK+8 BOUND),29 mandatory OK incl DT22 ERROR; NM14 controlling DEPTH. No new finding. Cumulative431/499,766/925 (655 OK-equivalent+111 BOUND),309/375 mandatory OK. Next Q23 regex.md L1–465/utilities.md L1–464,32/82/34,examples/core/regex-util; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q23 — A23 CORE-REGEX + CORE-UTIL COMPLETE / PASS
+
+[Report](Q23-A23-report.md) · [verdicts](Q23-A23-verdicts.tsv) · [code](Q23-A23-code.tsv) · [probes](Q23-A23-probes.md) · [source](Q23-A23-positive-source.md) · [negatives](Q23-A23-negatives.tsv) · [retrospective](Q23-A23-retrospective.tsv). All32 historical findings resolved,82 rows (73 OK+9 BOUND),34 mandatory OK incl RG21/UT32/UT35. No new finding. Cumulative463/499,848/925 (728 OK-equivalent+120 BOUND),343/375 mandatory OK. Next Q24 internationalization.md L1–424/serialization.md L1–326,36/77/32,examples/core/i18n-serialization; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
