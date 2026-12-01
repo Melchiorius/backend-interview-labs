@@ -1,0 +1,50 @@
+path	mode	blob_sha	bytes	scope	role	inspection	pinned_ci_relation
+.github/workflows/java-build.yml	100644	ad1d37f956fc9ba30615a93fa17a587a32a121e8	4369	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
+.github/workflows/semaphore-pilot.yml	100644	e61d32760d03cb6b986174702679587a077677fa	859	CON_SEMAPHORE_PILOT	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+.run/Semaphore - reference tests.run.xml	100644	552e0b27a2af33b47a5a017ee2d2fed641c4d61e	969	CON_SEMAPHORE_PILOT	IDE_config	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+.run/Semaphore - student tests.run.xml	100644	0a1166d8682055d7ea2fb497759aecea3c6dba8b	950	CON_SEMAPHORE_PILOT	IDE_config	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+build.gradle.kts	100644	916fcfb497cc719d27217d6b572d0ecc1d82f81a	665	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
+examples/collections/concurrent-tradeoffs/README.md	100644	955df5b4468674324ecd088dea5680535350d002	21111	COL_C4	README	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/concurrent-tradeoffs/expected.stdout	100644	812ab3fa9ee69c69ac3e12d59f4d6df1114cb842	2122	COL_C4	fixture	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/concurrent-tradeoffs/negative/N01.java	100644	abebfa48490fe56c0caf115d802ce1a1734f44dc	264	COL_C4	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/concurrent-tradeoffs/negative/N02.java	100644	40e6881e9d6cd1214569755828628829b8f1a58d	268	COL_C4	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/concurrent-tradeoffs/src/ConcurrentCollectionsProbe.java	100644	8f898569057dd2b26bb908dc7bd997c72c1c29ea	12108	COL_C4	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/concurrent-tradeoffs/verify.sh	100755	009626423dabf4d538a030380779e35ac53bcafc	1091	COL_C4	runner	TEXT_FETCHED_FOR_SCOPE	runner step 30
+examples/collections/contracts-hash/README.md	100644	f4cfb8a407285344866820cd1a8cf15efd066551	13988	COL_C1	README	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/contracts-hash/expected.stdout	100644	edc4c3b3c814906de29e77aa6e568808b35e0ee6	2324	COL_C1	fixture	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/contracts-hash/negative/N01.java	100644	0369cb4527a38c102d8fb94509dda8cb7e7ff881	142	COL_C1	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/contracts-hash/negative/N02.java	100644	ebc8551d9df6329102a749b697e0461fbe661cbf	181	COL_C1	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/contracts-hash/src/ContractsHashProbe.java	100644	34015254cbc43ac63d9d71f4b414e13dcda52acb	11611	COL_C1	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/contracts-hash/verify.sh	100755	61fc8429225f7661f0c13ab4fecef657a5bc1aef	926	COL_C1	runner	TEXT_FETCHED_FOR_SCOPE	runner step 27
+examples/collections/sequential-iter/README.md	100644	f0ba9cc09971e3f7e24ff9bf3a97da9951f5e32c	11066	COL_C2	README	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sequential-iter/expected.stdout	100644	54dc0f775f2ed45adbaa4d4ce6b1d7c87e00511b	1562	COL_C2	fixture	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sequential-iter/negative/N01.java	100644	d86db82212c1cf31fa2193339ee51c1c498f0999	169	COL_C2	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sequential-iter/negative/N02.java	100644	9b5e891a193ef7ee1f92053336c4477242095738	145	COL_C2	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sequential-iter/src/SequentialIteratorProbe.java	100644	1d09e9334d26eecff7983ff6e060b90de923628a	6079	COL_C2	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sequential-iter/verify.sh	100755	a38040aa6ec53618d748af2872eb5afebff55077	1072	COL_C2	runner	TEXT_FETCHED_FOR_SCOPE	runner step 28
+examples/collections/sorted-heap/README.md	100644	470753f3a4a2f7ddb7272d0ac72b9f68024b5e2c	11720	COL_C3	README	TEXT_FETCHED_FOR_SCOPE	runner step 29
+examples/collections/sorted-heap/expected.stdout	100644	8a92058216e12363b641fd37d511a5a341ad3fed	1416	COL_C3	fixture	TEXT_FETCHED_FOR_SCOPE	runner step 29
+examples/collections/sorted-heap/negative/N01.java	100644	cd1f706144e3ac75a6c38bc47acb146ab0ae04a8	153	COL_C3	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 29
+examples/collections/sorted-heap/negative/N02.java	100644	e653c0e270e421d4b70569922fbd7f23871591df	144	COL_C3	compiler_negative	TEXT_FETCHED_FOR_SCOPE	runner step 29
+examples/collections/sorted-heap/src/SortedHeapProbe.java	100644	007e2b673d0ca999a90dacbf206c877474902b8b	6213	COL_C3	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	runner step 29
+examples/collections/sorted-heap/verify.sh	100755	ed15f8c35f9815cb7fd78477e9c8c5043f7aa3cd	1046	COL_C3	runner	TEXT_FETCHED_FOR_SCOPE	runner step 29
+exercises/concurrency/semaphore-limited-service/README.md	100644	174f6369c5bc189b44a8d256d3abf97dcc600429	6601	CON_SEMAPHORE_PILOT	README	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/build.gradle.kts	100644	d6c2533a8ede8bb069e942b13b2a868a65650448	1516	CON_SEMAPHORE_PILOT	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/settings.gradle.kts	100644	fc1c8ae52cea48b3d9b551840454f038be765cba	56	CON_SEMAPHORE_PILOT	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/src/common/java/edu/labs/semaphore/Gateway.java	100644	7a5b5d24d2cfb75bebcf7abbb84d39e25aaada6e	215	CON_SEMAPHORE_PILOT	common_source	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/src/main/java/edu/labs/semaphore/LimitedService.java	100644	bbe8f2ce9720fbc377124d7ee03e7273c01bc723	548	CON_SEMAPHORE_PILOT	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/src/reference/java/edu/labs/semaphore/LimitedService.java	100644	c4278e47c07a34af885927c663a4ad4d866c201e	886	CON_SEMAPHORE_PILOT	reference_source	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+exercises/concurrency/semaphore-limited-service/src/test/java/edu/labs/semaphore/LimitedServiceTest.java	100644	38a87484119a7687535fe59628f4cf8f62c3add2	7083	CON_SEMAPHORE_PILOT	JUnit_source	TEXT_FETCHED_FOR_SCOPE	not invoked in pinned run
+gradle/wrapper/gradle-wrapper.jar	100644	e6441136f3d4ba8a0da8d277868979cfbc8ad796	43453	SHARED_BUILD	binary_metadata_only	METADATA_ONLY	shared infrastructure
+gradle/wrapper/gradle-wrapper.properties	100644	a4413138c96c6ed29b6e2f5e147cd77426ae4409	250	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
+gradlew	100755	8ef643ec593ecd9add793758f26816b7d163d139	8728	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
+gradlew.bat	100644	16e26a11510cfd12f1d0498a7252758a1b1dbd72	2848	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
+labs/async/README.md	100644	d2c84751ada56318067d16a5d66fe746ef9b7169	1019	PLACEHOLDER_LAB	README	TEXT_FETCHED_FOR_SCOPE	NO-SOURCE (README only)
+labs/collections/README.md	100644	8bf4f486d518ae649542c2c84c80018b41dc19cb	1016	PLACEHOLDER_LAB	README	TEXT_FETCHED_FOR_SCOPE	NO-SOURCE (README only)
+labs/concurrency/README.md	100644	825781fcc8d82f2962a0d283afd72ffb5a49926e	3427	CON_LAB	README	TEXT_FETCHED_FOR_SCOPE	root gradle step5 (JUnit task evidence)
+labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java	100644	8f52af6df0f357b6ccc0c7eb1841be4ed62ac936	1785	CON_LAB	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	root gradle step5 (JUnit task evidence)
+labs/concurrency/src/main/java/labs/concurrency/SynchronizedCounter.java	100644	0a6acfadb90945f560354cfa6df9844ceca5799c	542	CON_LAB	positive_or_student_source	TEXT_FETCHED_FOR_SCOPE	root gradle step5 (JUnit task evidence)
+labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java	100644	661f85be725560f94d77e4c53c2a06247ffd17b2	2167	CON_LAB	JUnit_source	TEXT_FETCHED_FOR_SCOPE	root gradle step5 (JUnit task evidence)
+labs/concurrency/src/test/java/labs/concurrency/SynchronizedCounterTest.java	100644	10b576aa22c44d024c8d4bde0a86566e1cd121be	1164	CON_LAB	JUnit_source	TEXT_FETCHED_FOR_SCOPE	root gradle step5 (JUnit task evidence)
+labs/jvm/README.md	100644	99168e1148369fd17d6c2cf7181ad5d993fcfe2f	916	PLACEHOLDER_LAB	README	TEXT_FETCHED_FOR_SCOPE	NO-SOURCE (README only)
+settings.gradle.kts	100644	1fd422dba72a7ca5055efbd425d1b28f5714b08a	354	SHARED_BUILD	build_or_workflow	TEXT_FETCHED_FOR_SCOPE	shared infrastructure
