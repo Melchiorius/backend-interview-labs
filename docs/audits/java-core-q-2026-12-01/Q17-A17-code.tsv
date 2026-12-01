@@ -1,0 +1,26 @@
+article	body_lines	language	FNV1a32_UTF16	context	javac_exit	observed_execution
+enums.md	14–25	java	e4b44748	EnumIdentityDemo + Harness	0	true;true
+enums.md	43–66	java	a9af9561	OrderLifecycle	0	67;true;false
+enums.md	80–101	java	6dc57a31	EnumNameDemo	0	NEW;0;status-new;67;status-new
+enums.md	117–138	java	554a7bd2	EnumLocaleProbe with exact prior dependency; documented second compile flags	0	tr_TR; name PAID; ordinal1; code80; valueOf=true; default status-paıd; root/toString status-paid
+enums.md	144–153	sh	441a57de	documented commands executed old/fixed with capture redirects	0	4 compiles;12 JVM; default/en_US identical; tr_TR one toString difference
+enums.md	175–198	java	af2c8ed2	EnumOperationDemo	0	13;42;true;false
+enums.md	214–230	java	17df0dee	SetDemo	0	[NEW, SENT, DONE];false;false;NPE
+enums.md	246–266	java	33a8b328	MapDemo	0	{NEW=new, SENT=sent, DONE=null};true;true;false;NPE
+enums.md	278–292	java	ced1e85a	MutableEnumDemo	0	1;true
+enums.md	304–317	java	346bc660	EnumSwitchDemo	0	paid
+control-flow.md	16–28	java	6f331839	DanglingElseDemo	0	none;inner-false
+control-flow.md	34–43	java	d181ce77	ExplicitBracesDemo + Harness	0	both;outer-false;other
+control-flow.md	53–67	java	7a0b5648	WhileOrder	0	3;1;67
+control-flow.md	79–89	java	38d1aba0	ForOrder	0	2
+control-flow.md	101–118	java	0d19fc44	EnhancedForDemo	0	[1, 2, 3];6;AB
+control-flow.md	132–147	java	8314ef8f	LabeledBreakDemo	0	6
+control-flow.md	153–167	java	923539cc	LabeledContinueDemo	0	3
+control-flow.md	181–194	java	04eded09	ShortCircuitDemo	0	11;0
+control-flow.md	204–215	java	7bdd36f2	SelectorOnceDemo	0	first:1
+control-flow.md	225–246	java	444765c6	LegacySwitchDemo	0	onetwo;two;unchanged
+control-flow.md	262–281	java	14d52592	ArrowStatementDemo	0	one
+control-flow.md	293–319	java	9a605f89	YieldDemo	0	run:67;done;67
+control-flow.md	331–353	java	f9bb370b	NullSwitchDemo	0	missing;NPE
+control-flow.md	375–385	java	ceee68a7	DefiniteAssignmentGood + Harness	0	67;0
+control-flow.md	393–398	java	c5b4af20	ReachabilityPositive + Harness	0	67;0

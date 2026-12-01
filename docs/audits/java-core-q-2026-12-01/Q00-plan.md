@@ -314,3 +314,9 @@ Cumulative 248/499 findings RESOLVED_PASS; 392/925 rows (334 OK-equivalent +58 B
 - Q16 COMPLETE — PASS: [report](Q16-A16-report.md), [72 verdicts](Q16-A16-verdicts.tsv), [29 fences](Q16-A16-code.tsv), [execution](Q16-A16-probes.md), [positive sources](Q16-A16-positive-sources.md), [82 adapted negatives](Q16-A16-negatives.tsv), [55 retrospective entries](Q16-A16-retrospective.tsv). All24 historical findings resolved,48 rows,21 mandatory OK. No new finding; next Q17.
 
 Cumulative272/499,440/925 (375 OK-equivalent+65 BOUND),168/375 mandatory OK. Next Q17 enums.md L1–399/control-flow.md L1–477,26/54/25,examples/core/enums-control incl B4b locale evidence; exact outgoing CI/raw evidence and no drift. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q17 — A17 / CORE-ENUMS + CORE-CONTROL COMPLETE — PASS
+
+- Q17 COMPLETE — PASS: [report](Q17-A17-report.md), [80 verdicts](Q17-A17-verdicts.tsv), [25 fences](Q17-A17-code.tsv), [execution](Q17-A17-probes.md), [positive sources](Q17-A17-positive-sources.md), [66 negatives](Q17-A17-negatives.tsv), [82 retrospective entries](Q17-A17-retrospective.tsv). All26 historical findings resolved incl B4b,54 rows,25 mandatory OK. No new finding; next Q18.
+
+Cumulative298/499,494/925 (422 OK-equivalent+72 BOUND),193/375 mandatory OK. Next Q18 syntax.md L1–317/operators.md L1–394,27/56/29,examples/core/syntax-operators; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.

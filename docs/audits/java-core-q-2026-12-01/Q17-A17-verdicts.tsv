@@ -1,0 +1,81 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A17/CORE-ENUMS-CONTROL.md/E-01	P0	DEPTH	D-A17	OK	YES	E9–11,14–30,381	EnumQ empty/local/null and identity; exact EnumIdentityDemo; G1 N03/N32; JLS8.9	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-02	P0	DEPTH	D-A17	OK	YES	E32–34,77–104,381	EnumQ values isolation and compareTo signs; fixture E01/E05/E27; Enum API	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-03	P0	DEPTH	B4b	OK	YES	E75–166	B4b exact old and fixed full runner 0/0/1 vs0/0/0; exact two article files; root/name/ordinal/code/valueOf and tr_TR contrast	#7164384865
+requirement	A17/CORE-ENUMS-CONTROL.md/E-04	P0	OK	Q/04	OK	NO	E77,95–106	EnumNameDemo ordinal0/business67; EnumQ declaration order and code; E03/E06	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-05	P0	DEPTH	D-A17	OK	YES	E38–73	OrderLifecycle exact; EnumQ overload 67,1/varargs0; G1 N01–03/EnumSuper	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-06	P0	OK	Q/04	OK	NO	E43–69,273–297	OrderLifecycle exact67,true,false; MutableEnumDemo; E07/E08	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-07	P0	DEPTH	D-A17	OK	YES	E14–34,275	EnumQ null receiver exact NPE, cross-enum equals false; EnumCompare; final Enum API	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-08	P0	DEPTH	D-A17	OK	YES	E170–207	EnumOperationDemo exact; EnumQ default/abstract; G1 N08/BodyCtor/BodyAbstract/ExtraMethod/EmptyAbstract	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-09	P0	OK	Q/04	OK	NO	E172–205	EnumOperationDemo; G1 N11/N12/N32	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-10	P0	DEPTH	D-A17	OK	YES	E203–207	EnumQ implicit sealed/final; G1 N13 + AbstractEnum/SealedEnum/NonSealedEnum	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-11	P0	DEPTH	D-A17	OK	YES	E209–239	SetDemo exact; EnumQ copyOf typed empty/ordinary IAE and null/order; G1 N29	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-12	P0	DEPTH	D-A17	OK	YES	E241–271	MapDemo exact; EnumQ present/absent null, typed empty/ordinary IAE, key order	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-13	P0	OK	Q/04	OK	NO	E75–104,168	EnumNameDemo; EnumQ valueOf exact name/display mismatch/IAE/NPE; fixture E05/E18/E19	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-14	P0	OK	Q/04	OK	NO	E168	G1 N04–N07 exact rejections	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-15	P0	OK	Q/04	OK	NO	E273–297	MutableEnumDemo exact1,true; EnumQ visits1; no race promise	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-16	P0	OK	Q/04	OK	NO	E191–207	EnumOperationDemo true/false and EnumQ declaring/runtime class contrast	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-17	P0	DEPTH	D-A17	OK	YES	E299–322; C286–290,356–368	EnumSwitchDemo exact paid; MissingEnum/EnhancedMissing; ControlQ qualified and legacy	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-01	P0	DEPTH	D-A17	OK	YES	C9–46	DanglingElseDemo, ExplicitBracesDemo exact; ControlQ null Boolean exact NPE/IfInt	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-02	P0	DEPTH	D-A17	OK	YES	C48–70,76	WhileOrder exact; ControlQ do break, continue trace; FalseWhile	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-03	P0	DEPTH	D-A17	OK	YES	C72–94	ForOrder exact2; ControlQ ordered init/update, continue and finally replacement	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-04	P0	DEPTH	D-A17	OK	YES	C96–125	EnhancedForDemo exact; ControlQ source and iterator once, array/reference/null contrasts	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-05	P0	DEPTH	D-A17	OK	YES	C127–174	LabeledBreakDemo exact6, ControlQ labelled block; G1 N18/N21, LambdaBreak	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-06	P0	DEPTH	D-A17	OK	YES	C76,129–174	ForOrder/LabelledContinue exact; ControlQ loop transfer/finally; G1 N19/N20	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-07	P0	OK	Q/04	OK	NO	C201–218	SelectorOnceDemo first:1; ControlQ selects1	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-08	P0	DEPTH	D-A17	OK	YES	C220–253	LegacySwitchDemo onetwo/two/unchanged; ControlQ default-first; ColonScope/DuplicateLocal	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-09	P0	DEPTH	D-A17	OK	YES	C255–284	ArrowStatementDemo one; ControlQ discarded nonvoid result; ArrowLiteral/ArrowCalc	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-10	P0	OK	Q/04	OK	NO	C222–249,284	LegacySwitchDemo unchanged; ControlQ enum B no-op	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-11	P0	DEPTH	D-A17	OK	YES	C286–324	YieldDemo exact; G1 N16; MissingEnum/EnhancedMissing/MissingYield/AllThrow	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-12	P0	DEPTH	D-A17	OK	YES	C290–324	YieldDemo arrow and colon; ControlQ local loop and finally yield replacement; G1 N17	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-13	P0	DEPTH	D-A17	OK	YES	C253,401–403	G1 N14/N15/N28; ControlQ byte K; BoxedConstant/ByteRange	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-14	P0	OK	Q/04	OK	NO	C326–368	NullSwitchDemo missing/NPE; ControlQ qualified(null) and legacy(null)	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-15	P0	OK	Q/04	OK	NO	C356	EnhancedMissing and exact G1 N24; enhanced criterion per JLS14.11.2	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-16	P0	DEPTH	D-A17	OK	YES	C176–199	ShortCircuitDemo 11,0; ControlQ unboxing and abrupt-left skips right	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-17	P0	DEPTH	D-A17	OK	YES	C370–403	DA/Reachability exact harness; ControlQ ret2 and if(false)/mutable while; G1 N22/N23/FalseWhile	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-18	P0	DEPTH	D-A17	OK	YES	C127–174	LabeledBreak/Continue and ControlQ block; G1 N20/N21/LambdaBreak	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-19	P0	DEPTH	D-A17	OK	YES	C174,290–324	ControlQ internal loop legal; G1 N30/N31 and NonlocalReturn	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-18	P1	OK	Q/04	OK	NO	E237–239	EnumSet API weakly consistent, no CME/snapshot/thread safety; EnumQ single-thread mutation only	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-19	P1	OK	Q/04	OK	NO	E243–271	EnumMap API/order/weak consistency and EnumQ null distinction	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-20	P1	DEPTH	D-A17	OK	NO	E326–328	Serialization specification1.12 + Enum API, same defining class, no local serialization claim	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-21	P1	DEPTH	D-A17	OK	NO	E170–207	EnumQ abstract and default bodies; EmptyAbstract/G1 N08/BodyAbstract	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-22	P1	DEPTH	D-A17	OK	NO	E71–73	EnumQ Init null,67,67; StaticCtor/Init/Field, G1 N09	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-20	P1	DEPTH	D-A17	OK	NO	C358–360	ControlQ exact Long/Boolean assignments; primitive selectors/LongConstant rejects	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-21	P1	DEPTH	D-A17	OK	NO	C362–364	ControlQ new String A exact result67; NullSwitchDemo/combined	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-22	P1	DEPTH	D-A17	OK	NO	C366–368; E299–322	ControlQ qualified and null; EnumSwitchDemo; WrongQualified	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/C-23	P1	OK	Q/04	OK	NO	C255–284	ArrowStatementDemo void call vs G1 N26 void result; ControlQ call discarded	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-24	P1	OK	Q/04	OK	NO	C284	G1 N25 exact mixed rule rejection	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-25	P1	DEPTH	D-A17	OK	NO	C324,401	ControlQ exact value+throw/IAE and finally transfer; ThrowExpr and NonlocalReturn	#7291713203
+requirement	A17/CORE-ENUMS-CONTROL.md/E-23	P2	BOUND	Q/04	BOUND	NO	E330,389,399	Separate binary evolution explicit P2 boundary	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-24	P2	BOUND	Q/04	BOUND	NO	E328,332,389,399	Normative special mechanisms not full experiment	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/E-25	P2	BOUND	Q/04	BOUND	NO	E239,271,334,399	Implementation notes not benchmark/layout/JMM universal guarantee	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-26	P2	BOUND	Q/04	BOUND	NO	C425,473,477	Explicit full finally/DA matrix not run	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-27	P2	BOUND	Q/04	BOUND	NO	C427,473	Binary evolution NOT RUN	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-28	P2	BOUND	Q/04	BOUND	NO	C429,473	Delegated CORE-PATTERNS Q16; not counted again	original A17; regression Q
+requirement	A17/CORE-ENUMS-CONTROL.md/C-29	P2	BOUND	Q/04	BOUND	NO	C431,473,477	JPMS/JVM/benchmark/other JDK boundary	original A17; regression Q
+finding	JC-A17-B01	BLOCKER	FIXED	B4b	RESOLVED_PASS	NO	E75–166; README B4b; exact source/fixtures/runner	Exact old 6ef17ac… vs fixed 25a0c29… runner 0/0/1 vs0/0/0; direct full stdout; article locale probe	#7164384865
+finding	JC-A17-N01	P1	FIXED	D-A17	RESOLVED_PASS	NO	E9–11,381	EnumQ empty, local enum, null; JLS8.9	#7291713203
+finding	JC-A17-N02	P1	FIXED	D-A17	RESOLVED_PASS	NO	E32–34,381	EnumQ shallow values isolation, order; G1 E27	#7291713203
+finding	JC-A17-N03	P1	FIXED	D-A17	RESOLVED_PASS	NO	E38–40,71	EnumQ overload/varargs; EnumSuper and G1 constructor negatives	#7291713203
+finding	JC-A17-N04	P1	FIXED	D-A17	RESOLVED_PASS	NO	E71–73	EnumQ Init default null then BOX67; static direct negatives	#7291713203
+finding	JC-A17-N05	P1	FIXED	D-A17	RESOLVED_PASS	NO	E28–30	EnumQ equals cross type/null; EnumCompare	#7291713203
+finding	JC-A17-N06	P1	FIXED	D-A17	RESOLVED_PASS	NO	E172–207	Exact operation; EnumQ sealed/default/abstract; body/modifier negatives	#7291713203
+finding	JC-A17-N07	P1	FIXED	D-A17	RESOLVED_PASS	NO	E211–235,243–271	EnumQ empty typed/untyped, present-null, ordered map/set; exact demos	#7291713203
+finding	JC-A17-N08	P1	FIXED	D-A17	RESOLVED_PASS	NO	E237–239,269–271	EnumSet/EnumMap implementation notes and synchronization boundary; no concurrent claims	#7291713203
+finding	JC-A17-N09	P1	FIXED	D-A17	RESOLVED_PASS	NO	E326–333	JLS8.9/Enum API/serialization1.12; same loaded class, no actual serialization/cloning	#7291713203
+finding	JC-A17-N10	P1	FIXED	D-A17	RESOLVED_PASS	NO	E299–322; C284–290,356–368	MissingEnum/EnhancedMissing/qualified legal/incompatible; literal context and fixture	#7291713203
+finding	JC-A17-N11	P2	FIXED	D-A17	RESOLVED_PASS	NO	E30,385–399	G1 status historical vs accepted; historical and exact current evidence distinct	#7291713203
+finding	JC-A17-N12	P2	FIXED	D-A17	RESOLVED_PASS	NO	E381,385–399	Self-check empty and compareTo, actual EnumQ; bounded fresh C	#7291713203
+finding	JC-A17-N13	P1	FIXED	D-A17	RESOLVED_PASS	NO	C11–13	ControlQ nullable Boolean NPE and IfInt	#7291713203
+finding	JC-A17-N14	P1	FIXED	D-A17	RESOLVED_PASS	NO	C48–94,174	ControlQ loop order and break-do/finally; ForOrder	#7291713203
+finding	JC-A17-N15	P1	FIXED	D-A17	RESOLVED_PASS	NO	C100–125	EnhancedForDemo and ControlQ array/Iterable once, null, mutation and direct collection links	#7291713203
+finding	JC-A17-N16	P1	FIXED	D-A17	RESOLVED_PASS	NO	C129–174,324	ControlQ labelled block, local switch loop, three finally replacements; G1 N18–21/N30–31; LambdaBreak/NonlocalReturn	#7291713203
+finding	JC-A17-N17	P1	FIXED	D-A17	RESOLVED_PASS	NO	C178–199	ControlQ exact NPE and skip-right abrupt-left; exact ShortCircuitDemo	#7291713203
+finding	JC-A17-N18	P1	FIXED	D-A17	RESOLVED_PASS	NO	C222–253,401–403	ColonScope/DuplicateLocal; constant byte, boxed/dynamic/range negative; default placement	#7291713203
+finding	JC-A17-N19	P1	FIXED	D-A17	RESOLVED_PASS	NO	C255–284	ArrowLiteral/ArrowCalc; ControlQ call discard; exact ArrowStatementDemo	#7291713203
+finding	JC-A17-N20	P1	FIXED	D-A17	RESOLVED_PASS	NO	C288–324	MissingYield/AllThrow exact article return contexts; value+throw and local loop; yield	#7291713203
+finding	JC-A17-N21	P1	FIXED	D-A17	RESOLVED_PASS	NO	C328–368	ControlQ exact five result assignments and null, WrongQualified/primitive selectors; NullSwitchDemo	#7291713203
+finding	JC-A17-N22	P1	FIXED	D-A17	RESOLVED_PASS	NO	C390–403	DA harness, ret2, if(false) vs FalseWhile, mutable boolean; G1 N22/N23	#7291713203
+finding	JC-A17-N23	P1	FIXED	D-A17	RESOLVED_PASS	NO	C324,401	ThrowExpr negative; ControlQ resultOrThrow	#7291713203
+finding	JC-A17-N24	P2	FIXED	D-A17	RESOLVED_PASS	NO	C123,125,197,362,469–477	Direct published COL-CONTRACTS/ITER/OPERATORS/PATTERNS links and historical evidence, C123 earlier general curriculum link redundant but actual direct targets adjacent	#7291713203
+finding	JC-A17-N25	P2	FIXED	D-A17	RESOLVED_PASS	NO	C421	ControlQ combined=88; actual self-contained prediction prompt	#7291713203

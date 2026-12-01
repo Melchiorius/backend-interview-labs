@@ -1,0 +1,67 @@
+suite	case	source	predicted	actual	javac_exit
+G1	N01_PublicConstructor	enum N01_PublicConstructor { A; public N01_PublicConstructor() {} }	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+G1	N02_ProtectedConstructor	enum N02_ProtectedConstructor { A; protected N02_ProtectedConstructor() {} }	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+G1	N03_NewEnum	enum E03 { A; } class N03_NewEnum { E03 x = new E03(); }	enum.cant.be.instantiated	compiler.err.enum.cant.be.instantiated	1
+G1	N04_OverrideOrdinal	enum N04_OverrideOrdinal { A; public int ordinal() { return 67; } }	override.meth	compiler.err.override.meth	1
+G1	N05_OverrideName	enum N05_OverrideName { A; public String name() { return "x"; } }	override.meth	compiler.err.override.meth	1
+G1	N06_ConflictValues	enum N06_ConflictValues { A; public static N06_ConflictValues[] values() { return null; } }	already.defined	compiler.err.already.defined	1
+G1	N07_ConflictValueOf	enum N07_ConflictValueOf { A; public static N07_ConflictValueOf valueOf(String s) { return A; } }	already.defined	compiler.err.already.defined	1
+G1	N08_AbstractBody	enum N08_AbstractBody { A, B { int f(){ return 67;} }; abstract int f(); }	abstract.cant.be.instantiated	compiler.err.abstract.cant.be.instantiated	1
+G1	N09_StaticField	enum N09_StaticField { A; static int shared=67; N09_StaticField() { System.out.println(shared); } }	illegal.enum.static.ref	compiler.err.illegal.enum.static.ref	1
+G1	N10_DuplicateEnum	enum N10_DuplicateEnum { A, B, A }	already.defined	compiler.err.already.defined	1
+G1	N11_EnumExtends	enum N11_EnumExtends extends Object { A }	expected	compiler.err.expected; compiler.err.enum.constant.expected; compiler.err.expected; compiler.err.premature.eof	1
+G1	N12_EnumGeneric	enum N12_EnumGeneric<T> { A }	enum.cant.be.generic	compiler.err.enum.cant.be.generic	1
+G1	N13_FinalEnum	final enum N13_FinalEnum { A }	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+G1	N14_SwitchDuplicate	class N14_SwitchDuplicate { int f(int x) { return switch(x) { case 1 -> 2; case 1 -> 3; default -> 4; }; } }	duplicate.case.label	compiler.err.duplicate.case.label	1
+G1	N15_NonconstantCase	class N15_NonconstantCase { int f(int x) { int dynamic=67; return switch(x) { case dynamic -> 1; default -> 0; }; } }	const.expr.req	compiler.err.const.expr.req	1
+G1	N16_ExpressionNoDefault	class N16_ExpressionNoDefault { int f(int x) { return switch(x) { case 1 -> 67; }; } }	not.exhaustive	compiler.err.not.exhaustive	1
+G1	N17_YieldOutside	class N17_YieldOutside { int f() { yield 67; } }	no.switch.expression	compiler.err.no.switch.expression	1
+G1	N18_BreakOutside	class N18_BreakOutside { void f() { break; } }	break.outside.switch.loop	compiler.err.break.outside.switch.loop	1
+G1	N19_ContinueOutside	class N19_ContinueOutside { void f() { continue; } }	cont.outside.loop	compiler.err.cont.outside.loop	1
+G1	N20_ContinueLabelBlock	class N20_ContinueLabelBlock { void f() { block: { continue block; } } }	not.loop.label	compiler.err.not.loop.label	1
+G1	N21_UndefinedBreakLabel	class N21_UndefinedBreakLabel { void f() { for(int i=0;i<3;i++) { break absent; } } }	undef.label	compiler.err.undef.label	1
+G1	N22_UnreachableAfterReturn	class N22_UnreachableAfterReturn { int f() { return 67; System.out.println(1); } }	unreachable.stmt	compiler.err.unreachable.stmt	1
+G1	N23_UnassignedVariable	class N23_UnassignedVariable { int f(boolean b) { int v; if (b) v=67; return v; } }	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1
+G1	N24_StatementRuleNoExhaustive	class N24_StatementRuleNoExhaustive { void f(Object o) { switch (o) { case String s -> System.out.println(s); } } }	not.exhaustive.statement	compiler.err.not.exhaustive.statement	1
+G1	N25_MixedSwitchKinds	class N25_MixedSwitchKinds { int f(int n) { return switch(n) { case 1 -> 67; default: yield 0; }; } }	switch.mixing.case.types	compiler.err.switch.mixing.case.types	1
+G1	N26_VoidArrowExpression	class N26_VoidArrowExpression { int f(int n) { return switch(n) { case 1 -> System.out.println(n); default -> 0; }; } }	prob.found.req	compiler.err.prob.found.req	1
+G1	N28_DuplicateDefault	class N28_DuplicateDefault { int f(int n) { return switch(n) { case 1 -> 2; default -> 3; default -> 4; }; } }	duplicate.default.label	compiler.err.duplicate.default.label	1
+G1	N29_EnumSetWrongType	import java.util.EnumSet; enum E29 { A } enum F29 { B } class N29_EnumSetWrongType { void f() { EnumSet<E29> set=EnumSet.of(E29.A); set.add(F29.B); } }	cant.apply.symbol	compiler.err.cant.apply.symbol	1
+G1	N30_BreakInSwitchExpression	class N30_BreakInSwitchExpression { int f(int n) { return switch(n) {case 1 -> { break; } default -> 0;}; } }	break.outside.switch.expression	compiler.err.break.outside.switch.expression	1
+G1	N31_ContinueOutsideLoopInSwitch	class N31_ContinueOutsideLoopInSwitch { int f(int n) { return switch(n) {case 1 -> { continue; } default -> 0;}; } }	continue.outside.switch.expression	compiler.err.continue.outside.switch.expression	1
+G1	N32_EnumSubclass	enum E32 { A } class N32_EnumSubclass extends E32 {}	cant.inherit.from.final	compiler.err.cant.inherit.from.final; compiler.err.enum.types.not.extensible	1
+adapted	EnumCompare	enum E{A} enum F{B} class T{boolean f(){return E.A==F.B;}}	incomparable.types	compiler.err.incomparable.types	1
+adapted	EnumSuper	enum E{A; E(){super("A",0);}}	call.to.super.not.allowed.in.enum.ctor	compiler.err.call.to.super.not.allowed.in.enum.ctor	1
+adapted	StaticCtor	enum E{A;static final Integer X=67;E(){System.out.println(X);}}	illegal.enum.static.ref	compiler.err.illegal.enum.static.ref	1
+adapted	StaticInit	enum E{A;static final Integer X=67;{System.out.println(X);}}	illegal.enum.static.ref	compiler.err.illegal.enum.static.ref	1
+adapted	StaticField	enum E{A;static final Integer X=67;int n=X;}	illegal.enum.static.ref	compiler.err.illegal.enum.static.ref	1
+adapted	BodyCtor	enum E{A{E(){}}}	invalid.meth.decl.ret.type.req	compiler.err.invalid.meth.decl.ret.type.req	1
+adapted	BodyAbstract	enum E{A{abstract int f();}}	does.not.override.abstract	compiler.err.does.not.override.abstract	1
+adapted	ExtraMethod	enum E{A{int f(){return 67;}}} class T{int f(){return E.A.f();}}	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1
+adapted	EmptyAbstract	enum E{;abstract int f();}	enum.no.subclasses	compiler.err.does.not.override.abstract	1
+adapted	AbstractEnum	abstract enum E{A}	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+adapted	SealedEnum	sealed enum E{A}	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+adapted	NonSealedEnum	non-sealed enum E{A}	mod.not.allowed.here	compiler.err.mod.not.allowed.here	1
+adapted	LambdaBreak	class T{void f(){outer:for(int i=0;i<1;i++){Runnable r=()->{break outer;};}}}	undef.label	compiler.err.undef.label	1
+adapted	MissingEnum	enum E{A,B} class T{int f(E e){return switch(e){case A->67;};}}	not.exhaustive	compiler.err.not.exhaustive	1
+adapted	EnhancedMissing	enum E{A,B} class T{void f(E e){switch(e){case null->{}case A->{}}}}	not.exhaustive.statement	compiler.err.not.exhaustive.statement	1
+adapted	IfInt	class T{void f(){if(67){}}}	prob.found.req	compiler.err.prob.found.req	1
+adapted	ArrowLiteral	class T{void f(int n){switch(n){case 1->67;}}}	not.stmt	compiler.err.not.stmt	1
+adapted	ArrowCalc	class T{void f(int n){switch(n){case 1->n+1;}}}	not.stmt	compiler.err.not.stmt	1
+adapted	MissingYield	class T{int f(int n){return switch(n){case 1 -> {} default -> 67;};}}	rule.completes.normally	compiler.err.rule.completes.normally	1
+adapted	AllThrow	class T{int f(int n){return switch(n){default -> throw new IllegalArgumentException();};}}	switch.expression.no.result.expressions	compiler.err.switch.expression.no.result.expressions	1
+adapted	NonlocalReturn	class T{int f(int n){return switch(n){case 1->{return 67;}default->0;};}}	return.outside.switch.expression	compiler.err.return.outside.switch.expression	1
+adapted	ThrowExpr	class T{int f(){return throw new IllegalArgumentException();}}	illegal.start.of.expr	compiler.err.illegal.start.of.expr	1
+adapted	FalseWhile	class T{void f(){while(false){System.out.println(67);}}}	unreachable.stmt	compiler.err.unreachable.stmt	1
+adapted	BoxedConstant	class T{int f(int n){final Integer K=67;return switch(n){case K->67;default->0;};}}	const.expr.req	compiler.err.const.expr.req	1
+adapted	ByteRange	class T{int f(byte n){return switch(n){case 128->67;default->0;};}}	prob.found.req	compiler.err.prob.found.req	1
+adapted	LongPrimitive	class T{int f(long n){return switch(n){default->67;};}}	selector.type.not.allowed	compiler.err.selector.type.not.allowed	1
+adapted	BooleanPrimitive	class T{int f(boolean n){return switch(n){default->67;};}}	selector.type.not.allowed	compiler.err.selector.type.not.allowed	1
+adapted	FloatPrimitive	class T{int f(float n){return switch(n){default->67;};}}	selector.type.not.allowed	compiler.err.selector.type.not.allowed	1
+adapted	DoublePrimitive	class T{int f(double n){return switch(n){default->67;};}}	selector.type.not.allowed	compiler.err.selector.type.not.allowed	1
+adapted	LongConstant	class T{int f(Long n){return switch(n){case 67L->67;default->0;};}}	constant.label.not.compatible	compiler.err.constant.label.not.compatible	1
+adapted	WrongQualified	enum E{A} class T{int f(String s){return switch(s){case E.A->67;default->0;};}}	prob.found.req	compiler.err.prob.found.req	1
+adapted	ColonScope	class T{int f(int n){switch(n){case 1:int x=67;break;case 2:return x;default:break;}return 0;}}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1
+adapted	DuplicateLocal	class T{void f(int n){switch(n){case 1:int x=67;break;case 2:int x=0;break;default:break;}}}	already.defined	compiler.err.already.defined	1
+adapted	DefaultBeforeNull	class T{int f(Object o){return switch(o){default->67;case null->0;};}}	pattern.dominated	compiler.err.pattern.dominated	1
+adapted	DefaultBeforePattern	class T{int f(Object o){return switch(o){default->67;case String s->0;};}}	pattern.dominated	compiler.err.pattern.dominated	1

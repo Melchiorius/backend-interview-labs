@@ -1,0 +1,83 @@
+kind	key	current_evidence	q_result
+fixture	E01	E01=[status-new, status-paid, status-sent, status-done]	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E02	E02=NEW	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E03	E03=0	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E04	E04=status-new	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E05	E05=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E06	E06=67	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E07	E07=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E08	E08=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E09	E09=13	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E10	E10=*	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E11	E11=[status-new, status-sent, status-done]	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E12	E12={status-new=new, status-sent=sent, status-done=null}	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E13	E13=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E14	E14=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E15	E15=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E16	E16=NPE	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E17	E17=NPE	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E18	E18=IAE	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E19	E19=NPE	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E20	E20=1	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E21	E21=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E22	E22=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E23	E23=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E24	E24=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E25	E25=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E26	E26=paid	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E27	E27=true	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E28	E28=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E29	E29=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	E30	E30=false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C01	C01=none	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C02	C02=inner-false	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C03	C03=onetwo	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C04	C04=one	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C05	C05=two	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C06	C06=unchanged	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C07	C07=run:67	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C08	C08=done	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C09	C09=6	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C10	C10=3	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C11	C11=1	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C12	C12=6	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C13	C13=11	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C14	C14=null-explicit	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C15	C15=NPE	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C16	C16=67	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C17	C17=2	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C18	C18=[1, 2, 3]	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C19	C19=first:1	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C20	C20=3	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+fixture	C21	C21=0	exact tracked direct JVM replay 3/3 modes; pre-B4b only E01 differs in tr_TR
+negative	N01_PublicConstructor	compiler.err.mod.not.allowed.here	exact G1 source; exit1; expected category verified
+negative	N02_ProtectedConstructor	compiler.err.mod.not.allowed.here	exact G1 source; exit1; expected category verified
+negative	N03_NewEnum	compiler.err.enum.cant.be.instantiated	exact G1 source; exit1; expected category verified
+negative	N04_OverrideOrdinal	compiler.err.override.meth	exact G1 source; exit1; expected category verified
+negative	N05_OverrideName	compiler.err.override.meth	exact G1 source; exit1; expected category verified
+negative	N06_ConflictValues	compiler.err.already.defined	exact G1 source; exit1; expected category verified
+negative	N07_ConflictValueOf	compiler.err.already.defined	exact G1 source; exit1; expected category verified
+negative	N08_AbstractBody	compiler.err.abstract.cant.be.instantiated	exact G1 source; exit1; expected category verified
+negative	N09_StaticField	compiler.err.illegal.enum.static.ref	exact G1 source; exit1; expected category verified
+negative	N10_DuplicateEnum	compiler.err.already.defined	exact G1 source; exit1; expected category verified
+negative	N11_EnumExtends	compiler.err.expected; compiler.err.enum.constant.expected; compiler.err.expected; compiler.err.premature.eof	exact G1 source; exit1; expected category verified
+negative	N12_EnumGeneric	compiler.err.enum.cant.be.generic	exact G1 source; exit1; expected category verified
+negative	N13_FinalEnum	compiler.err.mod.not.allowed.here	exact G1 source; exit1; expected category verified
+negative	N14_SwitchDuplicate	compiler.err.duplicate.case.label	exact G1 source; exit1; expected category verified
+negative	N15_NonconstantCase	compiler.err.const.expr.req	exact G1 source; exit1; expected category verified
+negative	N16_ExpressionNoDefault	compiler.err.not.exhaustive	exact G1 source; exit1; expected category verified
+negative	N17_YieldOutside	compiler.err.no.switch.expression	exact G1 source; exit1; expected category verified
+negative	N18_BreakOutside	compiler.err.break.outside.switch.loop	exact G1 source; exit1; expected category verified
+negative	N19_ContinueOutside	compiler.err.cont.outside.loop	exact G1 source; exit1; expected category verified
+negative	N20_ContinueLabelBlock	compiler.err.not.loop.label	exact G1 source; exit1; expected category verified
+negative	N21_UndefinedBreakLabel	compiler.err.undef.label	exact G1 source; exit1; expected category verified
+negative	N22_UnreachableAfterReturn	compiler.err.unreachable.stmt	exact G1 source; exit1; expected category verified
+negative	N23_UnassignedVariable	compiler.err.var.might.not.have.been.initialized	exact G1 source; exit1; expected category verified
+negative	N24_StatementRuleNoExhaustive	compiler.err.not.exhaustive.statement	exact G1 source; exit1; expected category verified
+negative	N25_MixedSwitchKinds	compiler.err.switch.mixing.case.types	exact G1 source; exit1; expected category verified
+negative	N26_VoidArrowExpression	compiler.err.prob.found.req	exact G1 source; exit1; expected category verified
+negative	N28_DuplicateDefault	compiler.err.duplicate.default.label	exact G1 source; exit1; expected category verified
+negative	N29_EnumSetWrongType	compiler.err.cant.apply.symbol	exact G1 source; exit1; expected category verified
+negative	N30_BreakInSwitchExpression	compiler.err.break.outside.switch.expression	exact G1 source; exit1; expected category verified
+negative	N31_ContinueOutsideLoopInSwitch	compiler.err.continue.outside.switch.expression	exact G1 source; exit1; expected category verified
+negative	N32_EnumSubclass	compiler.err.cant.inherit.from.final; compiler.err.enum.types.not.extensible	exact G1 source; exit1; expected category verified
