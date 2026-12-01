@@ -119,7 +119,7 @@ Ranges below refer to full article physical lines on pinned BASE; read every lin
 | Stage | Article scope, full L1–end | Old findings incl B | Original rows | Mandatory | Existing practice | Risk focus (not scope filter) |
 |---|---|---:|---:|---:|---|---|
 | Q01 COMPLETE — PASS_WITH_NONBLOCKING_COMMENTS | A01 / CORE-TYPES: types.md L1–387 | 9 | 12 | 2 | TypesAndVariablesDemo.java; ValuesAndReferencesDemo.java | [Q01 report](Q01-A01-report.md), [verdicts](Q01-A01-verdicts.tsv), [comments](Q01-A01-comments.tsv), [probes](Q01-A01-probes.tsv). 12/12 rows assessed; 2/2 mandatory P0 DEPTH PASS; 9/9 historical findings RESOLVED_PASS; TYPES-12 BOUND_ACCEPTED; exact-HEAD CI and fresh local probes. Next Q02 A02 / CORE-CONVERSIONS. |
-| Q02 | conversions.md L1–661 | 10 | 11 | 4 | ConversionsDemo.java | Приведения, числовые контексты, narrowing и перегрузка; B1 |
+| Q02 COMPLETE — PASS_WITH_NONBLOCKING_COMMENT | A02 / CORE-CONVERSIONS: conversions.md L1–661 | 10 | 11 | 4 | ConversionsDemo.java | [report](Q02-A02-report.md), [verdicts](Q02-A02-verdicts.tsv), [code](Q02-A02-code.tsv), [probes](Q02-A02-probes.md), [new P2](Q02-A02-new-findings.tsv); all10 old findings resolved, 10 OK+1 BOUND,4 mandatory OK; next Q03 |
 | Q03 | parameters.md L1–461 | 7 | 12 | 1 | ParametersDemo.java | Pass-by-value, alias, mutation/reassignment, arrays, varargs |
 | Q04 | classes.md L1–485 | 9 | 17 | 4 | ClassesAndObjectsDemo.java | Объект/класс, this, static, конструкторы, инварианты |
 | Q05 | access.md L1–531 | 9 | 20 | 6 | access/ | Доступность типа/члена, protected, private, constructor, alias; B2a |
@@ -250,3 +250,7 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q01 — A01 / CORE-TYPES COMPLETE
 
 [Full report](Q01-A01-report.md). Exact source BASE remains cba4f3e190f224b614d7f74136b153cbbde1ec44; audit HEAD before Q01 is 6fed500fe2cffb0db700e3ead3ee3027c7dead64. Current article blob 506c271a2ad006c88ef3a7fb4eb4a84979473231, 387 content lines; practice blobs 8b608d2725bae8aedf255eeaf4d6beb99ec3d11f and 66502911896d6801fccbdda7ab0b5f49e93316e7. Exact-HEAD run 46677459664/job 142749177874 success34/34. Local OpenJDK21.0.12.1: both exact source blobs compiled and ran; focused positive probes pass; 31 isolated negative probes rejected. Verdict 12/12 requirement rows, both mandatory P0 DEPTH PASS, nine historical findings RESOLVED_PASS, TYPES-12 BOUND_ACCEPTED. Four non-blocking notes, no blocker. No main/source/teaching/test/frozen-ledger change. Next cursor Q02/A02 CORE-CONVERSIONS, conversions.md L1–661, 10 findings/11 requirements/4 mandatory, ConversionsDemo.java. Exact audit HEAD CI/evidence and no-drift gate required before starting Q02.
+
+## Q02 — A02 / CORE-CONVERSIONS COMPLETE
+
+[Report](Q02-A02-report.md). Source BASE unchanged, input HEAD f7c50df8f37ec5d57063b307d92dc954ab00bf3c, CI46682564402 success34/34 exact merge tree; own local exact blob demo and 7 transcribed positives + 1 supplemental boundary, 20 isolated negatives. B1 B01 and D-A02 nine findings resolved; R11 shared final owner counted once, 10 OK + 1 BOUND, 4 mandatory OK. JC-Q02-N01 P2 nonblocking (double→float breadth), separate totals. Cumulative 19/499 findings,23/925 rows,6/375 mandatory assessed. Next Q03 A03 / CORE-PARAMS L1–461, 7/12/1, ParametersDemo.java, exact HEAD CI/no drift gate.
