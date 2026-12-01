@@ -17,7 +17,7 @@ Each checkpoint persists actual ranges/IDs/evidence, exact audit HEAD and scope 
 
 [Detailed evidence report](Q00c.1-B1.md). Delivery chain is verified: #257/#258 closed; #260 internal author-branch integration; #261 G4/G5 merged; #262 G6 status-only merge; final00 #7154384017; exact published B1 blobs match current source BASE cba4f3e. Push CI #45557291371 completed/success 34/34 on G6 SHA 8312d4e.
 
-**Author/reviewer independence remains UNVERIFIED.** Roles 02/03/04 are separately assigned, and G4 claims independent review, but GitHub records the same login for author and reviewer; ROLE_MODEL explicitly says roles are functions, not separate accounts, and forbids author self-review. No evidence proves different underlying agents/persons, and no evidence proves actual self-review. Return to 00 for an explicit decision before DAG position2 / B2a. Do not treat historical FIXED as Q PASS; B01 and R11 Q verdicts remain NOT_ASSESSED. B1 package-map row contains the exact final00/G4/G6 links and the unresolved independence status.
+**Subsequent 00 adjudication:** [comment #7306084105](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7306084105) accepts the historical B1 G4 as PROCESS_LEVEL_G4_ACCEPTED_BY_00; no alternative reviewer is assigned. Preserve the observed shared GitHub login and absence of formal review submission; this is not evidence of distinct GitHub identities. No positive evidence of self-review was found in the records reviewed by 00. This is not a new content Q PASS; JC-A02-B01 and JC-A02-R11 remain NOT_ASSESSED. B1 package-map row records the accepted process-level status and exact final00/G4/G6 links.
 
 ## Q00c.2 — B2a / JC-A05-B01 (DAG position 2)
 
