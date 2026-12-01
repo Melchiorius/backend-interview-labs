@@ -131,3 +131,8 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q24a — A24 CORE-I18N L1–144 / IN PROGRESS
 
 [Bounded report](Q24a-I18N-L001-L144.md) · [exact adapted source](Q24a-positive-source.md). Entry CI46755322558 success34/34 raw checkout/parents/tree, all481 source blobs/modes unchanged. Own Java21.0.12.1 strict compilation and separate JVM PASS checks=56 (53 values,3 runtime exceptions). Normative review and fresh grouping question; no final row/finding verdicts counted. Q01–Q23 totals unchanged 463/499,848/925,343/375. Next unread internationalization.md L145 (L146 §4)–424, then SERIAL and full reconciliation, exact outgoing CI/raw/no drift first. Core NO-GO, C/CON HOLD. No source edits.
+
+
+## Q24b — CORE-I18N L145–424 read COMPLETE / Q24 IN PROGRESS
+
+[Bounded report](Q24b-I18N-L145-L424.md) · [own source](Q24b-local-sources.md). Entry CI46770713809 success34/34 with exact raw checkout/parents/tree, original481 unchanged. Own strict Java21 compilation and 5 JVMs: 51+16 checks (58 values,9 exact exception-class checks), not JUnit. I18N full article read across Q24a/b, final verdicts pending package/G1 reconciliation. Totals unchanged 463/499,848/925,343/375. Next serialization.md L1–326, then full G1/package/fence/negative/row reconciliation; exact outgoing CI/raw/no drift first. Core NO-GO; C/CON HOLD. No source edits.
