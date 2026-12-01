@@ -1,0 +1,38 @@
+historical_entry	canonical_row	q_reconciliation	current_evidence
+P01	IC01/05	OK	exact G1 InterfaceCompositionProbes stdout P01=fast,safe
+P02	IC06/19	OK	exact G1 InterfaceCompositionProbes stdout P02=class
+P03	IC07/10	OK	exact G1 InterfaceCompositionProbes stdout P03=LR
+P04	IC09/19	OK	exact G1 InterfaceCompositionProbes stdout P04=child
+P05	IC03/17	OK	exact G1 InterfaceCompositionProbes stdout P05=private:134
+P06	IC17	OK	exact G1 InterfaceCompositionProbes stdout P06=interface-static
+P07	IC04	OK	exact G1 InterfaceCompositionProbes stdout P07=67,67
+P08	IC04	OK	exact G1 InterfaceCompositionProbes stdout P08=68
+P09	IC12	OK	exact G1 InterfaceCompositionProbes stdout P09=68
+P10	IC13	OK	exact G1 InterfaceCompositionProbes stdout P10=68,136
+P11	IC18	OK	exact G1 InterfaceCompositionProbes stdout P11=true
+P12	IC02/18	OK	exact G1 InterfaceCompositionProbes stdout P12=one
+P13	IC08/09/21	OK	exact G1 InterfaceCompositionProbes stdout P13=required
+P14	IC14/15	OK	exact G1 InterfaceCompositionProbes stdout P14=68,134
+P15	IC16/22	OK	exact G1 InterfaceCompositionProbes stdout P15=78
+P16	IC13/17	OK	exact G1 InterfaceCompositionProbes stdout P16=67
+N01_DoubleDefault	IC07	OK	exact source Git SHA 8986ee522cfd80cbb791f7d4d8fe06659cdd2968; javac exit1; types.incompatible
+N02_DefaultVsAbstract	IC08	OK	exact source Git SHA f6a3528c90342d8879f6aaccc2e58828e05b53b6; javac exit1; does.not.override.abstract
+N03_AbstractSuperclass	IC06	OK	exact source Git SHA 533dbfb6e803c10103fedcb6dd2d141bb980a204; javac exit1; does.not.override.abstract
+N04_DefaultObject	IC11	OK	exact source Git SHA 52c9a5a7e989899139126718c58c4d7799d35fc6; javac exit1; default.overrides.object.member
+N05_ProtectedMethod	IC03	OK	exact source Git SHA 2a558dffede9a02ae1868c267dc82742aa74e5c1; javac exit1; mod.not.allowed.here
+N06_UninitializedField	IC04	OK	exact source Git SHA acd20bd02e7651312415a01217df37e55187ea8b; javac exit1; expected =
+N07_MissingImpl	IC02/12	OK	exact source Git SHA e3465feb8d48a62e45ac6e96a229eb93a468c40e; javac exit1; does.not.override.abstract
+N08_WeakerVisibility	IC03/06	OK	exact source Git SHA 08c98fc6a4ba5226f5ce0878d0a8afe300303fac; javac exit1; override.weaker.access
+N09_InterfaceStaticImpl	IC17	OK	exact source Git SHA 7b8975d5d40f39bd663dd41e793af7c4f8da1e32; javac exit1; cant.resolve.location.args
+N10_PrivateOutside	IC03/17	OK	exact source Git SHA 719b813952a08b420eccf69888aab40627f1474a; javac exit1; report.access
+N11_NonDirectSuper	IC10	OK	exact source Git SHA 9ae2424f479332767beaf83e523f7c8240d4384a; javac exit1; not.encl.class
+N12_RedundantSuper	IC10	OK	exact source Git SHA 210347b68c1931dfec49890c6a07307bea75c98a; javac exit1; illegal.default.super.call / redundant.supertype
+N13_NotFunctional	IC13	OK	exact source Git SHA f3827b80cea8f9e08c20869515593a7b75f18cee; javac exit1; bad.functional.intf.anno.1
+N14_PrivateAbstract	IC03	OK	exact source Git SHA 4ba36f31b87cb3a2b71189a4891abe5fab696f49; javac exit1; illegal.combination.of.modifiers
+N15_AssignInterfaceField	IC04	OK	exact source Git SHA eb5ffdc5504c06381871627f85c1bb5058d6e43f; javac exit1; cant.assign.val.to.var: static final, N; predicted key mismatch explicitly recorded
+N16_DefaultWithoutBody	IC03	OK	exact source Git SHA 72d923274e7c17ce0cc78036fb2e926e9bf5e90b; javac exit1; missing.meth.body.or.decl.abstract
+N17_DefaultEquals	IC11	OK	exact source Git SHA 33763453b71780c2a92a04b3379ce63204948a4a; javac exit1; default.overrides.object.member
+N18_PrivateField	IC04	OK	exact source Git SHA abf7d6de7c92d96679ad84a5c5e58e18a503cb49; javac exit1; mod.not.allowed.here
+N19_FailDefaultStatic	IC03	OK	exact source Git SHA 3bf47077f6f9197277332cdb171be5527dd6c39e; javac exit1; illegal.combination.of.modifiers
+G1 L69	IC17	HISTORICAL_OVERBROAD_CORRECTED	private top-level access; static lexical/import; current I194–286; B2c and N09 separately
+G1 L59	IC07	HISTORICAL_OVERBROAD_CORRECTED	superclass abstract exception current I334–345; DeferredDemo actual

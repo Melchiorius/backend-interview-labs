@@ -88,3 +88,5 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 - Q07 COMPLETE: [report](Q07-A07-report.md), [31 verdicts](Q07-A07-verdicts.tsv), [49 fences](Q07-A07-code.tsv), [own execution record](Q07-A07-probes.md), [30 probe sources/results](Q07-A07-probes.tsv), [retrospective](Q07-A07-retrospective.tsv); 11 old findings resolved,20 rows,5 mandatory OK, no new findings. Next Q08.
 
 - Q08 COMPLETE: [report](Q08-A08-report.md), [41 verdicts](Q08-A08-verdicts.tsv), [31 fences](Q08-A08-code.tsv), [own execution record](Q08-A08-probes.md), [19 retrospective entries](Q08-A08-retrospective.tsv); 15 old findings resolved,26 original rows,5 mandatory OK, no new findings. Next Q09.
+
+- Q09 COMPLETE — PASS_WITH_NONBLOCKING_COMMENT: [report](Q09-A09-report.md), [46 verdicts](Q09-A09-verdicts.tsv), [47 fences](Q09-A09-code.tsv), [own execution](Q09-A09-probes.md), [56 probe records](Q09-A09-probes.tsv), [37 retrospective entries](Q09-A09-retrospective.tsv), [new P2](Q09-A09-new-findings.tsv); all16 old findings resolved,30 original rows,9 mandatory OK, one new nonblocking precision. Next Q10.

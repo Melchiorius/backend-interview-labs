@@ -1,0 +1,48 @@
+article	start	end	language	evidence
+interfaces.md	17	96	java	exact central Git blob and strict run9 lines
+interfaces.md	100	103	sh	equivalent compile -Xlint:all -Werror/-d
+interfaces.md	107	117	text	exact central stdout9 cmp
+interfaces.md	139	146	java	G1 P12 and MarkerProbe equivalent
+interfaces.md	154	159	java	FieldsMutable and exact G1 P07/08
+interfaces.md	165	170	java	exact FieldsDemo
+interfaces.md	180	190	java	exact InitDemo
+interfaces.md	209	212	java	exact Api.java
+interfaces.md	216	220	java	exact StaticScope.java; joint strict compile/run
+interfaces.md	232	244	java	tracked B2c exact package counterpart; no literal standalone rerun of article fence
+interfaces.md	246	250	sh	tracked B2c equivalent commands
+interfaces.md	256	262	java	tracked B2c distinct external top-level negative, actual cause
+interfaces.md	266	276	java	tracked B2c distinct type-qualified negative, actual cause
+interfaces.md	280	284	sh	exact runner equivalent separate negative commands
+interfaces.md	296	300	java	exact transcribed ProtectedWins
+interfaces.md	302	306	java	exact transcribed StaticWins
+interfaces.md	312	320	java	G1 N03 independent exact, equivalent to fragment
+interfaces.md	326	330	java	G1 N01 exact equivalent conflict
+interfaces.md	336	343	java	exact DeferredDemo
+interfaces.md	349	355	java	DiamondDemo adapted
+interfaces.md	361	365	java	G1 N02 exact equivalent conflict
+interfaces.md	375	383	java	G1 P13 exact and adapted Reabstract
+interfaces.md	393	399	java	G1 N11 exact equivalent
+interfaces.md	401	407	java	G1 N12 exact equivalent
+interfaces.md	413	417	java	exact BadSuper
+interfaces.md	425	431	java	central IntegerSource exact and CovariantDemo
+interfaces.md	437	442	java	adapted BadWiderReturn (2 diagnostics)
+interfaces.md	446	452	java	adapted BadWiderThrows
+interfaces.md	458	466	java	exact CovariantDemo
+interfaces.md	474	478	java	G1 N04 exact equivalent
+interfaces.md	490	493	java	exact CloneSamDemo
+interfaces.md	499	509	java	adapted BadSealedLambda rejection
+interfaces.md	513	519	java	G1 N13 exact equivalent
+interfaces.md	523	527	java	G1 P11, MarkerProbe; extra MarkerExtends note
+interfaces.md	541	553	java	AbstractCounter adapted and G1 P09
+interfaces.md	561	563	sh	independent negative compile command family
+interfaces.md	619	621	sh	exact 13-input package runner
+composition.md	19	111	java	exact central strict compile/run8 lines
+composition.md	115	118	sh	equivalent strict compile -d
+composition.md	122	131	text	exact central stdout8 cmp
+composition.md	157	163	java	contextual conditional contrast normative/design; no isolated fragment
+composition.md	189	194	java	contextual second API operation; G1 N07 and contract reasoning
+composition.md	222	224	java	exact WrapDemo
+composition.md	254	256	java	exact ContractDemo
+composition.md	287	291	java	included in exact central; result/input/calls
+composition.md	360	371	text	exact fixture remote/own/CI first10
+composition.md	375	377	sh	exact runner
