@@ -1,0 +1,37 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A06/CORE-INHERITANCE.md/IH-01	P0	DEPTH	D-A06	OK	YES	L17–43	one superclass; Object no superclass; private state vs inherited member; Facade and ConstructorNotInherited/PrivateField	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-02	P0	DEPTH	D-A06	OK	YES	L45–55	static type vs runtime; casts 68:null:NPE:CCE; Impossible/ChildOnly	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-03	P0	DEPTH	D-A06	OK	YES	L120–136	signature/subsignature direction; erasure positive/reverse reject; inherited concrete method implements interface	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-04	P0	OK	Q	OK	NO	L57–118	Dispatch exact retyped 6-line output, runtime override	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-05	P0	OK	Q	OK	NO	L83–118,438–455	Base vs Derived overload; runtime class cannot select new signature	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-06	P0	ERROR	B2b	OK	YES	L138–159,247–301	actual override/hide vs independent declarations; private-final and foreign package positive; accessible conflict negatives	#7155867310
+requirement	A06/CORE-INHERITANCE.md/IH-07	P0	OK	Q	OK	NO	L161–178	static field hidden by instance and inverse/different types; Probe fields=67:68:67:sub; Dispatch	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-08	P0	OK	Q	OK	NO	L180–190	super vs cast Dispatch; super.field; SuperStatic negative; constructor not inherited	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-09	P0	DEPTH	D-A06	OK	YES	L192–245	direct package child own method; transitive override and returning package 67:67:1:68; DirectOverride negative; historical plan overclaim corrected	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-10	P0	OK	Q	OK	NO	L249–301,327–354	final restrictions actual relations; final callable; exact runner three final negatives; B01 independence	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-11	P0	DEPTH	D-A06	OK	YES	L356–376,436	access table for actual override/hide; BadNarrowAccess and StaticAccess; wider StaticChild	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-12	P0	OK	Q	OK	NO	L378–405	reference covariance vs primitive identity; BadCovariantReturn, PrimitiveReturn, StaticResult; return-only overload	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-13	P0	DEPTH	D-A06	OK	YES	L407–436	narrow/none/unchecked; 2 allowed subtypes vs one parent; static throws/access/result; CheckedCaller	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-14	P0	DEPTH	D-A06	OK	YES	L303–325	three JLS alternatives; Hash/Rec positive; CloneAnnotation and BadOverrideOverload negatives	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-15	P1	DEPTH	D-A06	OK	NO	L457–472	abstract can have no abstract method; anonymous concrete; AbstractNew, AbstractFinal, PrivateAbstract	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-16	P1	OK	Q	OK	NO	L438–455	overload coexistence; null ambiguous vs explicit String; own probes	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-17	P1	OK	Q	OK	NO	L192–211	private call in Base does not dispatch to same-name child; exact runner	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-18	P1	OK	Q	OK	NO	L488–508	early virtual call observes default 0 then field67; Probe; JLS12.5	historical OK; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-19	P1	DEPTH	D-A06	OK	NO	L510–557	LSP not language guarantee; conforming delegate true:1 vs silent true:0; disabled false/no call; null rejected	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-20	P1	DEPTH	D-A06	OK	NO	L19–37,457–486	multiple interfaces; concrete class wins default; abstract superclass suppresses default; own Extra, DefaultConflict and AbstractBeatsDefault	#7294778028
+requirement	A06/CORE-INHERITANCE.md/IH-21	P1	ERROR	B2b	OK	YES	L151–159,247–301,327–354	same B01 not a second finding; actual conflicts vs independent declarations; final conditions	#7155867310
+requirement	A06/CORE-INHERITANCE.md/IH-22	P2	BOUND	Q	BOUND	NO	L134–136,405,436,593–597	generics/erasure/bridge bounded; actual erasure.md; no bytecode certification	historical BOUND; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-23	P2	BOUND	Q	BOUND	NO	L37,595–597	actual SEALED/RECORDS links; record final; no full sealed matrix	historical BOUND; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-24	P2	BOUND	Q	BOUND	NO	L354,595–597	JLS not vtable/JIT guarantee; no performance measurement	historical BOUND; Q recheck
+requirement	A06/CORE-INHERITANCE.md/IH-25	P2	BOUND	Q	BOUND	NO	L591–597	Object/equality links, framework/proxy ORM separate	historical BOUND; Q recheck
+finding	JC-A06-B01	BLOCKER	FIXED	B2b	RESOLVED_PASS	YES	L151–159,247–301,331	IH06/IH21; actual relation requirement; independent private/foreign package static-instance and final positive vs accessible-parent negatives, both rows evaluated once	#7155867310
+finding	JC-A06-N01	P1	FIXED	D-A06	RESOLVED_PASS	NO	L17–43	IH01; private field state retained but not inherited, public inherited API via Facade; constructor not inherited; ordinary class scope	#7294778028
+finding	JC-A06-N02	P1	FIXED	D-A06	RESOLVED_PASS	NO	L45–55	IH02; compatible cast, null, NPE at deref, CCE, impossible cast and child-only negative	#7294778028
+finding	JC-A06-N03	P1	FIXED	D-A06	RESOLVED_PASS	NO	L120–136	IH03; signature/adaptation/subsignature direction; reverse erasure reject; inherited implementation of interface	#7294778028
+finding	JC-A06-N04	P1	FIXED	D-A06	RESOLVED_PASS	NO	L213–245	IH09; direct contrast vs intermediate override and return package; actual 67:67:1:68; historical plan not rewritten	#7294778028
+finding	JC-A06-N05	P1	FIXED	D-A06	RESOLVED_PASS	NO	L356–436	IH11/IH13; actual override/hide constraints incl access table, return, per-checked-exception and generics caveat; strict positives + targeted negatives	#7294778028
+finding	JC-A06-N06	P1	FIXED	D-A06	RESOLVED_PASS	NO	L303–325	IH14; three JLS annotation alternatives, SOURCE retention, Hash/Rec pass, CloneAnnotation fail	#7294778028
+finding	JC-A06-N07	P1	FIXED	D-A06	RESOLVED_PASS	NO	L457–486	IH15/IH20; abstract no methods allowed, direct new rejects; concrete class wins, abstract superclass suppresses default	#7294778028
+finding	JC-A06-N08	P1	FIXED	D-A06	RESOLVED_PASS	NO	L510–557	IH19; nonnull/conforming delegate premise explicit; true not measured persistence; counterexample executed, no absolute composition promise	#7294778028
+finding	JC-A06-N09	P2	FIXED	D-A06	RESOLVED_PASS	NO	L580,610,622; InheritanceDemo.java L33	outside matrix; Base.frozenKind through declaring class assertion wording fixed; 22 check calls and 12 distinct negatives correctly bounded	#7294778028
+finding	JC-A06-N10	P2	FIXED	D-A06	RESOLVED_PASS	NO	L572–624; README L5/end	outside matrix; published main evidence, INIT/INTERFACES/COMPOSITION links actual, JLS anchors precise; historical record unchanged	#7294778028
