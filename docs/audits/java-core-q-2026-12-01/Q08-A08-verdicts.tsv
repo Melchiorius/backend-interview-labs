@@ -1,0 +1,42 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-01	P0	DEPTH	D-A08a	OK	YES	O34,54–78; E5–18,20–65	non-null receiver and compatible reference operands; own null comparison/NPE and runner identity vs value	#7205371315
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-02	P0	DEPTH	D-A08b	OK	YES	E20–65; O76	numeric/boolean/reference distinction, unboxing NPE, int→float rounding, 4 separate typing negatives	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-03	P0	OK	Q	OK	NO	E154–164,281–349	five Object.equals requirements; finite runner, null and asymmetry/nontransitivity controls	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-04	P0	OK	Q	OK	NO	O54; E200–259	equals⇒same hash, allowed collision, constant/subset legal; exact runner + own Subset	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-05	P0	OK	Q	OK	NO	E239–259; runner BadHashKey	exact runner equal keys/hash1 vs2 and observed missing lookup; no universal map promise	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-06	P0	DEPTH	D-A08b	OK	YES	E281–349	nonnull policy, preserved true/false asymmetry with equal hash, Near transitivity/overflow; mutation negative control	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-07	P0	OK	Q	OK	NO	O54–76; E261–279	null-safe API vs observed identity shortcut 0/1 and own javap; not repair of invalid equals	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-08	P0	OK	Q	OK	NO	E210–237; runner	lawful collision FB/Ea and own subset hash; two keys survive	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-09	P0	OK	Q	OK	NO	E357–382	Map unspecified mutation, local stored/null and Extra true:false:1; no proof of absence from null	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-10	P0	DEPTH	D-A08b	OK	YES	E384–470	sign/order vs equals; direct TreeMap a:1:b:true, HashMap2; no retained key identity promise	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-11	P0	OK	Q	OK	NO	E431–472	BigDecimal scale, exact set 2/1 and own map	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-12	P0	DEPTH	D-A08b	OK	YES	E69–198,237	immutable pair, actual typed/widened/helper true:false:false, @Override optional, subset hash; Extra value key; weak-access negative	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-13	P1	OK	Q	OK	NO	O38–50,80–101,235–262	Object method inventory, getClass static type and final negative, monitor methods final by API	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-14	P1	OK	Q	OK	NO	O101; E351–355	type model not universal prescription; strict runtime class vs instanceof; proxy bounded	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-15	P1	OK	Q	OK	NO	O103–126	base toString virtual hash, actual @43; no identity/address/logging secret guarantee	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-16	P1	OK	Q	OK	NO	O128–146	System.identityHashCode(null)=0, repeated same object observed; not exact hash or uniqueness	historical OK; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-17	P1	DEPTH	D-A08b	OK	NO	E474–511	NaN/signed-zero, nested primitive type/deep/hash, null cases, defensive byte[] wrapper; compile reject top-level primitive deepEquals	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-18	P1	DEPTH	D-A08b	OK	NO	E384–429	three order constraints and exception symmetry, 125 finite triples for safe compare, overflow, nullsFirst, compareTo(null)	#7206414645
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-19	P1	DEPTH	D-A08a	OK	NO	O235–262	normative wait set/release/restore/interrupt/notify; actual IMSE4 IAE3 preinterrupt and sleep; no actual wait/reacquire race	#7205371315
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-20	P1	DEPTH	D-A08a	OK	NO	O148–233	clone protected/marker/CNSE, constructor+initializer counters1:1, array clone no checked/shallow; finalization limits normative	#7205371315
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-21	P2	BOUND	Q	BOUND	NO	E515	NaN and ±0.0 actual contrast; no full numerical/hash/order matrix	historical BOUND; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-22	P2	BOUND	Q	BOUND	NO	E516	scalar record equality observed, distinct array components not equal, no full record invariant audit	historical BOUND; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-23	P2	BOUND	Q	BOUND	NO	O272; E517	identity map size2 observed; ordinary array identity, not full special map semantics	historical BOUND; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-24	P2	BOUND	Q	BOUND	NO	E380–382,518	same-thread mutability separate from JMM, no concurrent publication test	historical BOUND; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-25	P2	BOUND	Q	BOUND	NO	E351–355,519	ORM/proxy future topic; no framework-version claim	historical BOUND; Q recheck
+requirement	A08/CORE-OBJECT-EQUALITY.md/OE-26	P2	BOUND	Q	BOUND	NO	O105,126,146; E520	no address, unique persistent ID or cryptographic hash claim	historical BOUND; Q recheck
+finding	JC-A08-N01	P1	FIXED	D-A08a	RESOLVED_PASS	NO	O34,54–78	OE01; nonnull receiver and compatible static types, own null NPE and BadStringInteger	#7205371315
+finding	JC-A08-N02	P2	FIXED	D-A08a	RESOLVED_PASS	NO	O80–105	OE13/15; Class<? extends Number> positive, exact Class<Integer> reject, static monitor and virtual hash @43; adjacent loader/reflection links	#7205371315
+finding	JC-A08-N03	P1	FIXED	D-A08a	RESOLVED_PASS	NO	O148–218	OE20; clone constructor/initializer count1:1, aliases and reassignment, array public typed and no checked; protected/marker/CNSE controls	#7205371315
+finding	JC-A08-N04	P1	FIXED	D-A08a	RESOLVED_PASS	NO	O220–233	OE20; Java21 finalization disabled/delayed/automatic at most once, explicit distinct; resources not GC, no finalization execution	#7205371315
+finding	JC-A08-N05	P1	FIXED	D-A08a	RESOLVED_PASS	NO	O235–262	OE19; all reentrant holds on receiver only, restore, preinterrupt clears/no release, notify arbitrary/all and no transfer, timeout/loop; actual bounded probe	#7205371315
+finding	JC-A08-N06	P2	FIXED	D-A08a	RESOLVED_PASS	NO	O99,216,233,272–274,302	outside rows; real records/loader/resources/hash links; deferred CON preserved; 17 unique object targets exist	#7205371315
+finding	JC-A08-N07	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E20–65	OE02; mixed wrappers/primitive, numeric promotion precision and null/typing boundaries verified	#7206414645
+finding	JC-A08-N08	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E166–198,237	OE12; actual overload true:false:false; annotation optional; legal subset/constant hash; weak access/annotation reject	#7206414645
+finding	JC-A08-N09	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E298–324; EqualityDemo ChildKey	OE06/03; nonnull constructor independent NPE, deliberate asymmetry preserved and equal hashes; remove only null guard -> assertion and runner fail	#7206414645
+finding	JC-A08-N10	P2	FIXED	D-A08b	RESOLVED_PASS	NO	E261–279	OE07; API semantic vs observed javap identity short circuit 0/1, not repaired reflexivity	#7206414645
+finding	JC-A08-N11	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E384–429	OE18; sign/exceptions symmetry, transitive and zero class, overflow and safe comparator, null ordering; no universal diagnostic	#7206414645
+finding	JC-A08-N12	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E474–511	OE17; float NaN/zero, nested types, top-level primitive restriction, deep/hash consistency, undefined cycles, null and defensive wrapper	#7206414645
+finding	JC-A08-N13	P1	FIXED	D-A08b	RESOLVED_PASS	NO	E413–470	OE10; TreeMap replacement old a,size1,get b,both contains; HashMap2; no retained key identity claim	#7206414645
+finding	JC-A08-N14	P2	FIXED	D-A08b	RESOLVED_PASS	NO	E328–349; G1 L122	historical E06; old int overflow true vs widened false actual; fixed-input historical case true:true:false retained, historical plan unchanged	#7206414645
+finding	JC-A08-N15	P2	FIXED	D-A08b	RESOLVED_PASS	NO	E235,259,516,563,569–571; README L3	outside rows; four statements, published links, exact record array semantics, grammar/legitimate collision/three broken cases; tracked fixture remains exact	#7206414645
