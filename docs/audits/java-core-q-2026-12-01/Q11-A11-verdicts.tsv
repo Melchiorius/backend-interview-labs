@@ -1,0 +1,52 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-01	P0	OK	Q	OK	NO	G5–35	G1 P01/18 and exact runner bounded Box; no separate runtime specialization	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-02	P0	DEPTH	D-A11a/b	OK	YES	G38–79; E15–51	Bounds, BadBoundOrder/Variable/Repeat/Comparable, ErasedTypes exact javap and G1 P02/P10/N12	#7172127719+#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-03	P0	OK	Q	OK	NO	G91–103,359	BadInvariant and G1 N01 exact; Wildcards and array contrast	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-04	P0	DEPTH	D-A11a	OK	YES	G107–142	Wildcards reciprocal assignment, B<?> Number bound, BadObjects, G1 P15/P20/N21/N22	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-05	P0	DEPTH	D-A11a	OK	YES	G144–159,176–218	Variance actual add null/read null, swap/remove/clear alias, UOE; BadExtendsAdd/G1 N02	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-06	P0	DEPTH	D-A11a	OK	YES	G161–172,176–218	Variance Serializable and bounded B, BadSuperGet CAP; P06/N03; README P2 wording separate	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-07	P0	OK	D-A11a/b+Q	OK	NO	G222–269; E624–626	CopyCases size/tail/fixed/no-effect, N21 exact old/current two mutants, P03/P04/P19	#7172127719+#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-08	P0	DEPTH	D-A11a	OK	YES	G271–303	BadCapture/BadTwoCapture distinct causes, Variance swap, P07/N16	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-09	P0	OK	Q	OK	NO	G305–319	Wildcards ArrayStoreException, G1 P14/N20, exact runner; arrays link	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-10	P0	DEPTH	D-A11b	OK	YES	E5–51	ErasedTypes reflection and descriptors, P08/P10/P11, leftmost recursive erasure	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-11	P0	OK	D-A11b+Q	OK	NO	E136–174,191	PollutedCheck true,false,CCE, P21 exact, N09, BadBoundedInstanceof; checked cast compatibility	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-12	P0	DEPTH	D-A11b	OK	YES	E136–223	ArrayFactories, BadNewT/TClass/TArray/ListArray/WildcardLiteral/ArrayAssignment, G1 N05–10/N15	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-13	P0	DEPTH	D-A11b	OK	YES	E53–134,154–174,225–250	RawReads/CastCases/PollutedCheck actual warnings and javap, W01/W04/P12	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-14	P0	DEPTH	D-A11b	OK	YES	E225–321	VarargsWarnings/Unsafe/Safe exact, W02/W03/P13, both arities, annotation not guarantee	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-15	P0	OK	D-A11b+Q	OK	NO	E335–344,416	BadClash/BadInheritedClash, G1 N11 exact, distinction signature vs descriptor	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-16	P0	DEPTH	D-A11b	OK	YES	E346–416	BridgeCase raw put fails before typed body; exact javap; return bridge current, G1 P17/N19	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-17	P0	DEPTH	D-A11a	OK	YES	G321–380	Inference, ConstructorTypes, BadPrimitive/DiamondExplicit/WildcardNew/Super/Method, P18/N04/N14	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-18	P1	DEPTH	D-A11b	OK	NO	E138–223	ArrayFactories actual List component, ASE, nested reifiable; BadArrayAssignment/N15	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-19	P1	DEPTH	D-A11a	OK	NO	G144–218	Variance null, alias mutation, lower bound read bounded Number, unsupported mutation	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-20	P1	DEPTH	D-A11b	OK	NO	E454–477	ThrowsCase IOException:67; BadGenericThrowable vs BadCatchT/N18 separate	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-21	P1	DEPTH	D-A11a	OK	NO	G81–89,366–380	ConstructorTypes own static T, BadStaticT/Method/Nested; G1 N13	#7172127719
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-22	P1	DEPTH	D-A11b	OK	NO	E418–452	MetadataCase same Method Class/Type and anonymous declared superclass, not instance type argument	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-23	P1	DEPTH	D-A11b	OK	NO	E73–134,323–334	RawReads 3 rawtypes+3 unchecked, CastCases2 unchecked, W01–04 exact warning categories	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-24	P1	DEPTH	D-A11b	OK	NO	E252–321	VarargsSafe valid static/private/final/ctor, BadFixedAnnotation/BadOverrideAnnotation, W03	#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-25	P1	DEPTH	D-A11a/b	OK	NO	G333–380; E229–321	Inference + ConstructorTypes + VarargsSafe fixed/variable arity, BadDiamondExplicit, W02/W03	#7172127719+#7190654800/#7191383637
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-26	P2	BOUND	Q	BOUND	NO	G49–77,554–557	Bounds exact F-bound contrast, not complete recursive/intersection theory	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-27	P2	BOUND	Q	BOUND	NO	E29–51,363–416,643–645	5 bounded javap commands only, no binary evolution/classfile exhaustive	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-28	P2	BOUND	Q	BOUND	NO	E643–645	DAO/proxy/framework explicitly outside	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-29	P2	BOUND	Q	BOUND	NO	E418–452,643–645	MetadataCase declaration only, full Signature/ParameterizedType outside	historical OK/BOUND; own Q
+requirement	A11/CORE-GENERICS-ERASURE.md/GE-30	P2	BOUND	Q	BOUND	NO	G331–380,554–557	inference examples, no full JLS18/intersection/lambda overload proof	historical OK/BOUND; own Q
+finding	JC-A11-N01	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G107–142	GE04; Wildcards exact reciprocal wildcard assignment and bound Number; BadObjects; JLS4.5.1/5.1.10	#7172127719
+finding	JC-A11-N02	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G38–79; E27–51	GE02/26; Bounds exact68:68:-1/67, three bounds negatives and BadComparable, ErasedTypes Runnable descriptor	#7172127719
+finding	JC-A11-N03	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G161–218	GE06/19; Variance List<Serializable>, bounded B<? super Integer> Number; CAP diagnostic; P2 README separate	#7172127719
+finding	JC-A11-N04	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G144–218	GE05/19; Variance null read/write, swap/remove/clear alias and UOE, BadExtendsAdd	#7172127719
+finding	JC-A11-N05	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G271–303	GE08; BadTwoCapture incompatible.eq.bounds different CAP; BadCapture Object/CAP; Variance swap; no runtime capture	#7172127719
+finding	JC-A11-N06	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G321–350	GE17/25; Inference exact67:67:[67, a]:[67], ArrayList<Object> assignment, explicit witness	#7172127719
+finding	JC-A11-N07	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G359,510–526	GE17/03; three exact wildcard placement rejections; Wildcards positive reference	#7172127719
+finding	JC-A11-N08	P2	FIXED	D-A11a	RESOLVED_PASS	NO	G243–267	GE07; CopyCases fixed-size tail9, insufficient size, immutable nonempty, empty=ok only observation; API no-effect	#7172127719
+finding	JC-A11-N09	P1	FIXED	D-A11a	RESOLVED_PASS	NO	G81–89,366–380	GE21/25; ConstructorTypes exact own type args and static T; 3 static negatives, explicit ctor + diamond reject	#7172127719
+finding	JC-A11-N10	P2	FIXED	D-A11a	RESOLVED_PASS	NO	G21–23,319	outside rows; parameterized type terminology and actual arrays link; current text read	#7172127719
+finding	JC-A11-N11	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E27–51	GE02/10; ErasedTypes exact List[]/Object/Runnable/Outer.Inner[] and javap descriptors	#7190654800/#7191383637
+finding	JC-A11-N12	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E53–108	GE13/23; RawReads6 warnings exact, checkcast only typed use at74, raw/non-generic super/static, checked view add CCE	#7190654800/#7191383637
+finding	JC-A11-N13	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E110–134	GE13/23; CastCases partial CCE at cast, complete ok then CCE at read, javap checkcast List7/String64	#7190654800/#7191383637
+finding	JC-A11-N14	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E136–191	GE11/12/18; reifiable inventory, P21, BadWildcardLiteral/N10, BadBoundedInstanceof/N09; class literal separate	#7190654800/#7191383637
+finding	JC-A11-N15	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E193–223	GE12/18; ArrayFactories exact T[] supplied, Supplier/IntFunction, actual List component/ASE, no universal unchecked cast	#7190654800/#7191383637
+finding	JC-A11-N16	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E154–174	GE11/13; PollutedCheck true,false,CCE at read with raw warning; no generic element runtime proof	#7190654800/#7191383637
+finding	JC-A11-N17	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E225–321	GE14/24/25; VarargsWarnings2 unchecked; Unsafe1 varargs/CCE; Safe strict and both arities; placement negatives	#7190654800/#7191383637
+finding	JC-A11-N18	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E346–416	GE15/16; BridgeCase calls1, actual ACC_BRIDGE/SYNTHETIC/checkcast and invoke; inherited clash; return bridge	#7190654800/#7191383637
+finding	JC-A11-N19	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E454–477	GE20; ThrowsCase IOException:67, BadCatchT and BadGenericThrowable separate reasons	#7190654800/#7191383637
+finding	JC-A11-N20	P1	FIXED	D-A11b	RESOLVED_PASS	NO	E418–452	GE22; MetadataCase same method Class/Type and declared anonymous superclass	#7190654800/#7191383637
+finding	JC-A11-N21	P2	FIXED	D-A11b	RESOLVED_PASS	NO	E624–626; README N21; source L114	GE07; exact old source, old no-op passes; exact current passes; new no-op strict compile then assertion on direct and runner before stdout	#7190654800/#7191383637
