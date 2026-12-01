@@ -1,0 +1,59 @@
+kind	file	source (one line + LF)	actual diagnostic category	javac_exit	check
+adapted	Extends.java	record Extends(int x) extends Object {}	expected: '{'	1	semantic cause
+adapted	AbstractRecord.java	abstract record AbstractRecord(int x) {}	mod.not.allowed.here: abstract	1	semantic cause
+adapted	ExtraField.java	record ExtraField(int x) { int y; }	record.cannot.declare.instance.fields	1	semantic cause
+adapted	Init.java	record Init(int x) { { System.out.println(1); } }	instance.initializer.not.allowed.in.records	1	semantic cause
+adapted	Reassign.java	record Reassign(int x) { void set(){x=1;} }	cant.assign.val.to.var: final	1	semantic cause
+adapted	Native.java	record Native(int x) { native int n(); }	mod.not.allowed.here: native	1	semantic cause
+adapted	AbstractMethod.java	record AbstractMethod(int x) { abstract int n(); }	does.not.override.abstract	1	semantic cause
+adapted	Duplicate.java	record Duplicate(int x,int x) {}	already.defined: kindname.record.component; already.defined: kindname.method	1	semantic cause
+adapted	AccessorThrows.java	record AccessorThrows(int x) { public int x() throws IllegalArgumentException { return x; } }	accessor.method.cant.throw.exception	1	semantic cause
+adapted	AccessorGeneric.java	record AccessorGeneric(int x) { public <T> int x() { return x; } }	accessor.method.must.not.be.generic	1	semantic cause
+adapted	AccessorStatic.java	record AccessorStatic(int x) { public static int x() { return 1; } }	accessor.method.must.not.be.static	1	semantic cause
+adapted	AccessorPrivate.java	record AccessorPrivate(int x) { private int x() { return x; } }	method.must.be.public	1	semantic cause
+adapted	Covariant.java	record Covariant(Number x) { public Integer x(){return 1;} }	accessor.return.type.doesnt.match	1	semantic cause
+adapted	WrongName.java	record WrongName(int x){ WrongName(int y){this.x=y;} }	canonical.with.name.mismatch	1	semantic cause
+adapted	BadArity.java	record BadArity(String... x){ BadArity(String[] x){this.x=x;} }	type.must.be.identical.to.corresponding.record.component.type	1	semantic cause
+adapted	CanonicalGeneric.java	record CanonicalGeneric(int x){ <T> CanonicalGeneric(int x){this.x=x;} }	canonical.must.not.declare.type.variables	1	semantic cause
+adapted	CanonicalSuper.java	record CanonicalSuper(int x){ CanonicalSuper(int x){super();this.x=x;} }	canonical.must.not.contain.explicit.constructor.invocation	1	semantic cause
+adapted	CanonicalThis.java	record CanonicalThis(int x){ CanonicalThis(int x){this();} CanonicalThis(){this(1);} }	canonical.must.not.contain.explicit.constructor.invocation; recursive.ctor.invocation	1	semantic cause
+adapted	UncheckedThrows.java	record UncheckedThrows(int x){ UncheckedThrows(int x) throws IllegalArgumentException {this.x=x;} }	throws.clause.not.allowed.for.canonical.constructor	1	semantic cause
+adapted	PrivateCtor.java	record PrivateCtor(int x){ private PrivateCtor(int x){this.x=x;} }	canonical.must.not.have.stronger.access	1	semantic cause
+adapted	CompactReturn.java	record CompactReturn(int x){ CompactReturn{return;} }	canonical.cant.have.return.statement	1	semantic cause
+adapted	CompactAssign.java	record CompactAssign(int x){ CompactAssign{this.x=x;} }	cant.assign.val.to.var: final	1	semantic cause
+adapted	DirectRead.java	record DirectRead(int x){ DirectRead{System.out.println(this.x);} }	var.might.not.have.been.initialized	1	semantic cause
+adapted	NoDefault.java	record NoDefault(int x){ static Object f(){return new NoDefault();} }	cant.apply.symbol; arg.length.mismatch	1	semantic cause
+adapted	NoDelegation.java	record NoDelegation(int x){ NoDelegation(){System.out.println(1);} }	first.statement.must.be.call.to.another.constructor	1	semantic cause
+adapted	NormalNoAssign.java	record NormalNoAssign(int x){ NormalNoAssign(int x){return;} }	var.might.not.have.been.initialized	1	semantic cause
+adapted	LocalCapture.java	class LocalCapture { void f(){int n=67; record R(int x){int value(){return n;}}} }	non-static.cant.be.ref: kindname.variable	1	semantic cause
+adapted	OuterType.java	class OuterType<T> { record R(T x){} }	non-static.cant.be.ref: kindname.type.variable	1	semantic cause
+adapted	LocalStatic.java	class LocalStatic { void f(){static record R(int x){} } }	illegal.start.of.expr; expected4: class, interface, enum, record	1	semantic cause
+adapted	PrimitiveArg.java	class PrimitiveArg { record R<T>(T x){} R<int> v; }	type.req.ref	1	semantic cause
+adapted	NotLast.java	record NotLast(String... x,int y) {}	varargs.must.be.last	1	semantic cause
+adapted	TwoVarargs.java	record TwoVarargs(String... x,String... y) {}	varargs.must.be.last	1	semantic cause
+adapted	SafeComponent.java	record SafeComponent(@SafeVarargs String... x) {}	varargs.trustme.on.non.varargs.accessor	1	semantic cause
+adapted	ExtendsRecord.java	class ExtendsRecord extends Record {public boolean equals(Object o){return false;}public int hashCode(){return 0;}public String toString(){return "";}}	invalid.supertype.record	1	semantic cause
+adapted	Forbidden1.java	record Forbidden1(int clone) {}	illegal.record.component.name: clone	1	semantic cause
+adapted	Forbidden2.java	record Forbidden2(int finalize) {}	illegal.record.component.name: finalize	1	semantic cause
+adapted	Forbidden3.java	record Forbidden3(int getClass) {}	illegal.record.component.name: getClass	1	semantic cause
+adapted	Forbidden4.java	record Forbidden4(int hashCode) {}	illegal.record.component.name: hashCode	1	semantic cause
+adapted	Forbidden5.java	record Forbidden5(int notify) {}	illegal.record.component.name: notify	1	semantic cause
+adapted	Forbidden6.java	record Forbidden6(int notifyAll) {}	illegal.record.component.name: notifyAll	1	semantic cause
+adapted	Forbidden7.java	record Forbidden7(int toString) {}	illegal.record.component.name: toString	1	semantic cause
+adapted	Forbidden8.java	record Forbidden8(int wait) {}	illegal.record.component.name: wait	1	semantic cause
+G1_exact	N01_Extends.java	record N01_Extends(int n) extends Object {}	expected: '{'	1	predicted key match
+G1_exact	N02_InstanceField.java	record N02_InstanceField(int n) { int extra = 3; }	record.cannot.declare.instance.fields	1	predicted key match
+G1_exact	N03_Initializer.java	record N03_Initializer(int n) { { System.out.println("init"); } }	instance.initializer.not.allowed.in.records	1	predicted key match
+G1_exact	N04_FinalWrite.java	record N04_FinalWrite(int n) { void set() { this.n = 67; } }	cant.assign.val.to.var: final	1	predicted key match
+G1_exact	N05_CompactField.java	record N05_CompactField(int n) { N05_CompactField { this.n = 67; } }	cant.assign.val.to.var: final	1	predicted key match
+G1_exact	N06_CompactReturn.java	record N06_CompactReturn(int n) { N06_CompactReturn { return; } }	canonical.cant.have.return.statement	1	predicted key match
+G1_exact	N07_CanonicalName.java	record N07_CanonicalName(int n) { N07_CanonicalName(int other) { this.n = other; } }	canonical.with.name.mismatch	1	predicted key match
+G1_exact	N08_PrivateCanonical.java	record N08_PrivateCanonical(int n) { private N08_PrivateCanonical(int n) { this.n = n; } }	canonical.must.not.have.stronger.access	1	predicted key match
+G1_exact	N09_DuplicateComponent.java	record N09_DuplicateComponent(int n, int n) {}	already.defined: kindname.record.component	1	predicted key match
+G1_exact	N10_AbstractRecord.java	abstract record N10_AbstractRecord(int n) {}	mod.not.allowed.here: abstract	1	predicted key match
+G1_exact	N11_ExtendRecord.java	record R11(int n) {} class N11_ExtendRecord extends R11 { N11_ExtendRecord() { super(1); } }	cant.inherit.from.final: R11	1	predicted key match
+G1_exact	N12_OverloadNoDelegate.java	record N12_OverloadNoDelegate(int n) { N12_OverloadNoDelegate() { System.out.println("hello"); } }	first.statement.must.be.call.to.another.constructor	1	predicted key match
+G1_exact	N13_AccessorType.java	record N13_AccessorType(int n) { public long n() { return n; } }	accessor.return.type.doesnt.match	1	predicted key match
+G1_exact	N14_ReservedComponent.java	record N14_ReservedComponent(int toString) {}	illegal.record.component.name	1	predicted key match
+G1_exact	N15_GenericPrimitive.java	record R15<T>(T value) {} class N15_GenericPrimitive { R15<int> invalid; }	type.req.ref	1	predicted key match
+G1_exact	N16_NonCanonicalNoFields.java	record N16_NonCanonicalNoFields(int n) { N16_NonCanonicalNoFields(int n, boolean flag) { this.n = n; } }	first.statement.must.be.call.to.another.constructor	1	predicted key match

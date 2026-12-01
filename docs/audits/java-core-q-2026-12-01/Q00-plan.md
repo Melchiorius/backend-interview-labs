@@ -302,3 +302,9 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q14 — A14 / CORE-ARRAYS + CORE-STRINGS + CORE-BUILDERS COMPLETE — PASS
 
 [Report](Q14-A14-report.md), BASE cba4f3e190f224b614d7f74136b153cbbde1ec44, input HEAD 6342afc96c106f2e2c256e82146f8793e905943a; CI46713414516 success34/34 exact merge root/parents, A01–24/S01–28+marker. A1–514/S1–631,52 fences,18/14 targets; exact5-input runner four runs default/clean/en_US/tr_TR, both original G1 sources rerun, mutant A09 copy offset detected. Four adapted programs44 observations across five JVMs,37 negative sources (24 exact G1,13 adapted),39 errors/1 warning; semantic all37. 37 historical findings RESOLVED_PASS,46 OK+5 BOUND,30 mandatory OK. Cumulative226/499,350/925,130/375. Next Q15 records.md L1–402/immutability.md L1–478,22/42/17,examples/core/records-immutability; exact CI/no drift gate. No source edits.
+
+## Q15 — A15 / CORE-RECORDS + CORE-IMMUTABLE COMPLETE — PASS_WITH_NONBLOCKING_COMMENT
+
+- Q15 COMPLETE — PASS_WITH_NONBLOCKING_COMMENT: [report](Q15-A15-report.md), [64 verdicts](Q15-A15-verdicts.tsv), [24 fences](Q15-A15-code.tsv), [execution](Q15-A15-probes.md), [positive sources](Q15-A15-positive-sources.md), [58 negatives](Q15-A15-negatives.tsv), [42 retrospective entries](Q15-A15-retrospective.tsv), [new P2](Q15-A15-new-findings.tsv). All22 historical findings resolved,42 rows,17 mandatory OK. Next Q16.
+
+Cumulative 248/499 findings RESOLVED_PASS; 392/925 rows (334 OK-equivalent +58 BOUND); 147/375 mandatory OK. New JC-Q15-N01 P2 separate. Next Q16: sealed.md L1–299; patterns.md L1–584; 24 findings/48 rows/21 mandatory; sealed-patterns package. Exact outgoing audit HEAD CI/evidence/no drift first; Core NO-GO, C/CON HOLD.
