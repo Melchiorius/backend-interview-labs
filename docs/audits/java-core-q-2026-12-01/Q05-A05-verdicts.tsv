@@ -1,0 +1,30 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A05/CORE-ACCESS.md/AC-01	P0	OK	Q	OK	NO	L11–32	3 keywords/4 modes; default unrelated	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-02	P0	OK	Q	OK	NO	L79–80,347–370	top-level private/protected rejected; member types differ	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-03	P0	ERROR	B2a	OK	YES	L15–16,81–161,461–467	mandatory; accessible Exported selects inherited public members; exact runner + literal positive and two exact negatives	#7155224420
+requirement	A05/CORE-ACCESS.md/AC-04	P0	OK	Q	OK	NO	L36–75	Neighbor 141 exact runner; PrivateNeighbor rejected	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-05	P0	OK	Q	OK	NO	L38–40,75,263–267	subpackage distinct; BadPackageValue + Subpackage rejects	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-06	P0	OK	Q	OK	NO	L202–259	static qualifier S/subtype; exact positive/three negatives; own Leaf	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-07	P0	DEPTH	D-A05	OK	YES	L224–293	mandatory; bound/unbound legal and Parent-typed refs rejected; static contrast and super	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-08	P0	DEPTH	D-A05	OK	YES	L295–321	mandatory; protected ctor separate; super/anonymous pass; plain new and ctor ref reject; qualified forms normative only	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-09	P0	DEPTH	D-A05	OK	YES	L323–343	mandatory; lexical access not inheritance; nested read67/code68/invoke67; three negatives; permits/record component rule	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-10	P0	DEPTH	D-A05	OK	YES	L5–9,407–439	mandatory; ingress null rejection; alias bypass, live view vs snapshot, no deep/concurrent guarantee	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-11	P0	DEPTH	D-A05	OK	YES	L163–200	mandatory; literal Token/UseToken + wrapper, Open pass/ClosedNew reject; default vs explicit, special cases	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-12	P1	OK	Q	OK	NO	L376–391	widening via Wide; Narrow weaker access rejected	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-13	P1	OK	Q	OK	NO	L393	direct case only; PackageOverride rejects; intermediate paths explicitly separate	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-14	P1	DEPTH	D-A05	OK	NO	L345–374	Rules instance/static helpers, field and member; five focused negatives	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-15	P1	OK	Q	OK	NO	L347–370	class vs interface member types; runner interface positives and two negatives	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-16	P1	OK	Q	OK	NO	L252–259	Sibling different branch; exact BadSibling	historical OK; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-17	P1	DEPTH	D-A05	OK	NO	L378–405,493–499	source checks vs dispatch/JVM resolution; Wide and ParentDispatch; JVMS 5.4.4/5.3	#7297055816
+requirement	A05/CORE-ACCESS.md/AC-18	P2	BOUND	Q	BOUND	NO	L493–495	readability exports opens; CORE-MODULES present; no JPMS runtime test	historical BOUND; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-19	P2	BOUND	Q	BOUND	NO	L491–499	actual serialization/reflection links; framework boundary; no general bypass claim	historical BOUND; Q recheck
+requirement	A05/CORE-ACCESS.md/AC-20	P2	BOUND	Q	BOUND	NO	L395,493,497	IllegalAccessError and runtime package boundary, detailed binary compatibility deferred	historical BOUND; Q recheck
+finding	JC-A05-B01	BLOCKER	FIXED	B2a	RESOLVED_PASS	YES	L15–16,81–161,461–467	AC-03; correct accessible selecting type; exact inherited field/method/type and Hidden/Hidden.Visible rejection	#7155224420
+finding	JC-A05-N01	P1	FIXED	D-A05	RESOLVED_PASS	NO	L163–200	AC-11; default modifier matches ordinary class; Open/Closed and Token positive/negative; special cases linked	#7297055816
+finding	JC-A05-N02	P1	FIXED	D-A05	RESOLVED_PASS	NO	L275–321	AC-07/08; bound/unbound refs and constructor ref negative; subtype and anonymous/super positive; qualified forms separate	#7297055816
+finding	JC-A05-N03	P1	FIXED	D-A05	RESOLVED_PASS	NO	L323–343	AC-09; lexical private including permits/record; not inherited/overridden; probe and negatives	#7297055816
+finding	JC-A05-N04	P1	FIXED	D-A05	RESOLVED_PASS	NO	L378–405,493–499	AC-17; direct package override vs chains; static selection vs dispatch; JVM checks, defining loader	#7297055816
+finding	JC-A05-N05	P1	FIXED	D-A05	RESOLVED_PASS	NO	L345–374	AC-14; implicit public/static/final, private helper body/no inheritance, positive and negatives	#7297055816
+finding	JC-A05-N06	P1	FIXED	D-A05	RESOLVED_PASS	NO	L413–439	AC-10; null policy and alias bypass; adapted Tasks with exact body + package; view/snapshot immutability and limits	#7297055816
+finding	JC-A05-N07	P2	FIXED	D-A05	RESOLVED_PASS	NO	L491–507	AC-19; serialization link exists; direct JLS 8.2/8.8.9/JVMS5.4.4; module/reflection limits	#7297055816
+finding	JC-A05-N08	P2	FIXED	D-A05	RESOLVED_PASS	NO	L471–483,513–531	outside matrix; runner actual guarantees explained; no diagnostic-key/exit1 claim; historic labels preserved; README consistent; exact own runner	#7297055816

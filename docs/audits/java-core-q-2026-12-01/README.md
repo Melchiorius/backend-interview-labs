@@ -80,3 +80,5 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 - Q03 COMPLETE: [report](Q03-A03-report.md), [verdicts](Q03-A03-verdicts.tsv), [22-fence inventory](Q03-A03-code.tsv), [own execution record](Q03-A03-probes.md); 7 historical findings resolved, 12 rows, 1 mandatory OK, no new findings. Next Q04.
 
 - Q04 COMPLETE: [report](Q04-A04-report.md), [verdicts](Q04-A04-verdicts.tsv), [19-fence inventory](Q04-A04-code.tsv), [own execution record](Q04-A04-probes.md), [14 retrospective entries](Q04-A04-retrospective.tsv); 9 historical findings resolved,17 rows,4 mandatory OK, no new findings. Next Q05.
+
+- Q05 COMPLETE: [report](Q05-A05-report.md), [29 verdicts](Q05-A05-verdicts.tsv), [26 fences](Q05-A05-code.tsv), [own execution record](Q05-A05-probes.md); 9 old findings resolved,20 rows,6 mandatory OK, one nonblocking editorial precision note. Next Q06.
