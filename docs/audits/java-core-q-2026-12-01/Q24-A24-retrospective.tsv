@@ -1,0 +1,64 @@
+kind	key	observation	q_status
+fixture	L01	L01=sr-Latn-RS	exact independent replay cmp0, 3 JVM configs
+fixture	L02	L02=sr:Latn:RS	exact independent replay cmp0, 3 JVM configs
+fixture	L03	L03=en-US:de-DE	exact independent replay cmp0, 3 JVM configs
+fixture	L04	L04=12,345.67	exact independent replay cmp0, 3 JVM configs
+fixture	L05	L05=12.345,67	exact independent replay cmp0, 3 JVM configs
+fixture	L06	L06=U+002C	exact independent replay cmp0, 3 JVM configs
+fixture	L07	L07=U+002E	exact independent replay cmp0, 3 JVM configs
+fixture	L08	L08=BigDecimal:67.25	exact independent replay cmp0, 3 JVM configs
+fixture	L09	L09=12345.67:9:13	exact independent replay cmp0, 3 JVM configs
+fixture	L10	L10=ParseException	exact independent replay cmp0, 3 JVM configs
+fixture	L11	L11=2	exact independent replay cmp0, 3 JVM configs
+fixture	L12	L12=3	exact independent replay cmp0, 3 JVM configs
+fixture	L13	L13=3	exact independent replay cmp0, 3 JVM configs
+fixture	L14	L14=March 30, 2024	exact independent replay cmp0, 3 JVM configs
+fixture	L15	L15=30. März 2024	exact independent replay cmp0, 3 JVM configs
+fixture	L16	L16=2024-03-30	exact independent replay cmp0, 3 JVM configs
+fixture	L17	L17=2024-03-30T12:34:56Z	exact independent replay cmp0, 3 JVM configs
+fixture	L18	L18=true	exact independent replay cmp0, 3 JVM configs
+fixture	L19	L19=title	exact independent replay cmp0, 3 JVM configs
+fixture	L20	L20=tıtle	exact independent replay cmp0, 3 JVM configs
+fixture	L21	L21=U+0074,U+0131,U+0074,U+006C,U+0065	exact independent replay cmp0, 3 JVM configs
+fixture	L22	L22=2	exact independent replay cmp0, 3 JVM configs
+fixture	L23	L23=2	exact independent replay cmp0, 3 JVM configs
+fixture	L24	L24=Welcome	exact independent replay cmp0, 3 JVM configs
+fixture	L25	L25=Willkommen	exact independent replay cmp0, 3 JVM configs
+fixture	L26	L26=MissingResourceException	exact independent replay cmp0, 3 JVM configs
+fixture	L27	L27=en-US-u-nu-latn	exact independent replay cmp0, 3 JVM configs
+fixture	L28	L28=68	exact independent replay cmp0, 3 JVM configs
+fixture	L29	L29=12345.67	exact independent replay cmp0, 3 JVM configs
+fixture	S01	S01=true	exact independent replay cmp0, 3 JVM configs
+fixture	S02	S02=67	exact independent replay cmp0, 3 JVM configs
+fixture	S03	S03=root	exact independent replay cmp0, 3 JVM configs
+fixture	S04	S04=true	exact independent replay cmp0, 3 JVM configs
+fixture	S05	S05=after	exact independent replay cmp0, 3 JVM configs
+fixture	S06	S06=child	exact independent replay cmp0, 3 JVM configs
+fixture	S07	S07=true	exact independent replay cmp0, 3 JVM configs
+fixture	S08	S08=true	exact independent replay cmp0, 3 JVM configs
+fixture	S09	S09=true	exact independent replay cmp0, 3 JVM configs
+fixture	S10	S10=InvalidClassException:filter	exact independent replay cmp0, 3 JVM configs
+fixture	S11	S11=NotSerializableException	exact independent replay cmp0, 3 JVM configs
+fixture	S12	S12=InvalidObjectException:validation	exact independent replay cmp0, 3 JVM configs
+fixture	S13	S13=1	exact independent replay cmp0, 3 JVM configs
+fixture	S14	S14=2	exact independent replay cmp0, 3 JVM configs
+fixture	S15	S15=invoice:67	exact independent replay cmp0, 3 JVM configs
+fixture	S16	S16=true	exact independent replay cmp0, 3 JVM configs
+fixture	S17	S17=true	exact independent replay cmp0, 3 JVM configs
+fixture	S18	S18=true	exact independent replay cmp0, 3 JVM configs
+fixture	S19	S19=0	exact independent replay cmp0, 3 JVM configs
+fixture	S20	S20=local-session	exact independent replay cmp0, 3 JVM configs
+G1	L_N01_LocaleString.java	compiler.err.prob.found.req, exit1	independent isolated javac
+G1	L_N02_RoundingString.java	compiler.err.cant.apply.symbol, exit1	independent isolated javac
+G1	L_N03_FormatStyleString.java	compiler.err.cant.apply.symbol, exit1	independent isolated javac
+G1	L_N04_LocalDateFormatLocale.java	compiler.err.cant.apply.symbol, exit1	independent isolated javac
+G1	L_N05_ResourceBundleIntKey.java	compiler.err.cant.apply.symbol, exit1	independent isolated javac
+G1	L_N06_CharsetLocale.java	compiler.err.cant.apply.symbols, exit1	independent isolated javac
+G1	S_N01_ExternalizableMissing.java	compiler.err.does.not.override.abstract, exit1	independent isolated javac
+G1	S_N02_MarkerOverride.java	compiler.err.method.does.not.override.superclass, exit1	independent isolated javac
+G1	S_N03_WriteObjectReturnsBytes.java	compiler.err.prob.found.req, exit1	independent isolated javac
+G1	S_N04_ReadObjectIsString.java	compiler.err.prob.found.req, exit1	independent isolated javac
+G1	S_N05_FilterAsString.java	compiler.err.prob.found.req, exit1	independent isolated javac
+G1	S_N06_StreamByteArray.java	compiler.err.cant.apply.symbols, exit1	independent isolated javac
+warning-only	WarnUID.java	compiler.warn.long.SVUID, exit0	independent isolated javac
+warning-only	WarnHook.java	compiler.warn.missing.SVUID;compiler.warn.serial.method.unexpected.return.type, exit0	independent isolated javac

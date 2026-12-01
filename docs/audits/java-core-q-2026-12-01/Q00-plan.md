@@ -363,3 +363,8 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q24c — CORE-SERIAL L1–326 read COMPLETE / Q24 IN PROGRESS
 
 [Bounded report](Q24c-SERIAL-L001-L326.md) · [own source](Q24c-local-source.md). Entry CI46771570416 success34/34 raw checkout/parents/tree, original481 unchanged. Own strict Java21 compile and JVM exit0, 44 checks (40 values/identity/counters,4 exact exception classes) only locally generated trusted bytes. Current S-10 ordinary vs readResolve correction corroborated; no final row/finding count yet. Both I18N/SERIAL texts read end-to-end across a–c. Totals unchanged 463/499,848/925,343/375. Next Q24d remaining G1 L85–103,131–506, A24.2/A24.3, owner ledgers/final00, six package files, exact G1/G2 runner/negative/warning/fence and row reconciliation. Exact outgoing CI/raw/no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+
+## Q24 — A24 CORE-I18N + CORE-SERIAL COMPLETE / PASS (bounded Java SE21)
+
+[Report](Q24-A24-report.md) · [verdicts](Q24-A24-verdicts.tsv) · [code](Q24-A24-code.tsv) · [negatives/warnings](Q24-A24-negatives.tsv) · [retrospective](Q24-A24-retrospective.tsv) · [a](Q24a-I18N-L001-L144.md)/[b](Q24b-I18N-L145-L424.md)/[c](Q24c-SERIAL-L001-L326.md). 36 historical findings RESOLVED_PASS;77 rows (68 OK+9 BOUND),32 mandatory OK incl S-10. Exact runner3/3, separate fixture replay6 JVM,22 contextual fences/20 normal+2 expected runtime failures,12 isolated negatives+2 warning-only (3 diagnostics), no new Q24 finding. Cumulative499/499,925/925 (796 OK-equivalent+129 BOUND),375/375 mandatory OK. Next Q25 global reconciliation, exact outgoing CI/raw/no drift first. Earlier new Q P2 notes separate; Core NO-GO, C/CON HOLD. No source edits.

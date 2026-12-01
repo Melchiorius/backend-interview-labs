@@ -1,0 +1,114 @@
+kind	stable_key	priority	original_verdict	q_verdict	mandatory	owner	locus	evidence
+requirement	A24/CORE-I18N-SERIAL.md/L-01	P0	OK	OK	no	Q/04	internationalization.md 13–30	BCP47 language/script/region; L15 wrapper matches sr-Latn-RS and sr:Latn:RS; G2 L01–03.
+requirement	A24/CORE-I18N-SERIAL.md/L-02	P0	DEPTH	OK	yes	D-A24a	internationalization.md 32–52,264–270	Q24a general tr/FORMAT DE/DISPLAY US; Q24b FR request and DE fallback; explicit argument not global independence.
+requirement	A24/CORE-I18N-SERIAL.md/L-03	P0	OK	OK	no	Q/04	internationalization.md 54–74	G2 L04/L05 and L58 wrapper US/DE for same BigDecimal; value unchanged.
+requirement	A24/CORE-I18N-SERIAL.md/L-04	P0	DEPTH	OK	yes	D-A24a	internationalization.md 69–91	US grouping44/decimal46 vs DE decimal44/group46, FR U+202F own Q24a; provenance not same literal.
+requirement	A24/CORE-I18N-SERIAL.md/L-05	P0	OK	OK	no	Q/04	internationalization.md 54–74,102–106,146–165	Q24a exact BigDecimal unchanged after display; not roundtrip or arithmetic policy.
+requirement	A24/CORE-I18N-SERIAL.md/L-06	P0	DEPTH	OK	yes	D-A24a	internationalization.md 76–91	Q24a/L78 equal canonical and localized DE patterns, factory subtype guarded, API DecimalFormat.
+requirement	A24/CORE-I18N-SERIAL.md/L-07	P0	DEPTH	OK	yes	D-A24a	internationalization.md 93–106	Q24a exact BigDecimal >2^53; NaN/±infinity Double, -0 modes; type/finite checks.
+requirement	A24/CORE-I18N-SERIAL.md/L-08	P0	DEPTH	OK	yes	D-A24a	internationalization.md 112–144	Q24a partial9/13, full malformed grouping1,2,3=123, null/error index; L116 intentional exception.
+requirement	A24/CORE-I18N-SERIAL.md/L-09	P0	OK	OK	no	Q/04	internationalization.md 114–128	G2 L10 runtime checked ParseException; Q24a exact failure, not compiler error.
+requirement	A24/CORE-I18N-SERIAL.md/L-10	P0	OK	OK	no	Q/04	internationalization.md 146–165	G2 L11/12, L150 actual 2/3 and Q24b signed ties; separate money policy.
+requirement	A24/CORE-I18N-SERIAL.md/L-11	P0	DEPTH	OK	yes	D-A24a	internationalization.md 108–110,146–177	Q24a min/max1:1→4:4, UNNECESSARY exact ArithmeticException; no value mutation.
+requirement	A24/CORE-I18N-SERIAL.md/L-12	P0	OK	OK	no	Q/04	internationalization.md 179–198	G2 L14/15 and L183 wrapper exact US/DE date; environment scoped.
+requirement	A24/CORE-I18N-SERIAL.md/L-13	P0	OK	OK	no	Q/04	internationalization.md 181–217	G2 L16–18 and own Q24b unchanged instant roundtrip across Berlin.
+requirement	A24/CORE-I18N-SERIAL.md/L-14	P0	DEPTH	OK	yes	D-A24a	internationalization.md 198–217,341	Own Thai ca/nu withLocale vs localizedBy, zone-less instant exception/Berlin next day; rg/tz normative.
+requirement	A24/CORE-I18N-SERIAL.md/L-15	P0	OK	OK	no	Q/04	internationalization.md 219–231	G2 L19–21, L223 actual title/tıtle; ROOT not universal case folding.
+requirement	A24/CORE-I18N-SERIAL.md/L-16	P0	OK	OK	no	Q/04	internationalization.md 272–302	G2 L22/23, L276 lengths; Q24b hex c3a9 vs00e9; encoding independent of locale.
+requirement	A24/CORE-I18N-SERIAL.md/L-17	P0	DEPTH	OK	yes	D-A24a	internationalization.md 233–270	G2 L24/25 and exact MessagesDemo; Q24b root/DE default and parent inheritance.
+requirement	A24/CORE-I18N-SERIAL.md/L-18	P0	DEPTH	OK	yes	D-A24a	internationalization.md 262–268	G2 L26; Q24b missing bundle vs missing key and CCE distinct.
+requirement	A24/CORE-I18N-SERIAL.md/L-19	P0	DEPTH	OK	yes	D-A24a	internationalization.md 24–30,339	Q24a nu-arab digits and L15 valid tag; Q24b malformed suffix lenient vs Builder.
+requirement	A24/CORE-I18N-SERIAL.md/L-20	P0	OK	OK	no	Q/04	internationalization.md 28,74,198,286–288,347	Pinned CLDR runner3/3; separate COMPAT diff0 and warning 149 bytes, no universal locale/vendor promise.
+requirement	A24/CORE-I18N-SERIAL.md/L-21	P0	DEPTH	OK	yes	D-A24a	internationalization.md 146–177	G2 L28, L169 gives format68 vs parse67/index2; truncation distinct.
+requirement	A24/CORE-I18N-SERIAL.md/L-22	P0	OK	OK	no	Q/04	internationalization.md 128–130	G2 L29 and Q24a German parse vs exact NumberFormatException in Double.parseDouble.
+requirement	A24/CORE-I18N-SERIAL.md/L-23	P0	DEPTH	OK	yes	D-A24a	internationalization.md 102–144,167–177,304–310	Exact decimal vs Double; full consumption insufficient, integer-only prefix/rounding; input grammar and precision separate.
+requirement	A24/CORE-I18N-SERIAL.md/L-24	P0	OK	OK	no	Q/04	internationalization.md 56,108–110,304–310	NumberFormat mutable and API synchronization; ownership described; no concurrent stress.
+requirement	A24/CORE-I18N-SERIAL.md/L-25	P0	DEPTH	OK	yes	D-A24a	internationalization.md 233–270	Q24b explicit FR selected DE, noFallback root, inherited key; named module restriction normative only.
+requirement	A24/CORE-I18N-SERIAL.md/L-26	P0	OK	OK	no	Q/04	internationalization.md 179–231,304–310	Explicit zone and ROOT for technical strings; UI/grammar/wire/encoding distinct; no universal security promise.
+requirement	A24/CORE-I18N-SERIAL.md/L-27	P0	DEPTH	OK	yes	D-A24a	internationalization.md 272–302	Q24b byte contrast, replacement3f and exact REPORT failures; stdout properties attributed, no vendor guarantee.
+requirement	A24/CORE-I18N-SERIAL.md/S-01	P0	DEPTH	OK	yes	D-A24b	serialization.md 15–39,86–111	G2 S01/S18, own Box null/String passes and Object fails runtime; marker and special fields exceptions.
+requirement	A24/CORE-I18N-SERIAL.md/S-02	P0	OK	OK	no	Q/04	serialization.md 5,19–37	S19 wrapper ready:67, G2 five OIS each own ByteArray bytes; no external input.
+requirement	A24/CORE-I18N-SERIAL.md/S-03	P0	DEPTH	OK	yes	D-A24b	serialization.md 41–58	G2 S02=67, S45 wrapper lookup67; computed UID normative and class-specific.
+requirement	A24/CORE-I18N-SERIAL.md/S-04	P0	DEPTH	OK	yes	D-A24b	serialization.md 43–58,221,235	Ordinary mismatch normative Spec version §5; same UID not compatibility guarantee; filter S10 different; two-build NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S-05	P0	DEPTH	OK	yes	D-A24b	serialization.md 60–82,115	G2 S04 and Q24c primitive/ref defaults0/false/null; initializer bypass, no secrecy.
+requirement	A24/CORE-I18N-SERIAL.md/S-06	P0	OK	OK	no	Q/04	serialization.md 62–82	G2 S05=after and Q24c static67; per loaded class not persisted by default.
+requirement	A24/CORE-I18N-SERIAL.md/S-07	P0	DEPTH	OK	yes	D-A24b	serialization.md 15–17,84–111	G2 S06 child and Q24c reachable graph; actual runtime Object field values.
+requirement	A24/CORE-I18N-SERIAL.md/S-08	P0	DEPTH	OK	yes	D-A24b	serialization.md 84–105,134	G2 S07 and Q24c ordinary cycle preserved; record-root cycle back-reference null contrast.
+requirement	A24/CORE-I18N-SERIAL.md/S-09	P0	DEPTH	OK	yes	D-A24b	serialization.md 86–107,237	G2 S08 and Q24c same handle old1 then reset new67, unshared nested sharing.
+requirement	A24/CORE-I18N-SERIAL.md/S-10	P0	ERROR	OK	yes	D-A24b	serialization.md 102,105,109,175,256,296	Historical ERROR corrected: G2 S09 ordinary Node fresh; Q24c existing Canon.ONE readResolve, not same as filter S10; Spec input §3.7.
+requirement	A24/CORE-I18N-SERIAL.md/S-11	P0	DEPTH	OK	yes	D-A24b	serialization.md 177–194	Q24c actual ALLOWED/UNDECIDED success and REJECTED failure with call counts; FilterInfo and metrics normative.
+requirement	A24/CORE-I18N-SERIAL.md/S-12	P0	OK	OK	no	Q/04	serialization.md 183–194	G2 S10 exact InvalidClassException:filter on locally written Node, not UID mismatch; Q24c REJECTED.
+requirement	A24/CORE-I18N-SERIAL.md/S-13	P0	OK	OK	no	Q/04	serialization.md 39,111,218	G2 S11, Q24c nested Object exact NotSerializableException; not compile negative.
+requirement	A24/CORE-I18N-SERIAL.md/S-14	P0	DEPTH	OK	yes	D-A24b	serialization.md 136–163	G2 S12; Q24c paired hooks/read then extra19, local/high/low callbacks and exact InvalidObjectException.
+requirement	A24/CORE-I18N-SERIAL.md/S-15	P0	DEPTH	OK	yes	D-A24b	serialization.md 62–82,113–115,239	Q24c Parent2/Child1/initializer1, p67 vs serialized n11; no-arg missing exact InvalidClassException; Ext contrasted.
+requirement	A24/CORE-I18N-SERIAL.md/S-16	P0	OK	OK	no	Q/04	serialization.md 117–134	G2 S13=1/S14=2; Q24c record canonical twice; bounded record root cycle.
+requirement	A24/CORE-I18N-SERIAL.md/S-17	P0	DEPTH	OK	yes	D-A24b	serialization.md 117–134	G2 S15/S16 values and fresh Receipt; Q24c record/holder distinct and back-reference null; defaults normative.
+requirement	A24/CORE-I18N-SERIAL.md/S-18	P0	DEPTH	OK	yes	D-A24b	serialization.md 165–175	G2 S17, Q24c same enum identity UID0; name not ordinal, same loaded class.
+requirement	A24/CORE-I18N-SERIAL.md/S-19	P0	OK	OK	no	Q/04	serialization.md 198–204	Native stream distinct from JSON/Avro/Protobuf schema; local stream evidence only; external formats NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S-20	P0	OK	OK	no	Q/04	serialization.md 5,179–204	Explicit trusted-only prohibition, all five G2 OIS inputs audited; type check after read not security.
+requirement	A24/CORE-I18N-SERIAL.md/S-21	P0	DEPTH	OK	yes	D-A24b	serialization.md 179–196,231	Q24c three statuses; API filter factory/merge lifecycle normative, no proof hardened config.
+requirement	A24/CORE-I18N-SERIAL.md/S-22	P0	DEPTH	OK	yes	D-A24b	serialization.md 17,111	Q24c Box null/String OK and unsupported Object exact runtime exception; no declared-type blanket.
+requirement	A24/CORE-I18N-SERIAL.md/S-23	P0	DEPTH	OK	yes	D-A24b	serialization.md 58,117–134	Spec §1.13 and class descriptors record waiver and default0; G2 S19/Q24c lookup, no version matrix.
+requirement	A24/CORE-I18N-SERIAL.md/S-24	P0	OK	OK	no	Q/04	serialization.md 43–58	G2 S02/S19 and Q24c Node67/Rec0, enum0; record UID explicit permitted.
+requirement	A24/CORE-I18N-SERIAL.md/S-25	P0	DEPTH	OK	yes	D-A24b	serialization.md 138–163,206–223,233	Paired hooks observed; G1 12 compile-negative plus 2 warning-only replay separated; SOURCE retention API.
+requirement	A24/CORE-I18N-SERIAL.md/S-26	P0	DEPTH	OK	yes	D-A24b	serialization.md 117–134	Record canonical and cycle actual; class-specific hooks ignored/replacement allowed normative, hook-ignore matrix NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S-27	P0	OK	OK	no	Q/04	serialization.md 15–39,206–223	S19 wrapper checks type after read; isolated S_N04 returns Object→String compile failure; no security claim.
+requirement	A24/CORE-I18N-SERIAL.md/L28	P1	DEPTH	OK	no	D-A24a	internationalization.md 333–335	Q24b 4 property JVMs default/UTF8/Latin1/invalid plus Reader/init capture; reopened API21 L38–41.
+requirement	A24/CORE-I18N-SERIAL.md/L29	P1	DEPTH	OK	no	D-A24a	internationalization.md 337	Q24b DE PRIMARY compare0 vs equals false and TreeSet, key equivalence; clone for TERTIARY; no matrix.
+requirement	A24/CORE-I18N-SERIAL.md/L30	P1	DEPTH	OK	no	D-A24a	internationalization.md 339,28–30	Q24b lenient malformed suffix vs exact IllformedLocaleException; syntax vs provider support.
+requirement	A24/CORE-I18N-SERIAL.md/L31	P1	DEPTH	OK	no	D-A24a	internationalization.md 200–217,341	Q24b ca/nu and Berlin transition; original formatter unchanged; no rg/tz matrix.
+requirement	A24/CORE-I18N-SERIAL.md/L32	P1	DEPTH	OK	no	D-A24a	internationalization.md 343	Q24b MessageFormat apostrophe, localized number and literal argument; no ICU/security generalization.
+requirement	A24/CORE-I18N-SERIAL.md/L33	P1	DEPTH	OK	no	D-A24a	internationalization.md 345	Q24b JPY min/max unchanged2/2, percent67%, compact12K; no FX/business policy.
+requirement	A24/CORE-I18N-SERIAL.md/L34	P1	DEPTH	OK	no	D-A24a	internationalization.md 347,286–288	Actual separate COMPAT stderr2 lines149 bytes and exact29 fixture; CLDR canonical, SPI/HOST not tested.
+requirement	A24/CORE-I18N-SERIAL.md/S28	P1	DEPTH	OK	no	D-A24b	serialization.md 227,239	Q24c Ext ctor twice, n67 and p99 explicitly persisted; ordinary parent contrast.
+requirement	A24/CORE-I18N-SERIAL.md/S29	P1	DEPTH	OK	no	D-A24b	serialization.md 109,229	Q24c readResolve existing singleton; writeReplace/proxy design normative; full proxy NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S30	P1	DEPTH	OK	no	D-A24b	serialization.md 163,231	Q24c local/high/low callback order; factory creation/update and merge normative, factory runtime NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S31	P1	DEPTH	OK	no	D-A24b	serialization.md 206–223,233,312	WarnUID exit0 one diagnostic, WarnHook exit0 two diagnostics; compiler-negative distinction and -Werror build policy.
+requirement	A24/CORE-I18N-SERIAL.md/S32	P1	DEPTH	OK	no	D-A24b	serialization.md 56,235	Spec serial-arch §1.5–1.7 and version §5, name mapping/defaulted priority with 0 legitimate; two-build NOT RUN.
+requirement	A24/CORE-I18N-SERIAL.md/S33	P1	DEPTH	OK	no	D-A24b	serialization.md 107,237	Q24c two unshared roots distinct yet nested node shared, reset old1/new67; negative readUnshared normative.
+requirement	A24/CORE-I18N-SERIAL.md/S34	P1	DEPTH	OK	no	D-A24b	serialization.md 82,115,239,291	Own Parent/Child constructor/initializer trace, Ext explicit p99 vs ordinary p67; no-arg rejection observed.
+requirement	A24/CORE-I18N-SERIAL.md/L35	P2	BOUND	BOUND	no	Q/04	internationalization.md 389,424	Explicit cross-JDK/OS/CLDR matrix NOT VERIFIED; one JDK and bounded configs only.
+requirement	A24/CORE-I18N-SERIAL.md/L36	P2	BOUND	BOUND	no	Q/04	internationalization.md 390,231,302,424	Normalization/graphemes/IDNA/spoofing remains deferred; REPORT not full Unicode security.
+requirement	A24/CORE-I18N-SERIAL.md/L37	P2	BOUND	BOUND	no	Q/04	internationalization.md 391,343,424	ICU plural rules explicitly NOT VERIFIED; ChoiceFormat not equivalence.
+requirement	A24/CORE-I18N-SERIAL.md/L38	P2	BOUND	BOUND	no	Q/04	internationalization.md 392,52,308,424	Defaults mutated only in isolated JVM; concurrent mutation/stress NOT VERIFIED.
+requirement	A24/CORE-I18N-SERIAL.md/S35	P2	BOUND	BOUND	no	Q/04	serialization.md 281,326	Hostile gadget chains explicitly NOT CONSTRUCTED; no attack/payload.
+requirement	A24/CORE-I18N-SERIAL.md/S36	P2	BOUND	BOUND	no	Q/04	serialization.md 282,326	Public endpoints/untrusted files explicitly NOT CONSTRUCTED.
+requirement	A24/CORE-I18N-SERIAL.md/S37	P2	BOUND	BOUND	no	Q/04	serialization.md 283,324–326	Cross-version/classloader matrix NOT VERIFIED; normative UID only.
+requirement	A24/CORE-I18N-SERIAL.md/S38	P2	BOUND	BOUND	no	Q/04	serialization.md 284,326	JSON/Avro/Protobuf/Jackson integration NOT VERIFIED; architecture distinction only.
+requirement	A24/CORE-I18N-SERIAL.md/S39	P2	BOUND	BOUND	no	Q/04	serialization.md 285,324–326	Huge graph DoS/performance/JMH NOT VERIFIED; only bounded own objects.
+finding	JC-A24-N01	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 43–52,264–270	General/FORMAT/DISPLAY independently verified Q24a; Q24b explicit FR still general DE fallback.
+finding	JC-A24-N02	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 30,339	Arabic digits and malformed suffix/Builder exception, provider support not syntax; own a/b.
+finding	JC-A24-N03	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 54–93	Own a/L78 pattern/localized equivalence, symbols and factory subtype guard.
+finding	JC-A24-N04	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 102–106,144	Own a finite exact BigDecimal and special Double, signed zero/type/scale policy.
+finding	JC-A24-N05	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 114–144,316–323	Own a full malformed grouping, partial/null/indices vs checked error; L116 intended runtime guard.
+finding	JC-A24-N06	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 108–110,146–177	Own a reciprocal min/max and UNNECESSARY; b signed ties/int parsing, stored value unchanged.
+finding	JC-A24-N07	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 200–217,341	Own b immutable formatter withLocale vs localizedBy, ca/nu, zone-less exact failure, Berlin crossing; rg/tz normative.
+finding	JC-A24-N08	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 264–270	Own b root/de properties FR request, inherited root, noFallback root, corrected Locale.equals (not identity); named module normative.
+finding	JC-A24-N09	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 262–268	Own b separate missing bundle/key and wrong-type CCE.
+finding	JC-A24-N10	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 288–302	Own b c3a9/00e9, surrogate replacement3f, REPORT exact failures, historical console evidence properly bounded.
+finding	JC-A24-N11	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 167–177	Own b/L169 68 vs 67/index2, integer-only not validation.
+finding	JC-A24-N12	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 333–335	Reopened API21 L38–41; Q24b four property JVMs, class-init/Reader; no all Properties UTF8 claim.
+finding	JC-A24-N13	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 337	Own b compare0 vs equals, CollationKey same Collator, TreeSet rejects second, TERTIARY clone; comparator tie-break caveat.
+finding	JC-A24-N14	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 343	Own b quoting/literal arg/DE number; ICU NOT RUN, no HTML safety promise.
+finding	JC-A24-N15	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 345	Own b currency min/max2/2 retained, no conversion, explicit policy/percent67%/compact12K.
+finding	JC-A24-N16	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 347,286–288	Own d exact COMPAT 29/427 diff0 + 2/149 runtime stderr warning; CLDR canonical, no equivalence matrix.
+finding	JC-A24-N17	P2	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 7–9,54–93,394–424	G1 4 equality checks, actual runner/negatives and role provenance separate; US/DE trace attribution and class vs interface corrected.
+finding	JC-A24-N18	P2	HIST_FIXED	RESOLVED_PASS	no	D-A24a	internationalization.md 312–329,398–400	Five explanatory prediction tasks; own a/b prerequisites; fresh C Tpoint 237–238 and community questions, narrow gaps retained.
+finding	JC-A24-N19	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 15–39,86–111	Own c Box null/String and nonserializable runtime value, G2 S01/S06/S18; default fields/special cases precise.
+finding	JC-A24-N20	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 43–58,221,235,294	UID explicit vs computed, same UID not guarantee, adding field default vs primitive-type change, record/enum/array waiver; filter distinct, normative two-build.
+finding	JC-A24-N21	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 62–82	Own c transient int/boolean/ref defaults, initializer bypass, static67; not confidentiality.
+finding	JC-A24-N22	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 86–107,237	Own c same handle old1/reset67, distinct unshared roots shared child; readUnshared API boundary.
+finding	JC-A24-N23	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 102,105,109,175,256,296	S-10 historical ERROR resolved: ordinary fresh Node vs existing readResolve Canon.ONE, graph replacement not retroactive; own c and Spec §3.7.
+finding	JC-A24-N24	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 58,86,117–134,293	Own c record canonical and root cycle null, UID0; default fields/hook-ignore/replacement scoped normative.
+finding	JC-A24-N25	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 82,115,239,291	Own c Parent2/Child1/initializer1, p67 vs n11 and missing noarg exact failure; Ext contrasted.
+finding	JC-A24-N26	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 138–161	Own c paired private hooks default + extra int, exact validation error; exact signatures and NotActive normative.
+finding	JC-A24-N27	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 159–163,231	Own c local/high/low graph validation callbacks; local invalid state rejection and no security proof.
+finding	JC-A24-N28	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 179–196,202	Own c three filter statuses and call counts; FilterInfo nullable, limits not semantic validation, no untrusted data.
+finding	JC-A24-N29	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 231	API factory creation/update/merge precedence, normative only; no hardening claim; actual REJECTED/UNDECIDED c.
+finding	JC-A24-N30	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 227,239	Own c Externalizable public noarg twice, explicit n67/p99 restore and ancestor contrast.
+finding	JC-A24-N31	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 109,229	Own c singleton substitution; proxy pattern distinguished and full writeReplace/proxy not executed.
+finding	JC-A24-N32	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 56,235	Concrete logical field mapping/defaulted priority vs real zero, same UID not compatibility; Spec version, not two-build experiment.
+finding	JC-A24-N33	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 167–175	Own c same enum constant and UID0; name vs ordinal/fields and classloader scope; no cross-loader test.
+finding	JC-A24-N34	P1	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 206–223,233,312	Own d 12 separate compile errors, WarnUID/WarnHook exit0 1+2 warnings; runtime distinct, -Werror policy; version-specific diagnostics.
+finding	JC-A24-N35	P2	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 5,9–11,39,105,196,300–326	Historical source SHA/CI and actor provenance distinct, no unsafe input or inflated test counts; actual G2/fences/negative replay d, no stale workflow instruction.
+finding	JC-A24-N36	P2	HIST_FIXED	RESOLVED_PASS	no	D-A24b	serialization.md 291–298,304–306	Six predictive cases, own c trusted mechanisms, normative UID mismatch and actual filter separate; fresh C broad, no frequency.
