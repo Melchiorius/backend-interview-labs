@@ -120,7 +120,7 @@ Ranges below refer to full article physical lines on pinned BASE; read every lin
 |---|---|---:|---:|---:|---|---|
 | Q01 COMPLETE — PASS_WITH_NONBLOCKING_COMMENTS | A01 / CORE-TYPES: types.md L1–387 | 9 | 12 | 2 | TypesAndVariablesDemo.java; ValuesAndReferencesDemo.java | [Q01 report](Q01-A01-report.md), [verdicts](Q01-A01-verdicts.tsv), [comments](Q01-A01-comments.tsv), [probes](Q01-A01-probes.tsv). 12/12 rows assessed; 2/2 mandatory P0 DEPTH PASS; 9/9 historical findings RESOLVED_PASS; TYPES-12 BOUND_ACCEPTED; exact-HEAD CI and fresh local probes. Next Q02 A02 / CORE-CONVERSIONS. |
 | Q02 COMPLETE — PASS_WITH_NONBLOCKING_COMMENT | A02 / CORE-CONVERSIONS: conversions.md L1–661 | 10 | 11 | 4 | ConversionsDemo.java | [report](Q02-A02-report.md), [verdicts](Q02-A02-verdicts.tsv), [code](Q02-A02-code.tsv), [probes](Q02-A02-probes.md), [new P2](Q02-A02-new-findings.tsv); all10 old findings resolved, 10 OK+1 BOUND,4 mandatory OK; next Q03 |
-| Q03 | parameters.md L1–461 | 7 | 12 | 1 | ParametersDemo.java | Pass-by-value, alias, mutation/reassignment, arrays, varargs |
+| Q03 COMPLETE — PASS | A03 / CORE-PARAMS: parameters.md L1–461 | 7 | 12 | 1 | ParametersDemo.java; shared ValuesAndReferencesDemo.java (not double counted) | [report](Q03-A03-report.md), [verdicts](Q03-A03-verdicts.tsv), [code](Q03-A03-code.tsv), [probes](Q03-A03-probes.md); 7/7 RESOLVED_PASS; 11 OK +1 BOUND; mandatory R14 OK; no new findings. Next Q04. |
 | Q04 | classes.md L1–485 | 9 | 17 | 4 | ClassesAndObjectsDemo.java | Объект/класс, this, static, конструкторы, инварианты |
 | Q05 | access.md L1–531 | 9 | 20 | 6 | access/ | Доступность типа/члена, protected, private, constructor, alias; B2a |
 | Q06 | inheritance.md L1–624 | 11 | 25 | 9 | inheritance/ | Override/hide/overload, package chain, access/throws, LSP; B2b |
@@ -254,3 +254,7 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q02 — A02 / CORE-CONVERSIONS COMPLETE
 
 [Report](Q02-A02-report.md). Source BASE unchanged, input HEAD f7c50df8f37ec5d57063b307d92dc954ab00bf3c, CI46682564402 success34/34 exact merge tree; own local exact blob demo and 7 transcribed positives + 1 supplemental boundary, 20 isolated negatives. B1 B01 and D-A02 nine findings resolved; R11 shared final owner counted once, 10 OK + 1 BOUND, 4 mandatory OK. JC-Q02-N01 P2 nonblocking (double→float breadth), separate totals. Cumulative 19/499 findings,23/925 rows,6/375 mandatory assessed. Next Q03 A03 / CORE-PARAMS L1–461, 7/12/1, ParametersDemo.java, exact HEAD CI/no drift gate.
+
+## Q03 — A03 / CORE-PARAMS COMPLETE
+
+[Report](Q03-A03-report.md), pinned BASE cba4f3e190f224b614d7f74136b153cbbde1ec44, input HEAD b92e081be2ecb16dc6bcd97ccfee2a2738ae65da; exact CI46685577014 34/34, raw merge parents/tree verified. Article L1–461, 22 fences, 15 relative destinations; exact demo blob compile/run and fresh 15 explicit javac (4 success,10 language negatives,1 Werror),5 JVM runs,45 contextual observations in one Probe. Shared Values prior local reused and current CI observed. All7 old findings resolved,11 OK+1 BOUND,mandatory R14 OK, no new findings. Cumulative26/499,35/925,7/375. Next Q04 A04 CORE-CLASSES L1–485,9/17/4,ClassesAndObjectsDemo.java. Exact HEAD CI and no drift gate. No source modifications.

@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q02 COMPLETE, 19/499 historical findings RESOLVED_PASS, 23/925 original rows assessed (21 OK-equivalent + 2 BOUND), 6/375 mandatory OK. Q01 four nonblocking notes; Q02 one new P2 nonblocking follow-up JC-Q02-N01. Следующий курсор — Q03 / A03 CORE-PARAMS after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q03 COMPLETE, 26/499 historical findings RESOLVED_PASS, 35/925 original rows assessed (32 OK-equivalent +3 BOUND), 7/375 mandatory OK. Q01 four nonblocking notes; Q02 one new P2 JC-Q02-N01; Q03 no new findings. Следующий курсор — Q04 / A04 CORE-CLASSES after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
@@ -76,3 +76,5 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 
 - Q01 COMPLETE: [report](Q01-A01-report.md), [verdicts](Q01-A01-verdicts.tsv), [comments](Q01-A01-comments.tsv), [probes](Q01-A01-probes.tsv); 9 findings,12 rows,2 mandatory. This adds missing direct README index links, not a new Q01 verdict.
 - Q02 COMPLETE: [report](Q02-A02-report.md), [verdicts](Q02-A02-verdicts.tsv), [46-fence inventory](Q02-A02-code.tsv), [local probes](Q02-A02-probes.md), [new P2 follow-up](Q02-A02-new-findings.tsv); 10 findings (incl B01),11 rows,4 mandatory. Next Q03 A03.
+
+- Q03 COMPLETE: [report](Q03-A03-report.md), [verdicts](Q03-A03-verdicts.tsv), [22-fence inventory](Q03-A03-code.tsv), [own execution record](Q03-A03-probes.md); 7 historical findings resolved, 12 rows, 1 mandatory OK, no new findings. Next Q04.
