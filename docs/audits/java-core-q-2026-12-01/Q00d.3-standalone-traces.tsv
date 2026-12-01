@@ -1,0 +1,6 @@
+stage	path	blob_sha	observed_raw_range	observed_lines	marker_raw_line	status	observed_trace
+Q01/Q02/Q03	examples/core/ValuesAndReferencesDemo.java	66502911896d6801fccbdda7ab0b5f49e93316e7	322–328	7	328	OBSERVED_ORDERED_TRACE_NO_TRACKED_FIXTURE	Inside changeNumber: 100 | Outside changeNumber: 67 | After append: AB | Inside replace: C | After replace: AB | After reassigning second: AB | CHECK PASSED
+Q01	examples/core/TypesAndVariablesDemo.java	8b608d2725bae8aedf255eeaf4d6beb99ec3d11f	329–332	4	332	OBSERVED_ORDERED_TRACE_NO_TRACKED_FIXTURE	primitive: 67, reference: AB | overflow: -2147483648, widened: 2147483648 | UTF-16 length: 2, code points: 1 | CHECK PASSED
+Q02	examples/core/ConversionsDemo.java	80f57177bc021d19fb88bccd8be3ae7129aff115	333–336	4	336	OBSERVED_ORDERED_TRACE_NO_TRACKED_FIXTURE	cache 127: true | mixed Integer/int: true | overflow: -2147483648, correct: 2147483648 | CHECK PASSED
+Q03	examples/core/ParametersDemo.java	aa16e7151e27e5aea2f6ec1f8ad68bf489e6b95d	337–339	3	339	OBSERVED_ORDERED_TRACE_NO_TRACKED_FIXTURE	number=67, text=AB, array[0]=67 | varargs original array[0]=67, overload=Object | CHECK PASSED
+Q04	examples/core/ClassesAndObjectsDemo.java	2c40dee06634fe46a3e184dbe12b55afb816deb3	340–342	3	342	OBSERVED_ORDERED_TRACE_NO_TRACKED_FIXTURE	first=77, second=1 | created=3 | CHECK PASSED

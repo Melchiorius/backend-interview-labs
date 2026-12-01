@@ -1,0 +1,21 @@
+stage	path	blob_sha	README_body_lines	block_line_count	classification	raw_contiguous_ranges	step_raw_range	first_line	last_line
+CORE_Q01_Q04	examples/core/README.md	bdb7f54c6ebdc12eba1e31c6a88d161f00db882e	70–74	5	FULL_CONTIGUOUS	324–328	304–342	After append: AB	CHECK PASSED
+CORE_Q05	examples/core/access/README.md	f07c8c45c77d7b7de2963bf3fd8088fe08e459a0	24–25	2	COMMAND_NOT_STDOUT	-	343–411	javac --release 21 -d examples/core/access/build/classes -sourcepath examples/core/access/src examples/core/access/src/client/AccessDemo.java	java -cp examples/core/access/build/classes client.AccessDemo
+CORE_Q05	examples/core/access/README.md	f07c8c45c77d7b7de2963bf3fd8088fe08e459a0	31–32	2	FULL_CONTIGUOUS	358–359	343–411	public_inherited=67:67:Visible	CHECK PASSED
+CORE_Q05	examples/core/access/README.md	f07c8c45c77d7b7de2963bf3fd8088fe08e459a0	63–63	1	COMMAND_NOT_STDOUT	-	343–411	javac --release 21 -cp examples/core/access/build/classes -d examples/core/access/build/negative examples/core/access/negative/BadParentValue.java	javac --release 21 -cp examples/core/access/build/classes -d examples/core/access/build/negative examples/core/access/negative/BadParentValue.java
+CORE_Q14	examples/core/arrays-strings/README.md	c0b7facfc8b51308ecb933062d607e4cdae0ae8f	31–54	24	FULL_CONTIGUOUS	790–813	776–842	A01=[0, 0],[null, null]	A24=1
+CORE_Q14	examples/core/arrays-strings/README.md	c0b7facfc8b51308ecb933062d607e4cdae0ae8f	60–87	28	FULL_CONTIGUOUS	814–841	776–842	S01=a,ab	S28=StringIndexOutOfBoundsException
+CORE_Q17	examples/core/enums-control/README.md	98e8764e818e99036055d81cbad645633d65b929	35–35	1	FULL_CONTIGUOUS	944–944	930–944	CORE-ENUMS + CORE-CONTROL: PASS (30 + 21 stdout lines; 2 JVM processes)	CORE-ENUMS + CORE-CONTROL: PASS (30 + 21 stdout lines; 2 JVM processes)
+CORE_Q17	examples/core/enums-control/README.md	98e8764e818e99036055d81cbad645633d65b929	67–67	1	TRACKED_FIXTURE_LINE_NOT_PRINTED	-	930–944	E01=[status-new, status-paid, status-sent, status-done]	E01=[status-new, status-paid, status-sent, status-done]
+CORE_Q08	examples/core/equality/README.md	68fe910a467b74e2c214af62a4e3aa917f21863a	31–47	17	FULL_CONTIGUOUS	567–583	553–584	== Identity and correct immutable key ==	CHECK PASSED
+CORE_Q12	examples/core/exceptions-resources/README.md	16890fa0098395ac475adac2232e8559ee239cc3	30–49	20	FULL_CONTIGUOUS	696–715	682–716	P01=true,true	P20=other
+CORE_Q11	examples/core/generics-erasure/README.md	2a85d3badad5454e985cf17a965f918baa4be7d2	27–44	18	FULL_CONTIGUOUS	663–680	649–681	== Compile-time generic constraints ==	CHECK PASSED
+CORE_Q06	examples/core/inheritance/README.md	b983db956f7bcd1cdd137819334eaaf36a8b1888	54–63	10	FULL_CONTIGUOUS	426–435	412–506	Base reference + String argument: derived:object	CHECK PASSED
+CORE_Q07	examples/core/initialization/README.md	a58318390afe35a984723576a79115136c3cda64	45–73	29	FULL_CONTIGUOUS	521–549	507–552	== 1. Compile-time constant ==	state=67/68/ready
+CORE_Q07	examples/core/initialization/README.md	a58318390afe35a984723576a79115136c3cda64	119–120	2	FULL_CONTIGUOUS	550–551	507–552	0	0
+CORE_Q09	examples/core/interfaces-composition/README.md	11626bb2138d8e9e0da639c4a98771b869147a4c	37–46	10	FULL_CONTIGUOUS	599–608	585–616	== Service with interchangeable policies ==	CHECK PASSED
+CORE_Q09	examples/core/interfaces-composition/README.md	11626bb2138d8e9e0da639c4a98771b869147a4c	114–114	1	FULL_CONTIGUOUS	609–609	585–616	nestPrivate=policy	nestPrivate=policy
+CORE_Q10	examples/core/nested-functions/README.md	15f9affdc82cbc605249b554e1f6f7320127f4a6	31–47	17	FULL_CONTIGUOUS	631–647	617–648	P01=68	P17=68
+CORE_Q15	examples/core/records-immutability/README.md	96ec629146f36a057a327defdf53cc9a038873db	31–46	16	FULL_CONTIGUOUS	857–872	843–883	R01=Ada:67	R16=0
+CORE_Q15	examples/core/records-immutability/README.md	96ec629146f36a057a327defdf53cc9a038873db	52–61	10	FULL_CONTIGUOUS	873–882	843–883	I01=[A, B]	I10=empty
+CORE_Q13	examples/core/streams/README.md	a3f1b3572cacb0e297d16ffeac30c083cf47b8d0	31–74	44	FULL_CONTIGUOUS	731–774	717–775	P01=0	C11=67
