@@ -1,0 +1,7 @@
+path	mode	blob_sha	bytes	linked_from	classification
+examples/collections/contracts-hash/README.md	100644	f4cfb8a407285344866820cd1a8cf15efd066551	13988	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
+examples/collections/contracts-hash/expected.stdout	100644	edc4c3b3c814906de29e77aa6e568808b35e0ee6	2324	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
+examples/collections/contracts-hash/negative/N01.java	100644	0369cb4527a38c102d8fb94509dda8cb7e7ff881	142	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
+examples/collections/contracts-hash/negative/N02.java	100644	ebc8551d9df6329102a749b697e0461fbe661cbf	181	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
+examples/collections/contracts-hash/src/ContractsHashProbe.java	100644	34015254cbc43ac63d9d71f4b414e13dcda52acb	11611	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
+examples/collections/contracts-hash/verify.sh	100755	61fc8429225f7661f0c13ab4fecef657a5bc1aef	926	Q15 immutability.md L154 -> README.md	COL_C1_EXTERNAL_NOT_CORE_RUNNER
