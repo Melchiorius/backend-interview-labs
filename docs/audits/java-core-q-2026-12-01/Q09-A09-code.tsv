@@ -23,7 +23,7 @@ interfaces.md	361	365	java	G1 N02 exact equivalent conflict
 interfaces.md	375	383	java	G1 P13 exact and adapted Reabstract
 interfaces.md	393	399	java	G1 N11 exact equivalent
 interfaces.md	401	407	java	G1 N12 exact equivalent
-interfaces.md	413	417	java	exact BadSuper
+interfaces.md	413	417	java	literal transcribed BadSuper; no independent article-fence hash comparison
 interfaces.md	425	431	java	central IntegerSource exact and CovariantDemo
 interfaces.md	437	442	java	adapted BadWiderReturn (2 diagnostics)
 interfaces.md	446	452	java	adapted BadWiderThrows
