@@ -1,5 +1,5 @@
 position	package	findings	mandatory_error	direct_prerequisites	article	practice	final00	G4	G6	Q_historical_link_check
-1	B1	1	0 (0)	—	conversions.md	ConversionsDemo.java	PENDING	PENDING	PENDING	PENDING
+1	B1	1	0 (0)	—	conversions.md	ConversionsDemo.java	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154384017	https://github.com/Melchiorius/backend-interview-labs/pull/261#issuecomment-7149864750	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154357243	DELIVERY_CHAIN_VERIFIED;AUTHOR_REVIEWER_INDEPENDENCE_UNVERIFIED;WAIT_00
 2	B2a	1	1 (1)	B1	access.md	access/	PENDING	PENDING	PENDING	PENDING
 3	B2b	1	2 (2)	B2a	inheritance.md	inheritance/	PENDING	PENDING	PENDING	PENDING
 4	B2c	1	1 (1)	B2b	interfaces.md	interfaces-composition/	PENDING	PENDING	PENDING	PENDING
