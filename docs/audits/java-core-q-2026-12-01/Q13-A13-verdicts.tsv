@@ -1,0 +1,67 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A13/CORE-STREAMS-ADV.md/ST-01	P0	DEPTH	D-A13a	OK	YES	S11–75,444–458	StreamsQ N01/N02; runner P01–03/32–33	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-02	P0	DEPTH	D-A13a	OK	YES	S77–137	StreamsQ N02 factory eager/iterator/spliterator; P01–03/P09	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-03	P0	ERROR	D-A13a	OK	YES	S139–178	LocaleQ en_US/tr_TR; StreamsQ N03 contravariant/covariant; G1 N01/N11	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-04	P0	DEPTH	D-A13a	OK	YES	S180–222	StreamsQ N05 null-mapped/element/mapper, inner closure and outer owner; P04; G1 N04	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-05	P0	DEPTH	D-A13a	OK	YES	S224–246	StreamsQ N06 stable representative/tie/CCE; P05	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-06	P0	DEPTH	D-A13a	OK	YES	S248–262	StreamsQ N07 negative/zero/skip/count; P06; finite short-circuit boundary	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-07	P0	OK	Q	OK	NO	S264–285	P07/08, StreamsQ selected null NPE; API find*	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-08	P0	DEPTH	D-A13a	OK	YES	S304–331	StreamsQ N08 branch/closed ISE/fresh source; P22	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-09	P0	OK	Q	OK	NO	S77–137,530	P01–03/09/31, StreamsQ N02/N07; AdvancedQ N29 count only assertion	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-10	P0	DEPTH	D-A13b	OK	YES	A288–310	AdvancedQ N24 ordered isolated ArrayList; P25; normative happens-before	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-11	P0	DEPTH	D-A13a	OK	YES	S333–380	StreamsQ N09/N10; P10/11; XToListWiden	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-12	P0	DEPTH	D-A13a	OK	YES	S335–380	StreamsQ N10 widening and collector contract; P12	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-13	P0	OK	Q	OK	NO	S335–365,371	StreamsQ N10 null distinction; P13	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-14	P0	OK	Q	OK	NO	A151–180	AdvancedQ N20 duplicate equals ISE; P14	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-15	P0	DEPTH	D-A13b	OK	YES	A180–201	AdvancedQ N20 ordered concat, null merge removal and comparator key equivalence; P15; N08/N09	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-16	P0	DEPTH	D-A13b	OK	YES	A203–234	AdvancedQ N21 null key observation and six NPE; P16/17	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-17	P0	DEPTH	D-A13b	OK	YES	A236–267	AdvancedQ N22/N29 empty both boolean keys and downstream/upstream; P18/19; N17	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-18	P0	DEPTH	D-A13a	OK	YES	S382–415	StreamsQ N11/N14 overflow, conversions, empty stats, unboxing, primitive collect; P20/21; N02/03/05/12	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-19	P0	OK	Q	OK	NO	S264–302	C06–11, P27, StreamsQ N15; N07/13/16, XOptionalWrong/XMatchOrElse	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-20	P0	DEPTH	D-A13b	OK	YES	A11–86	C01–05; AdvancedQ N16/17 identity/subtraction/float/null/compatibility; N14	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-21	P0	DEPTH	D-A13b	OK	YES	A312–345	AdvancedQ N25/26 last mode/late-vs-snapshot, P26; no unsafe shared parallel write	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-22	P0	OK	Q	OK	NO	A376–398	P23/24; AdvancedQ closeCase asserts terminal leaves events empty; mutation P24 rejected	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-23	P1	DEPTH	D-A13b	OK	NO	A88–149	AdvancedQ N18/19 fresh supplier and finisher; API Collector lifecycle/characteristics	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-24	P1	DEPTH	D-A13b	OK	NO	A347–374	AdvancedQ N27 exact size split flags and filter unknown; N26 source binding	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-25	P1	ERROR	D-A13b	OK	YES	A399–438	AdvancedQ N28 five scenarios identities/order/disabled/Error vs TWR; N15 checked	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-26	P1	DEPTH	D-A13a	OK	NO	S417–442	StreamsQ N12 all/none/mixed subset; P28/29	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-27	P1	DEPTH	D-A13a	OK	NO	S54–75,262,444–458	StreamsQ N01 finite iterate/ORDERED flags and null factory; P32/33; no hang probe	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-28	P1	DEPTH	D-A13a	OK	NO	S460–480	StreamsQ N13 witness and typed lambda; XMapMulti List<Object>; API scope/default implementation	#7222263123
+requirement	A13/CORE-STREAMS-ADV.md/ST-29	P1	DEPTH	D-A13b	OK	NO	A88–149,312–339	AdvancedQ N18/19 good/wrong combiner and fresh direct supplier; no shared parallel supplier run	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-30	P1	DEPTH	D-A13b	OK	NO	A341–345,358–374	AdvancedQ N26/N27 ArrayList late vs COW snapshot; no source mutation during traversal	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-31	P1	OK	Q	OK	NO	S482–530	exact CheckedFunctionProbe; XCheckedMap/XCheckedFilter; StreamsQ wrapped exception at terminal; P31 runtime	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-32	P1	DEPTH	D-A13b	OK	NO	A129–149,269–286	AdvancedQ N19/N23 concurrent flags 50/50; nested List no general thread-safety	#7224793272
+requirement	A13/CORE-STREAMS-ADV.md/ST-33	P2	BOUND	Q	BOUND	NO	A378,442	IO-FILES bounded; no real Files.lines	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-34	P2	BOUND	Q	BOUND	NO	A345,444	scheduler/JMH not promised or tested	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-35	P2	BOUND	Q	BOUND	NO	A147,446	simple non-concurrent finisher only; full custom concurrent collector not tested	historical OK/BOUND; own Q
+requirement	A13/CORE-STREAMS-ADV.md/ST-36	P2	BOUND	Q	BOUND	NO	A448	Java21 only, no later API extrapolation	historical OK/BOUND; own Q
+finding	JC-A13-N01	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S54–75,444–458	StreamsQ N01 int[] single vs primitive count, ofNullable, finite/empty iterate and order	#7222263123
+finding	JC-A13-N02	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S77–137,329	StreamsQ N02 eager factory/iterator/spliterator and N08 mode receiver; P01–03/09	#7222263123
+finding	JC-A13-N03	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S141,169–178	StreamsQ N03 Predicate<Number>/Function<Number,String>/CharSequence; G1 N01/N11	#7222263123
+finding	JC-A13-N04	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S143–167	LocaleQ old en BORIS/tr BORİS U+0130; fixed ROOT both U+0049; runner 3 modes intact	#7222263123
+finding	JC-A13-N05	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S197–222	StreamsQ N05 null mapped/element/mapper, inner closure vs outer [create1,close1,outer]	#7222263123
+finding	JC-A13-N06	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S224–246	StreamsQ N06 first representative, stable tie, natural sort CCE; API not hash algorithm	#7222263123
+finding	JC-A13-N07	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S248–262	StreamsQ N07 negative bounds at assembly, zero, skip count1/calls0 observed	#7222263123
+finding	JC-A13-N08	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S318–329	StreamsQ N08 preterminal branch ISE, child works locally, closed ISE, fresh pipelines, receiver may match	#7222263123
+finding	JC-A13-N09	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S367–369	StreamsQ N09 set/addAll(empty)/removeIf(false) UOE, fixed-size set, builder mutation 6768	#7222263123
+finding	JC-A13-N10	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S371–380	StreamsQ N10 collector and explicit witness [67]; XToListWiden List<Integer> vs Number; API value-based possibility	#7222263123
+finding	JC-A13-N11	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S384–415	StreamsQ N11 int overflow vs widened long, conversions, all five empty stats, null unbox	#7222263123
+finding	JC-A13-N12	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S419–442	StreamsQ N12 unordered all/none fixed, mixed subset only; stateful/short circuit API	#7222263123
+finding	JC-A13-N13	P1	FIXED	D-A13a	RESOLVED_PASS	NO	S460–480	StreamsQ N13 explicit witness/typed lambda; XMapMulti; no escaped consumer experiment	#7222263123
+finding	JC-A13-N14	P2	FIXED	D-A13a	RESOLVED_PASS	NO	S402,462–474	N03 no Collector overload, StreamsQ N14 three-arg collect, unused import absent	#7222263123
+finding	JC-A13-N15	P2	FIXED	D-A13a	RESOLVED_PASS	NO	S285	StreamsQ N15 both selected-null NPE; API selection nondeterminism distinguished	#7222263123
+finding	JC-A13-N16	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A42–64	AdvancedQ N16 invalid identity16/36, subtract -6/-2, float1.0/0.0, null-result NPE, empty67	#7224793272
+finding	JC-A13-N17	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A82–86	AdvancedQ N17 incompatible max combiner 6/3, correct sum6; all u/t compatibility and statelessness	#7224793272
+finding	JC-A13-N18	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A107–109	AdvancedQ N18 fresh vs shared direct calls; wrong direction [1], good list; no shared parallel	#7224793272
+finding	JC-A13-N19	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A129–149	AdvancedQ N19 finisher abc non-IDENTITY_FINISH; API post-finisher equivalence/confinement/concurrent condition/lifecycle	#7224793272
+finding	JC-A13-N20	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A153–201	AdvancedQ N20 duplicate, parallel concat abc, null removes, TreeMap comparator equality differs	#7224793272
+finding	JC-A13-N21	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A232–234	AdvancedQ N21 null key locally accepted, null incoming mapped values and both unmodifiableMap overloads reject	#7224793272
+finding	JC-A13-N22	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A238–267	AdvancedQ N22 both empty groups/counts, downstream keeps empty group, upstream drops, null classifier NPE observed	#7224793272
+finding	JC-A13-N23	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A269–286	AdvancedQ N23 flags concurrent/unordered, sizes50/50, nested List not guaranteed thread-safe	#7224793272
+finding	JC-A13-N24	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A306–310	AdvancedQ N24 isolated ordered action [0..4]; API happens-before, not mapper/external observer	#7224793272
+finding	JC-A13-N25	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A314–316,345	AdvancedQ N25 final mode both directions, sync terminal, no scheduling claim	#7224793272
+finding	JC-A13-N26	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A341–345	AdvancedQ N26 ArrayList sees67/COW snapshot does not; no mutation during traversal	#7224793272
+finding	JC-A13-N27	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A349–374	AdvancedQ N27 split2,2 both flags, filter exact-size -1; API SORTED/ORDERED etc	#7224793272
+finding	JC-A13-N28	P1	FIXED	D-A13b	RESOLVED_PASS	NO	A399–438	AdvancedQ N28 five close scenarios identity/cause/suppressed/events and repeat observed, TWR IAE contrast	#7224793272
+finding	JC-A13-N29	P2	FIXED	D-A13b	RESOLVED_PASS	NO	A479,487–491; README P09/P19; source L38	exact G1 original direct P19 and current TreeMap sole delta; both ran; AdvancedQ N29 count==3, peek observed only; mutation P24	#7224793272
+finding	JC-A13-N30	P2	FIXED	D-A13b	RESOLVED_PASS	NO	A107,133–137,238,479–493; README	exact BiConsumer wildcard, IDENTITY_FINISH cast, base groupingBy List, historical statuses clear; AdvancedQ N19/N22	#7224793272

@@ -1,0 +1,63 @@
+historical_entry	canonical_row	q_reconciliation	own_evidence
+P01	ST01/02	OK	exact G1 source own run and current runner; same fixture
+P02	ST02	OK	exact G1 source own run and current runner; same fixture
+P03	ST02	OK	exact G1 source own run and current runner; same fixture
+P04	ST04	OK	exact G1 source own run and current runner; same fixture
+P05	ST05	OK	exact G1 source own run and current runner; same fixture
+P06	ST06	OK	exact G1 source own run and current runner; same fixture
+P07	ST07	OK	exact G1 source own run and current runner; same fixture
+P08	ST07	OK	exact G1 source own run and current runner; same fixture; isPresent only
+P09	ST09	OK	exact G1 source own run and current runner; same fixture; count3 and peek0 observed, not normative
+P10	ST11	OK	exact G1 source own run and current runner; same fixture
+P11	ST11	OK	exact G1 source own run and current runner; same fixture
+P12	ST12	OK	exact G1 source own run and current runner; same fixture
+P13	ST13	OK	exact G1 source own run and current runner; same fixture
+P14	ST14	OK	exact G1 source own run and current runner; same fixture
+P15	ST15	OK	exact G1 source own run and current runner; same fixture
+P16	ST16	OK	exact G1 source own run and current runner; same fixture
+P17	ST16	OK	exact G1 source own run and current runner; same fixture
+P18	ST17	OK	exact G1 source own run and current runner; same fixture
+P19	ST17	OK	exact G1 source own run and current runner; same fixture; current P19 TreeMap sole expression delta; original print observed, not key-order guarantee
+P20	ST18	OK	exact G1 source own run and current runner; same fixture
+P21	ST18	OK	exact G1 source own run and current runner; same fixture
+P22	ST08	OK	exact G1 source own run and current runner; same fixture
+P23	ST22	OK	exact G1 source own run and current runner; same fixture
+P24	ST22	OK	exact G1 source own run and current runner; same fixture
+P25	ST10	OK	exact G1 source own run and current runner; same fixture
+P26	ST21	OK	exact G1 source own run and current runner; same fixture
+P27	ST19	OK	exact G1 source own run and current runner; same fixture
+P28	ST26	OK	exact G1 source own run and current runner; same fixture
+P29	ST26	OK	exact G1 source own run and current runner; same fixture
+P30	ST23	OK	exact G1 source own run and current runner; same fixture
+P31	ST31	OK	exact G1 source own run and current runner; same fixture
+P32	ST27	OK	exact G1 source own run and current runner; same fixture
+P33	ST27	OK	exact G1 source own run and current runner; same fixture
+C01	ST20	OK	exact G1 source own run and current runner; same fixture
+C02	ST20	OK	exact G1 source own run and current runner; same fixture
+C03	ST20	OK	exact G1 source own run and current runner; same fixture
+C04	ST20	OK	exact G1 source own run and current runner; same fixture
+C05	ST20	OK	exact G1 source own run and current runner; same fixture
+C06	ST19	OK	exact G1 source own run and current runner; same fixture
+C07	ST19	OK	exact G1 source own run and current runner; same fixture
+C08	ST19	OK	exact G1 source own run and current runner; same fixture
+C09	ST19	OK	exact G1 source own run and current runner; same fixture
+C10	ST19	OK	exact G1 source own run and current runner; same fixture
+C11	ST19	OK	exact G1 source own run and current runner; same fixture
+N01_MismatchedMapper	ST03	OK	exact G1 source exit1; prob.found.req: incompatible Function<String,Integer> vs Function<? super Integer,? extends Integer>
+N02_MapToIntResult	ST18	OK	exact G1 source exit1; cant.apply.symbol: incompatible method reference String -> int
+N03_IntStreamCollector	ST18	OK	exact G1 source exit1; cant.apply.symbol + prob.found.req: wrong arity and Collector not Supplier
+N04_FlatMapRequiresStream	ST04	OK	exact G1 source exit1; prob.found.req: incompatible lambda return List vs Stream
+N05_SumOnObjectStream	ST18	OK	exact G1 source exit1; cant.resolve.location.args: sum absent
+N06_ToListBadType	ST11	OK	exact G1 source exit1; prob.found.req: List<Integer> vs List<String>
+N07_OrElseType	ST19	OK	exact G1 source exit1; cant.apply.symbol: String vs Integer orElse
+N08_CollectorWrongArity	ST15	OK	exact G1 source exit1; cant.apply.symbols: all toMap overloads wrong arity
+N09_ToMapKeyWrongType	ST15	OK	exact G1 source exit1; prob.found.req: K bounds String vs Integer
+N10_ForEachBiConsumer	ST10	OK	exact G1 source exit1; cant.apply.symbol: incompatible lambda arity Consumer
+N11_FilterReturnsInt	ST03	OK	exact G1 source exit1; cant.apply.symbol: incompatible lambda return int vs boolean
+N12_PrimitiveBoxed	ST18	OK	exact G1 source exit1; prob.found.req: IntStream vs Stream<Integer>
+N13_OptionalIntType	ST19	OK	exact G1 source exit1; cant.apply.symbol: orElse String vs int
+N14_ReduceType	ST20	OK	exact G1 source exit1; cant.apply.symbols: reduce int identity vs String, arity
+N15_OnCloseChecked	ST25	OK	exact G1 source exit1; unreported.exception.need.to.catch.or.throw: IOException
+N16_OptionalGetAsInt	ST19	OK	exact G1 source exit1; cant.resolve.location.args: getAsInt absent Optional<Integer>
+N17_GroupingByType	ST17	OK	exact G1 source exit1; prob.found.req: incompatible R bounds Map<K,List<T>> vs Map<Integer,Integer>
+CheckedFunctionProbe	ST31	OK	exact G1 L155–161 exit1; unreported IOException
