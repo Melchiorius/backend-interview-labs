@@ -1,0 +1,32 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A07/CORE-INIT.md/CI-01	P0	OK	Q	OK	NO	L5–17,249–265	loading/linking/preparation/initialization vs construction; JLS12.2–5	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-02	P0	DEPTH	D-A07	OK	YES	L267–330,365–387	mandatory; own ActiveUse and LoaderReflection; side effects vs triggers; API array/meta/custom	#7168809261
+requirement	A07/CORE-INIT.md/CI-03	P0	OK	Q	OK	NO	L203–209,389–405	fixture constant int vs boxed; normative binary value, separate two-version probe	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-04	P0	OK	Q	OK	NO	L207–209,332–387	inherited static declaring type; exact fixture and ActiveUse	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-05	P0	DEPTH	D-A07	OK	YES	L7,407–454,1059–1111	mandatory; early constant step, superclass/interface order; RecursiveNew 0/67, recursive A/B 2/1	#7168809261
+requirement	A07/CORE-INIT.md/CI-06	P0	OK	Q	OK	NO	L213–219,421–454	fixture RootDefault before LeafDefault, quiet child direct not parent; synthetic default caveat and explicit body effect	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-07	P0	OK	Q	OK	NO	L221–235,546–560	all instance fields initial defaults; local DA separate; prior writes not excluded	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-08	P0	ERROR	B3+D-A07	OK	YES	L562–811	mandatory; B01 plus N05; actual/ formal/default/checked; exact 0/0, three top-level positives/seven B3 negatives; ArgumentOrder, EarlyThis; §8.8.9 boundary	#7159726637 + #7168809261
+requirement	A07/CORE-INIT.md/CI-09	P0	DEPTH	D-A07	OK	YES	L235,813–848	mandatory; default initially, ParentWrite 68/67, central 0/null; final helper not universal cure	#7168809261
+requirement	A07/CORE-INIT.md/CI-10	P0	DEPTH	D-A07	OK	YES	L879–973,1050–1057	mandatory; Error vs EIIE wrapper and OOME fallback; dependency failure, subsequent NCDFE, literal+constant remain available	#7168809261
+requirement	A07/CORE-INIT.md/CI-11	P1	OK	Q	OK	NO	L1059–1111	RecursiveNew and RecursiveInit actual; same-thread recursion not loading cycle	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-12	P1	DEPTH	D-A07	OK	NO	L1113–1126	normative LC release before initializers; wait and HB scope, no monitor identity or future mutable-update guarantee	#7168809261
+requirement	A07/CORE-INIT.md/CI-13	P1	OK	Q	OK	NO	L1012–1057	Retry first failure then second success; effects retained; no erroneous-state inference	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-14	P1	DEPTH	D-A07	OK	NO	L279–330	loadClass normal vs override, forName flags/array, metadata vs static reflective access	#7168809261
+requirement	A07/CORE-INIT.md/CI-15	P1	OK	Q	OK	NO	L850–877,1123–1126	normative this escape, volatile not future write publication, no deterministic concurrent output	historical OK; Q recheck
+requirement	A07/CORE-INIT.md/CI-16	P1	DEPTH	D-A07	OK	NO	L474–544,975–1010	ForwardDemo=0:0:0:68:67; four DA/forward negatives; N08 initializer checks and normal completion	#7168809261
+requirement	A07/CORE-INIT.md/CI-17	P2	BOUND	Q	BOUND	NO	L1130–1143	source cyclic inheritance negative actual; no malformed class-file runtime	historical BOUND; Q recheck
+requirement	A07/CORE-INIT.md/CI-18	P2	BOUND	D-A07	BOUND	NO	L1115–1119,1145–1155	wait-cycle conceptual only, not necessarily locks held, historical CI18 corrected	#7168809261
+requirement	A07/CORE-INIT.md/CI-19	P2	BOUND	Q	BOUND	NO	L1157–1161	runtime definition/defining loader identity, classloaders.md actual; no isolated loader runtime matrix	historical BOUND; Q recheck
+requirement	A07/CORE-INIT.md/CI-20	P2	BOUND	D-A07	BOUND	NO	L389–405	normative compile-time constant; own limited old/new library observation 67:67→67:68→68:68, broader binary compatibility bounded	#7168809261
+finding	JC-A07-B01	BLOCKER	FIXED	B3	RESOLVED_PASS	YES	L635–769	CI08; zero actual vs zero formal, explicit/default varargs positive; access/applicability/ambiguity/checked negatives; §8.8.9 unchecked-only tension disclosed and reproduced	#7159726637
+finding	JC-A07-N01	P1	FIXED	D-A07	RESOLVED_PASS	NO	L7,219,419,454,1059–1078	CI05; normal external use vs same-thread recursive new, 0/67; direct interface automatic rule only	#7168809261
+finding	JC-A07-N02	P1	FIXED	D-A07	RESOLVED_PASS	NO	L279–330,365–387	CI02/14; own ActiveUse/LoaderReflection, metadata/array and custom loader, static declaring type, side effects	#7168809261
+finding	JC-A07-N03	P1	FIXED	D-A07	RESOLVED_PASS	NO	L15,235,813–848	CI09; ParentWrite 68/67, defaults initially but later writes possible; explicit final helper limit	#7168809261
+finding	JC-A07-N04	P1	FIXED	D-A07	RESOLVED_PASS	NO	L879–973,1050–1057	CI10; OOME wrapper fallback normative, erroneous runtime definition, parent+required interface and Error failure actual, class literal/constant still usable	#7168809261
+finding	JC-A07-N05	P1	FIXED	D-A07	RESOLVED_PASS	NO	L562–609,653,771–811	CI08; allocation/default normative then arg order, abrupt stops subsequent steps without rollback; early this negative; special cases bounded	#7168809261
+finding	JC-A07-N06	P1	FIXED	D-A07	RESOLVED_PASS	NO	L1113–1126,1145–1155	CI12/18; LC release and waiting state, not class monitor, HB after successful initialization only; historical plan caveat	#7168809261
+finding	JC-A07-N07	P1	FIXED	D-A07	RESOLVED_PASS	NO	L474–544,546–560	CI16; own forward 0:0:0:68:67 plus simple-name and DA negatives; exact JLS8.3.3/16 conditions	#7168809261
+finding	JC-A07-N08	P1	FIXED	D-A07	RESOLVED_PASS	NO	L975–1010	post-draft C gap/CI16; checked static reject, instance all ctor throws criterion, normal completion; CheckedInstance and four negative contexts; observed generic checked diagnostic for absent ctor	#7168809261
+finding	JC-A07-N09	P2	FIXED	D-A07	RESOLVED_PASS	NO	L205,389–405	CI20; JLS13.1/13.4.9 compile-time value not discretionary; own two-version limited observation	#7168809261
+finding	JC-A07-N10	P2	FIXED	D-A07	RESOLVED_PASS	NO	L3,1184,1234,1252–1256; README section4	outside matrix; correct this/super direction, current map, direct plan and JLS locators, C pinned; historical wrong index explicitly annotated, frozen unchanged	#7168809261

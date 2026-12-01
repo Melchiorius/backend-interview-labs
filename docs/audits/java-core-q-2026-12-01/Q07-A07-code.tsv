@@ -1,0 +1,50 @@
+start	end	language	evidence
+25	152	java	exact source string equals tracked InitializationDemo.java; 4-input exact runner
+156	159	sh	documented manual commands; tracked runner equivalent with explicit -d
+163	165	sh	exact bash runner independently executed
+169	199	text	exact article/fixture equality and runner/CI output
+291	297	java	contextual forName false/true; LoaderReflection adapted and API
+305	328	java	adapted LoaderReflection positive; exact expected output
+334	354	java	standalone Trigger static field, mechanism exact central fixture
+358	361	text	expected two lines; central declaring-type mechanism, no standalone Trigger launch
+367	385	java	adapted ActiveUse positive; all seven lines matched
+431	452	java	direct interface positive mechanism exact central fixture
+458	470	java	contextual Ordered static sequence; normative and central runner
+476	481	java	BadStaticForward adapted negative
+485	494	java	qualified static forward positive via ForwardDemo
+500	514	java	adapted ForwardDemo positive, exact output
+522	524	java	BadStaticForward actual negative
+528	530	java	BadInstanceForward actual negative
+534	536	java	BadBlankFinal actual negative
+540	542	java	BadLocal actual negative
+579	595	java	adapted ArgumentOrder positive exact ten lines
+601	607	java	EarlyThis actual negative
+613	631	java	contextual this chaining; exact central runner
+641	649	java	NoSuper isolated negative
+659	671	java	Varargs top-level adapted and exact nested B3 runner
+675	678	text	0/0 actual two cases
+690	696	java	AmbiguousSuper actual negative
+700	703	java	PrivateSuper actual negative separate top-level
+707	711	java	CheckedExplicit actual negative; CheckedDefault separate
+715	730	java	Checked adapted positive; checked=67
+736	746	java	Unchecked adapted positive; unchecked=67; JLS tension
+752	757	sh	equivalent commands in own probes; individual dirs
+773	780	java	FirstStatement actual negative
+786	791	java	CyclicThis actual negative
+797	809	java	contextual OrderedInstance; exact central field/block order plus normative
+828	842	java	adapted ParentWrite actual 68/67
+854	871	java	contextual volatile escape, normative; no concurrent probe
+883	915	java	InitFailureDemo context; own FailurePropagation includes EIIE/NCDFE exact classes, no cause-identity oracle
+919	922	text	expected first/second; own equivalent dependency/erroneous cases, cause type not directly asserted here
+934	955	java	adapted FailurePropagation with stronger exact-class oracle and Error branch
+959	967	text	adapted equivalent output; labels differ, classes and literal/constant verified
+981	988	java	CheckedInstance adapted positive
+994	996	java	BadCheckedStatic actual rejection
+1000	1002	java	BadCheckedInstance actual checked-error rejection; predeclared key mismatch explicitly recorded
+1006	1008	java	BadCompletion actual rejection
+1016	1039	java	Retry adapted positive first failure then success, count2
+1043	1046	text	expected narrative vs actual adapted Retry first/2
+1065	1076	java	RecursiveNew adapted actual 0/67
+1080	1094	java	RecursiveInit adapted actual 2/1
+1098	1100	text	2/1 actual
+1138	1141	java	BadCircular actual compile-time cyclic.inheritance; runtime not run
