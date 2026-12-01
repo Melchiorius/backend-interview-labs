@@ -308,3 +308,9 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 - Q15 COMPLETE — PASS_WITH_NONBLOCKING_COMMENT: [report](Q15-A15-report.md), [64 verdicts](Q15-A15-verdicts.tsv), [24 fences](Q15-A15-code.tsv), [execution](Q15-A15-probes.md), [positive sources](Q15-A15-positive-sources.md), [58 negatives](Q15-A15-negatives.tsv), [42 retrospective entries](Q15-A15-retrospective.tsv), [new P2](Q15-A15-new-findings.tsv). All22 historical findings resolved,42 rows,17 mandatory OK. Next Q16.
 
 Cumulative 248/499 findings RESOLVED_PASS; 392/925 rows (334 OK-equivalent +58 BOUND); 147/375 mandatory OK. New JC-Q15-N01 P2 separate. Next Q16: sealed.md L1–299; patterns.md L1–584; 24 findings/48 rows/21 mandatory; sealed-patterns package. Exact outgoing audit HEAD CI/evidence/no drift first; Core NO-GO, C/CON HOLD.
+
+## Q16 — A16 / CORE-SEALED + CORE-PATTERNS COMPLETE — PASS
+
+- Q16 COMPLETE — PASS: [report](Q16-A16-report.md), [72 verdicts](Q16-A16-verdicts.tsv), [29 fences](Q16-A16-code.tsv), [execution](Q16-A16-probes.md), [positive sources](Q16-A16-positive-sources.md), [82 adapted negatives](Q16-A16-negatives.tsv), [55 retrospective entries](Q16-A16-retrospective.tsv). All24 historical findings resolved,48 rows,21 mandatory OK. No new finding; next Q17.
+
+Cumulative272/499,440/925 (375 OK-equivalent+65 BOUND),168/375 mandatory OK. Next Q17 enums.md L1–399/control-flow.md L1–477,26/54/25,examples/core/enums-control incl B4b locale evidence; exact outgoing CI/raw evidence and no drift. Core NO-GO; C/CON HOLD. No source edits.

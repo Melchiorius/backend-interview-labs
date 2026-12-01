@@ -1,0 +1,83 @@
+suite	case	full_source (each file plus LF; || separates named files only in split/unnamed)	actual diagnostic category	javac_exit
+sealed	EmptyClass	sealed class R {}	compiler.err.sealed.class.must.have.subclasses	1
+sealed	EmptyInterface	sealed interface R {}	compiler.err.sealed.class.must.have.subclasses	1
+sealed	Unlisted	sealed interface R permits A {} final class A implements R {} final class B implements R {}	compiler.err.cant.inherit.from.sealed	1
+sealed	NoModifier	sealed interface R permits A {} class A implements R {}	compiler.err.non.sealed.sealed.or.final.expected	1
+sealed	IndirectPermit	sealed interface R permits A,B {} non-sealed class A implements R {} final class B extends A {}	compiler.err.invalid.permits.clause	1
+sealed	RedundantEdge	sealed interface R permits A {} non-sealed class A implements R {} final class B extends A implements R {}	compiler.err.cant.inherit.from.sealed	1
+sealed	BadNonSealed	non-sealed class Loose {}	compiler.err.non.sealed.with.no.sealed.supertype	1
+sealed	IndirectNonSealed	sealed interface R permits A {} non-sealed class A implements R {} non-sealed class B extends A {}	compiler.err.non.sealed.with.no.sealed.supertype	1
+sealed	FinalSealed	sealed final class R permits A {} final class A extends R {}	compiler.err.illegal.combination.of.modifiers; compiler.err.cant.inherit.from.final	1
+sealed	PlainPermits	class R permits A {} final class A extends R {}	compiler.err.invalid.permits.clause	1
+sealed	Duplicate	package p; sealed interface R permits A,p.A {} final class A implements R {}	compiler.err.invalid.permits.clause	1
+sealed	TypeArgs	sealed interface R<T> permits A<String> {} final class A<T> implements R<T> {}	compiler.err.expected	1
+sealed	Wildcard	sealed interface R<T> permits A<?> {} final class A<T> implements R<T> {}	compiler.err.expected	1
+sealed	LocalSealed	class T { void f(){ sealed class R {} }}	compiler.err.sealed.or.non.sealed.local.classes.not.allowed	1
+sealed	LocalNonSealed	class T { void f(){ non-sealed class R {} }}	compiler.err.sealed.or.non.sealed.local.classes.not.allowed	1
+sealed	LocalDirect	sealed interface R permits A {} final class A implements R {} class T { void f(){ class L implements R {} }}	compiler.err.local.classes.cant.extend.sealed	1
+sealed	LocalInterface	sealed interface R permits A {} non-sealed interface A extends R {} class T {void f(){ interface L extends R {} }}	compiler.err.local.classes.cant.extend.sealed	1
+sealed	AnonDirect	sealed interface R permits A {} final class A implements R {} class T { R r = new R(){}; }	compiler.err.local.classes.cant.extend.sealed	1
+sealed	LocalRecord	sealed interface R permits A {} final class A implements R {} class T {void f(){record L(int x) implements R{} }}	compiler.err.local.classes.cant.extend.sealed	1
+sealed	PrivateCtor	sealed class R permits A {private R(){}} final class A extends R {}	compiler.err.report.access	1
+sealed	PrivateChild	sealed interface R permits T.Hidden {} class T {private static final class Hidden implements R{}}	compiler.err.report.access; compiler.err.cant.inherit.from.sealed	1
+sealed	ConcreteSwitch	sealed class R permits A {} final class A extends R {} class T {int f(R r){return switch(r){case A a -> 67;};}}	compiler.err.not.exhaustive	1
+sealed	SealedLambda	sealed interface R permits A {int f();} final class A implements R {public int f(){return 67;}} class T {R r=()->67;}	compiler.err.prob.found.req	1
+sealed	SealedSAM	@FunctionalInterface sealed interface R permits A {int f();} final class A implements R {public int f(){return 67;}}	compiler.err.bad.functional.intf.anno.1	1
+sealed	DisjointInstanceof	sealed interface R permits A {} final class A implements R {} interface X{} class T {boolean f(R r){return r instanceof X;}}	compiler.err.prob.found.req	1
+sealed	DisjointCast	sealed interface R permits A {} final class A implements R {} interface X{} class T {X f(R r){return (X)r;}}	compiler.err.prob.found.req	1
+sealed	FinalEnum	final enum E { A }	compiler.err.mod.not.allowed.here	1
+sealed	SealedEnum	sealed enum E { A }	compiler.err.mod.not.allowed.here	1
+sealed	NonSealedEnum	non-sealed enum E { A }	compiler.err.mod.not.allowed.here	1
+sealed	FinalInterface	sealed interface R permits A {} final interface A extends R {}	compiler.err.illegal.combination.of.modifiers	1
+sealed	PrimitiveArg	sealed interface R<T> permits A {} record A<T>(T x) implements R<T>{} class T{R<int> x;}	compiler.err.type.found.req	1
+sealed	split	R.java=sealed interface R {} || A.java=final class A implements R {}	compiler.err.sealed.class.must.have.subclasses; compiler.err.cant.inherit.from.sealed	1
+sealed	unnamed	p/Root.java=package p; public sealed interface Root permits q.Good {} || q/Good.java=package q; public final class Good implements p.Root {}	compiler.err.class.in.unnamed.module.cant.extend.sealed.in.diff.package	1
+patterns	OrScope	class T {boolean f(Object o){return o instanceof String s || s.length()>0;}}	compiler.err.cant.resolve.location	1
+patterns	AfterIf	class T {int f(Object o){if(o instanceof String s){} return s.length();}}	compiler.err.cant.resolve.location	1
+patterns	FinalBinding	class T {void f(Object o){if(o instanceof final String s)s="x";}}	compiler.err.cant.assign.val.to.var	1
+patterns	PrimitiveInstanceof	class T {boolean f(int n){return n instanceof String s;}}	compiler.err.type.found.req	1
+patterns	PrimitiveLong	class T {int f(long n){return switch(n){default->67;};}}	compiler.err.selector.type.not.allowed	1
+patterns	PrimitiveFloat	class T {int f(float n){return switch(n){default->67;};}}	compiler.err.selector.type.not.allowed	1
+patterns	PrimitiveDouble	class T {int f(double n){return switch(n){default->67;};}}	compiler.err.selector.type.not.allowed	1
+patterns	PrimitiveBoolean	class T {int f(boolean n){return switch(n){default->67;};}}	compiler.err.selector.type.not.allowed	1
+patterns	LongConst	class T {int f(Long n){return switch(n){case 67L->67;default->0;};}}	compiler.err.constant.label.not.compatible	1
+patterns	NullInt	class T {int f(int n){return switch(n){case null->0;default->67;};}}	compiler.err.prob.found.req	1
+patterns	NotStatement	class T {void f(int n){switch(n){case 1->67;}}}	compiler.err.not.stmt	1
+patterns	EnhancedMissing	class T {void f(Object o){switch(o){case String s->System.out.println(s);}}}	compiler.err.not.exhaustive.statement	1
+patterns	LegacyExpressionMissing	class T {int f(int n){return switch(n){case 1->67;};}}	compiler.err.not.exhaustive	1
+patterns	SealedMissing	sealed interface R permits A,B{} record A(int n) implements R{} record B(int n) implements R{} class T{int f(R r){return switch(r){case A a->67;};}}	compiler.err.not.exhaustive	1
+patterns	Dominance	class T {int f(Object o){return switch(o){case Object a->0;case String s->67;};}}	compiler.err.pattern.dominated	1
+patterns	ConstDominance	class T {int f(Integer o){return switch(o){case Integer a->0;case 67->67;};}}	compiler.err.pattern.dominated	1
+patterns	TrueDominance	class T {int f(Object o){return switch(o){case String s when true->0;case String s->67;default->1;};}}	compiler.err.pattern.dominated	1
+patterns	GuardFalse	class T {int f(Object o){return switch(o){case String s when false->67;default->0;};}}	compiler.err.guard.has.constant.expression.false	1
+patterns	GuardOnly	class T {int f(Object o){return switch(o){case Object a when a.hashCode()>0->67;};}}	compiler.err.not.exhaustive	1
+patterns	GuardType	class T {int f(Object o){return switch(o){case String s when 1->67;default->0;};}}	compiler.err.prob.found.req	1
+patterns	GuardLocal	class T {int f(Object o){int n=0;n++;return switch(o){case Integer i when i==n->67;default->0;};}}	compiler.err.cant.ref.non.effectively.final.var	1
+patterns	GuardParameter	class T {int f(Object o,int n){n++;return switch(o){case Integer i when i==n->67;default->0;};}}	compiler.err.cant.ref.non.effectively.final.var	1
+patterns	GuardBinding	class T {int f(Object o){return switch(o){case String s when s.isEmpty()->{s="x";yield 67;}default->0;};}}	compiler.err.cant.ref.non.effectively.final.var	1
+patterns	GuardBlankFinal	class T {int f(Object o){final int n;return switch(o){case Integer i when i==n->67;default->0;};}}	compiler.err.var.might.not.have.been.initialized	1
+patterns	GuardFieldInc	class T {static int n;int f(Object o){return switch(o){case String s when ++n>0->67;default->0;};}}	compiler.err.cannot.assign.not.declared.guard	1
+patterns	GuardFieldAssign	class T {static int n;int f(Object o){return switch(o){case String s when (n=67)>0->67;default->0;};}}	compiler.err.cannot.assign.not.declared.guard	1
+patterns	GuardQualifiedInc	class T {static int n;int f(Object o){return switch(o){case String s when ++T.n>0->67;default->0;};}}	compiler.err.cannot.assign.not.declared.guard	1
+patterns	GuardQualifiedAssign	class T {static int n;int f(Object o){return switch(o){case String s when (T.n=67)>0->67;default->0;};}}	compiler.err.cannot.assign.not.declared.guard	1
+patterns	OldGuard	class T {int f(Object o){return switch(o){case String s && s.isEmpty()->67;default->0;};}}	compiler.err.expected2; compiler.err.illegal.start.of.expr; compiler.err.expected	1
+patterns	TopVar	class T {boolean f(Object o){return o instanceof var s;}}	compiler.err.restricted.type.not.allowed.here	1
+patterns	WrongArity	record R(int x,int y){} class T {boolean f(Object o){return o instanceof R(int x);}}	compiler.err.incorrect.number.of.nested.patterns	1
+patterns	WrongType	record R(int x){} class T {boolean f(Object o){return o instanceof R(String x);}}	compiler.err.prob.found.req	1
+patterns	PrimitiveWiden	record R(int x){} class T {boolean f(Object o){return o instanceof R(long x);}}	compiler.err.prob.found.req	1
+patterns	NotRecord	class T {boolean f(Object o){return o instanceof String(var x);}}	compiler.err.deconstruction.pattern.only.records	1
+patterns	Unchecked	class T {boolean f(Object o){return o instanceof java.util.List<String> x;}}	compiler.err.instanceof.reifiable.not.safe	1
+patterns	GenericMismatch	record Box<T>(T value){} class T {boolean f(Box<String> b){return b instanceof Box<Integer>(var x);}}	compiler.err.prob.found.req	1
+patterns	GenericDominance	record Box<T>(T value){} class T {int f(Box<String> b){return switch(b){case Box<String> x->0;case Box(var s)->67;};}}	compiler.err.pattern.dominated	1
+patterns	DuplicateBinding	record R(int x,int y){} class T {boolean f(Object o){return o instanceof R(int n,int n);}}	compiler.err.match.binding.exists	1
+patterns	DuplicateNull	class T {int f(Object o){return switch(o){case null->0;case null->1;default->67;};}}	compiler.err.duplicate.case.label	1
+patterns	FallthroughBinding	class T {void f(Object o){switch(o){case String s:System.out.println(s);case Integer i:System.out.println(i);break;default:break;}}}	compiler.err.flows.through.to.pattern	1
+patterns	MultiBinding	class T {int f(Object o){return switch(o){case String s,Integer i->67;default->0;};}}	compiler.err.flows.through.from.pattern	1
+patterns	TotalDefault	class T {int f(Object o){return switch(o){case Object x->67;default->0;};}}	compiler.err.unconditional.pattern.and.default	1
+patterns	TotalCombined	class T {int f(Object o){return switch(o){case Object x->67;case null,default->0;};}}	compiler.err.unconditional.pattern.and.default	1
+patterns	DefaultBeforeNull	class T {int f(Object o){return switch(o){default->67;case null->0;};}}	compiler.err.pattern.dominated	1
+patterns	DefaultBeforePattern	class T {int f(Object o){return switch(o){default->67;case String s->0;};}}	compiler.err.pattern.dominated	1
+patterns	CombinedBefore	class T {int f(Object o){return switch(o){case null,default->0;case String s->67;};}}	compiler.err.pattern.dominated	1
+patterns	EnumIncompatible	enum G{A} class T {int f(String s){return switch(s){case G.A->67;default->0;};}}	compiler.err.prob.found.req	1
+patterns	EnhancedEnumMissing	enum E{A,B} class T {void f(E e){switch(e){case null->{}case A->{}}}}	compiler.err.not.exhaustive.statement	1
+patterns	UnnamedPreview	record R(int n){} class T {boolean f(Object o){return o instanceof R(_);}}	compiler.err.preview.feature.disabled.plural	1
