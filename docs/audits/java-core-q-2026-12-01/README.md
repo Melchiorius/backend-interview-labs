@@ -126,3 +126,8 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q23 — A23 CORE-REGEX + CORE-UTIL COMPLETE / PASS
 
 [Report](Q23-A23-report.md) · [verdicts](Q23-A23-verdicts.tsv) · [code](Q23-A23-code.tsv) · [probes](Q23-A23-probes.md) · [source](Q23-A23-positive-source.md) · [negatives](Q23-A23-negatives.tsv) · [retrospective](Q23-A23-retrospective.tsv). All32 historical findings resolved,82 rows (73 OK+9 BOUND),34 mandatory OK incl RG21/UT32/UT35. No new finding. Cumulative463/499,848/925 (728 OK-equivalent+120 BOUND),343/375 mandatory OK. Next Q24 internationalization.md L1–424/serialization.md L1–326,36/77/32,examples/core/i18n-serialization; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+
+## Q24a — A24 CORE-I18N L1–144 / IN PROGRESS
+
+[Bounded report](Q24a-I18N-L001-L144.md) · [exact adapted source](Q24a-positive-source.md). Entry CI46755322558 success34/34 raw checkout/parents/tree, all481 source blobs/modes unchanged. Own Java21.0.12.1 strict compilation and separate JVM PASS checks=56 (53 values,3 runtime exceptions). Normative review and fresh grouping question; no final row/finding verdicts counted. Q01–Q23 totals unchanged 463/499,848/925,343/375. Next unread internationalization.md L145 (L146 §4)–424, then SERIAL and full reconciliation, exact outgoing CI/raw/no drift first. Core NO-GO, C/CON HOLD. No source edits.
