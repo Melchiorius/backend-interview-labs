@@ -332,3 +332,7 @@ Cumulative325/499,550/925 (471 OK-equivalent+79 BOUND),222/375 mandatory OK. Nex
 - Q19 COMPLETE — PASS: [report](Q19-A19-report.md), [71 verdicts](Q19-A19-verdicts.tsv), [25 fences](Q19-A19-code.tsv), [execution](Q19-A19-probes.md), [positive sources](Q19-A19-positive-sources.md), [23 negatives](Q19-A19-negatives.tsv), [77 retrospective entries](Q19-A19-retrospective.tsv). All22 historical findings resolved,49 rows,18 mandatory OK. AS12 bounded discrepancy retained; no new finding; next Q20.
 
 Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Next Q20 annotations.md L1–459/reflection.md L1–452,27/53/22,examples/core/annotations-reflection; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q20 — A20 CORE-ANNOTATIONS + CORE-REFLECTION COMPLETE / PASS
+
+[Report](Q20-A20-report.md) · [verdicts](Q20-A20-verdicts.tsv) · [code](Q20-A20-code.tsv) · [probes](Q20-A20-probes.md) · [negative](Q20-A20-negatives.tsv) · [retrospective](Q20-A20-retrospective.tsv). All27 historical findings resolved,53 rows (45 OK+8 BOUND),22 mandatory OK incl AN05/RF15. No new finding. Cumulative374/499,652/925 (557 OK-equivalent+95 BOUND),262/375 mandatory OK. Next Q21 modules.md L1–570/classloaders.md L1–385,25/53/18,examples/core/modules-classloader; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
