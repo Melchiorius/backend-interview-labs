@@ -136,3 +136,8 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q24b — CORE-I18N L145–424 read COMPLETE / Q24 IN PROGRESS
 
 [Bounded report](Q24b-I18N-L145-L424.md) · [own source](Q24b-local-sources.md). Entry CI46770713809 success34/34 with exact raw checkout/parents/tree, original481 unchanged. Own strict Java21 compilation and 5 JVMs: 51+16 checks (58 values,9 exact exception-class checks), not JUnit. I18N full article read across Q24a/b, final verdicts pending package/G1 reconciliation. Totals unchanged 463/499,848/925,343/375. Next serialization.md L1–326, then full G1/package/fence/negative/row reconciliation; exact outgoing CI/raw/no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+
+## Q24c — CORE-SERIAL L1–326 read COMPLETE / Q24 IN PROGRESS
+
+[Bounded report](Q24c-SERIAL-L001-L326.md) · [own source](Q24c-local-source.md). Entry CI46771570416 success34/34 raw checkout/parents/tree, original481 unchanged. Own strict Java21 compile and JVM exit0, 44 checks (40 values/identity/counters,4 exact exception classes) only locally generated trusted bytes. Current S-10 ordinary vs readResolve correction corroborated; no final row/finding count yet. Both I18N/SERIAL texts read end-to-end across a–c. Totals unchanged 463/499,848/925,343/375. Next Q24d remaining G1 L85–103,131–506, A24.2/A24.3, owner ledgers/final00, six package files, exact G1/G2 runner/negative/warning/fence and row reconciliation. Exact outgoing CI/raw/no drift first. Core NO-GO; C/CON HOLD. No source edits.
