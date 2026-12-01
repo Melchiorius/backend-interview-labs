@@ -1,0 +1,46 @@
+position	package	findings	mandatory_error	direct_prerequisites	article	practice	final00	G4	G6	Q_historical_link_check
+1	B1	1	0 (0)	—	conversions.md	ConversionsDemo.java	PENDING	PENDING	PENDING	PENDING
+2	B2a	1	1 (1)	B1	access.md	access/	PENDING	PENDING	PENDING	PENDING
+3	B2b	1	2 (2)	B2a	inheritance.md	inheritance/	PENDING	PENDING	PENDING	PENDING
+4	B2c	1	1 (1)	B2b	interfaces.md	interfaces-composition/	PENDING	PENDING	PENDING	PENDING
+5	B3	1	0 (0)	B2c	initialization.md	initialization/	PENDING	PENDING	PENDING	PENDING
+6	B4a	1	1 (1)	B3	functions.md	nested-functions/	PENDING	PENDING	PENDING	PENDING
+7	B4b	1	1 (0)	B4a	enums.md	enums-control/	PENDING	PENDING	PENDING	PENDING
+8	D-A09	15	8 (1)	B4b, B2c	interfaces.md, composition.md	interfaces-composition/	PENDING	PENDING	PENDING	PENDING
+9	D-A07	10	5 (1)	B4b, B3	initialization.md	initialization/	PENDING	PENDING	PENDING	PENDING
+10	D-A02	9	4 (1)	B4b, B1	conversions.md	ConversionsDemo.java	PENDING	PENDING	PENDING	PENDING
+11	D-A11a	10	5 (0)	B4b	generics.md	generics-erasure/	PENDING	PENDING	PENDING	PENDING
+12	D-A11b	11	6 (0)	B4b, D-A11a	erasure.md	generics-erasure/	PENDING	PENDING	PENDING	PENDING
+13	D-A01	9	2 (0)	B4b	types.md	TypesAndVariablesDemo.java	PENDING	PENDING	PENDING	PENDING
+14	D-A03	7	1 (0)	B4b, D-A01	parameters.md	ParametersDemo.java	PENDING	PENDING	PENDING	PENDING
+15	D-A04	9	4 (0)	B4b, D-A03	classes.md	ClassesAndObjectsDemo.java	PENDING	PENDING	PENDING	PENDING
+16	D-A08a	6	1 (0)	B4b, D-A04, D-A01	object.md	— (isolated if authorized)	PENDING	PENDING	PENDING	PENDING
+17	D-A08b	9	4 (0)	B4b, D-A08a	equality.md	equality/	PENDING	PENDING	PENDING	PENDING
+18	D-A14a	14	15 (1)	B4b, D-A11b, D-A08b	arrays.md	arrays-strings/	PENDING	PENDING	PENDING	PENDING
+19	D-A14b	23	15 (1)	B4b, D-A14a	strings.md	arrays-strings/	PENDING	PENDING	PENDING	PENDING
+20	D-A23a	15	14 (1)	B4b, D-A14b	regex.md	regex-util/	PENDING	PENDING	PENDING	PENDING
+21	D-A12a	13	7 (0)	B4b, D-A11b	exceptions.md	exceptions-resources/	PENDING	PENDING	PENDING	PENDING
+22	D-A12b	10	9 (0)	B4b, D-A12a	resources.md	exceptions-resources/	PENDING	PENDING	PENDING	PENDING
+23	D-A21a	13	11 (1)	B4b, D-A12b	modules.md	modules-classloader/	PENDING	PENDING	PENDING	PENDING
+24	D-A13a	15	10 (1)	B4b, D-A08b, D-A11b, D-A12b	streams.md	streams/	PENDING	PENDING	PENDING	PENDING
+25	D-A21b	12	7 (1)	B4b, D-A21a	classloaders.md	modules-classloader/	PENDING	PENDING	PENDING	PENDING
+26	D-A13b	15	7 (1)	B4b, D-A13a	stream-advanced.md	streams/	PENDING	PENDING	PENDING	PENDING
+27	D-A10	17	10 (0)	B4b, B4a	nested-classes.md, functions.md	nested-functions/	PENDING	PENDING	PENDING	PENDING
+28	D-A18a	12	13 (2)	B4b, D-A04, D-A10, D-A11b	syntax.md	syntax-operators/	PENDING	PENDING	PENDING	PENDING
+29	D-A18b	15	16 (2)	B4b, D-A18a	operators.md	syntax-operators/	PENDING	PENDING	PENDING	PENDING
+30	D-A15a	13	10 (0)	B4b, D-A08b, D-A14b	records.md	records-immutability/	PENDING	PENDING	PENDING	PENDING
+31	D-A15b	9	7 (0)	B4b, D-A15a	immutability.md	records-immutability/	PENDING	PENDING	PENDING	PENDING
+32	D-A22a	16	14 (0)	B4b, D-A01, D-A08b, D-A14b, D-A18b	numbers.md	numbers-datetime/	PENDING	PENDING	PENDING	PENDING
+33	D-A22b	16	15 (1)	B4b, D-A22a	datetime.md	numbers-datetime/	PENDING	PENDING	PENDING	PENDING
+34	D-A19a	10	6 (0)	B4b, D-A18b, D-A12b	assertions.md	assert-optional/	PENDING	PENDING	PENDING	PENDING
+35	D-A19b	12	12 (0)	B4b, D-A19a	optional.md	assert-optional/	PENDING	PENDING	PENDING	PENDING
+36	D-A23b	17	20 (2)	B4b, D-A23a, D-A08b, D-A11b, D-A12b, D-A15b, D-A18b, D-A19b, D-A22b	utilities.md	regex-util/	PENDING	PENDING	PENDING	PENDING
+37	D-A16a	11	9 (0)	B4b, D-A11b, D-A15b, D-A12b	sealed.md	sealed-patterns/	PENDING	PENDING	PENDING	PENDING
+38	D-A16b	13	12 (0)	B4b, D-A16a	patterns.md	sealed-patterns/	PENDING	PENDING	PENDING	PENDING
+39	D-A20a	13	12 (1)	B4b, D-A11b, D-A15b, D-A16b, D-A12b	annotations.md	annotations-reflection/	PENDING	PENDING	PENDING	PENDING
+40	D-A20b	14	10 (1)	B4b, D-A20a, D-A21b	reflection.md	annotations-reflection/	PENDING	PENDING	PENDING	PENDING
+41	D-A24a	18	14 (0)	B4b, D-A22b	internationalization.md	i18n-serialization/	PENDING	PENDING	PENDING	PENDING
+42	D-A24b	18	18 (1)	B4b, D-A24a, D-A13b, D-A15b, D-A21b, D-A23b	serialization.md	i18n-serialization/	PENDING	PENDING	PENDING	PENDING
+43	D-A17	25	24 (0)	B4b	enums.md, control-flow.md	enums-control/	PENDING	PENDING	PENDING	PENDING
+44	D-A06	10	7 (0)	B4b, B2b	inheritance.md	inheritance/	PENDING	PENDING	PENDING	PENDING
+45	D-A05	8	5 (0)	B4b, B2a	access.md	access/	https://github.com/Melchiorius/backend-interview-labs/issues/409#issuecomment-7297055816	https://github.com/Melchiorius/backend-interview-labs/pull/410#pullrequestreview-6123029988	https://github.com/Melchiorius/backend-interview-labs/pull/411#issuecomment-7296975158	DIRECT_LOCATORS_AND_CLOSED_MERGED_STATE_VERIFIED; FULL_JOIN_PENDING
