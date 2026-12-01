@@ -1,6 +1,6 @@
 position	package	findings	mandatory_error	direct_prerequisites	article	practice	final00	G4	G6	Q_historical_link_check
-1	B1	1	0 (0)	—	conversions.md	ConversionsDemo.java	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154384017	https://github.com/Melchiorius/backend-interview-labs/pull/261#issuecomment-7149864750	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154357243	DELIVERY_CHAIN_VERIFIED;AUTHOR_REVIEWER_INDEPENDENCE_UNVERIFIED;WAIT_00
-2	B2a	1	1 (1)	B1	access.md	access/	PENDING	PENDING	PENDING	PENDING
+1	B1	1	0 (0)	—	conversions.md	ConversionsDemo.java	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154384017	https://github.com/Melchiorius/backend-interview-labs/pull/261#issuecomment-7149864750	https://github.com/Melchiorius/backend-interview-labs/pull/262#issuecomment-7154357243	DELIVERY_CHAIN_VERIFIED;PROCESS_LEVEL_G4_ACCEPTED_BY_00;Q_VERDICT_NOT_ASSESSED
+2	B2a	1	1 (1)	B1	access.md	access/	https://github.com/Melchiorius/backend-interview-labs/pull/267#issuecomment-7155224420	https://github.com/Melchiorius/backend-interview-labs/pull/266#issuecomment-7155055223	https://github.com/Melchiorius/backend-interview-labs/pull/267#issuecomment-7155199128	DELIVERY_CHAIN_VERIFIED;PROCESS_LEVEL_G4_ACCEPTED_BY_00;PUBLISHED_CONTENT_CONTINUITY_VERIFIED;Q_VERDICT_NOT_ASSESSED
 3	B2b	1	2 (2)	B2a	inheritance.md	inheritance/	PENDING	PENDING	PENDING	PENDING
 4	B2c	1	1 (1)	B2b	interfaces.md	interfaces-composition/	PENDING	PENDING	PENDING	PENDING
 5	B3	1	0 (0)	B2c	initialization.md	initialization/	PENDING	PENDING	PENDING	PENDING
