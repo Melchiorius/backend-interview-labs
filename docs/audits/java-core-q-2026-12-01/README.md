@@ -9,7 +9,7 @@
 
 - [Q00-inventory.md](Q00-inventory.md) — actual structural verification, exact article blob/line count, original ledger counts and CI baseline.
 - [Q00-source-blobs.tsv](Q00-source-blobs.tsv) — full481 source blobs path/mode/SHA/bytes.
-- [Q00-package-map.tsv](Q00-package-map.tsv) — original45 DAG positions; B1 delivery links reconciled, remaining positions pending; not updated source ledger.
+- [Q00-package-map.tsv](Q00-package-map.tsv) — original45 DAG positions; B1/B2a delivery links reconciled, positions3–45 pending; not updated source ledger.
 - [Q00-plan.md](Q00-plan.md) — bounded stages Q00b–d/Q01–Q25, acceptance conditions and exact cursor.
 - [Q00c.1-B1.md](Q00c.1-B1.md) — B1 delivery chain and shared-row reconciliation; subsequent process-level G4 adjudication is recorded in Q00c.2.
 - [Q00c.2-B2a.md](Q00c.2-B2a.md) — B1 coordination adjudication and B2a provenance/delivery chain, exact G2–G6/CI and current-snapshot continuity.
