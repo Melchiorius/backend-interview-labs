@@ -1,0 +1,38 @@
+name	origin	local_git_blob	javac_exit	stdout_bytes	actual_diagnostic_keys	semantic_reason	errors	warnings	full_source_plus_LF
+N01_PrimitiveBoxedArray	G1 L344	dcab3a7d65dd49476cccedec57ea811b3a5742e4	1	0	prob.found.req	int[] vs Integer[]	1	0	class N01_PrimitiveBoxedArray { Integer[] a = new int[2]; }
+N02_PrimitiveObjectArray	G1 L345	6d066336fe18c8a11d6d6dd95d45dd4ff74eacd6	1	0	prob.found.req	int[] vs Object[]	1	0	class N02_PrimitiveObjectArray { Object[] a = new int[2]; }
+N03_DownwardArrayAssignment	G1 L346	1f9926c0174e60bfc091ed1020fe1bb230766832	1	0	prob.found.req	Object[] vs String[]	1	0	class N03_DownwardArrayAssignment { String[] a = new Object[2]; }
+N04_GenericArrayCreation	G1 L347	b3abf9a84276522c3f39cf64e2f094575a6315c8	1	0	generic.array.creation	List<String> non-reifiable	1	0	import java.util.*; class N04_GenericArrayCreation { List<String>[] a = new List<String>[2]; }
+N05_TypeVariableArrayCreation	G1 L348	bccc5e0b8201ac3ca5367e81f0088218aa8a6c9d	1	0	generic.array.creation	T non-reifiable	1	0	class N05_TypeVariableArrayCreation<T> { T[] a = new T[2]; }
+N06_FractionalArraySize	G1 L349	e3b42e764b1cb5213028a912149297bfde7a1fce	1	0	prob.found.req	double to int lossy	1	0	class N06_FractionalArraySize { int[] a = new int[2.5]; }
+N07_ArrayLengthMethod	G1 L350	cfbc667afce4428e9f1e5c673a118e640c012f0c	1	0	cant.resolve.location.args	length() absent	1	0	class N07_ArrayLengthMethod { int n = new int[2].length(); }
+N08_WrongArrayElement	G1 L351	460fc3e38466d7e3fa68aa159ab7389f66ad0f5a	1	0	prob.found.req	String vs int	1	0	class N08_WrongArrayElement { void f(){ int[] a = new int[1]; a[0] = "x"; } }
+N09_TooManyDimensions	G1 L352	2dd0ecb9521af080a409ebefb881a79da79582f9	1	0	prob.found.req	int[][][] vs int[][]	1	0	class N09_TooManyDimensions { int[][] a = new int[2][3][]; }
+N10_JaggedWrongSubarray	G1 L353	fd3a9cdd666c04fac94d28884b28b63d4fc074e9	1	0	prob.found.req	Integer[] vs int[]	1	0	class N10_JaggedWrongSubarray { void f(){ int[][] a = new int[1][]; a[0] = new Integer[]{67}; } }
+N11_PrimitiveAsListGeneric	G1 L354	8dc3ac6a338c4fd70066e6d2c42ef4db206cc06b	1	0	prob.found.req	incompatible T bounds String vs int[]	1	0	import java.util.*; class N11_PrimitiveAsListGeneric { List<String> a = Arrays.asList(new int[]{1,2}); }
+N12_BuilderIsNotString	G1 L355	bc59e3214fd1137522b116d69a3b44dcf5cb5bc5	1	0	prob.found.req	StringBuilder vs String	1	0	class N12_BuilderIsNotString { String s = new StringBuilder("x"); }
+N13_StringNotBuilder	G1 L356	31b6ecb5f9a4ff3c47908f9ab39af324c1108c88	1	0	prob.found.req	String vs StringBuilder	1	0	class N13_StringNotBuilder { StringBuilder b = "x"; }
+N14_ToStringMethodReference	G1 L357	cba31fbe773e4d58e667d4367a54179932c2867d	1	0	cant.resolve.location	toString variable absent	1	0	class N14_ToStringMethodReference { String s = new StringBuilder("x").toString; }
+N15_CodePointNarrowing	G1 L358	4e38c98fc159aec13782d00441b05eedcd3cc33d	1	0	prob.found.req	int to char lossy	1	0	class N15_CodePointNarrowing { char c = "abc".codePointAt(0); }
+N16_StringLengthField	G1 L359	ca64564ae0ceb7409021876178c9c762f3737d89	1	0	cant.resolve.location	length variable absent	1	0	class N16_StringLengthField { int n = "x".length; }
+N17_CharAsString	G1 L360	16bc22216fbbb62f3c994ec7fed72d3dec5f5e67	1	0	prob.found.req	char vs String	1	0	class N17_CharAsString { String s = "abc".charAt(0); }
+N18_AppendNoArgs	G1 L361	5da56914d51d4de1d843bec9328e042ecf97754d	1	0	cant.apply.symbols	append wrong arity	1	0	class N18_AppendNoArgs { StringBuilder b = new StringBuilder().append(); }
+N19_CopyOfLongLength	G1 L362	9de4515e2d9447bf1713dd20cd6a401494c8f16e	1	0	cant.apply.symbols	copyOf long not int	1	0	import java.util.*; class N19_CopyOfLongLength { int[] a = Arrays.copyOf(new int[]{1}, 2L); }
+N20_CapacityField	G1 L363	3dbf512c57104e760e8a55993daf277975401dc8	1	0	cant.resolve.location	capacity variable absent	1	0	class N20_CapacityField { void f(){ StringBuilder b = new StringBuilder(); b.capacity = 20; } }
+N21_JoinNeedsCharSequences	G1 L364	f1b37a34a43528afa8f82989f9d8d64b2943988a	1	0	cant.apply.symbols	join int not CharSequence	1	0	class N21_JoinNeedsCharSequences { String s = String.join("-", 67); }
+N22_StripNoBooleanArg	G1 L365	1f65f48a91bfb46155c7cef6416f3d0acaac5987	1	0	cant.apply.symbol	strip wrong arity	1	0	class N22_StripNoBooleanArg { String s = "x".strip(true); }
+N23_PrimitiveReferenceArrayAssignment	G1 L366	56c157a54a3a014d7acc64ad5bca7481c9336905	1	0	prob.found.req	String[] vs char[]	1	0	class N23_PrimitiveReferenceArrayAssignment { char[] a = new String[2]; }
+N24_FinalArrayLength	G1 L367	4908d4cceee20359b631967ce08348b06e257195	1	0	cant.assign.val.to.var	final length	1	0	class N24_FinalArrayLength { void f(){ int[] a = {1,2}; a.length = 3; } }
+XLongIndex	own adapted	310842e730250f0a9a267e9a688ebed7a008ddc4	1	0	prob.found.req	long to int	1	0	class XLongIndex {int f(int[] a){return a[0L];}}
+XLongSize	own adapted	be9c81824dedb4114d7367ad57307e0a8d64cc13	1	0	prob.found.req	long to int	1	0	class XLongSize {int[] a=new int[1L];}
+XDimOrder	own adapted	9c18b2e3bc659bacab6dabce10bc78d9f9d89d7e	1	0	expected	expected ] at invalid sized dimension after unsized	1	0	class XDimOrder {int[][] a=new int[][1];}
+XInitializerAssign	own adapted	48e4e1c38b0228f246f9a6fa91b313530e8de3fd	1	0	illegal.start.of.expr;not.stmt;expected	brace initializer not assignment expression	3	0	class XInitializerAssign {void f(){int[] a;a={67};}}
+XBoundedWildcard	own adapted	830963155a1ba1ffce9f7a0a4d06cfa052085fa1	1	0	generic.array.creation	bounded wildcard non-reifiable	1	0	import java.util.*;class XBoundedWildcard {List<? extends Number>[] a=new List<? extends Number>[1];}
+XGenericInitializer	own adapted	217dea6ef4f1d742f79c9135d9b2434a28096847	1	0	generic.array.creation	non-reifiable initializer	1	0	import java.util.*;class XGenericInitializer {List<String>[] a={};}
+XMatrixObject2D	own adapted	501e9e2fefbde3cbd3e1ed7ff1d189cb2834dbd7	1	0	prob.found.req	int[][] vs Object[][]	1	0	class XMatrixObject2D {Object[][] a=new int[1][1];}
+XInvariance	own adapted	8b470a00d8a15b618852c655506100210287430b	1	0	prob.found.req	List<String> vs List<Object>	1	0	import java.util.*;class XInvariance {List<String> a=List.of("x");List<Object> b=a;}
+XJoinNull	own adapted	8d027af8f754708909532dbd380f117a9b7100a5	1	0	ref.ambiguous	array vs Iterable; inexact.non-varargs.call warning	1	1	class XJoinNull {String s=String.join(",",null);}
+XAppendNull	own adapted	303700820c01426ae6d95e451cf112cd30ba0e07	1	0	ref.ambiguous	CharSequence vs char[]	1	0	class XAppendNull {StringBuilder b=new StringBuilder().append(null);}
+XInsertNull	own adapted	8e447e29a55163e23d47705ebb1a32190b15f8b1	1	0	ref.ambiguous	char[] vs CharSequence	1	0	class XInsertNull {StringBuilder b=new StringBuilder().insert(0,null);}
+XSwitchLabel	own adapted	05b45df5841195c35b2cccc126797fbee4ebd435	1	0	string.const.req	new String not case constant	1	0	class XSwitchLabel {int f(String s){return switch(s){case new String("java")->1;default->0;};}}
+XStringIndex	own adapted	04fac4a12647a35d0eff6be38c7f3d70951fe888	1	0	array.req.but.found	String not array	1	0	class XStringIndex {char f(String s){return s[0];}}

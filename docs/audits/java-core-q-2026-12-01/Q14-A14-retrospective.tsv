@@ -1,0 +1,77 @@
+historical_entry	canonical_row	q_reconciliation	own_evidence
+A01	AR01/02	OK	exact G1 and current runner; same fixture
+A02	AR02/03	OK	exact G1 and current runner; same fixture
+A03	AR04	OK	exact G1 and current runner; same fixture
+A04	AR03/04	OK	exact G1 and current runner; same fixture
+A05	AR06	OK	exact G1 and current runner; same fixture
+A06	AR07	OK	exact G1 and current runner; same fixture
+A07	AR08	OK	exact G1 and current runner; same fixture
+A08	AR08	OK	exact G1 and current runner; same fixture
+A09	AR09	OK	exact G1 and current runner; same fixture
+A10	AR10	OK	exact G1 and current runner; same fixture
+A11	AR10	OK	exact G1 and current runner; same fixture
+A12	AR11	OK	exact G1 and current runner; same fixture
+A13	AR12	OK	exact G1 and current runner; same fixture
+A14	AR12	OK	exact G1 and current runner; same fixture
+A15	AR13	OK	exact G1 and current runner; same fixture
+A16	AR13	OK	exact G1 and current runner; same fixture
+A17	AR16	OK	exact G1 and current runner; same fixture
+A18	AR16	OK	exact G1 and current runner; same fixture
+A19	AR16	OK	exact G1 and current runner; same fixture
+A20	AR09/20	OK	exact G1 and current runner; same fixture; exception class only, own N06 prefix separate
+A21	AR15	OK	exact G1 and current runner; same fixture
+A22	AR14	OK	exact G1 and current runner; same fixture
+A23	AR18	OK	exact G1 and current runner; same fixture
+A24	AR07	OK	exact G1 and current runner; same fixture
+S01	TX01	OK	exact G1 and current runner; same fixture
+S02	TX02	OK	exact G1 and current runner; same fixture
+S03	TX03	OK	exact G1 and current runner; same fixture
+S04	TX04	OK	exact G1 and current runner; same fixture
+S05	TX05	OK	exact G1 and current runner; same fixture
+S06	TX05/13	OK	exact G1 and current runner; same fixture
+S07	TX06/07	OK	exact G1 and current runner; same fixture
+S08	TX06	OK	exact G1 and current runner; same fixture
+S09	TX08	OK	exact G1 and current runner; same fixture
+S10	TX08	OK	exact G1 and current runner; same fixture
+S11	TX09	OK	exact G1 and current runner; same fixture
+S12	TX09	OK	exact G1 and current runner; same fixture
+S13	TX11	OK	exact G1 and current runner; same fixture
+S14	TX12	OK	exact G1 and current runner; same fixture
+S15	TX12	OK	exact G1 and current runner; same fixture
+S16	TX10	OK	exact G1 and current runner; same fixture
+S17	TX15	OK	exact G1 and current runner; same fixture; inequality only, NFC separate
+S18	BL01	OK	exact G1 and current runner; same fixture
+S19	BL03	OK	exact G1 and current runner; same fixture
+S20	BL04	OK	exact G1 and current runner; same fixture
+S21	BL05	OK	exact G1 and current runner; same fixture
+S22	BL05	OK	exact G1 and current runner; same fixture
+S23	BL02	OK	exact G1 and current runner; same fixture; sequential only
+S24	BL06	OK	exact G1 and current runner; same fixture
+S25	TX18	OK	exact G1 and current runner; same fixture
+S26	TX07	OK	exact G1 and current runner; same fixture
+S27	TX07	OK	exact G1 and current runner; same fixture; observed subclass; own superclass separate
+S28	TX07	OK	exact G1 and current runner; same fixture; observed subclass; own superclass separate
+N01_PrimitiveBoxedArray	G1 §7	OK	exact source hash, exit1; prob.found.req int[] vs Integer[]
+N02_PrimitiveObjectArray	G1 §7	OK	exact source hash, exit1; prob.found.req int[] vs Object[]
+N03_DownwardArrayAssignment	G1 §7	OK	exact source hash, exit1; prob.found.req Object[] vs String[]
+N04_GenericArrayCreation	G1 §7	OK	exact source hash, exit1; generic.array.creation List<String> non-reifiable
+N05_TypeVariableArrayCreation	G1 §7	OK	exact source hash, exit1; generic.array.creation T non-reifiable
+N06_FractionalArraySize	G1 §7	OK	exact source hash, exit1; prob.found.req double to int lossy
+N07_ArrayLengthMethod	G1 §7	OK	exact source hash, exit1; cant.resolve.location.args length() absent
+N08_WrongArrayElement	G1 §7	OK	exact source hash, exit1; prob.found.req String vs int
+N09_TooManyDimensions	G1 §7	OK	exact source hash, exit1; prob.found.req int[][][] vs int[][]
+N10_JaggedWrongSubarray	G1 §7	OK	exact source hash, exit1; prob.found.req Integer[] vs int[]
+N11_PrimitiveAsListGeneric	G1 §7	OK	exact source hash, exit1; prob.found.req incompatible T bounds String vs int[]
+N12_BuilderIsNotString	G1 §7	OK	exact source hash, exit1; prob.found.req StringBuilder vs String
+N13_StringNotBuilder	G1 §7	OK	exact source hash, exit1; prob.found.req String vs StringBuilder
+N14_ToStringMethodReference	G1 §7	OK	exact source hash, exit1; cant.resolve.location toString variable absent
+N15_CodePointNarrowing	G1 §7	OK	exact source hash, exit1; prob.found.req int to char lossy
+N16_StringLengthField	G1 §7	OK	exact source hash, exit1; cant.resolve.location length variable absent
+N17_CharAsString	G1 §7	OK	exact source hash, exit1; prob.found.req char vs String
+N18_AppendNoArgs	G1 §7	OK	exact source hash, exit1; cant.apply.symbols append wrong arity
+N19_CopyOfLongLength	G1 §7	OK	exact source hash, exit1; cant.apply.symbols copyOf long not int
+N20_CapacityField	G1 §7	OK	exact source hash, exit1; cant.resolve.location capacity variable absent
+N21_JoinNeedsCharSequences	G1 §7	OK	exact source hash, exit1; cant.apply.symbols join int not CharSequence
+N22_StripNoBooleanArg	G1 §7	OK	exact source hash, exit1; cant.apply.symbol strip wrong arity
+N23_PrimitiveReferenceArrayAssignment	G1 §7	OK	exact source hash, exit1; prob.found.req String[] vs char[]
+N24_FinalArrayLength	G1 §7	OK	exact source hash, exit1; cant.assign.val.to.var final length

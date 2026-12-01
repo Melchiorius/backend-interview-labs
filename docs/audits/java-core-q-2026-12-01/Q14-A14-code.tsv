@@ -1,0 +1,53 @@
+article	start	end	language	evidence_scope
+arrays.md	19	35	java	A01/02/04; ArraysQ defaults
+arrays.md	49	63	java	A03/04; ArraysQ N01
+arrays.md	69	76	java	N01–03/XInvariance
+arrays.md	82	91	java	ArraysQ N01; XMatrixObject2D
+arrays.md	97	112	java	A05; ArraysQ N01/N02
+arrays.md	118	143	java	A17–19 and own N03
+arrays.md	157	173	java	ArraysQ N03 adapted
+arrays.md	181	197	java	A06/07; N04/N05
+arrays.md	207	217	java	ArraysQ N05 adapted
+arrays.md	221	231	java	A09; own reverse overlap/mutation
+arrays.md	235	250	java	ArraysQ N06 exact semantic destination
+arrays.md	262	280	java	A10–12; ArraysQ N07/N14
+arrays.md	292	317	java	A13/14/23; ArraysQ N09/10
+arrays.md	321	327	java	ArraysQ N09
+arrays.md	335	351	java	A15/16; ArraysQ N10
+arrays.md	361	373	java	A22 and ArraysQ N11
+arrays.md	377	387	java	ArraysQ declaration and ListReceiveQ actual clone
+arrays.md	393	413	java	A21 and ListReceiveQ lint/CCE
+arrays.md	425	437	java	ArraysQ N12 related range; source inspected
+arrays.md	441	452	java	ArraysQ N12 adapted
+strings.md	13	26	java	S01/02; StringsQ N15/16
+strings.md	34	43	java	StringsQ N15
+strings.md	49	62	java	S03; StringsQ N16
+strings.md	66	73	java	StringsQ N16
+strings.md	83	92	java	S04; StringsQ N17
+strings.md	98	108	java	StringsQ N17
+strings.md	114	127	java	S05–08; StringsQ N18
+strings.md	137	149	java	S26/28 and StringsQ N27
+strings.md	155	164	java	StringsQ N18
+strings.md	172	182	java	S09/10 and StringsQ N19
+strings.md	190	201	java	S11/12 and StringsQ N20/21
+strings.md	205	217	java	StringsQ N20/21
+strings.md	225	235	java	S13/16 and StringsQ N22/23
+strings.md	239	242	java	StringsQ N22
+strings.md	248	253	java	StringsQ N23; XJoinNull
+strings.md	261	273	java	S14/15 and StringsQ TX12
+strings.md	281	293	java	S17; StringsQ N27 actual NFC
+strings.md	299	313	java	StringsQ N25 and XSwitchLabel
+strings.md	319	332	java	StringsQ N26 two JVM locales
+strings.md	336	345	java	S25; StringsQ N24/26
+strings.md	357	369	java	S18; BuildersQ N29
+strings.md	375	383	java	BuildersQ N29
+strings.md	396	414	java	BuildersQ N30 sequential model only; API receiver/source
+strings.md	418	425	java	BuildersQ N30
+strings.md	433	447	java	S19/24; BuildersQ N31/N34
+strings.md	457	467	java	S20; BuildersQ N32
+strings.md	473	479	java	BuildersQ N32
+strings.md	489	502	java	S21/22; BuildersQ N33
+strings.md	506	510	java	BuildersQ N33
+strings.md	518	522	java	BuildersQ N35
+strings.md	526	531	java	BuildersQ N34
+strings.md	533	549	java	BuildersQ N35 loop; related source only for abc reverse
