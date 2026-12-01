@@ -1,0 +1,19 @@
+article	body_lines	FNV1a32_UTF16	context	stdout_lines_semicolon_separated
+numbers.md	14–25	aecbccfc	F1	-2147483648;ArithmeticException;ArithmeticException
+numbers.md	33–37	56d14004	F2 plus print of 4 variables	-1294967296:-1294967296:3000000000:3000000000
+numbers.md	45–47	2d98cafd	F3	9223372036854775808
+numbers.md	61–67	3ddcb475	F4	Integer;2;2.5
+numbers.md	88–90	3da1aefa	F5	0.30000000000000004;false
+numbers.md	113–116	d03b7648	F6	true;-1;false
+numbers.md	147–152	84d723b5	F7	0.1;0.1000000000000000055511151231257827021181583404541015625;0.1
+numbers.md	172–177	f8c1fd8f	F8	false;0;2;1
+numbers.md	195–200	bd08bfa4	F9	0.33;0.3333
+datetime.md	18–22	cb600ae8	F10	2024-03-30T12:34:56Z;2024-03-30T12:34:56
+datetime.md	34–40	14029703	F11	2024-03-30T12:34:56Z;2024-03-30;12:34:56;2024-03-30T12:34:56
+datetime.md	64–71	c5f776b5	F12	2024-03-30T13:34:56+01:00[Europe/Berlin];2024-03-30T13:34:56+01:00;true
+datetime.md	99–110	9c19db66	F13	0;2024-03-31T03:30+02:00[Europe/Berlin];DateTimeException:gap
+datetime.md	122–129	bcaaadf7	F14 with berlin variable prefix	[+02:00, +01:00];2024-10-27T02:30+02:00[Europe/Berlin];2024-10-27T02:30+01:00[Europe/Berlin];60
+datetime.md	143–150	ed80fe25	F15	2024-03-30T21:34:56+09:00[Asia/Tokyo];2024-03-30T13:34:56+09:00[Asia/Tokyo]
+datetime.md	164–172	514d897f	F16	2024-03-30T12:00+01:00[Europe/Berlin];2024-03-31T12:00+02:00[Europe/Berlin];2024-03-31T13:00+02:00[Europe/Berlin]
+datetime.md	188–193	ed1012f3	F17	2024-03-30 13:34 +01:00
+datetime.md	217–226	7e4444da	F18	DateTimeException:missingInstant;UnsupportedTemporalTypeException

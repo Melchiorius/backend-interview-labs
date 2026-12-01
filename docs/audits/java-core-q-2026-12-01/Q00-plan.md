@@ -340,3 +340,7 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q21 — A21 CORE-MODULES + CORE-CLASSLOADER COMPLETE / PASS
 
 [Report](Q21-A21-report.md) · [verdicts](Q21-A21-verdicts.tsv) · [code](Q21-A21-code.tsv) · [probes](Q21-A21-probes.md) · [sources](Q21-A21-positive-sources.md) · [negatives](Q21-A21-negatives.tsv) · [retrospective](Q21-A21-retrospective.tsv). All25 historical findings resolved,53 rows (45 OK+8 BOUND),18 mandatory OK incl JM17/CL08. No new finding. Cumulative399/499,705/925 (602 OK-equivalent+103 BOUND),280/375 mandatory OK. Next Q22 numbers.md L1–317/datetime.md L1–350,32/61/29,examples/core/numbers-datetime; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q22 — A22 CORE-NUMBERS + CORE-DATETIME COMPLETE / PASS
+
+[Report](Q22-A22-report.md) · [verdicts](Q22-A22-verdicts.tsv) · [code](Q22-A22-code.tsv) · [probes](Q22-A22-probes.md) · [source](Q22-A22-positive-source.md) · [negatives](Q22-A22-negatives.tsv) · [retrospective](Q22-A22-retrospective.tsv). All32 historical findings resolved,61 rows (53 OK+8 BOUND),29 mandatory OK incl DT22 ERROR; NM14 controlling DEPTH. No new finding. Cumulative431/499,766/925 (655 OK-equivalent+111 BOUND),309/375 mandatory OK. Next Q23 regex.md L1–465/utilities.md L1–464,32/82/34,examples/core/regex-util; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
