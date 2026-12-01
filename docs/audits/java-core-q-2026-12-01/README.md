@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE (45 delivery chains reconciled; full source/practice/build/raw evidence inventory); Q01–Q25 PENDING. Следующий курсор — Q01 / A01 CORE-TYPES после exact audit HEAD CI success/evidence и no drift. Subject Q: 0/499 findings, 0/925 requirements, 0/375 mandatory assessed. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01 COMPLETE (A01 CORE-TYPES, 12/12 requirement rows assessed, 2/2 mandatory PASS, 9/9 historical findings RESOLVED_PASS; TYPES-12 BOUND_ACCEPTED; four non-blocking notes). Следующий курсор — Q02 / A02 CORE-CONVERSIONS after exact audit HEAD CI success/evidence and no drift. Overall Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
