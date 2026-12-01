@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q20 COMPLETE, 374/499 historical findings RESOLVED_PASS, 652/925 original rows assessed (557 OK-equivalent +95 BOUND), 262/375 mandatory OK. New P2 notes tracked separately. Next Q21 / A21 CORE-MODULES + CORE-CLASSLOADER after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q21 COMPLETE, 399/499 historical findings RESOLVED_PASS, 705/925 original rows assessed (602 OK-equivalent +103 BOUND), 280/375 mandatory OK. New P2 notes tracked separately. Next Q22 / A22 CORE-NUMBERS + CORE-DATETIME after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
@@ -114,3 +114,7 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q20 — A20 CORE-ANNOTATIONS + CORE-REFLECTION COMPLETE / PASS
 
 [Report](Q20-A20-report.md) · [verdicts](Q20-A20-verdicts.tsv) · [code](Q20-A20-code.tsv) · [probes](Q20-A20-probes.md) · [negative](Q20-A20-negatives.tsv) · [retrospective](Q20-A20-retrospective.tsv). All27 historical findings resolved,53 rows (45 OK+8 BOUND),22 mandatory OK incl AN05/RF15. No new finding. Cumulative374/499,652/925 (557 OK-equivalent+95 BOUND),262/375 mandatory OK. Next Q21 modules.md L1–570/classloaders.md L1–385,25/53/18,examples/core/modules-classloader; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q21 — A21 CORE-MODULES + CORE-CLASSLOADER COMPLETE / PASS
+
+[Report](Q21-A21-report.md) · [verdicts](Q21-A21-verdicts.tsv) · [code](Q21-A21-code.tsv) · [probes](Q21-A21-probes.md) · [sources](Q21-A21-positive-sources.md) · [negatives](Q21-A21-negatives.tsv) · [retrospective](Q21-A21-retrospective.tsv). All25 historical findings resolved,53 rows (45 OK+8 BOUND),18 mandatory OK incl JM17/CL08. No new finding. Cumulative399/499,705/925 (602 OK-equivalent+103 BOUND),280/375 mandatory OK. Next Q22 numbers.md L1–317/datetime.md L1–350,32/61/29,examples/core/numbers-datetime; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.

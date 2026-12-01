@@ -1,0 +1,79 @@
+kind	stable_key	priority	original_verdict	q_verdict	mandatory	owner	locus	evidence
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-01	P0	DEPTH	OK	yes	D-A21a	modules.md 13–34,275–369	Module vs package/descriptor/runtime object; explicit named graph and classpath automatic descriptors demo.lib/stable.example.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-02	P0	DEPTH	OK	yes	D-A21a	modules.md 15–34,56–81,195–201	Resolution roots and readability; exact JM03, original JM_N01, optional unresolved vs boot failure.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-03	P0	DEPTH	OK	yes	D-A21a	modules.md 69–119	Foreign API return type: transitive strict pass, ordinary requires rejected; explicit client dependency warning + pass; internal int strict pass.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-04	P0	DEPTH	OK	yes	D-A21a	modules.md 135–203	Compile mandatory, runtime optional; exact absent/present fixtures and own three states with/without active call; missing static compile rejection.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-05	P0	OK	OK	no	Q/04	modules.md 56–81,207–241	Public exported API exact JM01/02/04, G1 N02; import still requires readability.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-06	P0	OK	OK	no	Q/04	modules.md 207–209,249–273	Qualified export to friend, not client; exact N03 actual reason and own wrong-recipient import.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-07	P0	OK	OK	no	Q/04	modules.md 56,121,207–241	Unexported public class found by runtime lookup but compile access denied; N02/N04.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-08	P0	OK	OK	no	Q/04	modules.md 209–235,263–273	Exact base/opened, open package enables particular private field and ctor; qualified and open Query.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-09	P0	OK	OK	no	Q/04	modules.md 237–241,273	Exact JM_N04 and open-import rejection; opens not compile exports.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-10	P0	DEPTH	OK	yes	D-A21a	modules.md 228–245	Exact JM05 false→true with opens; query isExported/open overloads distinct from canRead and descriptor.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-11	P0	DEPTH	OK	yes	D-A21a	modules.md 15–34,56,245–273	Own Query false:true readability yet open reflection succeeds; flags separate read/export, ordinary source rules.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-12	P0	DEPTH	OK	yes	D-A21a	modules.md 275–369	Explicit/automatic/unnamed contrast, actual JAR discovery/classpath and per-loader unnamed module in Probe.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-13	P0	OK	OK	no	Q/04	modules.md 277,371	JM10 shared loader for distinct named modules; Probe same name different loaders/unnamed modules.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-14	P0	DEPTH	OK	yes	D-A21a	modules.md 123–131,458–477	14 exact JPMS negatives, extra duplicate opens, indirect cycle, missing static; warnings not language errors.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-15	P0	DEPTH	OK	yes	D-A21a	modules.md 125–131	Explicit java.base success; static/transitive modifiers rejected; exact N14 java.sql unreadable.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-16	P0	DEPTH	OK	yes	D-A21a	modules.md 375–381,383–456	Named SPI factory, private nested provider method result same module + private denial from Other, constructor alternative, invalid provider/enum negatives.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-17	P0	ERROR	OK	yes	D-A21a	modules.md 65,289–369	JM17 ERROR repaired: exact named lab and classpath ModuleFinder ordinary automatic JAR discovery; no universal -m/module-info condition.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-01	P0	DEPTH	OK	yes	D-A21b	classloaders.md 13–25,280–284	Class vs loader, ordinary defining identity, separate unnamed modules, primitive/array boundary; runtime package normative.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-02	P0	DEPTH	OK	yes	D-A21b	classloaders.md 29–33,44–54	JVMS verification/preparation/defaults/ConstantValue initialization and resolution constraints; exact Lazy order; constraint violation not run.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-03	P0	OK	OK	no	Q/04	classloaders.md 44–54,345–361	Exact G1 and contextual Lazy false/true sequence; separate module-overload no initializer before explicit true.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-04	P0	OK	OK	no	Q/04	classloaders.md 44–54	Exact loadClass and forName(false) before CL06, no assertion about every custom loader.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-05	P0	OK	OK	no	Q/04	classloaders.md 13–15,91–108	Exact G1 CL09/10/11 and Probe two independent definitions, bytes reused, Class identity.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-06	P0	OK	OK	no	Q/04	classloaders.md 64–108	Exact contextual ChildFirstTokenLoader, same name distinct class, correct parent delegation for other names.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-07	P0	OK	OK	no	Q/04	classloaders.md 94–108	Exact contextual Class.cast and G1 CL14; Probe exact CCE plus isInstance/isAssignableFrom false.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-08	P0	ERROR	OK	yes	D-A21b	classloaders.md 110–154	CL08 ERROR repaired: direct loadClass no record vs JVM request record, separate intermediate loader not recorded, own define recorded.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-09	P0	DEPTH	OK	yes	D-A21b	classloaders.md 112–156	Default lookup algorithm API and exact contextual delegation, repeated same Class, duplicate definition LinkageError.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-10	P0	OK	OK	no	Q/04	classloaders.md 58–62	G1 CL01 and Probe String bootstrap null; null-parent loader cannot find platform-defined java.sql.Driver.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-11	P0	DEPTH	OK	yes	D-A21b	classloaders.md 56–62	G1 CL02/03 and observed app→platform→bootstrap, custom system possible normative.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-12	P0	DEPTH	OK	yes	D-A21b	classloaders.md 158–217,282–284	Context setter/finally, explicit lookup unchanged, inheritance on Thread construction (not started), SPI TCCL capture.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-13	P0	OK	OK	no	Q/04	classloaders.md 223–255,278–279	Exact MissingProbe with absent direct name, Cause exact CNFE and G1 negative unhandled.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-14	P0	OK	OK	no	Q/04	classloaders.md 243–257	Exact missing-superclass runtime copy and Cause exact NCDFE with CNFE cause, intact copy success.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-15	P0	DEPTH	OK	yes	D-A21b	classloaders.md 257–278	First EIIE and subsequent NCDFE; first original Error identity separately; checked vs Error negatives.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-16	P0	OK	OK	no	Q/04	classloaders.md 280–284	Actual distinct named modules share loader; same name distinct unnamed classes/modules.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-18	P1	DEPTH	OK	no	D-A21a	modules.md 239,249–273	Open module actual all package query vs descriptor, client deep access, import still rejected.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-19	P1	DEPTH	OK	no	D-A21a	modules.md 247–273	Qualified graph friend/client, named recipient and canRead independent; client deny/friend allow.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-20	P1	DEPTH	OK	no	D-A21a	modules.md 375–456	Actual named binding/lazy provider trace, missing uses ServiceConfigurationError handled, no full multi-provider matrix.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-21	P1	DEPTH	OK	no	D-A21a	modules.md 528–540	Own --add-reads vs --add-exports launch failures separately, both success; --add-opens only changes runtime query/reflect.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-22	P1	DEPTH	OK	no	D-A21a	modules.md 281–369	Actual automatic names from filename and manifest, descriptor/boot false, classpath identity; no full migration.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-23	P1	DEPTH	OK	no	D-A21a	modules.md 175–203	Optional absent/present-unresolved/rooted; roots and active API use; static transitive normative only.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-17	P1	DEPTH	OK	no	D-A21b	classloaders.md 333–343	Own Array.newInstance identity, component dimensions, length independent, primitive loader null.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-18	P1	DEPTH	OK	no	D-A21b	classloaders.md 56–62,177	Built-in hierarchy observation, null-parent contrast; environment-dependent system/TCCL defaults not universal.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-19	P1	DEPTH	OK	no	D-A21b	classloaders.md 29–33	JVMS 5.3.4 constraint explanation and distinction from independent duplicate names; direct violation not required/NOT RUN.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-20	P1	DEPTH	OK	no	D-A21b	classloaders.md 64–112,150–156	Restricted child-first vs default algorithm, own definition/repeat/duplicate; no production security/concurrency proof.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-21	P1	DEPTH	OK	no	D-A21b	classloaders.md 179–217	Exact classpath API+provider/resource and contextual SPI; captured TCCL before change, explicit parent empty, shared API/child provider, null fallback.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-22	P1	DEPTH	OK	no	D-A21b	classloaders.md 345–361	Module overload wrong/absent null, found before init, arrays null, null module NPE, distinct String overload CNFE; Query same loader different modules.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-24	P2	BOUND	BOUND	no	Q/04	modules.md 521,556,570	BOUND: no programmatically defined layers/multiple provider matrix/jlink/JMOD.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-25	P2	BOUND	BOUND	no	Q/04	modules.md 522,570	BOUND: no agent/security/all-layers experiments.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-26	P2	BOUND	BOUND	no	Q/04	modules.md 523,556,570	BOUND: no multi-release JAR/full migration.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/JM-27	P2	BOUND	BOUND	no	Q/04	modules.md 524,538–540,570	BOUND: no dynamic addOpens/legacy security manager; scoped launcher options only.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-23	P2	BOUND	BOUND	no	Q/04	classloaders.md 156,326,369	BOUND: no concurrency/parallel-capable/deadlocks.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-24	P2	BOUND	BOUND	no	Q/04	classloaders.md 327,369	BOUND: no unloading/hot reload/metaspace/JIT/JMH.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-25	P2	BOUND	BOUND	no	Q/04	classloaders.md 328,369	BOUND: no agents/instrumentation/hidden class experiments.
+requirement	A21/CORE-MODULES-CLASSLOADER.md/CL-26	P2	BOUND	BOUND	no	Q/04	classloaders.md 33,329,369	BOUND: full resolution/loading constraint/JMM course not run.
+finding	JC-A21-N01	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 13–34,275–369	Module vs package/descriptor/runtime object; explicit named graph and classpath automatic descriptors demo.lib/stable.example.
+finding	JC-A21-N02	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 15–34,56–81,195–201	Resolution roots and readability; exact JM03, original JM_N01, optional unresolved vs boot failure.
+finding	JC-A21-N03	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 69–119	Foreign API return type: transitive strict pass, ordinary requires rejected; explicit client dependency warning + pass; internal int strict pass.
+finding	JC-A21-N04	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 135–203	Compile mandatory, runtime optional; exact absent/present fixtures and own three states with/without active call; missing static compile rejection.
+finding	JC-A21-N05	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 228–245	Exact JM05 false→true with opens; query isExported/open overloads distinct from canRead and descriptor.
+finding	JC-A21-N06	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 275–369	Explicit/automatic/unnamed contrast, actual JAR discovery/classpath and per-loader unnamed module in Probe.
+finding	JC-A21-N07	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 125–131	Explicit java.base success; static/transitive modifiers rejected; exact N14 java.sql unreadable.
+finding	JC-A21-N08	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 375–381,383–456	Named SPI factory, private nested provider method result same module + private denial from Other, constructor alternative, invalid provider/enum negatives.
+finding	JC-A21-N09	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 65,289–369	JM17 ERROR repaired: exact named lab and classpath ModuleFinder ordinary automatic JAR discovery; no universal -m/module-info condition.
+finding	JC-A21-N10	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 247–273	Qualified graph friend/client, named recipient and canRead independent; client deny/friend allow.
+finding	JC-A21-N11	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 528–540	Own --add-reads vs --add-exports launch failures separately, both success; --add-opens only changes runtime query/reflect.
+finding	JC-A21-N12	P2	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 544–570	Exact current CI and runner marker vs historical SHA, fresh broad C gap retained, no current-status inflation.
+finding	JC-A21-N13	P2	HIST_FIXED	RESOLVED_PASS	no	D-A21a	modules.md 479–492	Predictive exercise confirmed by foreign API, qualified recipient and optional states; assumptions explicit.
+finding	JC-A21-N14	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 13–25,280–284	Class vs loader, ordinary defining identity, separate unnamed modules, primitive/array boundary; runtime package normative.
+finding	JC-A21-N15	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 29–33,44–54	JVMS verification/preparation/defaults/ConstantValue initialization and resolution constraints; exact Lazy order; constraint violation not run.
+finding	JC-A21-N16	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 110–154	CL08 ERROR repaired: direct loadClass no record vs JVM request record, separate intermediate loader not recorded, own define recorded.
+finding	JC-A21-N17	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 112–156	Default lookup algorithm API and exact contextual delegation, repeated same Class, duplicate definition LinkageError.
+finding	JC-A21-N18	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 56–62	G1 CL02/03 and observed app→platform→bootstrap, custom system possible normative.
+finding	JC-A21-N19	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 158–217,282–284	Context setter/finally, explicit lookup unchanged, inheritance on Thread construction (not started), SPI TCCL capture.
+finding	JC-A21-N20	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 257–278	First EIIE and subsequent NCDFE; first original Error identity separately; checked vs Error negatives.
+finding	JC-A21-N21	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 333–343	Own Array.newInstance identity, component dimensions, length independent, primitive loader null.
+finding	JC-A21-N22	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 179–217	Exact classpath API+provider/resource and contextual SPI; captured TCCL before change, explicit parent empty, shared API/child provider, null fallback.
+finding	JC-A21-N23	P1	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 345–361	Module overload wrong/absent null, found before init, arrays null, null module NPE, distinct String overload CNFE; Query same loader different modules.
+finding	JC-A21-N24	P2	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 255,296,367–383	Exact one missing JVM two outcomes, 6 processes/49 observations, historical vs fresh markers and G1 locator.
+finding	JC-A21-N25	P2	HIST_FIXED	RESOLVED_PASS	no	D-A21b	classloaders.md 371–375	Worked diagnostic task confirmed by actual class identity, TCCL/SPI and failed-init/missing-dependency causes.

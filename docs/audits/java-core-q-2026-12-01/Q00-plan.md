@@ -336,3 +336,7 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q20 — A20 CORE-ANNOTATIONS + CORE-REFLECTION COMPLETE / PASS
 
 [Report](Q20-A20-report.md) · [verdicts](Q20-A20-verdicts.tsv) · [code](Q20-A20-code.tsv) · [probes](Q20-A20-probes.md) · [negative](Q20-A20-negatives.tsv) · [retrospective](Q20-A20-retrospective.tsv). All27 historical findings resolved,53 rows (45 OK+8 BOUND),22 mandatory OK incl AN05/RF15. No new finding. Cumulative374/499,652/925 (557 OK-equivalent+95 BOUND),262/375 mandatory OK. Next Q21 modules.md L1–570/classloaders.md L1–385,25/53/18,examples/core/modules-classloader; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q21 — A21 CORE-MODULES + CORE-CLASSLOADER COMPLETE / PASS
+
+[Report](Q21-A21-report.md) · [verdicts](Q21-A21-verdicts.tsv) · [code](Q21-A21-code.tsv) · [probes](Q21-A21-probes.md) · [sources](Q21-A21-positive-sources.md) · [negatives](Q21-A21-negatives.tsv) · [retrospective](Q21-A21-retrospective.tsv). All25 historical findings resolved,53 rows (45 OK+8 BOUND),18 mandatory OK incl JM17/CL08. No new finding. Cumulative399/499,705/925 (602 OK-equivalent+103 BOUND),280/375 mandatory OK. Next Q22 numbers.md L1–317/datetime.md L1–350,32/61/29,examples/core/numbers-datetime; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
