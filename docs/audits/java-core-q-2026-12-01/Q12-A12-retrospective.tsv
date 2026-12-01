@@ -1,0 +1,41 @@
+historical_entry	canonical_row	q_reconciliation	own_evidence
+P01	ER01	OK	exact G1 code after three source comment lines; stdout true,true; hierarchy only, checked negatives separate
+P02	ER02/04	OK	exact G1 code after three source comment lines; stdout io
+P03	ER07	OK	exact G1 code after three source comment lines; stdout service,IOException,io; no identity check in runner
+P04	ER09	OK	exact G1 code after three source comment lines; stdout 67
+P05	ER10	OK	exact G1 code after three source comment lines; stdout 68
+P06	ER10	OK	exact G1 code after three source comment lines; stdout IllegalStateException,finally,0
+P07	ER04	OK	exact G1 code after three source comment lines; stdout unchecked
+P08	ER06	OK	exact G1 code after three source comment lines; stdout IOException
+P09	ER12	OK	exact G1 code after three source comment lines; stdout open-A;open-B;body;close-B;close-A;
+P10	ER13/25	OK	exact G1 code after three source comment lines; stdout open-A;open-B;body;close-B;close-A;primary-work,supp-[close-B, close-A]
+P11	ER14/25	OK	exact G1 code after three source comment lines; stdout open-A;open-B;body;close-B;close-A;primary-close-B,supp-[close-A]
+P12	ER15	OK	exact G1 code after three source comment lines; stdout open-A;init-fail;close-A;primary-init-B,supp-0
+P13	ER15/25	OK	exact G1 code after three source comment lines; stdout open-A;init-fail;close-A;primary-init-B,supp-[close-A]
+P14	ER16	OK	exact G1 code after three source comment lines; stdout body;
+P15	ER16	OK	exact G1 code after three source comment lines; stdout open-E;body;close-E;
+P16	ER17	OK	exact G1 code after three source comment lines; stdout open-A;body;close-A;finally;; attempt not release guarantee
+P17	ER14	OK	exact G1 code after three source comment lines; stdout close-X,supp-0
+P18	ER11/18	OK	exact G1 code after three source comment lines; stdout body
+P19	ER11/18	OK	exact G1 code after three source comment lines; stdout auto
+P20	ER19/25	OK	exact G1 code after three source comment lines; stdout other; no cause check in runner
+N01_UnhandledChecked	ER02	OK	exact G1 source (remove table escape only where present) exit1; unreported.exception.need.to.catch.or.throw
+N02_ThrowsNotHandled	ER03	OK	exact G1 source (remove table escape only where present) exit1; unreported.exception.need.to.catch.or.throw
+N03_WrongCatchOrder	ER05	OK	exact G1 source (remove table escape only where present) exit1; except.already.caught
+N04_UnrelatedMultiCatch	ER06	OK	exact G1 source (remove table escape only where present) exit1; multicatch.types.must.be.disjoint
+N05_MultiCatchAssignment	ER06	OK	exact G1 source (remove table escape only where present) exit1; multicatch.parameter.may.not.be.assigned
+N06_NotThrowable	ER02/21	OK	exact G1 source (remove table escape only where present) exit1; prob.found.req
+N07_CatchNeverThrown	ER05	OK	exact G1 source (remove table escape only where present) exit1; except.never.thrown.in.try
+N08_NoCatchFinallyResources	try syntax	OK	exact G1 source (remove table escape only where present) exit1; try.without.catch.finally.or.resource.decls
+N09_ResourceNotCloseable	ER11	OK	exact G1 source (remove table escape only where present) exit1; try.not.applicable.to.type
+N10_CloseCheckedUnhandled	ER03/18	OK	exact G1 source (remove table escape only where present) exit1; unreported.exception.implicit.close
+N11_ResourceReassigned	ER16	OK	exact G1 source (remove table escape only where present) exit1; expr.effectively.final.var
+N12_OverrideBroaderChecked	ER18/20	OK	exact G1 source (remove table escape only where present) exit1; override.meth.doesnt.throw
+N13_ResourceCloseVisibility	ER11	OK	exact G1 source (remove table escape only where present) exit1; override.weaker.access
+N14_MultiCatchNotEffectivelyFinal	ER06	OK	exact G1 source (remove table escape only where present) exit1; multicatch.parameter.may.not.be.assigned
+N15_TryNotInitialized	ER16	OK	exact G1 source (remove table escape only where present) exit1; var.might.not.have.been.initialized
+N16_CheckedConstructor	ER03/26	OK	exact G1 source (remove table escape only where present) exit1; unreported.exception.need.to.catch.or.throw
+N17_CheckedInFinally	ER10/26	OK	exact G1 source (remove table escape only where present) exit1; unreported.exception.need.to.catch.or.throw
+N18_GenericThrowable	CORE-ERASURE boundary	OK	exact G1 source (remove table escape only where present) exit1; generic.throwable
+N19_CloseExceptionCatchUnreachable	ER05/23	OK	exact G1 source (remove table escape only where present) exit1; except.never.thrown.in.try
+N20_ThrowsTypeNotThrowable	ER02	OK	exact G1 source (remove table escape only where present) exit1; prob.found.req

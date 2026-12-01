@@ -1,0 +1,50 @@
+article	start	end	language	evidence_scope
+exceptions.md	11	28	java	runner P02; adapted propagation; context method
+exceptions.md	38	47	text	hierarchy diagram; JLS11.1.1 and XThrowable/XException
+exceptions.md	51	59	java	runner P07; context method
+exceptions.md	61	75	java	ExceptionsQ N01 adapted
+exceptions.md	89	108	java	G1 N02; context contrast
+exceptions.md	114	119	java	G1 N06 isolated
+exceptions.md	125	137	java	ExceptionsQ N02 adapted
+exceptions.md	143	165	java	runner P02; source chain read only, analogous
+exceptions.md	171	182	java	ExceptionsQ N05 adapted
+exceptions.md	186	193	java	ExceptionsQ N05 worker
+exceptions.md	203	217	java	WarningsQ N03/G1 N03
+exceptions.md	227	243	java	WarningsQ N03 and ExceptionsQ broad
+exceptions.md	251	264	java	runner P08/G1 N04/N05
+exceptions.md	268	288	java	ExceptionsQ N04
+exceptions.md	296	319	java	runner P03/ExceptionsQ N09
+exceptions.md	327	345	java	ExceptionsQ N09
+exceptions.md	358	381	java	ExceptionsQ N10/N23
+exceptions.md	389	416	java	runner P04–06/WarnQ
+exceptions.md	422	431	java	ExceptionsQ N07
+exceptions.md	439	458	java	WarningsQ N08
+exceptions.md	468	477	java	G1 N12/XParentCall/XDuplicateThrows
+exceptions.md	485	501	java	ExceptionsQ N06/XStaticInit/ImplicitCtor/SecondCtor
+exceptions.md	507	520	java	XRunnable/ExceptionsQ N12; safe wrapper contextual
+exceptions.md	524	534	java	ExceptionsQ N12
+exceptions.md	540	550	java	ExceptionsQ N02/G1 N06
+exceptions.md	562	580	java	ExceptionsQ N11
+resources.md	15	24	java	API schema; not standalone replacement
+resources.md	30	41	java	ResourcesQ Count and Both; N10/N19; adapted
+resources.md	53	75	java	runner P09 equivalent
+resources.md	79	86	text	expected trace not literal execution; runner P09 equivalent
+resources.md	96	108	java	ResourcesQ N15
+resources.md	116	136	java	runner R helper equivalent; adapted ResourcesQ Fail
+resources.md	140	159	java	runner P10 exact mechanism
+resources.md	163	168	text	expected trace analogous P10
+resources.md	178	199	java	JLS14.20.3.1 schematic; not standalone
+resources.md	203	224	java	ResourcesQ N17 same-object failures
+resources.md	234	248	java	runner P11; ResourcesQ N17/N18
+resources.md	257	263	text	ResourcesQ N18 diagnostic tree
+resources.md	271	292	java	runner P12/P13
+resources.md	300	322	java	ResourcesQ N19
+resources.md	330	347	java	runner P14/P15
+resources.md	351	359	java	G1 N11
+resources.md	363	381	java	ResourcesQ N16
+resources.md	391	405	java	runner P16/ResourcesQ N22
+resources.md	415	428	java	runner P06 analogous abrupt replacement; not exact Manual execution
+resources.md	436	450	java	ResourcesQ N21
+resources.md	458	472	java	G1 N10/ResourcesQ Count
+resources.md	480	487	java	ResourcesQ N20/XNullAuto
+resources.md	491	509	java	ResourcesQ N20/XIntersectionBroad
