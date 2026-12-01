@@ -326,3 +326,9 @@ Cumulative298/499,494/925 (422 OK-equivalent+72 BOUND),193/375 mandatory OK. Nex
 - Q18 COMPLETE — PASS: [report](Q18-A18-report.md), [83 verdicts](Q18-A18-verdicts.tsv), [19 fences](Q18-A18-code.tsv), [execution](Q18-A18-probes.md), [positive sources](Q18-A18-positive-sources.md), [multi sources](Q18-A18-multi-sources.md), [72 negatives](Q18-A18-negatives.tsv), [77 retrospective entries](Q18-A18-retrospective.tsv). All27 historical findings resolved,56 rows,29 mandatory OK incl4 ERROR. No new finding; next Q19.
 
 Cumulative325/499,550/925 (471 OK-equivalent+79 BOUND),222/375 mandatory OK. Next Q19 assertions.md L1–339/optional.md L1–468,22/49/18,examples/core/assert-optional; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.
+
+## Q19 — A19 / CORE-ASSERT + CORE-OPTIONAL COMPLETE — PASS
+
+- Q19 COMPLETE — PASS: [report](Q19-A19-report.md), [71 verdicts](Q19-A19-verdicts.tsv), [25 fences](Q19-A19-code.tsv), [execution](Q19-A19-probes.md), [positive sources](Q19-A19-positive-sources.md), [23 negatives](Q19-A19-negatives.tsv), [77 retrospective entries](Q19-A19-retrospective.tsv). All22 historical findings resolved,49 rows,18 mandatory OK. AS12 bounded discrepancy retained; no new finding; next Q20.
+
+Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Next Q20 annotations.md L1–459/reflection.md L1–452,27/53/22,examples/core/annotations-reflection; exact outgoing CI/raw evidence and no drift first. Core NO-GO; C/CON HOLD. No source edits.

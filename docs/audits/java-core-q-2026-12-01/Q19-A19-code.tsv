@@ -1,0 +1,26 @@
+article	body_lines	language	FNV1a32_UTF16	context	javac_exit	observed_execution
+assertions.md	12–13	java	c0ee61a6	method fragment with true condition/String detail	0	forms OK both
+assertions.md	31–48	java	921b4792	Invariant + Harness	0	continued;checks=0 / condition violated;checks=1
+assertions.md	58–65	bash	eec8eed5	8 flags with explicit classpath; additional -dsa	0	8 exact expected A0/A1; extra -dsa A0
+assertions.md	105–119	java	71396185	SideEffects + Harness	0	0:0 / detail;2:1
+assertions.md	133–153	java	17e6735d	Request + Harness	0	x;67;name;negative-age;not-ready both
+assertions.md	165–167	java	f50a6d38	nonnull value & throwing message factory in Harness	0	ok
+assertions.md	212–219	java	0bcf3d6b	exact Direct.java	0	direct=false / direct=true
+assertions.md	225–237	java	16370714	exact Foo.java (Bar/Baz same file)	0	cyclic=true;cyclic=false / cyclic=true;cyclic=true
+optional.md	10–22	java	659b26df	RepositoryExample + Harness	0	true:false;false:true
+optional.md	46–53	java	599ec54a	method fragment (comments preserved)	0	Java
+optional.md	65–67	java	2ed32a63	required in Harness	0	Java;missing
+optional.md	79–95	java	bbfa0b79	FallbackDemo + Harness	0	Java:1;Java:1;fallback:2
+optional.md	113–115	java	dcbbd53a	method fragment	0	storage
+optional.md	127–133	java	f5a2e14e	API signatures only, explicitly non-standalone; checked against Java21 API	NA	normative only
+optional.md	139–144	java	8d20017e	method fragment, output three values	0	67:67:67
+optional.md	154–156	java	f6f97b0e	method fragment	0	4:true
+optional.md	162–168	java	1a8adb83	lookup class member and following fragment inside main	0	Java
+optional.md	183–185	java	3efd2e7b	method fragment	0	true:true:true
+optional.md	197–214	java	4dcb5932	FilterDemo + Harness	0	true;Java;true:0
+optional.md	226–229	java	f0c4e955	method fragment	0	Java-empty
+optional.md	251–263	java	dc74288e	StreamBridge + Harness	0	[A, B]
+optional.md	281–291	java	8167e60b	PrimitiveOptional + Harness	0	67;67;true
+optional.md	299–302	java	b994364c	method fragment	0	[67]
+optional.md	320–327	java	1652be53	UserLookup + Harness	0	Java;true;key
+optional.md	337–343	java	f9cd7abc	method fragment with repository interface and key	0	Java;missing

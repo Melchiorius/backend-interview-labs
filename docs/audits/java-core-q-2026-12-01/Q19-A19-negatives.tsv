@@ -1,0 +1,24 @@
+suite	case	source	predicted	actual_keys	javac_exit	stdout_bytes
+G1	AS_N01_NotBoolean	class AS_N01_NotBoolean { void check() { assert 67; } }	prob.found.req	compiler.err.prob.found.req	1	0
+G1	AS_N02_VoidDetail	class AS_N02_VoidDetail { void check() { assert false : System.out.println("message"); } }	void.not.allowed.here	compiler.err.void.not.allowed.here	1	0
+G1	OT_N01_PrimitiveTypeArgument	import java.util.Optional; class OT_N01_PrimitiveTypeArgument { Optional<int> v; }	type.found.req	compiler.err.type.found.req	1	0
+G1	OT_N02_OptionalOfInt	import java.util.Optional; class OT_N02_OptionalOfInt { int f() { return Optional.of(67).getAsInt(); } }	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1	0
+G1	OT_N03_WrongType	import java.util.Optional; class OT_N03_WrongType { Optional<String> v = Optional.ofNullable(67); }	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OT_N04_ElseGetNotSupplier	import java.util.Optional; class OT_N04_ElseGetNotSupplier { String f() { return Optional.of("A").orElseGet("B"); } }	cant.apply.symbol	compiler.err.cant.apply.symbol	1	0
+G1	OT_N05_MapChangesType	import java.util.Optional; class OT_N05_MapChangesType { Optional<String> v = Optional.of("A").map(String::length); }	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OT_N06_FlatMapNotOptional	import java.util.Optional; class OT_N06_FlatMapNotOptional { Optional<Integer> v = Optional.of("A").flatMap(s -> s.length()); }	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OT_N07_OrNotOptional	import java.util.Optional; class OT_N07_OrNotOptional { Optional<String> v = Optional.<String>empty().or(() -> "B"); }	cant.apply.symbol	compiler.err.cant.apply.symbol	1	0
+G1	OT_N08_PrimitiveVariantMap	import java.util.OptionalInt; class OT_N08_PrimitiveVariantMap { int f() { return OptionalInt.of(67).map(x -> x+1).getAsInt(); } }	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1	0
+G1	OT_N09_StreamWrongType	import java.util.Optional; class OT_N09_StreamWrongType { Optional<String> v = Optional.of("A").stream(); }	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	AssertDA	class T {int f(){int x;assert (x=67)==67;return x;}}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+adapted	AmbiguousNull	class T {Object f(){return java.util.Objects.requireNonNull("x",null);}}	ref.ambiguous	compiler.err.ref.ambiguous	1	0
+adapted	CheckedPresent	class T {String f(){return java.util.Optional.of("x").orElseThrow(java.io.IOException::new);}}	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+adapted	Invariance	class T {java.util.Optional<Number> f(){java.util.Optional<Integer> x=java.util.Optional.of(67);return x;}}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	CheckedMapper	class T {Object f(){return java.util.Optional.of("x").map(s->{throw new java.io.IOException();});}}	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+adapted	VoidAction	class T {Object f(){return java.util.Optional.of("x").ifPresent(s->{});}}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	PrimitiveOr	class T {Object f(){return java.util.OptionalInt.empty().or(()->java.util.OptionalInt.of(67));}}	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1	0
+adapted	PrimitiveFilter	class T {Object f(){return java.util.OptionalLong.of(67).filter(x->true);}}	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1	0
+adapted	PrimitiveFlatMap	class T {Object f(){return java.util.OptionalDouble.of(2.5).flatMap(x->java.util.OptionalDouble.of(x));}}	cant.resolve.location.args	compiler.err.cant.resolve.location.args	1	0
+adapted	WrongPredicate	class T {Object f(){return java.util.Optional.of("x").filter((Integer n)->true);}}	prob.found.req	compiler.err.cant.apply.symbol	1	0
+adapted	WrongSupplier	class T {Object f(){return java.util.Optional.<String>empty().orElseGet(()->67);}}	cant.apply.symbol	compiler.err.cant.apply.symbol	1	0
+adapted	AssertReturn	class T {boolean f(){return assert true;}}	illegal.start.of.expr	compiler.err.assert.as.identifier,compiler.err.expected	1	0
