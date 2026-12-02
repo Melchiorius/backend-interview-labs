@@ -75,13 +75,42 @@ stack.push(67);
 System.out.println(stack.pop()); // 67: LIFO
 ~~~
 
-При пустой очереди `poll()/peek()` возвращают `null` по контракту `Queue`, а `remove()/element()` бросают `NoSuchElementException`. Аналогично для концов `Deque`: `pollFirst()` возвращает `null`, `removeFirst()` выбрасывает исключение. `offer` при ограничении вместимости может сообщить об отказе через `false`, но у `ArrayDeque` нет фиксированного пользовательского предела ёмкости — остаются ресурсные ограничения. Извлечение пустой очереди — не ошибка компиляции.
+У [Queue (Java SE 21, A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) три пары операций. В каждой паре различается способ сообщить об отсутствии места или элемента, а не назначение операции.
+
+| Действие | Вариант с исключением | Вариант со специальным результатом |
+|---|---|---|
+| Вставить элемент | `add(e)`: true при успехе, IllegalStateException при отсутствии места | `offer(e)`: true при успехе, false при отсутствии места |
+| Извлечь голову (удалить её) | `remove()`: NoSuchElementException при пустой очереди | `poll()`: null при пустой очереди |
+| Прочитать голову, не удаляя | `element()`: NoSuchElementException при пустой очереди | `peek()`: null при пустой очереди |
+
+Для [Deque](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html) те же пары существуют для обоих концов: `addFirst/offerFirst` и `addLast/offerLast`, `removeFirst/pollFirst` и `removeLast/pollLast`, `getFirst/peekFirst` и `getLast/peekLast`. При использовании Deque как FIFO-очереди вставка идёт в хвост, извлечение и чтение — из головы.
+
+Возврат false от `offer` позволяет обработать заполнение ограниченной очереди как обычную ситуацию. Это не означает, что `offer` вообще не бросает исключений: недопустимый элемент может привести, например, к NullPointerException. У `ArrayDeque` нет фиксированного пользовательского предела ёмкости — остаются ресурсные ограничения. Извлечение пустой очереди — не ошибка компиляции.
 
 ~~~java
 Deque<Integer> empty = new ArrayDeque<>();
 System.out.println(empty.pollFirst()); // null
 // empty.removeFirst(); // NoSuchElementException при выполнении
 ~~~
+
+Для проверки именно ограничения вместимости возьмём очередь на один элемент (`import java.util.concurrent.ArrayBlockingQueue;`); все операции ниже немедленные, никаких конкурирующих потоков не требуется.
+
+~~~java
+Queue<Integer> bounded = new ArrayBlockingQueue<>(1);
+bounded.add(67);
+System.out.println(bounded.offer(68)); // false
+try { bounded.add(68); }
+catch (IllegalStateException e) { System.out.println("full: ISE"); }
+System.out.println(bounded.peek() + ":" + bounded.element() + ":" + bounded.size()); // 67:67:1
+System.out.println(bounded.poll()); // 67
+System.out.println(bounded.poll() + ":" + bounded.peek()); // null:null
+try { bounded.remove(); }
+catch (NoSuchElementException e) { System.out.println("remove: NSE"); }
+try { bounded.element(); }
+catch (NoSuchElementException e) { System.out.println("element: NSE"); }
+~~~
+
+`peek` и `element` оставили размер 1; `poll` извлёк единственный элемент. Блокирующие операции и выбор конкурентной очереди — в [COL-CONCURRENT](concurrent.md).
 
 **N02 — пример, намеренно не проходящий компиляцию**: `new ArrayDeque<Integer>().get(0)` — метода `get(int)` нет. Это не то же, что выход за границы у индексного `ArrayList`.
 
@@ -155,11 +184,49 @@ System.out.println(words.length); // 2
 
 ## ensureCapacity, trimToSize и обход (CS-12)
 
-`ArrayList.ensureCapacity(min)` используется, когда известен предполагаемый рост; `trimToSize()` пытается привести внутреннюю вместимость к текущему размеру. В конкретном OpenJDK 21 операции с ёмкостью могут влиять на механизм обнаружения изменений `modCount`, хотя число элементов не меняется. Нельзя строить корректность сохранённого итератора на предположении «если size не изменился, значит любой внутренний модификатор безвреден». Подробный `modCount` — деталь реализации, не гарантия общего интерфейса `Iterable`.
+`ArrayList.ensureCapacity(min)` используется, когда известен предполагаемый рост; `trimToSize()` пытается привести внутреннюю вместимость к текущему размеру. По контракту [ArrayList (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) явное изменение размера внутреннего массива — структурная модификация даже при неизменном `size()`. Простая замена элемента через `set` таковой не является.
+
+В [закреплённом OpenJDK 21 (I), ArrayList.java L199–247](https://github.com/openjdk/jdk21/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/ArrayList.java#L199-L247) различаются три случая:
+
+| Вызов | Внутреннее действие в этой реализации |
+|---|---|
+| `ensureCapacity(min)`, когда рост не требуется | Нет копирования и изменения modCount; учитывается также отложенное выделение массива у пустого списка с конструктором по умолчанию. |
+| `ensureCapacity(min)`, когда нужен рост | Увеличение modCount и выделение большего массива; при копировании старого массива обрабатывается прежняя вместимость, не только size. |
+| `trimToSize()` | Увеличение modCount даже без уменьшения массива; если вместимость больше size, копируется size слотов (для пустого списка используется пустой массив). |
+
+Без изменения вместимости нет стоимости копирования массива; при росте также оплачивается выделение нового массива, при уменьшении — копирование оставшихся ссылок. Это модель затрат, не замер задержек.
+
+В проверенном локальном примере с `new ArrayList<Integer>(1)` и одним элементом 67 вызов `ensureCapacity(1)` оставил ранее созданный итератор пригодным для `next()`. Затем перед каждым вызовом создавался новый итератор: после `ensureCapacity(100)`, первого `trimToSize()` и повторного `trimToSize()` его `next()` бросил ConcurrentModificationException. Размер списка всё время оставался 1. Последний случай объясняется безусловным изменением modCount, а не фактическим уменьшением массива.
+
+Не полагайтесь на такой результат как на универсальную гарантию Java: fail-fast — обнаружение нарушений по возможности, а modCount — деталь реализации. Нельзя считать сохранённый итератор корректным только потому, что size не изменился. Подробнее — [COL-ITER](iteration.md).
 
 ## Специализированные операции и границы стоимости (CS-15, CS-16)
 
-`removeIf`, `toArray`, `sort`, `RandomAccess` и `Spliterator` имеют собственные предусловия и контракт. Маркер `RandomAccess` сообщает о поддержке быстрого произвольного доступа; **не** заставляет каждую реализацию обещать одинаковое фактическое время в любых условиях. У `ArrayList` и `LinkedList` разные особенности преобразования, обхода и массовых изменений. Подробный `Spliterator` — в [обходе коллекций](iteration.md); реальные измерения времени, объём памяти узлов, локальность доступа и влияние сборщика мусора (GC) — тема [COL-TRADEOFFS](tradeoffs.md), а не установленные измерения C2.
+Три массовые операции иллюстрируют различие общего контракта и оптимизаций конкретного класса.
+
+- `removeIf(predicate)` удаляет все подходящие элементы и сообщает, изменился ли список. [Collection.removeIf (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html#removeIf(java.util.function.Predicate)) по умолчанию обходит итератор и вызывает его `remove` для совпадений; если удаление не поддерживается, возможно UnsupportedOperationException. В [ArrayList OpenJDK 21 (I)](https://github.com/openjdk/jdk21/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/ArrayList.java#L1742-L1775) переопределение отмечает удаляемые элементы, затем уплотняет массив, а не сдвигает хвост после каждого совпадения. Не следует выводить отсюда общий откат при исключении предиката.
+- [List.toArray(T[]) (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#toArray(T[])) сохраняет порядок списка. Если переданного массива достаточно, метод заполняет и возвращает его же; иначе создаёт новый массив того же runtime-типа. При избытке места сразу после последнего элемента записывается null; остальные лишние слоты не обязаны очищаться. Такой терминатор позволяет определить длину только при отсутствии null среди элементов. Несовместимый тип массива приводит к ArrayStoreException.
+- [List.sort (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#sort(java.util.Comparator)) — стабильная сортировка: элементы с результатом сравнения 0 сохраняют взаимный порядок. Нужен корректный компаратор, по которому элементы взаимно сравнимы, или взаимно совместимый естественный порядок при аргументе null. По умолчанию сортируется массив элементов, затем позиции списка заменяются через ListIterator.set; реализации могут переопределять этот алгоритм. Изменяемость позиций нужна, изменение размера — нет: `Arrays.asList` сортировать можно, `List.of` — нельзя.
+
+~~~java
+var list = new ArrayList<>(List.of(67, 1, 67, 2));
+System.out.println(list.removeIf(x -> x == 67) + ":" + list); // true:[1, 2]
+Integer[] buffer = {9, 9, 9, 9};
+Integer[] result = list.toArray(buffer);
+System.out.println((result == buffer) + ":" + Arrays.toString(result)); // true:[1, 2, null, 9]
+Integer[] small = new Integer[0];
+Integer[] allocated = list.toArray(small);
+System.out.println((allocated == small) + ":" + allocated.getClass().getTypeName()); // false:java.lang.Integer[]
+var fixed = Arrays.asList("bb", "a", "cc", "b");
+fixed.sort(Comparator.comparingInt(String::length));
+System.out.println(fixed); // [a, b, bb, cc]
+try { List.of(2, 1).sort(null); }
+catch (UnsupportedOperationException e) { System.out.println("sort: UOE"); }
+~~~
+
+В последнем примере строки одинаковой длины сохранили исходный порядок: a перед b, bb перед cc. Это не сортировка по алфавиту.
+
+Маркер `RandomAccess` сообщает о поддержке быстрого произвольного доступа; **не** заставляет каждую реализацию обещать одинаковое фактическое время в любых условиях. У `ArrayList` и `LinkedList` разные особенности преобразования, обхода и массовых изменений. Возможность разделить обход через `Spliterator.trySplit()` не гарантирует ускорения параллельной обработки: важны цена разделения, объём данных и работа над элементами. Подробный `Spliterator` — в [обходе коллекций](iteration.md); реальные измерения времени, объём памяти узлов, локальность доступа и влияние сборщика мусора (GC) — тема [COL-TRADEOFFS](tradeoffs.md), а не установленные измерения C2.
 
 Для очереди, выбирающей голову по приоритету, а не по времени поступления, см. [PriorityQueue](priority-queue.md).
 
@@ -211,3 +278,5 @@ System.out.println(words.length); // 2
 **Повторная выборка C (24.11.2026):** в [Baeldung](https://www.baeldung.com/java-collections-interview-questions) обнаружен вопрос о `ArrayList` против `LinkedList`; в [teamlead (фиксированная ревизия)](https://github.com/teamlead/java-interview-questions/blob/4c0784024412904625e1455189d3c05cba07bebf/README.md) — о скорости доступа, вставки и `Deque`; в [in28minutes](https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/src/main/java/com/in28minutes/java/collections/CollectionHierarchy.java) — о массивах и списках; в [Q-CHERNYSHOV (фиксированная ревизия)](https://github.com/ViacheslavChernyshov/java-interview-questions-and-answers/blob/597e08112ab6a57d6eac8e3c70c070da606dae73/eng/README.md) — об операциях `ArrayList`/`LinkedList` и `Deque`. Это подтверждённые **темы вопросов**, не статистика собеседований и не нормативный источник; тезис «вставка `LinkedList` всегда быстрее» не учитывает поиск позиции.
 
 Встроенные Java-фрагменты в этой статье — иллюстрации поведения, **не самостоятельные проверенные файлы**. Автор 02 отдельно не запускал `javac/java` для каждого фрагмента, проверку Obsidian GUI или JMH: **NOT RUN**. Самостоятельный проверочный скрипт роли 03 из PR #228 **интегрирован в авторскую ветку**. Роль 03 сообщила об успешном запуске на OpenJDK 21.0.12.1: 52 строки стандартного вывода и два отдельных примера, намеренно не проходящих компиляцию. [Технический CI #45358515688](https://github.com/Melchiorius/backend-interview-labs/actions/runs/45358515688) успешен на HEAD `a3c14cb67a2ffee026e335e507af8ebf1e610077`; [интегрированный CI #45359330761](https://github.com/Melchiorius/backend-interview-labs/actions/runs/45359330761) успешен на **предыдущем авторском HEAD** `0c05193c60bdce0f49258ac6be0a4c559a23a0a6`. Эти результаты не означают, что все фрагменты кода из статьи компилировались отдельно. Для нового редакционного HEAD нужно проверить новый запуск CI.
+
+**Дополнение C-R (#419).** Роль 02 отдельно проверила два новых фрагмента CS-06/CS-16 и описанный сценарий CS-12 в временном `SequentialCR.java` (обёртка `main`, `import java.util.*`, `import java.util.concurrent.ArrayBlockingQueue`) на Debian OpenJDK/javac 21.0.12.1. Строгая компиляция `javac --release 21 -Xlint:all -Werror`, запуск и сравнение всех 17 строк stdout с эталоном — exit 0; stderr пуст. Проверка не меняет историческое происхождение предыдущих примеров, не является полным runner/JUnit/JMH и не измеряет внутреннюю вместимость рефлексией. Подробные команды и наблюдения — в отчёте C03 PR #420.
