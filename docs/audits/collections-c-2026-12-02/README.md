@@ -24,3 +24,10 @@ Cumulative 3/144 original questions assessed (3 OK P0), 0/1 B2 and 0/13 historic
 - [C01b focused probes](C01b-probes.md)
 - [C01 new findings](C01-findings.md)
 Cumulative 15/144 assessed: 10 OK, 1 LINK, 1 BOUND, 2 DEPTH, 1 PARTIAL; mandatory 7/9 OK in C01, 2 blockers of final readiness, 1 P2. No final B2/historical reassessment yet. Next C02a, hash-collections L1–104; C02 subdivided by actual evidence. C00 matrix stays baseline; stage rows are current findings.
+
+## C02a checkpoint
+- [C02a report](C02a-report.md)
+- [C02a verdicts (5 original questions)](C02a-verdicts.tsv)
+- [C02a probe](C02a-probe.md)
+- [C02a finding](C02a-findings.md)
+Cumulative 20/144 assessed: 14 OK,1 LINK,1 BOUND,3 DEPTH,1 PARTIAL; P0 11/88 OK,2 DEPTH. New findings cumulative 2 BLOCKER/1 P1/1 P2. CH-05 and B1 pending; next C02b L105–175. B2/historical final counts unchanged.
