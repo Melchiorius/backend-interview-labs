@@ -126,3 +126,11 @@ C06 article17/17 assessed:14 OK (10 P0,4 P1),3 BOUND; mandatory10/10 OK. Cumulat
 - [C06c practice matrix](C06c-practice.tsv)
 - [Verified actual stdout archive](C06c-actual.stdout)
 C3 six files assessed, five execution inputs byte-verified, exact 51/51 stdout and two isolated negatives. C05 CHANGES, C06 article mandatory10/10 OK; combined 35/35 assessed, C3 practice PASS, C05 blocker unchanged. Cumulative98/144:71 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 52/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2 unchanged, historical9/13 resolved, B2 1/1. Practice18/24 assessed,3/4 exact PASS,174/245 stdout,6/8 negatives. Next C07a actual CHM L5–59 / CCN-01–07, N7. PR draft, no merge.
+
+## C07a checkpoint
+- [C07a report](C07a-report.md)
+- [C07a verdicts (7 original CCN)](C07a-verdicts.tsv)
+- [C07a adapted probe](C07a-probe.md)
+- [N7 historical reassessment](C07a-history.tsv)
+- [C-C07-N01 P1](C07a-findings.md)
+C07a L1–59,7 P0 OK, N7 RESOLVED_PASS. New P1 precise callback wording/ISE provenance (safe general rule remains correct, no new mandatory deficit). Cumulative105/144:78 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 59/88 OK,6 DEPTH,23 pending. Findings5 BLOCKER/6 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07b L60–120 CCN-08/09/10/11/12/13/22/24. PR draft, no merge.

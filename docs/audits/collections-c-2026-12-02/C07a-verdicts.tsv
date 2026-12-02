@@ -1,0 +1,8 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CCN-01	C07a	P0	OK	concurrent.md L5–7,42	34	A CHM/CM/HashMap/Hashtable; B package concurrent collections; own null/absence probes; actual hash-collections.md L172,309–313	no performance or universal no-lock claim; payload/HB later	
+CCN-02	C07a	P0	OK	concurrent.md L9–20,44–47	35	A CHM class and merge/compute; own deterministic sequential lost-update trace	not an actual concurrent race	
+CCN-03	C07a	P0	OK	concurrent.md L22–29	36	A CM/CHM conditional methods; I CHM L1540–1573; own return/equality cases	successful update not permanent; conditional remove with null may return false	
+CCN-04	C07a	P0	OK	concurrent.md L33–42,47,50–54	37	A CHM L841–855, CM L314–323; I defaults L325–334; own absent/present/null/exception and synthetic competing insert	one invocation not key lifetime; no live contention test	
+CCN-05	C07a	P0	OK	concurrent.md L33–42,46,50–54,58	38	A CHM computeIfPresent/compute, CM defaults; I retry/CHM; own presence/exception/removal and default retry traces	synthetic interference not real race	
+CCN-06	C07a	P0	OK	concurrent.md L33–42,45,50–54	39	A CHM merge and CM merge; I CHM L2026 onward, CM L475 onward; own merge absent/present/null/exception/default retry	no invented exactly-once lifetime promise	
+CCN-07	C07a	P0	OK	concurrent.md L50–58	40	A CHM L841–906 and inherited CM/Map; I ReservationNode and merge paths; own mutable payload exception + retry traces	conservative no-map-mutation advice correct; precise method-specific wording follow-up P1; no recursive call executed	C-C07-N01
