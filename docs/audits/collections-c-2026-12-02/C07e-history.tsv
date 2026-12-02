@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N8	C07e	RESOLVED_PASS	concurrent.md L206–241; C4 source L86–191/207–210; README L38/46–52	old audit L262; actual old try/finally; PR249/250 actual Git tree identity and CI45385015527; historical 03/00/04 reports; actual A JLS14.20.2/Throwable/Future/ExecutorService; own 28-observation adapted helper with Error/self/disabled/actual Future failure	no exact C4 replay yet; no real awaitTermination interruption or guarantee all cleanup stages succeed; diagnostic secondary injected; suppression-disabled caveat explicit
