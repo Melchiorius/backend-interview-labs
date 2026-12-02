@@ -31,3 +31,11 @@ Cumulative 15/144 assessed: 10 OK, 1 LINK, 1 BOUND, 2 DEPTH, 1 PARTIAL; mandator
 - [C02a probe](C02a-probe.md)
 - [C02a finding](C02a-findings.md)
 Cumulative 20/144 assessed: 14 OK,1 LINK,1 BOUND,3 DEPTH,1 PARTIAL; P0 11/88 OK,2 DEPTH. New findings cumulative 2 BLOCKER/1 P1/1 P2. CH-05 and B1 pending; next C02b L105–175. B2/historical final counts unchanged.
+
+## C02b checkpoint
+- [C02b report](C02b-report.md)
+- [C02b verdicts (9 original questions)](C02b-verdicts.tsv)
+- [C02b probe](C02b-probe.md)
+- [C02b findings](C02b-findings.md)
+- [B1 historical reassessment](C02b-history.tsv)
+Cumulative 29/144 assessed: 20 OK,1 LINK,2 BOUND,5 DEPTH,1 PARTIAL; P0 15/88 OK,3 DEPTH. Findings 3 BLOCKER/2 P1/1 P2. B1 RESOLVED_PASS (1/13), B2 pending. Next C02c L176–348 (may subdivide), CH-13/16, B2/R1/N1/N2; exact practice separate.
