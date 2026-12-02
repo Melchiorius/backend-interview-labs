@@ -55,3 +55,11 @@ COL-HASH 16/16 original questions assessed; 10 OK,4 DEPTH,2 BOUND, mandatory 8/9
 - [C02d practice inventory/verdicts](C02d-practice.tsv)
 - [Verified actual stdout archive](C02d-actual.stdout)
 C1 all six inspected, five exact execution inputs verified, exact 71/71 stdout, two isolated negatives, opt-in 17/33/68/129. No new technical finding. Cumulative31/144, mandatory15/88 OK and3 DEPTH, seven findings unchanged (3 BLOCKER/3 P1/1 P2), B2 1/1, historical5/13. Practice6/24 assessed, 1/4 exact packages. C01/C02 completed CHANGES; next C03a sequential article and actual G1 IDs, N3/N4 canonical. PR draft, no merge.
+
+## C03a checkpoint
+- [C03a report](C03a-report.md)
+- [C03a verdicts (6 original P0)](C03a-verdicts.tsv)
+- [C03a adapted probe](C03a-probe.md)
+- [C03a finding](C03a-findings.md)
+- [N4 historical reassessment](C03a-history.tsv)
+Cumulative37/144:25 OK,1 LINK,3 BOUND,7 DEPTH,1 PARTIAL; P0 20/88 OK,4 DEPTH. Findings4 BLOCKER/3 P1/1 P2. Historical6/13 resolved, N4 PASS; B2 1/1. Practice unchanged. Next C03b L102–213, remaining CS-07–16 and N3; C2 exact practice after C04.
