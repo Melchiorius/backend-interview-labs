@@ -188,3 +188,13 @@ C08c L170–278:4 OK,1 DEPTH P0,2 BOUND P2. COL-TRADEOFFS19/19:16 OK,1 DEPTH P0,
 - [C08d exact replay](C08d-replay.md)
 - [C08d verified stdout archive](C08d-actual.stdout)
 C4 EXACT_PASS,5/5 execution inputs matched Git and replayed; README READ_OK,14 relative occurrences/13 unique. 71/71 exact stdout and 2/2 isolated negative reasons, N8 10/10. Cumulative practice24/24 assessed,20/20 execution inputs verified,4/4 exact PASS,245/245 stdout,8/8 negatives across four stage replays. Original144/144 unchanged, P0 81/88 OK/7 DEPTH. Findings6 BLOCKER/7 P1/3 P2; historical11/13 resolved, N9 PARTIAL residual P1, N10 pending; B2 1/1. Input CI and preceding HEAD still UNVERIFIED (no run returned); final exact CI prerequisite. Next C09 reconciliation and final recommendation. PR draft, no merge.
+
+## C09 — итог (содержательный CHANGES / рекомендация NO-GO)
+- [Итоговое заключение](C09-final.md)
+- [Единая матрица 144 исходных вопросов](C09-questions.tsv)
+- [B2 — дополнительный обязательный критерий](C09-b2.tsv)
+- [Покрытие, межтемные связи, источники](C09-coverage.md)
+- [Реестр замечаний TSV](C09-findings.tsv) · [полный реестр и acceptance](C09-findings.md)
+- [Историческая сверка 13 ключей](C09-history.tsv)
+- [Практика 24 пути](C09-practice.tsv) · [относительные ссылки](C09-links.tsv)
+Все 8 статей/1830 физических строк и144/144 вопросов оценены:110 OK/4 LINK/14 BOUND/13 DEPTH/3 PARTIAL; P0 81/88 OK,7 DEPTH. B2 1/1 OK отдельно. Новые замечания6 BLOCKER/7 P1/3 P2; N9 PARTIAL residual P1 отдельно, N10 BOUND_DEFERRED, исторических13/13 reassessed,11 resolved. Practice4/4 exact PASS,245/245 stdout,8/8 compiler-negative. 221 relative file-target occurrences exist. Содержательный аудит завершён, не GO. Exact final HEAD CI/READY отдельный gate — фактическое состояние в последнем PR comment. Только audit artifacts; no merge. 00 decision, 06 G6, CON HOLD.

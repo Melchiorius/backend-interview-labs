@@ -1,0 +1,17 @@
+finding_id	severity	question_ids	frozen_locus	full_evidence_path	acceptance_summary	suggested_owner	status
+C-C01-N01	BLOCKER	CC-06	contracts.md L138–150	C01-findings.md	Правила удаления и запрет add/addAll для трёх backed views, iterator.remove, entry.setValue; проверенный пример без зависимости от порядка	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C01-N02	BLOCKER	CC-08	contracts.md L100,154–165	C01-findings.md	of/copyOf/unmodifiable: null, замена ссылки, shallow semantics/reuse; проверенный пример для List/Set/Map	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C01-N03	P2	CC-15	contracts.md L154–165	C01-findings.md	Условная сериализуемость фабричных коллекций; границы идентичности и формата	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C02-N01	P1	CH-12	hash-collections.md L5,69	C02a-findings.md	I: ключи HashSet, общий PRESENT, результат put и независимое хранилище vs keySet	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C02-N02	BLOCKER	CH-05	hash-collections.md L73,103,141–149	C02b-findings.md	Направление компромисса load factor при равном числе отображений: заполнение, память, обход; условная модель порогов	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C02-N03	P1	CH-14	hash-collections.md L153–168	C02b-findings.md	Исключения из hashCode/equals при вызове, не только callbacks; отсутствие обещания отката	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C02-N04	P1	CH-13	hash-collections.md L284–322	C02c-findings.md	Дополнить сравнение по порядку, равенству, null и синхронизации, в частности IdentityHashMap/Hashtable/TreeMap	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C03-N01	BLOCKER	CS-06	sequential.md L63–86	C03a-findings.md	Три пары Queue: add/offer, remove/poll, element/peek; полная/пустая, просмотр vs извлечение и варианты Deque	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C03-N02	P1	CS-12	sequential.md L156–158	C03b-findings.md	A/I структурность изменения вместимости, no-op/resize, копирование и best-effort обнаружение	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C03-N03	P2	CS-16	sequential.md L160–162	C03b-findings.md	Кратко toArray, stable sort/optional operations, bounded bulk; без нового курса	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C04-N01	P2	CI-15	iteration.md L21–38,69	C04a-findings.md	Iterator.remove default UOE и override, optional ListIterator mutations	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C04-N02	P1	CI-11	iteration.md L159–163	C04b-findings.md	Свойства Spliterator, ArrayList late binding и best-effort, concrete source contrast, ссылка ST-24	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C05-N01	BLOCKER	CT-06;CT-07	sorted.md L63–87	C05a-findings.md	NavigableSet lower/floor/ceiling/higher, диапазоны и backed add/remove/clear, bounds/IAE/null/optional caveat	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C07-N01	P1	CCN-07	concurrent.md L56	C07a-findings.md	Точная атрибуция запрета callback и recursive ISE в A21 vs I; P0 OK сохраняется	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C07-N02	P1	CCN-18	concurrent.md L165	C07c-findings.md	Цена fair/unfair ABQ: throughput/variability/starvation, workload и пределы гарантий	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
+C-C08-N01	BLOCKER	CTR-13	tradeoffs.md L219–225	C08c-findings.md	Раздельно популярность ключей и hash collision profile; контролируемый дизайн при одинаковых данных/trace, без выдуманного benchmark	02; 03 if assigned; 04 reaccept; 00 disposition	OPEN
