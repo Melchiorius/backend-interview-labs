@@ -119,3 +119,10 @@ Cumulative92/144:67 OK,4 LINK,7 BOUND,11 DEPTH,3 PARTIAL; P0 50/88 OK,6 DEPTH. F
 - [C06b verdicts (6 remaining CP)](C06b-verdicts.tsv)
 - [C06b adapted probe](C06b-probe.md)
 C06 article17/17 assessed:14 OK (10 P0,4 P1),3 BOUND; mandatory10/10 OK. Cumulative98/144:71 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 52/88 OK,6 DEPTH,30 pending. Findings5 BLOCKER/5 P1/3 P2 unchanged. Global historical9/13 resolved; separate PR236 B1 CP-13 current article/README PASS; N10 remains C09 pending. B2 1/1. Practice2/4 exact PASS unchanged. Next C06c exact C3 replay and C05/C06 reconciliation. PR draft, no merge.
+
+## C06c checkpoint — C3 exact practice PASS
+- [C06c report and reconciliation](C06c-report.md)
+- [C06c exact replay transcript](C06c-replay.md)
+- [C06c practice matrix](C06c-practice.tsv)
+- [Verified actual stdout archive](C06c-actual.stdout)
+C3 six files assessed, five execution inputs byte-verified, exact 51/51 stdout and two isolated negatives. C05 CHANGES, C06 article mandatory10/10 OK; combined 35/35 assessed, C3 practice PASS, C05 blocker unchanged. Cumulative98/144:71 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 52/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2 unchanged, historical9/13 resolved, B2 1/1. Practice18/24 assessed,3/4 exact PASS,174/245 stdout,6/8 negatives. Next C07a actual CHM L5–59 / CCN-01–07, N7. PR draft, no merge.
