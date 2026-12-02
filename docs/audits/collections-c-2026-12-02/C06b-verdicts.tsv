@@ -1,0 +1,7 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CP-09	C06b	P0	OK	priority-queue.md L138–140	73	A PQ/PBQ class and PBQ remainingCapacity; I PBQ offer/put/take; actual concurrent.md L167; local sequential initialCapacity=1 probe	no race or blocking wait measured	
+CP-10	C06b	P0	OK	priority-queue.md L142–149,91–97	74	A PQ/TreeSet; own duplicate/tree neighbor probe; actual linked sorted.md L144–158 and tradeoffs.md L54–65,146	tree log bound in actual linked article; local explicit contrast, no latency measurement	
+CP-12	C06b	P1	OK	priority-queue.md L101–122	76	analytical prefix invariant and exact adapted topK method; seven named boundary cases and 940 seeded reference comparisons; C Hectal	input int[] already supplied; auxiliary memory not total input; no timing	
+CP-13	C06b	P1	OK	priority-queue.md L126–134,56	77	A remove(Object); I indexOf/removeAt; historical PR236 G4 B1; actual README R08 L34; local equality/identity/multiplicity/rebuild probes	invalid-key observations only; no atomic update guarantee; separate historical B1	
+CP-15	C06b	P2	BOUND	priority-queue.md L97,136	79	A unspecified growth policy; I grow and Arrays.copyOf; local injected comparator failure	no private layout/allocation size/actual capacity measurement; N10 final C09	
+CP-17	C06b	P2	BOUND	priority-queue.md L136,31,56	81	A Comparator compare; I siftUpUsingComparator; actual sorted.md comparator rules; local cyclic signs and injected failure	deliberately invalid/stateful comparator only diagnostic; no postfailure contract	

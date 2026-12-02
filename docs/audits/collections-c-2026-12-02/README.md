@@ -113,3 +113,9 @@ C05 article18/18 assessed:14 OK,2 DEPTH,1 LINK,1 BOUND; mandatory9/11 OK. Cumula
 - [C06a verdicts (11 original CP)](C06a-verdicts.tsv)
 - [C06a adapted probe](C06a-probe.md)
 Cumulative92/144:67 OK,4 LINK,7 BOUND,11 DEPTH,3 PARTIAL; P0 50/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2 unchanged. Historical9/13 resolved, B2 1/1. Practice unchanged2/4. C06a L1–99; C06b L100–166 remaining CP-09/10/12/13/15/17, historical PR236 B1 and N10, then C3 exact replay. PR draft, no merge.
+
+## C06b checkpoint — COL-HEAP article assessed
+- [C06b report](C06b-report.md)
+- [C06b verdicts (6 remaining CP)](C06b-verdicts.tsv)
+- [C06b adapted probe](C06b-probe.md)
+C06 article17/17 assessed:14 OK (10 P0,4 P1),3 BOUND; mandatory10/10 OK. Cumulative98/144:71 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 52/88 OK,6 DEPTH,30 pending. Findings5 BLOCKER/5 P1/3 P2 unchanged. Global historical9/13 resolved; separate PR236 B1 CP-13 current article/README PASS; N10 remains C09 pending. B2 1/1. Practice2/4 exact PASS unchanged. Next C06c exact C3 replay and C05/C06 reconciliation. PR draft, no merge.
