@@ -93,3 +93,10 @@ C04 article16/16 assessed:12 OK,1 LINK,1 DEPTH,1 BOUND,1 PARTIAL; mandatory9/9 O
 - [C04c practice inventory/verdicts](C04c-practice.tsv)
 - [Verified actual stdout archive](C04c-actual.stdout)
 C2 all six inspected, five exact execution inputs verified, exact 52/52 stdout and two isolated negatives. No new technical finding. Cumulative63/144, mandatory33/88 OK and4 DEPTH,12 findings unchanged (4 BLOCKER/5 P1/3 P2), B2 1/1, historical8/13. Practice12/24 assessed,2/4 exact packages,123/245 stdout,4/8 negatives. C03/C04 completed CHANGES; next C05a sorted article and actual CT requirements, N6. PR draft, no merge.
+
+## C05a checkpoint
+- [C05a report](C05a-report.md)
+- [C05a verdicts (10 CT)](C05a-verdicts.tsv)
+- [C05a adapted probe](C05a-probe.md)
+- [C05a finding](C05a-findings.md)
+Cumulative73/144:51 OK,3 LINK,5 BOUND,11 DEPTH,3 PARTIAL; P0 39/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2. Historical8/13 resolved, N6 pending, B2 1/1. Practice unchanged2/4. Next C05b L93–177 remaining CT-09/10/11/12/13/15/17/18, N6, then C06.

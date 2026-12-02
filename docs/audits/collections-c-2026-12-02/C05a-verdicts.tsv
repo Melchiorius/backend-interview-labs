@@ -1,0 +1,11 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CT-01	C05a	P0	OK	sorted.md L7–25	40	A Comparable/Comparator; own signs/natural comparator		
+CT-02	C05a	P0	OK	sorted.md L11–25	41	A Comparator laws; actual Core equality L384–411; local overflow/cycle	no invalid-comparator sort or tree result asserted	
+CT-03	C05a	P0	OK	sorted.md L35–55	42	A BigDecimal/TreeMap/TreeSet; I getEntry/put; own equals/compare/set/map probes		
+CT-04	C05a	P0	OK	sorted.md L35–58	43	A TreeMap/TreeSet class; Core equality/utilities; local tie break/asymmetric Set equality	valid inconsistent order distinguished from broken comparator	
+CT-05	C05a	P0	OK	sorted.md L59–61	44	A TreeMap/TreeSet method summaries; actual hash-collections L176–195; own order/negative	adapted negative, not shipped N02	
+CT-06	C05a	P0	DEPTH	sorted.md L63–72	45	A NavigableMap/NavigableSet; I TreeMap/TreeSet navigation; actual map/set/empty/null probes	set neighbor method family omitted	C-C05-N01
+CT-07	C05a	P0	DEPTH	sorted.md L74–87	46	A map/set ranges; I range/view delegation; local backed map/set and IAE	set range methods and add precondition not explicit	C-C05-N01
+CT-08	C05a	P0	OK	sorted.md L89–91	47	A reversed/descending and positioning UOE; I descending views; own write-through/end probes		
+CT-14	C05a	P1	OK	sorted.md L27–33,57	53	A Comparator; I thenComparing; actual Core utilities/equality; local chain/null signs		
+CT-16	C05a	P2	OK	sorted.md L87–89	55	A NavigableMap range rules; I inRange inclusive; local valid empty/reverse/nested bounds	nested exclusive example optional in article	
