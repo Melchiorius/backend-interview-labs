@@ -1,0 +1,47 @@
+fence	article_lines	language	classification	actual_check	local_sha256_or_limit
+1	L9–15	java	context-dependent snippet	assignment vs invocation / demo + BadByteCall; snippet needs class/method split	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+2	L35–44	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; 68:0	fa4b3ce44c2f873326839e97547623c46f05553dd5cb67a3a04e9725a8924944
+3	L52–59	java	context-dependent snippet	widening / integer narrowing; demo and Boundary	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+4	L63–67	java	context-dependent snippet	long/double precision / Promotion	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+5	L81–87	java	context-dependent snippet	float/double→int/long / Boundary + demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+6	L95–100	text	diagram/output	300→int→low 8 bits→44; Boundary/demo	not Java input
+7	L114–121	java	context-dependent snippet	low bits / Boundary + demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+8	L127–131	java	context-dependent snippet	explicit cast and rejected double assignment / Boundary + BadFloatAssignment	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+9	L141–150	java	context-dependent snippet	constant assignment / demo and negatives	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+10	L158–167	java	context-dependent snippet	byte addition and compound assignment / demo, Promotion and negatives	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+11	L177–182	java	context-dependent snippet	overflow / exact demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+12	L186–190	java	context-dependent snippet	integer vs floating division / exact demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+13	L196–212	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; 1:68:68 / byte:int:1 / NPE / 16777216:9007199254740992:9007199254740992	ccfa8a74411abd556ed9be2c65683548159c4cada5d9e72506959cb951589ceb
+14	L216–221	text	diagram/output	Promotion exact four output lines	not Java input
+15	L235–241	java	context-dependent snippet	boxing/unboxing / demo and Composition	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+16	L249–253	java	context-dependent snippet	composition / Composition and BadLong	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+17	L270–280	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; 67:67:67:67:Integer:67 / Integer:67	27df96c50f8436ec1b379056f2dc027c5e25de83e1a2f49f0f3c559959e2efad
+18	L285–295	java	context-dependent snippet	identity/cache / CacheDemo and demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+19	L311–326	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; true:false:false:true / true:true:true:true:true / 67:67 / NumberFormatException; flag: true:true:true:true / same remaining three lines	ef88e6c46a6fe597c2726ea947d7cea73f86285ec5bd051a44877da2fa824821
+20	L336–344	java	context-dependent snippet	mixed comparison / exact demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+21	L352–357	java	context-dependent snippet	overload selection / demo; methods and invocation need separate contexts	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+22	L367–373	java	context-dependent snippet	null ambiguity / demo and BadNull; methods and invocation need separate contexts	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+23	L382–396	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; Integer:varargs:array:null array:Object:String	6bdae2eedc6d8de87d163e184615e7e48d2e5e4f86746c8c67d7a19be6831f6d
+24	L406–412	java	context-dependent snippet	reference cast / RefCast and BadDisjoint	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+25	L420–431	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; true:true:67 / CCE:Object(Integer) to long / true:false	06521ce7a9c79b922ddb7d4f431909de3cda053555734b3ee8e03a1d1e853c09
+26	L437–440	java	context-dependent snippet	string context / Concat	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+27	L446–457	java	context-dependent snippet	String pool / Concat + exact demo	read and reasoned; targeted equivalent evidence; literal block not compiled as standalone
+28	L465–480	java	standalone positive	manual transcription; javac --release 21 -Xlint:all exit0 empty stdout/stderr; JVM exit0 stderr empty; false:true:true / 132! / !A67 / value=null / text / CCE	ec832d04c63e5f526eeac8358e0347bb52bc90baf64ba171e5dadcd9295a8b7d
+29	L513–515	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; cant.apply.symbol / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+30	L519–521	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+31	L525–527	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+32	L531–533	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+33	L537–539	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+34	L543–545	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / possible.loss.of.precision int,byte	actual diagnostic keys, not portable wording
+35	L553–555	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types int,Long	actual diagnostic keys, not portable wording
+36	L559–561	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types int,Byte	actual diagnostic keys, not portable wording
+37	L565–567	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; cant.apply.symbol / inconvertible.types int,Byte	actual diagnostic keys, not portable wording
+38	L571–573	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types Integer,Long	actual diagnostic keys, not portable wording
+39	L577–579	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types Integer,byte	actual diagnostic keys, not portable wording
+40	L583–585	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types int,Long	actual diagnostic keys, not portable wording
+41	L589–591	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types Integer,String	actual diagnostic keys, not portable wording
+42	L595–597	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; prob.found.req / inconvertible.types int,boolean	actual diagnostic keys, not portable wording
+43	L603–605	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; ref.ambiguous	actual diagnostic keys, not portable wording
+44	L609–611	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; ref.ambiguous	actual diagnostic keys, not portable wording
+45	L615–617	java	standalone negative	manual transcription; javac --release 21 -XDrawDiagnostics exit1 stdout empty one error; cant.infer.local.var.type / local.lambda.missing.target	actual diagnostic keys, not portable wording
+46	L637–639	powershell	shell command	java ConversionsDemo.java in temp dir, exact blob; CI actual repo-root command	not PowerShell GUI tested

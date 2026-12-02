@@ -1,0 +1,23 @@
+fence	article_locus	lang	classification	own_evidence	limit
+1	L20–28	java	contextual snippet	primitive=67	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+2	L36–44	java	contextual snippet	append=AB	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+3	L50–59	java	contextual snippet	replace=A	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+4	L65–77	java	contextual snippet	swap=A:B	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+5	L85–97	java	contextual snippet	alias.identity=true; alias.visible=AB; alias.caller=ABD	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+6	L101–114	java	contextual snippet	slots=true:A:B	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+7	L122–137	java	contextual snippet	array.change=67; array.replace=67:2	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+8	L145–153	java	contextual snippet	String=A	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+9	L157–165	java	contextual snippet	Integer=67; Integer.null=NPE	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+10	L175–186	java	contextual snippet	replaceNull=ok; body.null=NPE	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+11	L192–203	java	contextual snippet	unbox=NPE; primitive throws AssertionError if body reached; unbox.first.trace empty	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+12	L211–218	java	contextual snippet	null.casts=String:Integer; isolated N01 ref.ambiguous	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+13	L226–235	java	contextual snippet	varargs.change=67; identity=true:true:0:true; null=NPE	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+14	L243–262	java	contextual snippet	six shape lines; covariance=ArrayStoreException; separate Warn/Werror	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+15	L274–281	java	contextual snippet	pair=0, 1; counter=2	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+16	L289–322	java	contextual snippet	receiver.capture=R12A; receiver.null.trace=R22; arg.failure.trace=R!; receiver.failure.trace=X; StaticCall=RAS	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+17	L332–339	java	contextual snippet	overload=Object:String	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+18	L345–359	java	contextual snippet	dispatch=Child:Object:Child:Object:Child:String	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+19	L369–376	java	contextual snippet	return=68	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+20	L380–391	java	contextual snippet	defensive=1:67:true; shallow=true:true:AB	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+21	L397–402	java	contextual snippet	final=AB; N02; capture=AB/N07/N10	adapted Probe.java; methods class scope, statements main; renamed overlapping helpers; observations not 21 independently compiled files
+22	L444–446	powershell	command	exact blob ParametersDemo.java source-file mode plus classpath execution; exact CI L323,352–354	temporary cwd, no PowerShell GUI

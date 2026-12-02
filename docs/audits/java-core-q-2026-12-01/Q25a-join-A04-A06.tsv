@@ -1,0 +1,92 @@
+stage	kind	canonical_key	priority	historical_verdict_or_frozen_disposition	mandatory_row	canonical_owner	q_verdict	q_manifest	q_line	q_owner_as_recorded	join_note
+A04	requirement	A04/CORE-CLASSES.md/CL-01	P0	DEPTH	yes	D-A04	OK	Q04-A04-verdicts.tsv	2	D-A04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-02	P0	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	3	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-03	P0	DEPTH	yes	D-A04	OK	Q04-A04-verdicts.tsv	4	D-A04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-04	P0	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	5	Q / 04 (D-A04 associated finding)	-
+A04	requirement	A04/CORE-CLASSES.md/CL-05	P0	DEPTH	yes	D-A04	OK	Q04-A04-verdicts.tsv	6	D-A04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-06	P0	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	7	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-07	P0	DEPTH	yes	D-A04	OK	Q04-A04-verdicts.tsv	8	D-A04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-08	P0	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	9	Q / 04 (D-A04 associated finding)	-
+A04	requirement	A04/CORE-CLASSES.md/CL-09	P0	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	10	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-10	P1	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	11	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-11	P1	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	12	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-12	P1	DEPTH	no	D-A04	OK	Q04-A04-verdicts.tsv	13	D-A04 historical package	-
+A04	requirement	A04/CORE-CLASSES.md/CL-13	P1	DEPTH	no	D-A04	OK	Q04-A04-verdicts.tsv	14	D-A04 historical package	-
+A04	requirement	A04/CORE-CLASSES.md/CL-14	P1	BOUND	no	Q/04	BOUND	Q04-A04-verdicts.tsv	15	Q / 04	-
+A04	requirement	A04/CORE-CLASSES.md/CL-15	P1	OK	no	Q/04	OK	Q04-A04-verdicts.tsv	16	Q / 04 (D-A04 associated finding)	-
+A04	requirement	A04/CORE-CLASSES.md/CL-16	P2	DEPTH	no	D-A04	OK	Q04-A04-verdicts.tsv	17	D-A04 historical package	-
+A04	requirement	A04/CORE-CLASSES.md/CL-17	P2	BOUND	no	Q/04	BOUND	Q04-A04-verdicts.tsv	18	Q / 04	-
+A04	finding	JC-A04-N01	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	19	D-A04	-
+A04	finding	JC-A04-N02	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	20	D-A04	-
+A04	finding	JC-A04-N03	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	21	D-A04	-
+A04	finding	JC-A04-N04	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	22	D-A04	-
+A04	finding	JC-A04-N05	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	23	D-A04	-
+A04	finding	JC-A04-N06	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	24	D-A04	-
+A04	finding	JC-A04-N07	P1	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	25	D-A04	-
+A04	finding	JC-A04-N08	P2	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	26	D-A04	-
+A04	finding	JC-A04-N09	P2	OPEN	no	D-A04	RESOLVED_PASS	Q04-A04-verdicts.tsv	27	D-A04	-
+A05	requirement	A05/CORE-ACCESS.md/AC-01	P0	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	2	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-02	P0	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	3	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-03	P0	ERROR	yes	B2a	OK	Q05-A05-verdicts.tsv	4	B2a	-
+A05	requirement	A05/CORE-ACCESS.md/AC-04	P0	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	5	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-05	P0	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	6	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-06	P0	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	7	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-07	P0	DEPTH	yes	D-A05	OK	Q05-A05-verdicts.tsv	8	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-08	P0	DEPTH	yes	D-A05	OK	Q05-A05-verdicts.tsv	9	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-09	P0	DEPTH	yes	D-A05	OK	Q05-A05-verdicts.tsv	10	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-10	P0	DEPTH	yes	D-A05	OK	Q05-A05-verdicts.tsv	11	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-11	P0	DEPTH	yes	D-A05	OK	Q05-A05-verdicts.tsv	12	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-12	P1	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	13	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-13	P1	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	14	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-14	P1	DEPTH	no	D-A05	OK	Q05-A05-verdicts.tsv	15	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-15	P1	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	16	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-16	P1	OK	no	Q/04	OK	Q05-A05-verdicts.tsv	17	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-17	P1	DEPTH	no	D-A05	OK	Q05-A05-verdicts.tsv	18	D-A05	-
+A05	requirement	A05/CORE-ACCESS.md/AC-18	P2	BOUND	no	Q/04	BOUND	Q05-A05-verdicts.tsv	19	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-19	P2	BOUND	no	Q/04	BOUND	Q05-A05-verdicts.tsv	20	Q	-
+A05	requirement	A05/CORE-ACCESS.md/AC-20	P2	BOUND	no	Q/04	BOUND	Q05-A05-verdicts.tsv	21	Q	-
+A05	finding	JC-A05-B01	BLOCKER	FIXED	no	B2a	RESOLVED_PASS	Q05-A05-verdicts.tsv	22	B2a	Q finding mandatory flag denotes blocker, not requirement count
+A05	finding	JC-A05-N01	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	23	D-A05	-
+A05	finding	JC-A05-N02	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	24	D-A05	-
+A05	finding	JC-A05-N03	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	25	D-A05	-
+A05	finding	JC-A05-N04	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	26	D-A05	-
+A05	finding	JC-A05-N05	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	27	D-A05	-
+A05	finding	JC-A05-N06	P1	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	28	D-A05	-
+A05	finding	JC-A05-N07	P2	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	29	D-A05	-
+A05	finding	JC-A05-N08	P2	OPEN	no	D-A05	RESOLVED_PASS	Q05-A05-verdicts.tsv	30	D-A05	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-01	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	2	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-02	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	3	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-03	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	4	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-04	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	5	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-05	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	6	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-06	P0	ERROR	yes	B2b	OK	Q06-A06-verdicts.tsv	7	B2b	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-07	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	8	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-08	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	9	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-09	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	10	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-10	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	11	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-11	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	12	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-12	P0	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	13	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-13	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	14	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-14	P0	DEPTH	yes	D-A06	OK	Q06-A06-verdicts.tsv	15	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-15	P1	DEPTH	no	D-A06	OK	Q06-A06-verdicts.tsv	16	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-16	P1	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	17	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-17	P1	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	18	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-18	P1	OK	no	Q/04	OK	Q06-A06-verdicts.tsv	19	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-19	P1	DEPTH	no	D-A06	OK	Q06-A06-verdicts.tsv	20	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-20	P1	DEPTH	no	D-A06	OK	Q06-A06-verdicts.tsv	21	D-A06	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-21	P1	ERROR	yes	B2b	OK	Q06-A06-verdicts.tsv	22	B2b	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-22	P2	BOUND	no	Q/04	BOUND	Q06-A06-verdicts.tsv	23	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-23	P2	BOUND	no	Q/04	BOUND	Q06-A06-verdicts.tsv	24	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-24	P2	BOUND	no	Q/04	BOUND	Q06-A06-verdicts.tsv	25	Q	-
+A06	requirement	A06/CORE-INHERITANCE.md/IH-25	P2	BOUND	no	Q/04	BOUND	Q06-A06-verdicts.tsv	26	Q	-
+A06	finding	JC-A06-B01	BLOCKER	OPEN	no	B2b	RESOLVED_PASS	Q06-A06-verdicts.tsv	27	B2b	Q finding mandatory flag denotes blocker, not requirement count
+A06	finding	JC-A06-N01	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	28	D-A06	-
+A06	finding	JC-A06-N02	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	29	D-A06	-
+A06	finding	JC-A06-N03	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	30	D-A06	-
+A06	finding	JC-A06-N04	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	31	D-A06	-
+A06	finding	JC-A06-N05	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	32	D-A06	-
+A06	finding	JC-A06-N06	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	33	D-A06	-
+A06	finding	JC-A06-N07	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	34	D-A06	-
+A06	finding	JC-A06-N08	P1	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	35	D-A06	-
+A06	finding	JC-A06-N09	P2	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	36	D-A06	-
+A06	finding	JC-A06-N10	P2	OPEN	no	D-A06	RESOLVED_PASS	Q06-A06-verdicts.tsv	37	D-A06	-

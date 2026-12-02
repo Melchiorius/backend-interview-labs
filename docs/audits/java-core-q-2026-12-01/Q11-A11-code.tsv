@@ -1,0 +1,78 @@
+article	start	end	language	evidence
+generics.md	9	19	java	P01 and current Box; contextual
+generics.md	29	36	java	Inference exact first; contextual
+generics.md	40	47	java	Bounds exact compare; contextual
+generics.md	53	75	java	EXACT Bounds
+generics.md	83	89	java	ConstructorTypes and BadStaticT; contextual
+generics.md	95	99	java	BadInvariant exact negative counterpart; commented
+generics.md	111	119	java	Wildcards and BadObjects exact; contextual
+generics.md	123	140	java	EXACT Wildcards
+generics.md	146	153	java	Variance and BadExtendsAdd; contextual
+generics.md	163	168	java	Variance and BadSuperGet; contextual
+generics.md	176	201	java	EXACT Variance
+generics.md	205	210	text	Variance exact stdout cmp
+generics.md	226	233	java	CopyCases and runner; contextual
+generics.md	237	241	java	Java21 API signature verified, not standalone
+generics.md	251	265	java	EXACT CopyCases
+generics.md	275	279	java	BadCapture exact equivalent; commented
+generics.md	283	295	java	Variance swap and runner capture; contextual
+generics.md	309	317	java	Wildcards and G1 P14/runner; contextual
+generics.md	323	329	java	Inference and G1 P18; contextual
+generics.md	335	348	java	EXACT Inference
+generics.md	352	355	java	BadPrimitive and Inference; commented
+generics.md	366	378	java	EXACT ConstructorTypes
+generics.md	408	410	java	EXACT BadInvariant
+generics.md	414	416	java	EXACT BadObjects
+generics.md	420	422	java	EXACT BadCapture
+generics.md	426	428	java	EXACT BadTwoCapture
+generics.md	436	438	java	EXACT BadBoundOrder
+generics.md	442	444	java	EXACT BadBoundVariable
+generics.md	448	450	java	EXACT BadBoundRepeat
+generics.md	454	456	java	EXACT BadComparable
+generics.md	464	466	java	EXACT BadStaticT
+generics.md	470	472	java	EXACT BadStaticMethod
+generics.md	476	478	java	EXACT BadStaticNested
+generics.md	482	484	java	EXACT BadExtendsAdd
+generics.md	488	490	java	EXACT BadSuperGet
+generics.md	498	500	java	EXACT BadPrimitive
+generics.md	504	506	java	EXACT BadDiamondExplicit
+generics.md	510	512	java	EXACT BadWildcardNew
+generics.md	516	518	java	EXACT BadWildcardSuper
+generics.md	522	524	java	EXACT BadWildcardMethod
+erasure.md	7	11	java	G1 P08 and current runner; contextual
+erasure.md	33	49	java	EXACT ErasedTypes
+erasure.md	57	67	java	RawReads exact equivalent; contextual
+erasure.md	79	102	java	EXACT RawReads
+erasure.md	118	132	java	EXACT CastCases
+erasure.md	142	150	java	PollutedCheck, P21, N09; contextual
+erasure.md	158	172	java	EXACT PollutedCheck
+erasure.md	178	187	java	ArrayFactories and 4 exact negatives; commented/contextual
+erasure.md	197	219	java	EXACT ArrayFactories
+erasure.md	233	246	java	VarargsUnsafe exact equivalent; contextual
+erasure.md	262	268	java	EXACT VarargsWarnings
+erasure.md	276	289	java	EXACT VarargsUnsafe
+erasure.md	297	317	java	EXACT VarargsSafe
+erasure.md	337	342	java	BadClash exact; commented
+erasure.md	350	361	java	return bridge current and G1 P17; contextual
+erasure.md	367	373	java	BridgeCase and current return bridge javap; contextual
+erasure.md	381	399	java	EXACT BridgeCase
+erasure.md	403	414	text	exact own javap BridgeCase same instruction/descriptor/flags/constant refs
+erasure.md	422	429	java	MetadataCase exact; contextual
+erasure.md	437	450	java	EXACT MetadataCase
+erasure.md	456	458	java	BadGenericThrowable exact equivalent; commented
+erasure.md	466	475	java	EXACT ThrowsCase
+erasure.md	495	497	java	EXACT BadNewT
+erasure.md	501	503	java	EXACT BadTClass
+erasure.md	507	509	java	EXACT BadTArray
+erasure.md	513	515	java	EXACT BadListArray
+erasure.md	519	521	java	EXACT BadWildcardLiteral
+erasure.md	525	527	java	EXACT BadArrayAssignment
+erasure.md	531	533	java	EXACT BadInstanceof
+erasure.md	537	539	java	EXACT BadBoundedInstanceof
+erasure.md	547	549	java	EXACT BadFixedAnnotation
+erasure.md	553	555	java	EXACT BadOverrideAnnotation
+erasure.md	559	561	java	EXACT BadClash
+erasure.md	565	567	java	EXACT BadInheritedClash
+erasure.md	571	573	java	EXACT BadOverrideReturn
+erasure.md	579	581	java	EXACT BadGenericThrowable
+erasure.md	585	587	java	EXACT BadCatchT

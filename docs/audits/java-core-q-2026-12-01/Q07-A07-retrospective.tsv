@@ -1,0 +1,17 @@
+historical_entry	canonical_row	q_reconciliation	current_evidence
+L1	CI03/04/05/06	OK	exact central fixture
+L2	CI03	OK	constant int vs Integer fixture; two-version own contrast
+I1	CI07/08	OK	exact central constructor chain, ArgumentOrder
+I2	CI09/15	OK	exact 0/null and ParentWrite 68/67; escape normative
+C1	CI11	OK	RecursiveInit=2/1 and RecursiveNew
+F1	CI10	OK	own dependency EIIE then NCDFE; OOME fallback normative; cause identity not asserted
+F2	CI10	OK	own Error then NCDFE
+F3	CI13	OK	Retry first/2
+L3	CI02/14	OK	LoaderReflection adapted, API flags checked
+N1	CI08	OK	NoSuper adapted explicit negative; B3 default checked and varargs contrasts
+N2	CI08	OK	CyclicThis
+N3	CI08	OK	FirstStatement
+N4	CI16	OK	BadStaticForward/BadInstanceForward
+N5	CI17	BOUND	BadCircular compile-time only
+G1 L97–113	CI05/08/09/10	HISTORICAL_OVERBROAD_CORRECTED	current recursion, zero actual, earlier writes, OOME fallback
+G1 L137	CI18	HISTORICAL_OVERBROAD_CORRECTED	LC release current L1117/1155; no deadlock runtime

@@ -1,0 +1,20 @@
+fence	article_locus	lang	classification	own_evidence	limit
+1	L11–18	java	contextual snippet	ArticleAccount alias/identity and Probe alias=true:true	adapted equivalent, not literal isolated compile of fence
+2	L28–65	java	contextual snippet	ArticleAccount non-final adapted class; article-account=77:7:9223372036854775807; seven rejected operations; demo separate	adapted equivalent, not literal isolated compile of fence
+3	L87–116	java	contextual snippet	Probe counter=1:0:2	adapted equivalent, not literal isolated compile of fence
+4	L127–140	java	contextual snippet	Probe static.explicit=1; N01/N02	adapted equivalent, not literal isolated compile of fence
+5	L153–163	java	contextual snippet	Probe point=67:0:true:67; constructor assignments and copy	adapted equivalent, not literal isolated compile of fence
+6	L171–182	java	contextual snippet	Probe default.field=0; FixedPoint(67); N03	adapted equivalent, not literal isolated compile of fence
+7	L192–202	java	contextual snippet	Probe zero.actual=00; explicit.super=67; N08,N15,N16	adapted equivalent, not literal isolated compile of fence
+8	L208–216	java	contextual snippet	CheckedChild and UncheckedChild compiled/constructed; N17; strict JLS/observed distinction	adapted equivalent, not literal isolated compile of fence
+9	L226–240	java	contextual snippet	Probe point=67:0:true:67; N06,N07,N11	adapted equivalent, not literal isolated compile of fence
+10	L260–273	java	contextual snippet	Probe initialized=67:69	adapted equivalent, not literal isolated compile of fence
+11	L277–290	java	contextual snippet	Probe chain=P0ICD; clone and active-use extensions	adapted equivalent, not literal isolated compile of fence
+12	L302–310	java	contextual snippet	Probe overload=int:long; N04	adapted equivalent, not literal isolated compile of fence
+13	L320–338	java	contextual snippet	Probe factory=67, factory.blank IAE, nest.private=67; N18 independent top-level	adapted equivalent, not literal isolated compile of fence
+14	L349–359	java	contextual snippet	Probe abstract=67:68; N09	adapted equivalent, not literal isolated compile of fence
+15	L372–388	java	contextual snippet	Probe final=AB:67:68:2, final.mutable=67; N12–14,N20	adapted equivalent, not literal isolated compile of fence
+16	L394–401	java	contextual snippet	Probe identity=true:false:true:true	adapted equivalent, not literal isolated compile of fence
+17	L430–438	java	contextual snippet	StaticUse Marker; 3 lint warnings total	adapted equivalent, not literal isolated compile of fence
+18	L442–448	java	contextual snippet	StaticUse Q:Marker, X:ISE; -Werror exit1	adapted equivalent, not literal isolated compile of fence
+19	L460–462	powershell	command	exact demo hash; local classpath and source-file mode; CI L329,360–362	temporary cwd, no PowerShell GUI

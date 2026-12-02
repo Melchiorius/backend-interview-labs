@@ -1,0 +1,53 @@
+suite	case	source	predicted	actual_keys	exit	stdout_bytes
+G1	AN_N01_TargetClass	import java.lang.annotation.*; @Target(ElementType.METHOD) @interface A01 {} @A01 class AN_N01_TargetClass {}	annotation.type.not.applicable	compiler.err.annotation.type.not.applicable	1	0
+G1	AN_N02_MissingValue	@interface A02 { String value(); } @A02 class AN_N02_MissingValue {}	annotation.missing.default.value	compiler.err.annotation.missing.default.value	1	0
+G1	AN_N03_ArrayOfArray	@interface AN_N03_ArrayOfArray { String[][] value(); }	invalid.annotation.member.type	compiler.err.invalid.annotation.member.type	1	0
+G1	AN_N04_NonconstantDefault	@interface AN_N04_NonconstantDefault { int n() default Integer.parseInt("2"); }	expression.not.allowable.as.annotation.value	compiler.err.expression.not.allowable.as.annotation.value	1	0
+G1	AN_N05_Duplicate	@interface A05 { String value(); } @A05("A") @A05("B") class AN_N05_Duplicate {}	duplicate.annotation.missing.container	compiler.err.duplicate.annotation.missing.container	1	0
+G1	AN_N06_BadRepeatable	import java.lang.annotation.*; @Repeatable(B06.class) @interface A06 {} @interface B06 { String[] value(); } class AN_N06_BadRepeatable {}	invalid.repeatable.annotation.value.return	compiler.err.invalid.repeatable.annotation.value.return	1	0
+G1	AN_N07_NullValue	@interface A07 { String value(); } @A07(null) class AN_N07_NullValue {}	attribute.value.must.be.constant	compiler.err.attribute.value.must.be.constant	1	0
+G1	AN_N08_WrongType	@interface A08 { int n(); } @A08(n=67L) class AN_N08_WrongType {}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	AN_N09_NewExpression	@interface A09 { String value(); } @A09(new String("x")) class AN_N09_NewExpression {}	expression.not.allowable.as.annotation.value	compiler.err.expression.not.allowable.as.annotation.value	1	0
+G1	AN_N10_BadOverride	class AN_N10_BadOverride { @Override public void missing() {} }	method.does.not.override.superclass	compiler.err.method.does.not.override.superclass	1	0
+G1	AN_N11_BadFunctional	@FunctionalInterface interface AN_N11_BadFunctional { void a(); void b(); }	bad.functional.intf.anno.1	compiler.err.bad.functional.intf.anno.1	1	0
+G1	AN_N12_ObjectElement	@interface AN_N12_ObjectElement { Object value(); }	invalid.annotation.member.type	compiler.err.invalid.annotation.member.type	1	0
+G1	AN_N13_VoidElement	@interface AN_N13_VoidElement { void value(); }	invalid.annotation.member.type	compiler.err.invalid.annotation.member.type	1	0
+G1	AN_N14_DuplicateNamedValue	@interface A14 { int value(); } @A14(value=67, value=68) class AN_N14_DuplicateNamedValue {}	duplicate.annotation.member.value	compiler.err.duplicate.annotation.member.value	1	0
+G1	AN_N15_DoubleToInt	@interface A15 { int value(); } @A15(1.5) class AN_N15_DoubleToInt {}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	AN_N19_RetentionOnClass	import java.lang.annotation.*; @Retention(RetentionPolicy.RUNTIME) class AN_N19_RetentionOnClass {}	annotation.type.not.applicable	compiler.err.annotation.type.not.applicable	1	0
+G1	AN_N20_InheritedOnClass	import java.lang.annotation.*; @Inherited class AN_N20_InheritedOnClass {}	annotation.type.not.applicable	compiler.err.annotation.type.not.applicable	1	0
+adapted	Cycle	@interface A {A value();}	cyclic.annotation.element	compiler.err.cyclic.annotation.element	1	0
+adapted	IndirectCycle	@interface A {B value();} @interface B {A[] value();}	cyclic.annotation.element	compiler.err.cyclic.annotation.element	1	0
+adapted	Generic	@interface A<T>{}	intf.annotation.cant.have.type.params	compiler.err.intf.annotation.cant.have.type.params	1	0
+adapted	Extends	@interface A extends java.lang.annotation.Annotation {}	cant.extend.intf.annotation	compiler.err.cant.extend.intf.annotation	1	0
+adapted	Local	class T {void m(){@interface A {}}}	annotation.decl.not.allowed.here	compiler.err.annotation.decl.not.allowed.here	1	0
+adapted	Param	@interface A {int x(int n);}	intf.annotation.members.cant.have.params	compiler.err.intf.annotation.members.cant.have.params	1	0
+adapted	TypeParam	@interface A {<T> int x();}	intf.annotation.members.cant.have.type.params	compiler.err.intf.annotation.members.cant.have.type.params	1	0
+adapted	Throws	@interface A {int x() throws Exception;}	throws.not.allowed.in.intf.annotation	compiler.err.throws.not.allowed.in.intf.annotation	1	0
+adapted	DefaultMethod	@interface A {default int x(){return 67;}}	mod.not.allowed.here	compiler.err.mod.not.allowed.here,compiler.err.intf.meth.cant.have.body	1	0
+adapted	StaticMethod	@interface A {static int x(){return 67;}}	mod.not.allowed.here	compiler.err.mod.not.allowed.here,compiler.err.intf.meth.cant.have.body	1	0
+adapted	PrivateMethod	@interface A {private int x(){return 67;}}	mod.not.allowed.here	compiler.err.mod.not.allowed.here,compiler.err.intf.meth.cant.have.body	1	0
+adapted	ObjectMethod	@interface A {int hashCode();}	intf.annotation.member.clash	compiler.err.intf.annotation.member.clash	1	0
+adapted	AnnotationType	@interface A {Class<?> annotationType();}	intf.annotation.member.clash	compiler.err.intf.annotation.member.clash	1	0
+adapted	ByteRange	@interface A {byte value();} @A(128) class T{}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	EnumComputed	import java.lang.annotation.*; @interface A {RetentionPolicy value();} @A(RetentionPolicy.valueOf("RUNTIME")) class T{}	enum.annotation.must.be.enum.constant	compiler.err.expression.not.allowable.as.annotation.value	1	0
+adapted	ClassComputed	@interface A {Class<?> value();} @A("x".getClass()) class T{}	annotation.value.must.be.class.literal	compiler.err.expression.not.allowable.as.annotation.value	1	0
+adapted	EmptyTarget	import java.lang.annotation.*; @Target({}) @interface A {} @A class T{}	annotation.type.not.applicable	compiler.err.annotation.type.not.applicable	1	0
+adapted	NoTargetType	import java.util.*; @interface A {} class T {List<@A String> x;}	annotation.type.not.applicable.to.type	compiler.err.annotation.type.not.applicable.to.type	1	0
+adapted	DuplicateTarget	import java.lang.annotation.*; @Target({ElementType.TYPE,ElementType.TYPE}) @interface A {}	repeated.annotation.target	compiler.err.repeated.annotation.target	1	0
+adapted	BadExtra	import java.lang.annotation.*; @Repeatable(B.class) @interface A{} @interface B {A[] value();int other();}	invalid.repeatable.annotation.elem.nondefault	compiler.err.invalid.repeatable.annotation.elem.nondefault	1	0
+adapted	BadRetention	import java.lang.annotation.*; @Retention(RetentionPolicy.RUNTIME) @Repeatable(B.class) @interface A{} @interface B {A[] value();}	invalid.repeatable.annotation.retention	compiler.err.invalid.repeatable.annotation.retention	1	0
+adapted	BadTarget	import java.lang.annotation.*; @Target(ElementType.METHOD) @Repeatable(B.class) @interface A{} @Target(ElementType.TYPE) @interface B {A[] value();}	invalid.repeatable.annotation.incompatible.target	compiler.err.invalid.repeatable.annotation.incompatible.target	1	0
+adapted	BadInherited	import java.lang.annotation.*; @Inherited @Repeatable(B.class) @interface A{} @interface B {A[] value();}	invalid.repeatable.annotation.not.inherited	compiler.err.invalid.repeatable.annotation.not.inherited	1	0
+adapted	BadDocumented	import java.lang.annotation.*; @Documented @Repeatable(B.class) @interface A{} @interface B {A[] value();}	invalid.repeatable.annotation.not.documented	compiler.err.invalid.repeatable.annotation.not.documented	1	0
+adapted	Mixed	import java.lang.annotation.*; @Repeatable(B.class) @interface A{} @interface B {A[] value();} @A @A @B({}) class T{}	invalid.repeatable.annotation.repeated.and.container.present	compiler.err.invalid.repeatable.annotation.repeated.and.container.present	1	0
+adapted	NarrowRepeat	import java.lang.annotation.*; @Target({ElementType.TYPE,ElementType.METHOD}) @Repeatable(B.class) @interface A{} @Target(ElementType.METHOD) @interface B {A[] value();} @A @A class T{}	invalid.repeatable.annotation.not.applicable	compiler.err.invalid.repeatable.annotation.not.applicable	1	0
+adapted	BadInterfaceOverride	interface T {@Override void x();}	method.does.not.override.superclass	compiler.err.method.does.not.override.superclass	1	0
+adapted	FinalClassSafe	import java.util.*; final class T {@SafeVarargs void x(List<String>... a){}}	varargs.invalid.trustme.anno	compiler.err.varargs.invalid.trustme.anno	1	0
+adapted	NonVarargsSafe	class T {@SafeVarargs static void x(int a){}}	varargs.invalid.trustme.anno	compiler.err.varargs.invalid.trustme.anno	1	0
+G1	RF_N17_UnhandledGetMethod	import java.lang.reflect.*; class RF_N17_UnhandledGetMethod { void f() { Method m = String.class.getDeclaredMethod("missing"); } }	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+G1	RF_N18_UnhandledInvoke	import java.lang.reflect.*; class RF_N18_UnhandledInvoke { void f(Method method, Object o) { method.invoke(o); } }	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+adapted	WildcardResult	class T {? extends Number result(){return null;}}	illegal.start.of.type	compiler.err.illegal.start.of.type	1	0
+adapted	UnhandledField	class T {void f(){String.class.getDeclaredField("value");}}	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+adapted	UnhandledCtor	class T {void f(){String.class.getDeclaredConstructor().newInstance();}}	unreported.exception.need.to.catch.or.throw	compiler.err.unreported.exception.need.to.catch.or.throw,compiler.err.unreported.exception.need.to.catch.or.throw	1	0
+adapted	GenericToken	import java.util.*; class T {Class<?> c=List<String>.class;}	expected	compiler.err.expected,compiler.err.expected	1	0

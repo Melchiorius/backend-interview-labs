@@ -1,0 +1,5 @@
+scope	group	tracked_fixture_lines	exact_line_matches_in_own_raw_step	full_contiguous_fixture	negative_exit1_raw_lines	pass_marker_raw_line	step_raw_range
+COL_C1	contracts-hash	71	0	false	1066,1069	1070	1050–1070
+COL_C2	sequential-iter	52	0	false	1087,1090	1091	1071–1091
+COL_C3	sorted-heap	51	0	false	1108,1111	1112	1092–1112
+COL_C4	concurrent-tradeoffs	71	0	false	1129,1132	1133	1113–1133

@@ -1,0 +1,23 @@
+article	body_lines	language	FNV1a32_UTF16	context	javac_exit	observed_execution
+annotations.md	12–29	java	855ab615	Operation/Service + Main	0	find:2:HIGH:String:67
+annotations.md	57–73	java	ef266dd6	AnnotationLookup/Main	0	true:true
+annotations.md	89–90	java	294cf7c0	UseR/imports/field context	0	true:false:true:true
+annotations.md	96–102	java	997ed9a6	Prop and Main	0	true:true:true:true;true:true:false:false;true:true:true:true
+annotations.md	126–139	java	41794272	AnnotatedService/Main	0	true:false:false
+annotations.md	151–153	java	33a8d1af	five annotation types/method context	0	x67; javap local/lambda type attrs
+annotations.md	176–188	java	afd4ca36	exact P.java + Mark/Input; two compiles	0,0	round=false:1:1;round=true:0:0; no JVM
+annotations.md	194–195	text	a6b637c4	processor stdout	n/a	matches two rounds
+annotations.md	205–220	java	2f7353eb	Family/Parent/Main	0	parent:true:true
+annotations.md	247–260	java	1b06eae8	repeatable Task/Main	0	true:2:2:alpha
+annotations.md	290–293	java	8963914a	Tag/Tags + harness	0	Base:[a,b]:2;Child:[a,b]:2;Single:[c]:2;Empty:[a,b]:0
+annotations.md	319–336	java	1a4c6e6d	Op and Main	0	68:child:LegacyAction
+reflection.md	12–28	java	69d06816	ClassLookup/Main	0	true;true;true;class java.lang.String
+reflection.md	65–87	java	abdc1b56	Lookups/Main	0	class Base;2;true
+reflection.md	109–130	java	2361ba1d	ExternalReader/Main	0	false;true;67;hidden
+reflection.md	156–159	java	767bbd37	exact exports descriptor; other files pinned	0	3 fixture rows
+reflection.md	165–169	java	e5224cd7	exact opens descriptor; other files pinned	0	3 fixture rows
+reflection.md	175–176	bash	f95730c2	commands in two separate trees; counted with descriptors	0	two compile/run pairs
+reflection.md	205–228	java	7a8605c6	ReflectCall/Main	0	72;IllegalArgumentException
+reflection.md	267–285	java	49461880	GenericIntrospection/Main	0	List;true;java.lang.String
+reflection.md	315–325	java	eef8b0a6	StableList/Main	0	[a, main, z]
+reflection.md	339–351	java	f05bac0f	JdkPrivate/Main	0	false;InaccessibleObjectException

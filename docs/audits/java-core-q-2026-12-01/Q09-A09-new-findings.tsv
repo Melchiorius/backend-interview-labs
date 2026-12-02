@@ -1,0 +1,2 @@
+id	priority	status	locus	counterexample	recommendation
+JC-Q09-N01	P2	NONBLOCKING_PRECISION	interfaces.md L521 (IC13/18)	interface Task extends Runnable {} declares no own methods but inherits run; actual lambda executes 67 and getDeclaredMethods().length=0; marker is design convention, not a normative JLS category	Clarify marker supplies a semantic tag without additional required operations, including inherited operations; do not identify all empty interface bodies as markers. Existing empty Marker and SAM rules correct; IC13/18 OK. No edits to teaching material in Q.

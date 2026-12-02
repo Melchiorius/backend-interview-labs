@@ -1,0 +1,20 @@
+historical_entry	canonical_row	q_reconciliation	current_evidence
+E01	OE01	OK	exact value runner identity/value; own null
+E02	OE07	OK	own Objects null and fast-path
+E03	OE04/12	OK	exact runner matching hashes; Extra AccountKey
+E04	OE05	OK	exact runner concrete mismatched hashes missing lookup, implementation bound
+E05	OE06	OK	exact runner true:false + null guard and matching hash
+E06	OE06	HISTORICAL_OVERBROAD_CORRECTED	fixed 67/68/69 preserved; MIN vs0 old true/new false
+E07	OE08	OK	exact runner FB/Ea and set2
+E08	OE09	OK	Extra contains before/after true:false,size1 observed; API unspecified
+E09	OE11	OK	BigDecimal equality false and compare0; set2
+E10	OE10/11	OK	exact 2:1, Probe TreeMap replacement
+E11	OE10	OK	exact case-insensitive set2:1
+E12	OE17	OK	runner shallow:false/deep:true and Probe clone/deep
+E13	OE22	BOUND	Extra scalar record equal/hash; array distinct record unequal
+E14	OE01/13/16	OK	Probe reflexivity/null hash, Extra Object.class
+N01	OE02	OK	BadStringInteger
+N02	OE12	OK	BadOverride
+N03	OE12	OK	BadAccess
+N04	OE02	OK	BadPrimitive
+N05	OE02	OK	BadBoolean

@@ -1,0 +1,32 @@
+article	start	end	language	evidence
+object.md	11	30	java	contextual ObjectIntro identity; Probe and exact runner equivalent
+object.md	58	74	java	contextual null/identity/string comparison; Probe null and runner value, isolated incompatible negative
+object.md	84	88	java	contextual runtime class; Probe Number and Extra Object class
+object.md	90	95	java	contextual Number getClass; Probe positive + BadClass negative
+object.md	107	122	java	contextual diagnostic custom toString; normative API, no literal Order run
+object.md	132	144	java	contextual SameHash; own Probe actual @43 and identityHashCode(null)
+object.md	154	172	java	contextual Box shallow; Probe Counted alias/reassignment and CNSE
+object.md	180	194	java	contextual Counted; own Probe counter 1:1
+object.md	202	214	java	contextual arrays; own Probe single/multidimensional clone and BadArrayCatch
+object.md	226	231	java	contextual TWR; normative boundary, no resource execution
+object.md	253	260	java	contextual wait loop; ready true/preinterrupt ownership observed, actual waiting race not run
+equality.md	30	38	java	contextual numeric wrapper; Probe incl null unboxing
+equality.md	40	50	java	contextual Boolean and float precision; Probe incl null and BadIntegerLong
+equality.md	56	63	java	contextual three negative statements; isolated BadStringInteger/BadBoolean/BadPrimitive
+equality.md	75	129	java	ValueKeyDemo adapted as Extra AccountKey; own exact equivalent five values
+equality.md	133	136	sh	equivalent compile/run Extra with explicit output dir
+equality.md	140	146	text	expected five lines semantically verified in Extra labelled output, not byte-exact ValueKeyDemo
+equality.md	168	184	java	WrongKey adapted, BadOverride
+equality.md	190	196	java	typed/wide/Objects true:false:false in Probe
+equality.md	212	233	java	constant hash contextual; exact runner FB/Ea and Probe subset lawful
+equality.md	241	255	java	deliberate BrokenKey; tracked deterministic BadHashKey variant, no claim of guaranteed identity hash difference
+equality.md	265	275	java	null-safe contextual; Probe and runner
+equality.md	285	320	java	ParentTag/ChildTag adapted; tracked ChildKey and own constructor null control
+equality.md	328	345	java	Near adapted numeric relation and extreme overflow control
+equality.md	361	378	java	MutableKey mechanism exact runner + Extra contains/size
+equality.md	398	407	java	Comparator adapted Probe, 125 finite triples; not exhaustive
+equality.md	417	425	java	byLength contextual; runner case-insensitive comparator contrast; normative equivalence
+equality.md	435	451	java	BigDecimal sets exact runner
+equality.md	457	468	java	BigDecimal maps own Probe exact semantic result
+equality.md	478	491	java	nested arrays exact runner and own Probe
+equality.md	497	505	java	array float/deep/null/hash and BadArray independent compile negative

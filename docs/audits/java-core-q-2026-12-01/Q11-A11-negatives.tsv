@@ -1,0 +1,56 @@
+name	source_locator	local_git_blob	remote_git_match	javac_exit	stdout_empty	predicted_substring	actual_cause_summary	errors	warnings	key_match
+BadInvariant	generics.md:409–409	580f7441e123587bc19c3caf399b98573cc55c99	YES	1	YES	prob.found.req	inconvertible.types ArrayList<Integer>/List<Number>	1	0	YES
+BadObjects	generics.md:415–415	573e8ef086a44de1f57b1271297ff70afd46f173	YES	1	YES	prob.found.req	inconvertible.types String/Object lists	1	0	YES
+BadCapture	generics.md:421–421	fcc27a5b6e10b48a879ee965fecf099ab1fd84d2	YES	1	YES	cant.apply.symbol	Object/CAP1, CAP2 distinct	1	0	YES
+BadTwoCapture	generics.md:427–427	438bdb8b0fbdeb2aeb16555f10646b79498d0b11	YES	1	YES	incompatible.eq.bounds	cant.apply.symbol / CAP1 and CAP2	1	0	YES
+BadBoundOrder	generics.md:437–437	01950eb72e64018a97980bd5953790f7abbe348f	YES	1	YES	intf.expected.here	class after interface	1	0	YES
+BadBoundVariable	generics.md:443–443	c89f54038f8d86332b2616509987d0ac09dee0e5	YES	1	YES	type.var.may.not.be.followed.by.other.bounds	U followed by interface	1	0	YES
+BadBoundRepeat	generics.md:449–449	938b50fdf8d35d23922f815037e0f42133fc7616	YES	1	YES	repeated.interface	repeated.interface + cant.inherit.diff.arg	2	0	YES
+BadComparable	generics.md:455–455	90c9f9edc183eba4b21adf1ed9568e1d932a153e	YES	1	YES	explicit.param.do.not.conform.to.bounds	cant.apply.symbol.noargs / Child not Comparable<Child>	1	0	YES
+BadStaticT	generics.md:465–465	e21782877b1036e2ad9597e2d98244605ab89f35	YES	1	YES	non-static.cant.be.ref	T	1	0	YES
+BadStaticMethod	generics.md:471–471	03e908a5415215d8df8f99d343dccb8228bb39ae	YES	1	YES	non-static.cant.be.ref	T	1	0	YES
+BadStaticNested	generics.md:477–477	b2c280b7503fd3430f544a89696ce37ed71a4ef8	YES	1	YES	non-static.cant.be.ref	T	1	0	YES
+BadExtendsAdd	generics.md:483–483	fa5bd3f051f7c77ff09d3f46cd5f28b390312938	YES	1	YES	cant.apply.symbols	int incompatible with CAP extends Number	1	0	YES
+BadSuperGet	generics.md:489–489	6144e659a4e21ee93ab6fce7c7f01f2963c89123	YES	1	YES	prob.found.req	inconvertible.types CAP super Integer/Integer	1	0	YES
+BadPrimitive	generics.md:499–499	af72f116075f181c909b48b2462cc6201d2ff710	YES	1	YES	type.req.ref	type.found.req int	1	0	YES
+BadDiamondExplicit	generics.md:505–505	2ef9b81063d92f75ff433b4c730f379388b990e6	YES	1	YES	diamond.and.explicit.params	cant.apply.diamond.1	1	0	YES
+BadWildcardNew	generics.md:511–511	cefc6d8e56ca0f7e213c50386981c2e6646fa5be	YES	1	YES	type.req.exact	type.found.req ?	1	0	YES
+BadWildcardSuper	generics.md:517–517	2d87928c007e4068ca7c1cc604209055559b3da9	YES	1	YES	type.req.exact	type.found.req ?	1	0	YES
+BadWildcardMethod	generics.md:523–523	8ba0c4e82d76092e62d134c2c056f1dc6f7fa26c	YES	1	YES	illegal.start.of.type	illegal.start.of.type + illegal.start.of.expr + expected :	3	0	YES
+BadNewT	erasure.md:496–496	273da2590ed07aef15bab6b73633ba000ce1da9f	YES	1	YES	type.parameter	type.found.req/type.req.class	1	0	YES
+BadTClass	erasure.md:502–502	0988401d00627f1a999f26e2f7428aeeb511027c	YES	1	YES	type.var.cant.be.deref	T.class	1	0	YES
+BadTArray	erasure.md:508–508	b9d38cba54b46aa637da8569b0c07ba6c03abdfd	YES	1	YES	generic.array.creation	new T[1]	1	0	YES
+BadListArray	erasure.md:514–514	e22daeaceb12c318ea95bc469c1bba76921088be	YES	1	YES	generic.array.creation	new List<String>[1]	1	0	YES
+BadWildcardLiteral	erasure.md:520–520	4afdf6897f207435e21979a755faabc2fd0bbc19	YES	1	YES	expected	expected token.identifier x2	2	0	YES
+BadArrayAssignment	erasure.md:526–526	a42ad23c37bebe8ea6635699fe6d4de0b073d3e8	YES	1	YES	prob.found.req	inconvertible.types List<?>[]/List<String>[]	1	0	YES
+BadInstanceof	erasure.md:532–532	e7a2a311a8d81dd23f982784ca887f504de719b5	YES	1	YES	instanceof.reifiable.not.safe	Object/List<String>	1	0	YES
+BadBoundedInstanceof	erasure.md:538–538	9fba331a864127e53ee6fcb7da7d5bbead26b10e	YES	1	YES	instanceof.reifiable.not.safe	Object/List<? extends Number>	1	0	YES
+BadFixedAnnotation	erasure.md:548–548	9d7ec36fcc41a258dcfa7059413a7a57294a52e1	YES	1	YES	varargs.invalid.trustme.anno	varargs.trustme.on.non.varargs.meth	1	0	YES
+BadOverrideAnnotation	erasure.md:554–554	0553676b3ad54e044bb3347fc51df7174240fc8f	YES	1	YES	varargs.invalid.trustme.anno	varargs.trustme.on.virtual.varargs	1	0	YES
+BadClash	erasure.md:560–560	9ed2411ebad8637211a8b5e58d9b72c3f292b63f	YES	1	YES	name.clash.same.erasure	f(List<Integer>),f(List<String>)	1	0	YES
+BadInheritedClash	erasure.md:566–566	9e83380bc1514730651ec71dd1ac1aa53e6603e3	YES	1	YES	name.clash.same.erasure.no.override	f(Object)/f(String)	1	0	YES
+BadOverrideReturn	erasure.md:572–572	0929dea1066853399457f413ea6b6c9d011450c9	YES	1	YES	override.incompatible.ret	Object/String + method.does.not.override.superclass	2	0	YES
+BadGenericThrowable	erasure.md:580–580	e563192e891762692faf4f1f9d9a8eeb06bf0cc0	YES	1	YES	generic.throwable	generic.throwable; missing.SVUID warning	1	1	YES
+BadCatchT	erasure.md:586–586	2f9cc07b51d485daeaa4e7ba35bec7cf8c0b4783	YES	1	YES	type.parameter	type.found.req/type.req.class	1	0	YES
+N01_Invariance	CORE-GENERICS-ERASURE.md:246–246	f493cafdcd6e03fde60331d888fae6b2a54c1d2c	YES	1	YES	prob.found.req	inconvertible.types	1	0	YES
+N02_ExtendsAdd	CORE-GENERICS-ERASURE.md:247–247	0961311d90dc66e30c0feacd93fada327ff07eea	YES	1	YES	cant.apply.symbols	int/CAP extends Number	1	0	YES
+N03_SuperGetInteger	CORE-GENERICS-ERASURE.md:248–248	2bcaf2665fe65054fd3edd452babcc12d92d2297	YES	1	YES	prob.found.req	CAP super Integer/Integer	1	0	YES
+N04_PrimitiveArgument	CORE-GENERICS-ERASURE.md:249–249	3177fe5b7169257d3bc4429ba6d5b88f3929234a	YES	1	YES	type.req.ref	type.found.req int	1	0	YES
+N05_NewTypeVariable	CORE-GENERICS-ERASURE.md:250–250	aab9383c30dac6f1d7abb3488cc04ab74dd7024e	YES	1	YES	type.parameter	type.found.req/type.req.class	1	0	YES
+N06_TypeVariableClassLiteral	CORE-GENERICS-ERASURE.md:251–251	2dcbdc9c7863d777b934cb18a6d43128fcb5d3ec	YES	1	YES	type.var.cant.be.deref	T.class	1	0	YES
+N07_NewTypeVariableArray	CORE-GENERICS-ERASURE.md:252–252	398c5fbcd9b3528593320b60f905cca33aae75f8	YES	1	YES	generic.array.creation	new T[2]	1	0	YES
+N08_NewParameterizedArray	CORE-GENERICS-ERASURE.md:253–253	80a50899f68fdb736f63e7aebf13f7ee654e3a45	YES	1	YES	generic.array.creation	new List<String>[2]	1	0	YES
+N09_InstanceofParameterized	CORE-GENERICS-ERASURE.md:254–254	9914d7a178e1c9097fe3bc4dbd9b604ba516ae75	YES	1	YES	instanceof.reifiable.not.safe	Object/List<String>	1	0	YES
+N10_ParameterizedClassLiteral	CORE-GENERICS-ERASURE.md:255–255	9f57dec2dfd72ed2f79d89725e1c420e91334cd6	YES	1	YES	expected	expected token.identifier x2	2	0	YES
+N11_ErasureNameClash	CORE-GENERICS-ERASURE.md:256–256	7c29e068cd29d4abd768d23f0a76b124b6daf362	YES	1	YES	name.clash.same.erasure	m(List<Integer>)/m(List<String>)	1	0	YES
+N12_BoundOrder	CORE-GENERICS-ERASURE.md:257–257	b4b0c6827cb52a750cef230d081ad46e91fa8bf0	YES	1	YES	intf.expected.here	class after interface	1	0	YES
+N13_StaticUsesTypeParameter	CORE-GENERICS-ERASURE.md:258–258	58d118bd4c37d7dd4c23368782bc81c8e35c4ba2	YES	1	YES	non-static.cant.be.ref	T	1	0	YES
+N14_NewWildcard	CORE-GENERICS-ERASURE.md:259–259	0715e71d3c320b3aaf85677912a5f26fcb9db9c2	YES	1	YES	type.req.exact	type.found.req ? extends Number	1	0	YES
+N15_IncompatibleGenericArray	CORE-GENERICS-ERASURE.md:260–260	d052c4d3a31c82875b36c7bc401198ac168b9ca7	YES	1	YES	prob.found.req	inconvertible.types	1	0	YES
+N16_WildcardAdd	CORE-GENERICS-ERASURE.md:261–261	04b478e60c9ec050dac9190144d6098f18aea823	YES	1	YES	cant.apply.symbols	String/CAP	1	0	YES
+N17_DoubleGenericInterface	CORE-GENERICS-ERASURE.md:262–262	3da364a2fcfb752695f050ec60aed71a8ebaf80d	YES	1	YES	cant.inherit.diff.arg	repeated.interface + cant.inherit.diff.arg	2	0	YES
+N18_GenericThrowable	CORE-GENERICS-ERASURE.md:263–263	4a6b3105cc1bddb449c98bfc0f76b9d9c5fb2eb8	YES	1	YES	generic.throwable	generic.throwable + missing.SVUID warning	1	1	YES
+N19_GenericOverrideReturn	CORE-GENERICS-ERASURE.md:264–264	d0dd31f7e97f195c6407a94a1e7770dbcd47bca7	YES	1	YES	override.incompatible.ret	Object/String	1	0	YES
+N20_ArrayWrongDirection	CORE-GENERICS-ERASURE.md:265–265	91c09c3c40d5e3db3b6d68be67dbefe604997736	YES	1	YES	prob.found.req	Number[]/Integer[]	1	0	YES
+N21_UnboundedWildcardRead	CORE-GENERICS-ERASURE.md:266–266	a69061f61652baac9abd76456e772575faf187c0	YES	1	YES	prob.found.req	CAP/String	1	0	YES
+N22_UnboundedWildcardAddAll	CORE-GENERICS-ERASURE.md:267–267	8d8f2a68704848a598b567c446ab24a126d739db	YES	1	YES	cant.apply.symbols	List<CAP> vs Collection<? extends String>	1	0	YES

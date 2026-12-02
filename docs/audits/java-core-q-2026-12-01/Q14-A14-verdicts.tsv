@@ -1,0 +1,89 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-01	P0	DEPTH	D-A14a	OK	YES	A9–39,82–91	ArraysQ N01/N13; A01–04; N01/N02/N23/XMatrixObject2D	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-02	P0	DEPTH	D-A14a	OK	YES	A37–39,149–175	ArraysQ AR02/17 and N03; A01/02; N06/N07/N24/XLongSize	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-03	P0	DEPTH	D-A14a	OK	YES	A9–17,201	ArraysQ N01/N04 generic clone and component; A02/04	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-04	P0	OK	Q	OK	NO	A45–65	A03/04; ArraysQ N01 row store ASE; N03 incompatible down-assignment	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-05	P0	DEPTH	D-A14a	OK	YES	A65–78,357–419	XInvariance, N03–05, XGenericInitializer; ListReceiveQ	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-06	P0	DEPTH	D-A14a	OK	YES	A80–112,151	A05; ArraysQ N01/N02 distinct zero rows and null; N09/N10	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-07	P0	DEPTH	D-A14a	OK	YES	A177–201	A06/A24; ArraysQ N04/05 actual clone; ListReceiveQ	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-08	P0	DEPTH	D-A14a	OK	YES	A199–217	A07/08; ArraysQ N04/05 copy actual type/padding/range errors; N19	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-09	P0	DEPTH	D-A14a	OK	YES	A219–256	A09/20; ArraysQ N06 prevalidation/prefix/zero/overlap; A09 mutant	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-10	P0	DEPTH	D-A14a	OK	YES	A258–284	A10/11; ArraysQ N07 NaN payload, signed zero, null/equality/hash	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-11	P0	DEPTH	D-A14a	OK	YES	A276–286	A12; ArraysQ N08/N14 direct+indirect nested printing, no cyclic hash/equals run	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-12	P0	DEPTH	D-A14a	OK	YES	A288–329	A13/14; ArraysQ N09 backed view/covariant ASE/markers/no-op	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-13	P0	DEPTH	D-A14a	OK	YES	A333–355	A15/16; ArraysQ N10 replaces outer varargs slot; N11	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-14	P0	ERROR	D-A14a	OK	YES	A357–389	A22; ArraysQ N11; ListReceiveQ lawful clone; N04/05/XBoundedWildcard/XGenericInitializer	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-15	P0	DEPTH	D-A14a	OK	YES	A389–419	A21; ListReceiveQ two varargs warnings and CCE; current runner lint warning	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-16	P0	DEPTH	D-A14a	OK	YES	A114–175,233–254,458–473	A17–20; ArraysQ N03 simple vs compound and N06; N06/N08/XLongIndex/XDimOrder/XInitializerAssign	#7206974773
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-17	P1	OK	Q	OK	NO	A39,95–112,151	ArraysQ defaults boolean/char/empty, N01/N02 zero rows; A01	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-18	P1	DEPTH	Q	OK	NO	A290–355	A13/14/23; ArraysQ N09/10 shallow snapshot, null, mutation and fixed size	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-19	P1	DEPTH	Q	OK	NO	A421–456	ArraysQ N12 stable comparator ties, absolute insertion point -4, signed zero/NaN order	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-20	P1	OK	Q	OK	NO	A233–254	ArraysQ N06 exact destination [OK,old1,old2]; A20 exception only	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-21	P2	BOUND	Q	BOUND	NO	A286,499,508	BOUND: direct/indirect array cycle printing only; no deepEquals/deepHashCode cycles	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/AR-22	P2	BOUND	Q	BOUND	NO	A415–419,500,508	BOUND: selected varargs lint/CCE only; no general heap pollution or performance suite	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-01	P0	DEPTH	D-A14b	OK	YES	S9–43	S01; StringsQ N15 defensive input/output, empty concat identity vs runtime +	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-02	P0	OK	Q	OK	NO	S13–30,47–75	S02/03; StringsQ N16 equal text distinct references	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-03	P0	DEPTH	D-A14b	OK	YES	S45–77	S03; StringsQ N16 constant variable vs final runtime, intern canonical	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-04	P0	DEPTH	D-A14b	OK	YES	S79–108	S04; StringsQ N17 numeric grouping/null toString/char[] conversion	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-05	P0	DEPTH	D-A14b	OK	YES	S110–151	S05/06; StringsQ N18 four units/three points and isolated surrogate	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-06	P0	DEPTH	D-A14b	OK	YES	S129–166	S07/08; StringsQ N18 ranges, offsets both directions and code point ctor	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-07	P0	OK	Q	OK	NO	S134–149,166	S26/28; StringsQ N27 documented IndexOutOfBoundsException	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-08	P0	DEPTH	D-A14b	OK	YES	S168–184	S09/10; StringsQ N19 NBSP/NUL/EM SPACE/empty	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-09	P0	ERROR	D-A14b	OK	YES	S186–219	S11/12; StringsQ N20/21 DOTALL, default newline, literal dot, limits and empty/zero-width	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-10	P0	DEPTH	D-A14b	OK	YES	S221–244	S16; StringsQ N22 literal overlap/regex groups/quoting/4 failures	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-11	P0	DEPTH	D-A14b	OK	YES	S246–255	S13; StringsQ N23 two join overloads/null container/delimiter; XJoinNull ambiguous	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-12	P0	OK	Q	OK	NO	S96–108,257–275	S14/15; StringsQ N17/N23 static type and bare null char[]	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-13	P0	OK	Q	OK	NO	S129–166	S06; StringsQ N18; N15/N17	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-14	P0	OK	Q	OK	NO	S11,355,553–568	N12/13/16/17 and XStringIndex	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-15	P1	OK	Q	OK	NO	S279–295	S17 inequality only; StringsQ N27 independently NFC equality	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-16	P1	DEPTH	Q	OK	NO	S297–313	StringsQ N25 new String matches, case null, default alone NPE; XSwitchLabel	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-17	P1	DEPTH	Q	OK	NO	S315	StringsQ N24 code unit vs code point order, -25, sharp S	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-18	P1	DEPTH	Q	OK	NO	S317–345	S25; StringsQ N26 actual en_US/tr_TR and FORMAT de_DE vs DISPLAY en_US, finally restoration	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-19	P2	BOUND	Q	BOUND	NO	S64–77,347,592	BOUND: JVM representation/GC/JIT not tested	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/TX-20	P2	BOUND	Q	BOUND	NO	S151,295,347,593	BOUND: one NFC example; no grapheme/charset suite	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-01	P0	DEPTH	D-A14b	OK	YES	S353–383	S18; BuildersQ N29 fluent same identity, String snapshots, late binding	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-02	P0	DEPTH	D-A14b	OK	YES	S385–427	BuildersQ N30 deterministic sequential xx vs protected x; API per receiver/source; S23 sequential only	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-03	P0	DEPTH	D-A14b	OK	YES	S429–451	S19; BuildersQ N31 both constructors/capacity/growth/no-op, trim observation	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-04	P0	DEPTH	D-A14b	OK	YES	S453–483	S20; BuildersQ N32 both natural order vs equals, HashSet/TreeSet and contentEquals; API sync	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-05	P0	DEPTH	D-A14b	OK	YES	S485–512	S21/22; BuildersQ N33 casts/constructor/slice; XAppendNull/XInsertNull	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-06	P0	DEPTH	D-A14b	OK	YES	S431–451,524–531	S24; BuildersQ N34 regrow NUL, reverse surrogate and delete/append point	#7210784741
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-07	P1	OK	Q	OK	NO	S533–551	BuildersQ N35 loop value equivalence; no timing/allocation claim	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-08	P1	DEPTH	Q	OK	NO	S373–383,514–551	BuildersQ N29/N34/N35 snapshot/identity/clamp/insert/strict ranges	own Q preserve original
+requirement	A14/CORE-ARRAYS-STRINGS.md/BL-09	P2	BOUND	Q	BOUND	NO	S416–427,607	BOUND: sequential check-then-act model, source stability API, no threads/stress	own Q preserve original
+finding	JC-A14-N01	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A9–17,80–95	ArraysQ N01 row types Object[]/Cloneable[]/Serializable[], null and long[] ASE; XMatrixObject2D	#7206974773
+finding	JC-A14-N02	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A149–153	ArraysQ N02/AR02/17 distinct empty rows, unboxed index/size, null index; XLongIndex/Size/DimOrder/InitializerAssign	#7206974773
+finding	JC-A14-N03	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A153–175	ArraysQ N03 dimensions2/read1/simple2/compound1, abrupt index/RHS and bounds; JLS15.10/15.26	#7206974773
+finding	JC-A14-N04	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A179–201	ArraysQ N04 clone generic actual class, primitive independent/nested shared; ListReceiveQ	#7206974773
+finding	JC-A14-N05	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A203–217	ArraysQ N05 actual String[] retained, explicit Object[], range padding/errors and narrow ASE	#7206974773
+finding	JC-A14-N06	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A219–254	ArraysQ N06 prior failure unchanged, partial prefix, zero length primitive/reference distinction, overlap	#7206974773
+finding	JC-A14-N07	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A260–284	ArraysQ N07 NaN payload canonical equality/hash, signed zero, null arrays and deep hash	#7206974773
+finding	JC-A14-N08	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A286	ArraysQ N08 direct and indirect nested cycle print; no cyclic deepEquals/deepHashCode execution	#7206974773
+finding	JC-A14-N09	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A290–329	ArraysQ N09 fixed-size view, markers, covariant ASE, no-op false observed	#7206974773
+finding	JC-A14-N10	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A331–355	ArraysQ N10 null array/element, primitive varargs outer slot, shallow List.copyOf	#7206974773
+finding	JC-A14-N11	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A359–419	N04/05/XBoundedWildcard/XGenericInitializer reject creation; lawful declaration and actual nonnull clone ListReceiveQ; lint warning/CCE	#7206974773
+finding	JC-A14-N12	P1	FIXED	D-A14a	RESOLVED_PASS	NO	A423–454	ArraysQ N12 stable comparator ties, binarySearch either index, absolute range point, double total order	#7206974773
+finding	JC-A14-N13	P2	FIXED	D-A14a	RESOLVED_PASS	NO	A11,95	ArraysQ N01 heterogeneous Number[]; distinct nonnull empty rows; null row permitted	#7206974773
+finding	JC-A14-N14	P2	FIXED	D-A14a	RESOLVED_PASS	NO	A276–282	ArraysQ N14 prefix [[I@ only, no fixed hash/address claim	#7206974773
+finding	JC-A14-N15	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S28–43	StringsQ N15 source/output isolation, concat empty identity, runtime fresh and substring identity observed	#7210784741
+finding	JC-A14-N16	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S64–77	StringsQ N16 constant variable vs final runtime, canonical intern and caller unchanged; no pool placement	#7210784741
+finding	JC-A14-N17	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S96–108,257–275	StringsQ N17 null toString vs valueOf, char[] literal text vs Object form	#7210784741
+finding	JC-A14-N18	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S129–166	StringsQ N18 isolated low DE00, backward offset, split ranges and code point ctor invalid point	#7210784741
+finding	JC-A14-N19	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S168–184	StringsQ N19 empty true, NBSP false, NUL trim/strip, EM SPACE	#7210784741
+finding	JC-A14-N20	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S188–209	StringsQ N20 default dot excludes newline and DOTALL empty array; literal dot	#7210784741
+finding	JC-A14-N21	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S203–219	StringsQ N21 positive/zero/negative limits, zero width and length1 vs0	#7210784741
+finding	JC-A14-N22	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S237–244	StringsQ N22 nonoverlap, group refs, separate quoting, invalid pattern/replacement/absent groups	#7210784741
+finding	JC-A14-N23	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S246–255	StringsQ N23 both join overloads, four delimiter/container NPE, null element; XJoinNull	#7210784741
+finding	JC-A14-N24	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S315	StringsQ N24 supplementary vs BMP ordering, compareTo magnitude, sharp S vs SS	#7210784741
+finding	JC-A14-N25	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S297–313	StringsQ N25 value/case/null and default-only NPE; XSwitchLabel constant required	#7210784741
+finding	JC-A14-N26	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S317–345	StringsQ N26 explicit startup en_US/tr_TR, FORMAT de_DE DISPLAY en_US, 1,5/1,5/1.5, restore	#7210784741
+finding	JC-A14-N27	P2	FIXED	D-A14b	RESOLVED_PASS	NO	S137–166,615	StringsQ N27 assert documented superclass; S27/28 preserved observed narrower names	#7210784741
+finding	JC-A14-N28	P2	FIXED	D-A14b	RESOLVED_PASS	NO	S28,81–94	correct §9 navigation and left grouping vs evaluation; StringsQ N17	#7210784741
+finding	JC-A14-N29	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S373–383	BuildersQ N29 append/insert/delete/replace same identity, snapshots vs chars/codePoints late binding	#7210784741
+finding	JC-A14-N30	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S385–427	BuildersQ N30 sequential model xx vs protected x; API receiver/source distinction, no actual threads	#7210784741
+finding	JC-A14-N31	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S451	BuildersQ N31 both capacity constructors/grow/no-op, negative ctor, trim observed	#7210784741
+finding	JC-A14-N32	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S469–483	BuildersQ N32 Builder and Buffer compareTo0 vs identity; sets2/1; both contentEquals overloads API	#7210784741
+finding	JC-A14-N33	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S504–510	BuildersQ N33 cast null text/slice ul vs bc, constructor NPE; XAppendNull/XInsertNull	#7210784741
+finding	JC-A14-N34	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S451,524–531	BuildersQ N34 regrow zeros, negative length, reverse preserves/forms pair, delete unit, invalid point	#7210784741
+finding	JC-A14-N35	P1	FIXED	D-A14b	RESOLVED_PASS	NO	S516–531	BuildersQ N35 clamp delete/replace, empty range insert, end insert, strict substring errors	#7210784741
+finding	JC-A14-N36	P2	FIXED	D-A14b	RESOLVED_PASS	NO	S94,416–427,613–625; README final	navigation §10/15, future CON-RACE not semaphore, historical vs current status distinguished	#7210784741
+finding	JC-A14-N37	P2	FIXED	D-A14b	RESOLVED_PASS	NO	S615–625; README S17/S23/S27–28/A20	fixture exact observed subclass labeled; own normative superclass, NFC, arraycopy prefix, sequential model; no alternate JVM failure	#7210784741

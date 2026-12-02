@@ -1,0 +1,47 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-01	P0	OK	Q	OK	NO	I5–129,133–135	interface as type, class implements, default/static/private; exact central and G1 P01/05	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-02	P0	OK	Q	OK	NO	I133–148	multiple interfaces not multiple superclass; N07 and G1 P12	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-03	P0	ERROR	B2c	OK	YES	I194–286	B01 exact B2c positive and distinct two negatives; G1 N05/08/14/16/19; same top-level sibling private and receiver	#7157245755
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-04	P0	DEPTH	D-A09	OK	YES	I150–192	FieldsDemo exact, BadField ambiguity, diamond same declaration, mutable array and nonconstant final	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-05	P0	OK	Q	OK	NO	I121–122; C137	compile-time selection vs virtual dispatch; exact central and G1 P01	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-06	P0	DEPTH	D-A09	OK	YES	I125,288–322	class public instance compatible; ProtectedWins/StaticWins/N03 reject; PrivateBase Api typed 67; separately observed direct IllegalAccessError and bytecode	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-07	P0	DEPTH	D-A09	OK	YES	I324–357	N01 conflict; exact DeferredDemo exception and diamond; G1 P03	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-08	P0	DEPTH	D-A09	OK	YES	I359–367,334–345	N02 rejects; explicit central resolution, superclass exception and Reabstract	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-09	P0	OK	Q	OK	NO	I126,369–385	specific default and reabstract; exact central child; G1 P04/P13	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-10	P0	DEPTH	D-A09	OK	YES	I387–419	N11/N12 and BadSuper/BadBypass/BadAbstractSuper; qualified not cast	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-11	P0	OK	Q	OK	NO	I470–482	literal JLS9.4.1.2 nonprivate Object; N04/N17 reject; CloneDefault observation compile-only reproduced, not portability	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-12	P0	OK	Q	OK	NO	I531–555	abstract class constructor/state/template vs interface; G1 P09 and AbstractCounter	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-13	P0	DEPTH	D-A09	OK	YES	I484–529,456–468	formal SAM/nonsealed, R3 and CloneSamDemo exact, generic/sealed/clone+run rejects; marker nuance new P2 separate	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-14	P0	OK	Q	OK	NO	C5–17,133–165,204–206	broad composition vs narrow UML; strategy and exact central/runner	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-15	P0	OK	Q	OK	NO	C167–181,228–240	explicit constructor injection/null policy and lifetime, final limits; exact central/runner	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-16	P0	DEPTH	D-A09	OK	YES	C198–226,340–356	own exact runner recompute vs forward, overflow and failure identity; DecoratorOrder 144/154	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-17	P1	ERROR	B2c+D-A09	OK	YES	I194–286	B01 private/receiver and N09 static scope separately; exact Api/StaticScope 67,67, N09/BadExpression/BadInheritedSub reject	#7157245755+#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-18	P1	DEPTH	D-A09	OK	NO	I137–148,456–468,484–529	compatible abstract and marker example; G1 P11/P12, covariant/throws; new P2 wording only	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-19	P1	OK	Q	OK	NO	I121–129,288–419	class/default/specific dispatch; no first-wins; exact central+G1	historical OK; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-20	P1	DEPTH	D-A09	OK	NO	I174–192	exact InitDemo D,V,67; declaring type, recursive default incl synthetic normative; Q07 cross-check	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-21	P1	DEPTH	D-A09	OK	NO	I421–468	exact CovariantDemo, BadThrows/BadReturn/BadWiderReturn/BadWiderThrows; return and intersection of checked clauses	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-22	P1	DEPTH	D-A09	OK	NO	C183–240,295–310,344–356	runner custom/recompute/forward and exact arithmetic, exception identity/calls, order, lifetime/identity boundaries	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-23	P1	DEPTH	D-A09	OK	NO	C242–260	exact ContractDemo 0,contract violated; weaker postcondition analytical; LSP not syntax	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-24	P1	DEPTH	D-A09	OK	NO	C65–109,279–293	exact central result900/input67/calls1, null/failure check; runner distinct fakes, extra apply mutant fails	#7166632935
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-25	P2	BOUND	Q	BOUND	NO	I497–511,591	sealed lambda rejected; full sealed/permits separate	historical BOUND; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-26	P2	BOUND	Q	BOUND	NO	I488–495,592,604	generics/erasure boundary; no full bridge audit	historical BOUND; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-27	P2	BOUND	Q	BOUND	NO	I495,529,593,604	generic descriptor reject; full intersection/method refs separate	historical BOUND; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-28	P2	BOUND	Q	BOUND	NO	I594,604; C196	no universal source/binary safety of adding default; no binary evolution experiment	historical BOUND; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-29	P2	BOUND	Q	BOUND	NO	C181,228–240,322–333	Spring/proxy/lifecycle explicitly untested	historical BOUND; Q recheck
+requirement	A09/CORE-INTERFACES-COMPOSITION.md/IC-30	P2	BOUND	Q	BOUND	NO	C171–179,283,323,333	final field != complete safe publication/thread safety; JMM separate	historical BOUND; Q recheck
+finding	JC-A09-B01	BLOCKER	FIXED	B2c	RESOLVED_PASS	YES	I194–286	IC03/17; same top-level receiver positive including sibling; external top-level private and type qualifier distinct exact runner negatives; not inherited	#7157245755
+finding	JC-A09-N01	P1	FIXED	D-A09	RESOLVED_PASS	NO	I288–322	IC06; public instance return/throws condition; ProtectedWins/StaticWins reject; PrivateBase typed 67 vs direct IAE observed, javap/JVMS bounded	#7166632935
+finding	JC-A09-N02	P1	FIXED	D-A09	RESOLVED_PASS	NO	I324–367	IC07/08; exact DeferredDemo 67, diamond and Reabstract; N01/N02/N03 distinct causes; superclass abstract exception normative	#7166632935
+finding	JC-A09-N03	P1	FIXED	D-A09	RESOLVED_PASS	NO	I456–529	IC13/18; formal logical SAM, covariant R3, CloneSamDemo exact, generic/sealed/clone+run negative, marker vs Object implicit clarified; additional P2 note separate	#7166632935
+finding	JC-A09-N04	P1	FIXED	D-A09	RESOLVED_PASS	NO	I150–172	IC04; exact FieldsDemo1,2,3,67, BadField ambiguous, DiamondDemo same declaration; final nonconstant and mutable array	#7166632935
+finding	JC-A09-N05	P1	FIXED	D-A09	RESOLVED_PASS	NO	I174–192	IC20; exact InitDemo D,V,67, recursive declaring/synthetic boundary per JLS12.4	#7166632935
+finding	JC-A09-N06	P1	FIXED	D-A09	RESOLVED_PASS	NO	I421–468	IC21/18; exact R3 class+lambda67,68; BadThrows rejects R2, wider return and throws negatives; unrelated returns distinct	#7166632935
+finding	JC-A09-N07	P1	FIXED	D-A09	RESOLVED_PASS	NO	I387–419	IC10; exact G1 N11/N12, BadSuper superclass redundancy, BadBypass overridden default, BadAbstractSuper; cast distinction	#7166632935
+finding	JC-A09-N08	P2	FIXED	D-A09	RESOLVED_PASS	NO	I470–482	IC11; JLS9.4.1.2 literal nonprivate, exact N04/N17 reject, CloneDefault compile-only exit0 on named JDK; no causal explanation/portability claim	#7166632935
+finding	JC-A09-N09	P2	FIXED	D-A09	RESOLVED_PASS	NO	I207–222	IC17; exact two-file static scope67,67, G1 P06/P16, class/expression/subinterface negative; B2c not double counted	#7166632935
+finding	JC-A09-N10	P1	FIXED	D-A09	RESOLVED_PASS	NO	C198–216; runner verifyDescriptionPolicies	IC16/22; custom vs recomputed vs explicit forwarding with calls/input counters, decorator order144/154	#7166632935
+finding	JC-A09-N11	P1	FIXED	D-A09	RESOLVED_PASS	NO	C218–226,353; runner verifyArithmeticAndFailures	IC16/22; ordinary wrap and exact overflow, exact WrapDemo, runner 3 overflow paths and same exception propagation	#7166632935
+finding	JC-A09-N12	P1	FIXED	D-A09	RESOLVED_PASS	NO	C82–109,285–293; runner verifyRecording	IC24; result/input/call count, explicit missing exception failures; extra apply mutant fails assertion with empty stdout	#7166632935
+finding	JC-A09-N13	P1	FIXED	D-A09	RESOLVED_PASS	NO	C242–258	IC23; defined nonnegative domain, zero permitted, exact ContractDemo and analytical weaker postcondition, no universal LSP proof	#7166632935
+finding	JC-A09-N14	P2	FIXED	D-A09	RESOLVED_PASS	NO	C9–13,228–240	IC14/22; broad object composition vs narrow UML, shared/borrowed, no automatic close/GC ownership inference	#7166632935
+finding	JC-A09-N15	P2	FIXED	D-A09	RESOLVED_PASS	NO	C335–379; README7,57–97	outside rows; published present vs historical, actual links/resources, distinguish central and package traces, no logging claim	#7166632935

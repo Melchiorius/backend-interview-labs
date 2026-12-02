@@ -1,0 +1,3 @@
+stage	script_path	script_sha	generated_path	generation_command	expected_lines	full_raw_range	marker_raw_line	status
+Q07	examples/core/initialization/verify.sh	07b4af40fbfda1724bb1fe623981281071316d20	build/implicit-super.expected.stdout	printf '%s\n' 0 0	0 | 0	550–551	552	FULL_CONTIGUOUS
+Q09	examples/core/interfaces-composition/verify.sh	74215b0d5fb01bd4ed09a590eda2edb29931de62	build/private.expected.stdout	printf '%s\n' 'nestPrivate=policy'	nestPrivate=policy	609–609	616	FULL_CONTIGUOUS

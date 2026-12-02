@@ -1,0 +1,73 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A16/CORE-SEALED-PATTERNS.md/S-01	P0	DEPTH	D-A16a	OK	YES	S9–30,169–210	DAG, concrete root; SealedQ	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-02	P0	DEPTH	D-A16a	OK	YES	S34–52	Unlisted/IndirectPermit/Duplicate/TypeArgs/Private	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-03	P0	DEPTH	D-A16a	OK	YES	S54–81	ImplicitDemo, empty/split/local negatives	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-04	P0	DEPTH	D-A16a	OK	YES	S34–36,165–167,219	NoModifier/FinalInterface/enum	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-05	P0	DEPTH	D-A16a	OK	YES	S11–28,174–195	Pending/Later, redundant edge	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-06	P0	OK	Q/04	OK	NO	S83–109	unnamed N24/named M01 compile	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-07	P0	OK	Q/04	OK	NO	S11,39–43,221	finalSealed	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-08	P0	OK	Q/04	OK	NO	S113–127,165–167	record implicit final	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-09	P0	DEPTH	D-A16a	OK	YES	S115–140	generic selector 67 and arrays	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-10	P0	DEPTH	D-A16a	OK	YES	S142–163	sealed SAM vs open child	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-11	P0	OK	Q/04	OK	NO	S30,212,225	mutable count	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-12	P0	DEPTH	D-A16a	OK	YES	S34–52,77–79,214–229	invalid permits	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-01	P0	DEPTH	D-A16b	OK	YES	P7–42	same type, binding; PatternsQ	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-02	P0	OK	Q/04	OK	NO	P21–38	early exit	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-03	P0	DEPTH	D-A16b	OK	YES	P44–89	&&/OR scope; negOr harness	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-04	P0	DEPTH	D-A16b	OK	YES	P91–132	enhanced vs legacy	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-05	P0	DEPTH	D-A16a	OK	YES	P134–163; S129–140,169–210	generic and concrete exhaustive coverage; SealedQ	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-06	P0	OK	Q/04	OK	NO	P134–161	nonsealed open descendants	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-07	P0	DEPTH	D-A16b	OK	YES	P165–200	dominance/guarded constant	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-08	P0	OK	Q/04	OK	NO	P310–346,467	null selector	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-09	P0	OK	Q/04	OK	NO	P314–346	default and null	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-10	P0	DEPTH	D-A16b	OK	YES	P202–265	guard constraints and observed field rejection	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-11	P0	DEPTH	D-A16b	OK	YES	P226–228,463,467	guard-only and constant true	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-12	P0	DEPTH	D-A16b	OK	YES	P267–294,395–397	accessors and short circuit	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-13	P0	DEPTH	D-A16b	OK	YES	P267–308	arity and inference	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-14	P0	DEPTH	D-A16b	OK	YES	P348–361,399–439	nested null	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-15	P0	DEPTH	D-A16b	OK	YES	P369–397	accessor Error identity/cause	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-16	P0	OK	Q/04	OK	NO	P399–439	runtime mismatch vs compile failure	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-17	P0	DEPTH	D-A16b	OK	YES	P44–89,441–461,467	scope/fallthrough	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-18	P0	DEPTH	D-A16b	OK	YES	P95–132,443,528–545	selector types	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/S-13	P1	DEPTH	D-A16a	OK	NO	S39–52,197–210	abstract/concrete/private	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-14	P1	DEPTH	D-A16a	OK	NO	S50–81	names/canonical/local negatives	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-15	P1	DEPTH	D-A16a	OK	NO	S165–167	enum final/sealed	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-16	P1	DEPTH	D-A16a	OK	NO	S9–30,169–210,231–237	DAG/disjoint casts	#7240533808
+requirement	A16/CORE-SEALED-PATTERNS.md/S-17	P1	OK	Q/04	OK	NO	S83–109,241	M01 compile only	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-19	P1	DEPTH	D-A16b	OK	NO	P91–132,528	legacy expression/statement	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-20	P1	DEPTH	D-A16b	OK	NO	P230–265,292	order/side effects; empirical count	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-21	P1	DEPTH	D-A16b	OK	NO	P310–346,467	total/default/null dominance	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-22	P1	DEPTH	D-A16b	OK	NO	P186–200,296–308,465	generic applicability, N07 prerequisite	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-23	P1	DEPTH	D-A16b	OK	NO	P363–439	exception causes	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-24	P1	DEPTH	D-A16b	OK	NO	P524–545	qualified enum	#7242134080
+requirement	A16/CORE-SEALED-PATTERNS.md/S-18	P2	BOUND	Q/04	BOUND	NO	S233,239	binary evolution boundary	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-19	P2	BOUND	Q/04	BOUND	NO	S241,286	reflection/module boundary	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/S-20	P2	BOUND	Q/04	BOUND	NO	S243,286	JIT/performance boundary	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-25	P2	BOUND	Q/04	BOUND	NO	P163,439,547	binary boundary	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-26	P2	BOUND	Q/04	BOUND	NO	P294–308,465,549	complex generic boundary	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-27	P2	BOUND	Q/04	BOUND	NO	P3,132,551	preview boundary retained	original A16; regression Q
+requirement	A16/CORE-SEALED-PATTERNS.md/PM-28	P2	BOUND	Q/04	BOUND	NO	P553,571	other language/version boundary	original A16; regression Q
+finding	JC-A16-N01	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S34–36,56–81	empty/local/inferred permits	#7240533808
+finding	JC-A16-N02	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S50,56–77,129–140	explicit name, duplicate, wildcard	#7240533808
+finding	JC-A16-N03	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S11–30,290–296	DAG/redundant edge	#7240533808
+finding	JC-A16-N04	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S50–52,85–109	private/named	#7240533808
+finding	JC-A16-N05	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S169–210	concrete vs abstract	#7240533808
+finding	JC-A16-N06	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S142–163	SAM child	#7240533808
+finding	JC-A16-N07	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S115–140	generic applicability	#7240533808
+finding	JC-A16-N08	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S235–237	disjoint cast	#7240533808
+finding	JC-A16-N09	P1	FIXED	D-A16a	RESOLVED_PASS	NO	S165–167	enum implicit modifiers	#7240533808
+finding	JC-A16-N10	P2	FIXED	D-A16a	RESOLVED_PASS	NO	S24,34–36,167,219,274–286	modifier and historical evidence	#7240533808
+finding	JC-A16-N11	P2	FIXED	D-A16a	RESOLVED_PASS	NO	S3,272	Java17/21 version	#7240533808
+finding	JC-A16-N12	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P7–89	flow scope	#7242134080
+finding	JC-A16-N13	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P91–132,528	legacy/enhanced	#7242134080
+finding	JC-A16-N14	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P165–200,228,467	dominance/total	#7242134080
+finding	JC-A16-N15	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P202–265	guard constraints, four field negative variants; no universal ban	#7242134080
+finding	JC-A16-N16	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P267–308,465	applicability/inference	#7242134080
+finding	JC-A16-N17	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P310–361	nested null	#7242134080
+finding	JC-A16-N18	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P363–439	nine exact exception assertions	#7242134080
+finding	JC-A16-N19	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P267–294,251–261	accessor order observation	#7242134080
+finding	JC-A16-N20	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P441–463,44–89	binding/fallthrough Warn	#7242134080
+finding	JC-A16-N21	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P131–132,524–545	selector/enum	#7242134080
+finding	JC-A16-N22	P1	FIXED	D-A16b	RESOLVED_PASS	NO	P489,559–571	historical #140 vs newer G3/G4/G5 and merged SHA; Q00c.38	#7242134080
+finding	JC-A16-N23	P2	FIXED	D-A16b	RESOLVED_PASS	NO	P61–69,524–526	negative comment/history	#7242134080
+finding	JC-A16-N24	P2	FIXED	D-A16b	RESOLVED_PASS	NO	P3,131–132,548–557	stable vs preview	#7242134080

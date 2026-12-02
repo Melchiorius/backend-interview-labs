@@ -1,0 +1,65 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-01	P0	OK	Q/04	OK	NO	R9–29	Q15A/Check final, Record superclass, implements; RecordBasics	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-02	P0	DEPTH	D-A15a	OK	YES	R13,52–56	Q15A + accessor negatives; JLS8.10.1/3	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-03	P0	DEPTH	D-A15a	OK	YES	R132–154	Q15B class/null/empty/generic; fields not accessor; R02/07	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-04	P0	DEPTH	D-A15a	OK	YES	R132,158,257–261	Q15B equality/hash; GoodCheck; Record API	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-05	P0	DEPTH	D-A15a	OK	YES	R132,158,257–261	RecordEquality R04 observation; Record API text invariant; GoodCheck	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-06	P0	DEPTH	D-A15a	OK	YES	R62,108–126	Q15A empty and implicit access, explicit constructor negatives; Check	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-07	P0	DEPTH	D-A15a	OK	YES	R64–106,124	Q15A early defaults and normalization, DirectRead/CompactAssign/CompactReturn	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-08	P0	OK	Q/04	OK	NO	R160–183	RecordArrayEquality; R07–09; JLS10.7/Object.equals; new precision P2	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-09	P0	DEPTH	D-A15a	OK	YES	R33–49	Q15A static init/state; ExtraField/Init/Reassign/Native/AbstractMethod	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-10	P0	DEPTH	D-A15a	OK	YES	R263–291	Q15B local/default; NestedCheck; PrimitiveArg/LocalCapture/OuterType	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-11	P0	OK	Q/04	OK	NO	R80–86,126,263–265	Q15A delegation and overload; NoDelegation; R16	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-12	P0	DEPTH	D-A15a	OK	YES	R185–206	Q15B float/double distinct NaN payload, signed zeros, eight primitives	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-13	P0	OK	Q/04	OK	NO	R31,69–77	Q15A nullable component; Check Person null/blank; R14	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-14	P0	DEPTH	D-A15a	OK	YES	R52–56,334–344	all eight forbidden names, Duplicate, five accessor negatives	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-01	P0	DEPTH	D-A15b	OK	YES	I9–51	MutableThroughAlias; Q15I mutable override; observable API	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-02	P0	OK	Q/04	OK	NO	I13–40	JLS4.12.4; MutableThroughAlias; final reference vs object	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-03	P0	OK	Q/04	OK	NO	I15–38,59–103	MutableThroughAlias, ScoresExample, I01/I06	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-04	P0	OK	Q/04	OK	NO	I79–103,119–144	ScoresExample copy-out, Q15I nested alias, GoodCheck	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-05	P0	DEPTH	D-A15b	OK	YES	I146–196	ViewsVersusSnapshots; Q15I set/size and copyOf(view); I02	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-06	P0	DEPTH	D-A15b	OK	YES	I146–196	Q15I backing view/derived, owned wrapper; I03	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-07	P0	DEPTH	D-A15b	OK	YES	I188–190,217–283	Q15I 15 exact mutator rejects, nested alias; I04/I07	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-08	P0	DEPTH	D-A15b	OK	YES	I198–215,287–298	CopyOfNull; Q15I 4 null API rejects, nullable owned; Q15A R14	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-09	P0	OK	Q/04	OK	NO	I61–144	ScoresExample, ShallowCopyBoundary, Q15I runtime array type; I06/I09	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-10	P0	DEPTH	D-A15b	OK	YES	I53–117	Q15I ChangingList sequential bad=-1/good=67; own-content validation	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-11	P0	OK	Q/04	OK	NO	I285–322	SafeRecordList, Q15I record copy invariant and output write rejection	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-12	P0	DEPTH	D-A15b	OK	YES	I44–51,322–326	GoodCheck vs SafeRecordList; Q15I subclass counterexample; cross N08	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-15	P1	DEPTH	D-A15a	OK	NO	R208–261	BrokenRecordCopy R13=false; Q15B CopyIn; GoodCheck	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-16	P1	DEPTH	D-A15a	OK	NO	R108–126	Q15A normal return/runtime unchecked; canonical negative suite	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-17	P1	DEPTH	D-A15a	OK	NO	R158,236–261	GoodCheck content equality/hash/text and reconstruction; Record API	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-18	P1	DEPTH	D-A15a	OK	NO	R33–37,263–291	Q15A static state; Q15B local/default; LocalStatic/LocalCapture/OuterType	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-19	P1	DEPTH	D-A15a	OK	NO	R295–324	Q15B runtime annotation propagation + TYPE_USE narrow example	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-20	P1	DEPTH	D-A15a	OK	NO	R326–330	Q15B varargs alias/empty and Safe copy-in only; Warn, NotLast, TwoVarargs, SafeComponent	#7231545773
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-13	P1	DEPTH	D-A15b	OK	NO	I217–283	ShallowListElements/CopyMutableElements; Q15I exact freeze and nested alias	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-14	P1	DEPTH	D-A15b	OK	NO	I188–198	Q15I view/owned/copyOf(snap) observation; I08=false vs reuse=true	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-15	P1	DEPTH	D-A15b	OK	NO	I328–368	KeyMutation, Q15I list/array key observation, Map contract	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-16	P1	DEPTH	D-A15b	OK	NO	I370–407	Q15I identity memo three equal distinct nodes, cycle/shared/null/fresh	#7232103059
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-21	P2	BOUND	Q/04	BOUND	NO	R378,390	explicit serialization boundary; no serialization test	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-22	P2	BOUND	Q/04	BOUND	NO	R379	explicit record-pattern boundary; Q16 pending	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/R-23	P2	BOUND	Q/04	BOUND	NO	R380,388	explicit reflection/classfile boundary; Q15B limited reflection only	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-17	P2	BOUND	Q/04	BOUND	NO	I411–417	JLS17.5 targeted; explicit no JMM proof or concurrent mutation run	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-18	P2	BOUND	Q/04	BOUND	NO	I455,466	framework/serialization boundaries explicit; no execution	original A15; regression Q
+requirement	A15/CORE-RECORDS-IMMUTABLE.md/I-19	P2	BOUND	Q/04	BOUND	NO	I456,466	performance boundary; no measurements or universal allocation claim	original A15; regression Q
+finding	JC-A15-N01	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R33–37	Q15A static init/state; negative extra field/init/native/abstract	#7231545773
+finding	JC-A15-N02	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R52–56	all eight forbidden names; equals permitted; accessor negative suite	#7231545773
+finding	JC-A15-N03	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R120–126	Q15A normal return/empty/implicit access; canonical negative suite	#7231545773
+finding	JC-A15-N04	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R104–106	Q15A early accessor defaults and normal exit; DirectRead	#7231545773
+finding	JC-A15-N05	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R134–138	Q15B fields/class/null/generic/empty	#7231545773
+finding	JC-A15-N06	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R158,257–261	Record API; GoodCheck equality/hash/text and reconstruction	#7231545773
+finding	JC-A15-N07	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R185–206	Q15B all primitives, distinct NaNs and signed zeros	#7231545773
+finding	JC-A15-N08	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R208–261	BrokenRecordCopy/CopyIn/GoodCheck	#7231545773
+finding	JC-A15-N09	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R263–291	NestedCheck; Q15B local/default; capture negatives	#7231545773
+finding	JC-A15-N10	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R297–314	Q15B implicit/explicit/compact annotation matrix and TYPE_USE	#7231545773
+finding	JC-A15-N11	P1	FIXED	D-A15a	RESOLVED_PASS	NO	R326–330	Q15B varargs and safe constructor; separate warning and negatives	#7231545773
+finding	JC-A15-N12	P2	FIXED	D-A15a	RESOLVED_PASS	NO	R7	record permanent Java16; Java21 scope and API Since 16	#7231545773
+finding	JC-A15-N13	P2	FIXED	D-A15a	RESOLVED_PASS	NO	R343	exact BadAccessor accessor reconstruction=false	#7231545773
+finding	JC-A15-N14	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I44–51,326	Q15I override 67→1; observable model	#7232103059
+finding	JC-A15-N15	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I105–117	Q15I changing list, actual owned validation; no race	#7232103059
+finding	JC-A15-N16	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I151–190	Q15I set/no resize, derived mutators 15 exact rejects	#7232103059
+finding	JC-A15-N17	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I192–198,472–478	Q15I owned wrapper, value-based and nullable; reuse observation distinct	#7232103059
+finding	JC-A15-N18	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I272–283	Q15I nested alias + freeze both levels, null policy	#7232103059
+finding	JC-A15-N19	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I334,362–368	Q15I list/array key; Map unspecified; no guaranteed null	#7232103059
+finding	JC-A15-N20	P1	FIXED	D-A15b	RESOLVED_PASS	NO	I381–407	Q15I identity graph, fresh memo, mutable result	#7232103059
+finding	JC-A15-N21	P2	FIXED	D-A15b	RESOLVED_PASS	NO	I121,198,427	Q15I runtime array class, ShallowCopyBoundary and cross-ref	#7232103059
+finding	JC-A15-N22	P2	FIXED	D-A15b	RESOLVED_PASS	NO	IREADME 3,83; I474–476	read all README; actual runner replay; bounded observations/historical constraint	#7232103059

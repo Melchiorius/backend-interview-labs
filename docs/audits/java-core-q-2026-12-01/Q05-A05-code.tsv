@@ -1,0 +1,27 @@
+start	end	language	evidence
+44	57	java	Parent contextual; exact package Parent variant; secret tested separately
+61	71	java	Neighbor exact package equivalent
+87	100	java	literal Hidden.java retyped and compiled; separate package runner
+104	109	java	literal Exported.java retyped and compiled
+113	128	java	literal UseExported.java retyped and executed 67:67:Visible
+134	140	java	exact BadHiddenName in practice (comments/public class differ)
+142	148	java	exact BadHiddenVisible practice variant
+165	183	java	literal Token.java retyped/compiled; wrapper verifies three rejection cases
+185	194	java	literal UseToken retyped/compiled, wrapper calls make
+213	230	java	contextual; runner split Child methods and own Probe
+238	243	java	exact runner BadParentValue variant
+245	250	java	exact runner BadParentCast variant
+252	257	java	exact runner BadSibling variant
+263	267	java	exact runner BadPackageValue; own Subpackage
+269	273	java	own ParentMethod negative
+286	291	java	Parent.total read exact runner/own Probe; increment not executed
+299	308	java	exact Child constructor; own implicit Probe
+312	317	java	anonymous exact runner and own Probe
+327	337	java	adapted Outer.Nested with own private method contrast
+351	363	java	own Rules adapted instance/static helpers and field
+367	370	java	commented negatives not runnable as-is; exact runner interface member and own ProtectedMethod
+380	389	java	own Wide/Narrow adapted int result
+397	401	java	commented call; own ParentDispatch negative
+413	433	java	article Tasks body retyped, added package client; own Probe
+445	455	java	static read: local shadow vs this; no separate fresh compile
+477	479	sh	exact bash runner executed after verified hash

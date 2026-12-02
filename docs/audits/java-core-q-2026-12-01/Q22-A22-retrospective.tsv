@@ -1,0 +1,80 @@
+kind	key	observation	q_status
+fixture	NM01	NM01=-2147483648	exact independent replay Git SHA and SHA256 match
+fixture	NM02	NM02=ArithmeticException:addExact	exact independent replay Git SHA and SHA256 match
+fixture	NM03	NM03=ArithmeticException:multiplyExact	exact independent replay Git SHA and SHA256 match
+fixture	NM04	NM04=2:2.5	exact independent replay Git SHA and SHA256 match
+fixture	NM05	NM05=ArithmeticException:divisionByZero	exact independent replay Git SHA and SHA256 match
+fixture	NM06	NM06=Integer	exact independent replay Git SHA and SHA256 match
+fixture	NM07	NM07=0.30000000000000004	exact independent replay Git SHA and SHA256 match
+fixture	NM08	NM08=true:false	exact independent replay Git SHA and SHA256 match
+fixture	NM09	NM09=true:Infinity	exact independent replay Git SHA and SHA256 match
+fixture	NM10	NM10=true:-1	exact independent replay Git SHA and SHA256 match
+fixture	NM11	NM11=false	exact independent replay Git SHA and SHA256 match
+fixture	NM12	NM12=true	exact independent replay Git SHA and SHA256 match
+fixture	NM13	NM13=0.1	exact independent replay Git SHA and SHA256 match
+fixture	NM14	NM14=0.1000000000000000055511151231257827021181583404541015625	exact independent replay Git SHA and SHA256 match
+fixture	NM15	NM15=0.1	exact independent replay Git SHA and SHA256 match
+fixture	NM16	NM16=true:false	exact independent replay Git SHA and SHA256 match
+fixture	NM17	NM17=1:2	exact independent replay Git SHA and SHA256 match
+fixture	NM18	NM18=2:3	exact independent replay Git SHA and SHA256 match
+fixture	NM19	NM19=false:0	exact independent replay Git SHA and SHA256 match
+fixture	NM20	NM20=2:1	exact independent replay Git SHA and SHA256 match
+fixture	NM21	NM21=20	exact independent replay Git SHA and SHA256 match
+fixture	NM22	NM22=1	exact independent replay Git SHA and SHA256 match
+fixture	NM23	NM23=ArithmeticException:nonterminating	exact independent replay Git SHA and SHA256 match
+fixture	NM24	NM24=0.33	exact independent replay Git SHA and SHA256 match
+fixture	NM25	NM25=0.3333	exact independent replay Git SHA and SHA256 match
+fixture	NM26	NM26=2	exact independent replay Git SHA and SHA256 match
+fixture	NM27	NM27=3	exact independent replay Git SHA and SHA256 match
+fixture	NM28	NM28=4	exact independent replay Git SHA and SHA256 match
+fixture	NM29	NM29=ArithmeticException:roundingRequired	exact independent replay Git SHA and SHA256 match
+fixture	NM30	NM30=9223372036854775808	exact independent replay Git SHA and SHA256 match
+fixture	NM31	NM31=6700	exact independent replay Git SHA and SHA256 match
+fixture	NM32	NM32=0.125	exact independent replay Git SHA and SHA256 match
+fixture	NM33	NM33=7.0	exact independent replay Git SHA and SHA256 match
+fixture	DT01	DT01=2024-03-30T12:34:56Z	exact independent replay Git SHA and SHA256 match
+fixture	DT02	DT02=2024-03-30	exact independent replay Git SHA and SHA256 match
+fixture	DT03	DT03=12:34:56	exact independent replay Git SHA and SHA256 match
+fixture	DT04	DT04=2024-03-30T12:34:56	exact independent replay Git SHA and SHA256 match
+fixture	DT05	DT05=2024-03-30T13:34:56+01:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT06	DT06=2024-03-30T21:34:56+09:00[Asia/Tokyo]	exact independent replay Git SHA and SHA256 match
+fixture	DT07	DT07=true	exact independent replay Git SHA and SHA256 match
+fixture	DT08	DT08=2024-03-30T13:34:56+01:00	exact independent replay Git SHA and SHA256 match
+fixture	DT09	DT09=2024-03-31T02:30	exact independent replay Git SHA and SHA256 match
+fixture	DT10	DT10=0	exact independent replay Git SHA and SHA256 match
+fixture	DT11	DT11=2024-03-31T03:30+02:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT12	DT12=DateTimeException:gap	exact independent replay Git SHA and SHA256 match
+fixture	DT13	DT13=[+02:00, +01:00]	exact independent replay Git SHA and SHA256 match
+fixture	DT14	DT14=2024-10-27T02:30+02:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT15	DT15=2024-10-27T02:30+01:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT16	DT16=60	exact independent replay Git SHA and SHA256 match
+fixture	DT17	DT17=2024-03-30T21:34:56+09:00[Asia/Tokyo]	exact independent replay Git SHA and SHA256 match
+fixture	DT18	DT18=2024-03-30T13:34:56+09:00[Asia/Tokyo]	exact independent replay Git SHA and SHA256 match
+fixture	DT19	DT19=true	exact independent replay Git SHA and SHA256 match
+fixture	DT20	DT20=false	exact independent replay Git SHA and SHA256 match
+fixture	DT21	DT21=2024-03-30T12:00+01:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT22	DT22=2024-03-31T12:00+02:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT23	DT23=2024-03-31T13:00+02:00[Europe/Berlin]	exact independent replay Git SHA and SHA256 match
+fixture	DT24	DT24=23	exact independent replay Git SHA and SHA256 match
+fixture	DT25	DT25=P1D	exact independent replay Git SHA and SHA256 match
+fixture	DT26	DT26=1	exact independent replay Git SHA and SHA256 match
+fixture	DT27	DT27=24	exact independent replay Git SHA and SHA256 match
+fixture	DT28	DT28=2024-03-30 13:34 +01:00	exact independent replay Git SHA and SHA256 match
+fixture	DT29	DT29=2024-03-30T12:34:56Z	exact independent replay Git SHA and SHA256 match
+fixture	DT30	DT30=DateTimeParseException	exact independent replay Git SHA and SHA256 match
+fixture	DT31	DT31=DateTimeException:missingInstant	exact independent replay Git SHA and SHA256 match
+fixture	DT32	DT32=UnsupportedTemporalTypeException	exact independent replay Git SHA and SHA256 match
+fixture	DT33	DT33=2024-03-31	exact independent replay Git SHA and SHA256 match
+fixture	DT34	DT34=true	exact independent replay Git SHA and SHA256 match
+fixture	DT35	DT35=Europe/Berlin	exact independent replay Git SHA and SHA256 match
+fixture	DT36	DT36=1711802096	exact independent replay Git SHA and SHA256 match
+fixture	DT37	DT37=2024-03-30T12:34:56	exact independent replay Git SHA and SHA256 match
+fixture	DT38	DT38=2024-03-30T13:34:56	exact independent replay Git SHA and SHA256 match
+negative	G1/N_N01_DoubleAsBigDecimal	compiler.err.prob.found.req	exit1 stdout0 predicted key matched
+negative	G1/N_N02_ExactDouble	compiler.err.cant.apply.symbols	exit1 stdout0 predicted key matched
+negative	G1/N_N03_OverflowConstant	compiler.err.int.number.too.large	exit1 stdout0 predicted key matched
+negative	G1/N_N04_Narrowing	compiler.err.prob.found.req	exit1 stdout0 predicted key matched
+negative	G1/D_N01_LocalDateTimeToInstant	compiler.err.cant.apply.symbol	exit1 stdout0 predicted key matched
+negative	G1/D_N02_PeriodInstant	compiler.err.cant.apply.symbol	exit1 stdout0 predicted key matched
+negative	G1/D_N03_WrongZone	compiler.err.cant.apply.symbol	exit1 stdout0 predicted key matched
+negative	G1/D_N04_WrongFormatter	compiler.err.cant.apply.symbol	exit1 stdout0 predicted key matched

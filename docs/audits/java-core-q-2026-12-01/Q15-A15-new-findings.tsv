@@ -1,0 +1,2 @@
+id	severity	locus	observation	acceptance	status
+JC-Q15-N01	P2	records.md:L162	Слово обычно допускает несуществующее исключение из identity semantics массива; JLS10.7 и Object.equals, literal RecordArrayEquality correct; I334 precise	Убрать обычно, явно сравнение двух разных массивов через Object.equals false независимо от элементов; сохранить distinction Arrays.equals и copy invariant	OPEN_NONBLOCKING

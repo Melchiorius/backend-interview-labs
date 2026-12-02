@@ -1,0 +1,24 @@
+name	source_locator	local_git_blob	remote_git_match	javac_exit	jvm_exit	warnings	warning_keys	actual_stdout_LF_escaped	expected_match	stderr_jvm_empty
+Bounds	generics.md:54–74	882909c5fc8078bf8a70bb0661b67dce548b28b4	YES	0	0	0	none	68:68:-1\n67\n	YES	YES
+Wildcards	generics.md:124–139	1117804aa62aa4c965bf44300df668a4ec6678c6	YES	0	0	0	none	a:67\ntrue\nArrayStoreException\n	YES	YES
+Variance	generics.md:177–200	c81be31c545c06d58aa128fbd463a58b50884925	YES	0	0	0	none	[67]:67:3.14\n[68, 67, null]:null\n68:0\nUnsupportedOperationException\n	YES	YES
+CopyCases	generics.md:252–264	241e7b643bb4e8de8279854f94a91eafa449cb58	YES	0	0	0	none	[67, 68, 9]\nIndexOutOfBoundsException\nUnsupportedOperationException\nempty=ok\n	YES	YES
+Inference	generics.md:336–347	25cedf6e061f5bff7f43268efd74316e22205325	YES	0	0	0	none	67:67:[67, a]:[67]\n	YES	YES
+ConstructorTypes	generics.md:367–377	dbe8c7be5b8f6f4f91dff35e2c4de5daa3280847	YES	0	0	0	none	67\na:68\n	YES	YES
+ErasedTypes	erasure.md:34–48	a52a63904d77a94137311f31404e8c30b5b664eb	YES	0	0	0	none	java.util.List[]:Object\nRunnable:ErasedTypes$Outer$Inner[]\n	YES	YES
+RawReads	erasure.md:80–101	92b9417acdee5d975b9fbdc2a0a8345bff831a89	YES	0	0	6	raw.class.use x3; unchecked.call.mbr.of.raw.type x2; prob.found.req/unchecked.assign	67:67:ignored ok\ntyped=CCE\n1\nchecked=CCE at add\nstatic:legacy:null\n	YES	YES
+CastCases	erasure.md:119–131	59f26106a3ba181b36f50306d1c7e766d3a9cf9e	YES	0	0	2	prob.found.req/unchecked.cast.to.type x2	partial=CCE at cast\ncomplete=cast ok:1\ncomplete=CCE at read\n	YES	YES
+PollutedCheck	erasure.md:159–171	82dfb562218ab27e712b03250c288bbcd935e2dc	YES	0	0	2	raw.class.use; unchecked.call.mbr.of.raw.type	true\nfalse\nCCE at read\n	YES	YES
+ArrayFactories	erasure.md:198–218	83ef746aa480bc119051391a74afb3b54efcef3a	YES	0	0	0	none	java.lang.String[]:2:StringBuilder\njava.util.List:67\nASE at store\ntrue\njava.util.List:int\n	YES	YES
+VarargsWarnings	erasure.md:263–267	def159260794808ea2303804b33b8b178417e109	YES	0	0	2	unchecked.varargs.non.reifiable.type; unchecked.generic.array.creation	1\n	YES	YES
+VarargsUnsafe	erasure.md:277–288	a39708ac703b1454136279becc1e812c334f2e66	YES	0	0	1	varargs.unsafe.use.varargs.param	CCE\n	YES	YES
+VarargsSafe	erasure.md:298–316	fab8e968cab920c3e33cfd004fbf8fa84c646833	YES	0	0	0	none	2:1:[67, 68, 69, 70, 71]:[67, 68]\n1:1\n	YES	YES
+BridgeCase	erasure.md:382–398	045c3bfae08fd07c36b24d45b988c9d0ec835f5d	YES	0	0	2	raw.class.use; unchecked.call.mbr.of.raw.type	child=ok\nbridge=CCE:1\nObject:true\n	YES	YES
+MetadataCase	erasure.md:438–449	eee9d08b8f7b6ed7c873deb0a3d128eb82409c01	YES	0	0	0	none	java.util.List:java.util.List<java.lang.String>\njava.util.ArrayList\njava.util.ArrayList<java.lang.String>\n	YES	YES
+ThrowsCase	erasure.md:467–474	3ce8f525f7d58b22862519c15c7a6dae2509aec2	YES	0	0	0	none	IOException:67\n	YES	YES
+GenericsProbes	CORE-GENERICS-ERASURE.md:99–187	1a5087d40199ee3db69d47375c4839f117d1d0b4	YES	0	0	2	varargs.unsafe.use.varargs.param; unchecked.call.mbr.of.raw.type	P01=67\nP02=-1\nP03=[67, 68]\nP04=67\nP05=67,2\nP06=67,Integer\nP07=[a, a]\nP08=true\nP09=true\nP10=Number\nP11=Object\nP12=ClassCastException\nP13=ClassCastException\nP14=ArrayStoreException\nP15=x,x\nP16=67\nP17=2,1,child\nP18=0,67\nP19=68\nP20=true,67\n	YES	YES
+P21_InstanceofParameterized	CORE-GENERICS-ERASURE.md:217–225	3c6a5cbc92b6cf12b1d3d874a236925b43aaed05	YES	0	0	0	none	true\n	YES	YES
+W01_RawCast	CORE-GENERICS-ERASURE.md:279–290	e2532d2c001b7e3d1a64d3d1c35b1b5d8689e132	YES	0	0	1	prob.found.req/unchecked.cast.to.type	W01=ClassCastException\n	YES	YES
+W02_GenericVarargs	CORE-GENERICS-ERASURE.md:295–301	b9ee433ab38e3cc4bbdefed165e54394a955c94d	YES	0	0	2	unchecked.varargs.non.reifiable.type; unchecked.generic.array.creation	W02=1\n	YES	YES
+W03_SafeVarargsBody	CORE-GENERICS-ERASURE.md:306–317	9d7dc176f1506a4e40df3480e62a4346961a885f	YES	0	0	1	varargs.unsafe.use.varargs.param	W03=ClassCastException\n	YES	YES
+W04_UncheckedInsertion	CORE-GENERICS-ERASURE.md:322–334	0bab35a71c737b5efc3ef1e6c685909fa699c237	YES	0	0	1	unchecked.call.mbr.of.raw.type	W04=ClassCastException\n	YES	YES

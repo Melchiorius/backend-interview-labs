@@ -1,0 +1,48 @@
+historical_entry	canonical_row	q_reconciliation	own_evidence
+P01	GE01	OK	exact G1 source output P01=67
+P02	GE02	OK	exact G1 source output P02=-1
+P03	GE07	OK	exact G1 source output P03=[67, 68]
+P04	GE07	OK	exact G1 source output P04=67; historical copyOne no-op limitation separately fixed N21
+P05	GE05/19	OK	exact G1 source output P05=67,2
+P06	GE06/19	OK	exact G1 source output P06=67,Integer
+P07	GE08	OK	exact G1 source output P07=[a, a]
+P08	GE10	OK	exact G1 source output P08=true
+P09	GE11	OK	exact G1 source output P09=true
+P10	GE02/10	OK	exact G1 source output P10=Number
+P11	GE10	OK	exact G1 source output P11=Object
+P12	GE13	OK	exact G1 source output P12=ClassCastException
+P13	GE14	OK	exact G1 source output P13=ClassCastException
+P14	GE09	OK	exact G1 source output P14=ArrayStoreException
+P15	GE04	OK	exact G1 source output P15=x,x
+P16	GE18	OK	exact G1 source output P16=67
+P17	GE16	OK	exact G1 source output P17=2,1,child; count observed not guarantee
+P18	GE17	OK	exact G1 source output P18=0,67
+P19	GE07	OK	exact G1 source output P19=68
+P20	GE04/11	OK	exact G1 source output P20=true,67
+P21	GE11	OK	exact separate G1 source true
+N01_Invariance	GE03	OK	prob.found.req; exact source exit1
+N02_ExtendsAdd	GE05	OK	cant.apply.symbols; exact source exit1
+N03_SuperGetInteger	GE06	OK	prob.found.req; exact source exit1
+N04_PrimitiveArgument	GE17	OK	type.req.ref; exact source exit1
+N05_NewTypeVariable	GE12	OK	type.parameter; exact source exit1
+N06_TypeVariableClassLiteral	GE12	OK	type.var.cant.be.deref; exact source exit1
+N07_NewTypeVariableArray	GE12	OK	generic.array.creation; exact source exit1
+N08_NewParameterizedArray	GE12/18	OK	generic.array.creation; exact source exit1
+N09_InstanceofParameterized	GE11	OK	instanceof.reifiable.not.safe; exact source exit1
+N10_ParameterizedClassLiteral	GE12	OK	expected; exact source exit1
+N11_ErasureNameClash	GE15	OK	name.clash.same.erasure; exact source exit1
+N12_BoundOrder	GE02	OK	intf.expected.here; exact source exit1
+N13_StaticUsesTypeParameter	GE21	OK	non-static.cant.be.ref; exact source exit1
+N14_NewWildcard	GE17	OK	type.req.exact; exact source exit1
+N15_IncompatibleGenericArray	GE18	OK	prob.found.req; exact source exit1
+N16_WildcardAdd	GE08	OK	cant.apply.symbols; exact source exit1
+N17_DoubleGenericInterface	GE02	OK	cant.inherit.diff.arg; exact source exit1
+N18_GenericThrowable	GE20	OK	generic.throwable; exact source exit1
+N19_GenericOverrideReturn	GE16	OK	override.incompatible.ret; exact source exit1
+N20_ArrayWrongDirection	GE09	OK	prob.found.req; exact source exit1
+N21_UnboundedWildcardRead	GE04	OK	prob.found.req; exact source exit1
+N22_UnboundedWildcardAddAll	GE04	OK	cant.apply.symbols; exact source exit1
+W01_RawCast	GE13/23	OK	1 warnings; W01=ClassCastException\n
+W02_GenericVarargs	GE14/23	OK	2 warnings; W02=1\n
+W03_SafeVarargsBody	GE14/24	OK	1 warnings; W03=ClassCastException\n
+W04_UncheckedInsertion	GE13/23	OK	1 warnings; W04=ClassCastException\n

@@ -1,0 +1,56 @@
+kind	key	current_evidence	q_result
+fixture	S01	S01=ok:67	exact G1 source replay and exact tracked fixture match
+fixture	S02	S02=err:bad	exact G1 source replay and exact tracked fixture match
+fixture	S03	S03=pending	exact G1 source replay and exact tracked fixture match
+fixture	S04	S04=token:A	exact G1 source replay and exact tracked fixture match
+fixture	S05	S05=marker	exact G1 source replay and exact tracked fixture match
+fixture	S06	S06=true	exact G1 source replay and exact tracked fixture match
+fixture	S07	S07=true	exact G1 source replay and exact tracked fixture match
+fixture	S08	S08=true	exact G1 source replay and exact tracked fixture match
+fixture	S09	S09=true	exact G1 source replay and exact tracked fixture match
+fixture	S10	S10=generic	exact G1 source replay and exact tracked fixture match
+fixture	S11	S11=1	exact G1 source replay and exact tracked fixture match
+fixture	P01	P01=null	exact G1 source replay and exact tracked fixture match
+fixture	P02	P02=long:abcd	exact G1 source replay and exact tracked fixture match
+fixture	P03	P03=short:ab	exact G1 source replay and exact tracked fixture match
+fixture	P04	P04=positive:67	exact G1 source replay and exact tracked fixture match
+fixture	P05	P05=nonpositive:-1	exact G1 source replay and exact tracked fixture match
+fixture	P06	P06=other	exact G1 source replay and exact tracked fixture match
+fixture	P07	P07=yes+:9	exact G1 source replay and exact tracked fixture match
+fixture	P08	P08=yes:5	exact G1 source replay and exact tracked fixture match
+fixture	P09	P09=no:down	exact G1 source replay and exact tracked fixture match
+fixture	P10	P10=string:5	exact G1 source replay and exact tracked fixture match
+fixture	P11	P11=not-string	exact G1 source replay and exact tracked fixture match
+fixture	P12	P12=point:13	exact G1 source replay and exact tracked fixture match
+fixture	P13	P13=not-point	exact G1 source replay and exact tracked fixture match
+fixture	P14	P14=positive	exact G1 source replay and exact tracked fixture match
+fixture	P15	P15=null	exact G1 source replay and exact tracked fixture match
+fixture	P16	P16=NPE	exact G1 source replay and exact tracked fixture match
+fixture	P17	P17=MatchException:IllegalStateException	exact G1 source replay and exact tracked fixture match
+fixture	P18	P18=caught	exact G1 source replay and exact tracked fixture match
+fixture	P19	P19=true	exact G1 source replay and exact tracked fixture match
+fixture	P20	P20=MatchException	exact G1 source replay and exact tracked fixture match
+negative	N01_IllegalDirect.java	cant.inherit.from.sealed	exact G1 source; exit1; expected category verified
+negative	N02_MissingModifier.java	non.sealed.sealed.or.final.expected	exact G1 source; exit1; expected category verified
+negative	N03_NonSealedNoParent.java	non.sealed.with.no.sealed.supertype	exact G1 source; exit1; expected category verified
+negative	N04_PermitsNotDirect.java	invalid.permits.clause / doesnt.extend.sealed	exact G1 source; exit1; expected category verified
+negative	N05_SealedFinal.java	illegal.combination.of.modifiers; cant.inherit.from.final	exact G1 source; exit1; expected category verified
+negative	N06_ExtraChild.java	cant.inherit.from.sealed	exact G1 source; exit1; expected category verified
+negative	N07_SealedLambda.java	not.a.functional.intf	exact G1 source; exit1; expected category verified
+negative	N08_Dominated.java	pattern.dominated	exact G1 source; exit1; expected category verified
+negative	N09_NonExhaustive.java	not.exhaustive	exact G1 source; exit1; expected category verified
+negative	N10_GuardOnly.java	not.exhaustive	exact G1 source; exit1; expected category verified
+negative	N11_DuplicateNull.java	duplicate.case.label	exact G1 source; exit1; expected category verified
+negative	N12_OldGuardSyntax.java	expected2: :, ->; illegal.start.of.expr; expected: ';'	exact G1 source; exit1; expected category verified
+negative	N13_RecordArity.java	incorrect.number.of.nested.patterns	exact G1 source; exit1; expected category verified
+negative	N14_RecordComponentType.java	inconvertible.types: int, java.lang.String	exact G1 source; exit1; expected category verified
+negative	N15_FlowOr.java	cant.resolve.location	exact G1 source; exit1; expected category verified
+negative	N16_PrimitiveInstanceof.java	type.found.req / type.req.ref	exact G1 source; exit1; expected category verified
+negative	N17_EnhancedStatement.java	not.exhaustive.statement	exact G1 source; exit1; expected category verified
+negative	N18_DuplicateBinding.java	match.binding.exists	exact G1 source; exit1; expected category verified
+negative	N19_LongSwitch.java	selector.type.not.allowed: long	exact G1 source; exit1; expected category verified
+negative	N20_PermitsWithoutSealed.java	invalid.permits.clause / class.is.not.sealed	exact G1 source; exit1; expected category verified
+negative	N21_UnlistedInterface.java	cant.inherit.from.sealed	exact G1 source; exit1; expected category verified
+negative	N22_NonSealedFurtherChild.java	non.sealed.sealed.or.final.expected	exact G1 source; exit1; expected category verified
+negative	N23_OnlyGuardedSealed.java	not.exhaustive	exact G1 source; exit1; expected category verified
+negative	N24	class.in.unnamed.module.cant.extend.sealed.in.diff.package	exact two files; exit1; expected category verified

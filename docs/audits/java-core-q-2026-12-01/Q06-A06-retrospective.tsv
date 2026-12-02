@@ -1,0 +1,31 @@
+historical_entry	canonical_row	q_reconciliation	current_evidence
+G1-table-L49	IH04/05	OK	current L57–118; actual Dispatch
+G1-table-L50	IH06	OK	current L138–159, static selection
+G1-table-L51	IH07	OK	current L161–178, two field directions
+G1-table-L52	IH08	OK	current L180–190; super vs cast
+G1-table-L53	IH09/17	HISTORICAL_OVERBROAD_CORRECTED	current L192–245; direct only, transitive/return package distinct
+post-draft-IH-01	IH-01	OK	L17–43; one superclass; Object no superclass; private state vs inherited member; Facade and ConstructorNotInherited/PrivateField
+post-draft-IH-02	IH-02	OK	L45–55; static type vs runtime; casts 68:null:NPE:CCE; Impossible/ChildOnly
+post-draft-IH-03	IH-03	OK	L120–136; signature/subsignature direction; erasure positive/reverse reject; inherited concrete method implements interface
+post-draft-IH-04	IH-04	OK	L57–118; Dispatch exact retyped 6-line output, runtime override
+post-draft-IH-05	IH-05	OK	L83–118,438–455; Base vs Derived overload; runtime class cannot select new signature
+post-draft-IH-06	IH-06	HISTORICAL_OVERBROAD_CORRECTED	L138–159,247–301; actual override/hide vs independent declarations; private-final and foreign package positive; accessible conflict negatives
+post-draft-IH-07	IH-07	OK	L161–178; static field hidden by instance and inverse/different types; Probe fields=67:68:67:sub; Dispatch
+post-draft-IH-08	IH-08	OK	L180–190; super vs cast Dispatch; super.field; SuperStatic negative; constructor not inherited
+post-draft-IH-09	IH-09	HISTORICAL_OVERBROAD_CORRECTED	L192–245; direct package child own method; transitive override and returning package 67:67:1:68; DirectOverride negative; historical plan overclaim corrected
+post-draft-IH-10	IH-10	OK	L249–301,327–354; final restrictions actual relations; final callable; exact runner three final negatives; B01 independence
+post-draft-IH-11	IH-11	OK	L356–376,436; access table for actual override/hide; BadNarrowAccess and StaticAccess; wider StaticChild
+post-draft-IH-12	IH-12	OK	L378–405; reference covariance vs primitive identity; BadCovariantReturn, PrimitiveReturn, StaticResult; return-only overload
+post-draft-IH-13	IH-13	OK	L407–436; narrow/none/unchecked; 2 allowed subtypes vs one parent; static throws/access/result; CheckedCaller
+post-draft-IH-14	IH-14	OK	L303–325; three JLS alternatives; Hash/Rec positive; CloneAnnotation and BadOverrideOverload negatives
+post-draft-IH-15	IH-15	OK	L457–472; abstract can have no abstract method; anonymous concrete; AbstractNew, AbstractFinal, PrivateAbstract
+post-draft-IH-16	IH-16	OK	L438–455; overload coexistence; null ambiguous vs explicit String; own probes
+post-draft-IH-17	IH-17	OK	L192–211; private call in Base does not dispatch to same-name child; exact runner
+post-draft-IH-18	IH-18	OK	L488–508; early virtual call observes default 0 then field67; Probe; JLS12.5
+post-draft-IH-19	IH-19	OK	L510–557; LSP not language guarantee; conforming delegate true:1 vs silent true:0; disabled false/no call; null rejected
+post-draft-IH-20	IH-20	OK	L19–37,457–486; multiple interfaces; concrete class wins default; abstract superclass suppresses default; own Extra, DefaultConflict and AbstractBeatsDefault
+post-draft-IH-21	IH-21	HISTORICAL_OVERBROAD_CORRECTED	L151–159,247–301,327–354; same B01 not a second finding; actual conflicts vs independent declarations; final conditions
+post-draft-IH-22	IH-22	BOUND	L134–136,405,436,593–597; generics/erasure/bridge bounded; actual erasure.md; no bytecode certification
+post-draft-IH-23	IH-23	BOUND	L37,595–597; actual SEALED/RECORDS links; record final; no full sealed matrix
+post-draft-IH-24	IH-24	BOUND	L354,595–597; JLS not vtable/JIT guarantee; no performance measurement
+post-draft-IH-25	IH-25	BOUND	L591–597; Object/equality links, framework/proxy ORM separate

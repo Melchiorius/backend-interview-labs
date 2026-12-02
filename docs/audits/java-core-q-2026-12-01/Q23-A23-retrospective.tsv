@@ -1,0 +1,86 @@
+kind	key	observation	q_status
+fixture	RG01	RG01=\d+	exact independent replay cmp0
+fixture	RG02	RG02=true	exact independent replay cmp0
+fixture	RG03	RG03=false	exact independent replay cmp0
+fixture	RG04	RG04=true	exact independent replay cmp0
+fixture	RG05	RG05=true	exact independent replay cmp0
+fixture	RG06	RG06=[67@1:3, 8@4:5]	exact independent replay cmp0
+fixture	RG07	RG07=IllegalStateException	exact independent replay cmp0
+fixture	RG08	RG08=true:abc:67	exact independent replay cmp0
+fixture	RG09	RG09=0	exact independent replay cmp0
+fixture	RG10	RG10=a1b2b:a1b	exact independent replay cmp0
+fixture	RG11	RG11=false	exact independent replay cmp0
+fixture	RG12	RG12=[0, 1]	exact independent replay cmp0
+fixture	RG13	RG13=false	exact independent replay cmp0
+fixture	RG14	RG14=true	exact independent replay cmp0
+fixture	RG15	RG15=false	exact independent replay cmp0
+fixture	RG16	RG16=true	exact independent replay cmp0
+fixture	RG17	RG17=true	exact independent replay cmp0
+fixture	RG18	RG18=true	exact independent replay cmp0
+fixture	RG19	RG19=true	exact independent replay cmp0
+fixture	RG20	RG20=67:user	exact independent replay cmp0
+fixture	RG21	RG21=$\literal	exact independent replay cmp0
+fixture	RG22	RG22=PatternSyntaxException:0	exact independent replay cmp0
+fixture	RG23	RG23=IndexOutOfBoundsException	exact independent replay cmp0
+fixture	RG24	RG24=aXb	exact independent replay cmp0
+fixture	RG25	RG25=false	exact independent replay cmp0
+fixture	RG26	RG26=true	exact independent replay cmp0
+fixture	RG27	RG27=0:0	exact independent replay cmp0
+fixture	RG28	RG28=true:false	exact independent replay cmp0
+fixture	RG29	RG29=true	exact independent replay cmp0
+fixture	RG30	RG30=true	exact independent replay cmp0
+fixture	RG31	RG31=3:4	exact independent replay cmp0
+fixture	RG32	RG32=2:2	exact independent replay cmp0
+fixture	RG33	RG33=true	exact independent replay cmp0
+fixture	UT01	UT01=true	exact independent replay cmp0
+fixture	UT02	UT02=true	exact independent replay cmp0
+fixture	UT03	UT03=false	exact independent replay cmp0
+fixture	UT04	UT04=67:98	exact independent replay cmp0
+fixture	UT05	UT05=fallback	exact independent replay cmp0
+fixture	UT06	UT06=NullPointerException:required	exact independent replay cmp0
+fixture	UT07	UT07=0	exact independent replay cmp0
+fixture	UT08	UT08=1:lazy	exact independent replay cmp0
+fixture	UT09	UT09=2	exact independent replay cmp0
+fixture	UT10	UT10=IndexOutOfBoundsException	exact independent replay cmp0
+fixture	UT11	UT11=1	exact independent replay cmp0
+fixture	UT12	UT12=IndexOutOfBoundsException	exact independent replay cmp0
+fixture	UT13	UT13=[Ada:20, Ada:67, Bob:30]	exact independent replay cmp0
+fixture	UT14	UT14=[Bob:30, Ada:67, Ada:20]	exact independent replay cmp0
+fixture	UT15	UT15=[null, A, B]	exact independent replay cmp0
+fixture	UT16	UT16=[A, B, null]	exact independent replay cmp0
+fixture	UT17	UT17=[B, A, null]	exact independent replay cmp0
+fixture	UT18	UT18=NullPointerException	exact independent replay cmp0
+fixture	UT19	UT19=1	exact independent replay cmp0
+fixture	UT20	UT20=2	exact independent replay cmp0
+fixture	UT21	UT21=true	exact independent replay cmp0
+fixture	UT22	UT22=true	exact independent replay cmp0
+fixture	UT23	UT23=false	exact independent replay cmp0
+fixture	UT24	UT24=1	exact independent replay cmp0
+fixture	UT25	UT25=-1	exact independent replay cmp0
+fixture	UT26	UT26=[10, 67, 99]	exact independent replay cmp0
+fixture	UT27	UT27=1	exact independent replay cmp0
+fixture	UT28	UT28=-3	exact independent replay cmp0
+fixture	UT29	UT29=[Z, B]	exact independent replay cmp0
+fixture	UT30	UT30=[Z, Y]	exact independent replay cmp0
+fixture	UT31	UT31=UnsupportedOperationException	exact independent replay cmp0
+fixture	UT32	UT32=1	exact independent replay cmp0
+fixture	UT33	UT33=NullPointerException	exact independent replay cmp0
+fixture	UT34	UT34=UnsupportedOperationException	exact independent replay cmp0
+fixture	UT35	UT35=[B]:[A]	exact independent replay cmp0
+fixture	UT36	UT36=A67	exact independent replay cmp0
+fixture	UT37	UT37=1	exact independent replay cmp0
+fixture	UT38	UT38=[a, cc, bbb]	exact independent replay cmp0
+negative	G1/RG_N01_IllegalEscape	compiler.err.illegal.esc.char	exit1 stdout0; expected primary key
+negative	G1/RG_N02_InvalidEscape	compiler.err.illegal.esc.char	exit1 stdout0; expected primary key
+negative	G1/RG_N03_StringMatchesPattern	compiler.err.cant.apply.symbol	exit1 stdout0; expected primary key
+negative	G1/RG_N04_PatternGroup	compiler.err.cant.resolve.location.args	exit1 stdout0; expected primary key
+negative	G1/RG_N05_MatcherTwoGroups	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key
+negative	G1/RG_N06_RegexStringAsInt	compiler.err.prob.found.req	exit1 stdout0; expected primary key
+negative	G1/UT_N01_DeepPrimitive	compiler.err.cant.apply.symbol	exit1 stdout0; expected primary key
+negative	G1/UT_N02_BinarySearchWrongKey	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key
+negative	G1/UT_N03_CheckIndexString	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key
+negative	G1/UT_N04_BadComparatorLambda	compiler.err.prob.found.req	exit1 stdout0; expected primary key
+negative	G1/UT_N05_ListPrimitiveVarargs	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key
+negative	G1/UT_N06_ComparatorNullsFirstString	compiler.err.cant.apply.symbol	exit1 stdout0; expected primary key
+negative	G1/UT_N07_ArraysSortList	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key
+negative	G1/UT_N08_RequireNonNullWrongSupplier	compiler.err.cant.apply.symbols	exit1 stdout0; expected primary key

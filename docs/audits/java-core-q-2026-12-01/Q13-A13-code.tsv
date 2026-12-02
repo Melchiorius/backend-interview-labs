@@ -1,0 +1,43 @@
+article	start	end	language	evidence_scope
+streams.md	21	32	text	concept diagram; P01–03
+streams.md	36	50	java	P01–03 analogous; source read only
+streams.md	67	73	java	StreamsQ N01 adapted
+streams.md	81	98	java	P01–03 exact mechanism
+streams.md	104	117	java	StreamsQ N02 adapted
+streams.md	123	133	java	P09; AdvancedQ N29
+streams.md	143	155	java	LocaleQ exact filter/map expressions in adapted program
+streams.md	171	176	java	StreamsQ N03 plus explicit CharSequence witness
+streams.md	182	195	java	P04; G1 N04
+streams.md	203	213	java	StreamsQ N05 adapted
+streams.md	217	220	text	StreamsQ N05 combined log
+streams.md	228	240	java	P05 and N06 stable
+streams.md	250	260	java	finite limit observed P06 and N01; standalone source read
+streams.md	268	283	java	C06/C11, P27, XOptionalWrong
+streams.md	289	300	java	C07–10, StreamsQ N15
+streams.md	306	316	java	P22
+streams.md	322	327	java	StreamsQ N08
+streams.md	341	365	java	P10–13; StreamsQ N09/N10
+streams.md	375	378	java	StreamsQ N10 and XToListWiden
+streams.md	386	400	java	P20/21, N11/N14 adapted
+streams.md	408	413	java	StreamsQ N11
+streams.md	421	432	java	P28/29 and N12
+streams.md	446	458	java	P32/33, N01 finite and flags; generate infinite not consumed in N01
+streams.md	462	474	java	StreamsQ N13 and XMapMulti
+streams.md	486	496	java	XCheckedMap and exact G1 CheckedFunctionProbe
+streams.md	502	528	java	StreamsQ ST31 adapted wrapped exception
+stream-advanced.md	17	40	java	C01–05 same overloads different inputs
+stream-advanced.md	48	60	java	AdvancedQ N16
+stream-advanced.md	68	80	java	AdvancedQ N17
+stream-advanced.md	92	105	java	AdvancedQ N18
+stream-advanced.md	113	125	text	conceptual diagram; no scheduling guarantee
+stream-advanced.md	139	145	java	AdvancedQ N19
+stream-advanced.md	155	178	java	AdvancedQ N20 duplicate and concat; different input
+stream-advanced.md	182	197	java	source/API inspection; AdvancedQ N20 explicit TreeMap alternative
+stream-advanced.md	207	230	java	AdvancedQ N21
+stream-advanced.md	240	263	java	AdvancedQ N22/N29 and P18/19
+stream-advanced.md	271	282	java	AdvancedQ N23
+stream-advanced.md	292	304	java	P25; AdvancedQ N24
+stream-advanced.md	318	337	java	source read, unsafe branch deliberately NOT RUN; AdvancedQ N18 good collect
+stream-advanced.md	360	372	java	AdvancedQ N27
+stream-advanced.md	380	397	java	P23/24, AdvancedQ N28
+stream-advanced.md	401	417	java	AdvancedQ N28 five cases

@@ -1,0 +1,44 @@
+article	body_lines	language	FNV1a32_UTF16	context	observed_execution
+modules.md	24–31	text	27a406b4	Conceptual graph, not executable output	normative graph checked against base and JPMS resolution
+modules.md	39–53	java	18927b0c	Three separate module descriptors reconstructed; G1 other four units	article-base compile/JVM exit0; 11 fixture rows
+modules.md	61–62	bash	5ccb2764	Same source layout, strict flags and explicit paths	base compile/JVM exit0
+modules.md	88–107	java	487c9b0e	Three separate API source units	api-transitive exit0 api=67; plain/direct/internal variants
+modules.md	111–116	java	4364040e	Three separate API module descriptors	same api-transitive compile/JVM
+modules.md	138–155	java	35fe6bd6	Separate two descriptors+StaticMain; G1 OptionalApi	article-static compile/JVM twice exit0 false:true/true:true
+modules.md	161–165	bash	18204207	Same compile/runtime-only copy/roots with strict flags	both actual module-path JVMs exit0
+modules.md	180–190	java	e00feeb7	Exact fragment in lab.app/app.Main, supplied module descriptors and OptionalApi	three observable/resolved/reads states, call exit1/1/0
+modules.md	212–215	java	46d105b9	Separate base descriptor (path comment removed only)	article-base 11 exact rows
+modules.md	219–223	java	657f7eee	Separate opened descriptor (path comment removed only)	article-opened 11 exact rows
+modules.md	250–258	java	f6892d02	Three separate lab.lib/friend/client descriptors, Query/friend Main	qualified denied client; friend read67; alternate open allows
+modules.md	294–299	java	587ce071	Lib file body and path comment reconstructed	auto.compile exit0
+modules.md	305–309	bash	097f7c3d	Actual strict compile and two jar create/describe commands	five exit0
+modules.md	315–319	text	c7e54622	Actual describe-module stdout, final extra LF omitted as article states	exact normalized body; full bytes in probes
+modules.md	323–327	text	8ccfa562	Actual describe-module stdout, final extra LF omitted	exact normalized body
+modules.md	333–353	java	69cef60c	Exact Discover.java	strict compile and classpath JVM exit0 five exact lines
+modules.md	357–358	bash	bece7a5b	Exact compile/launch structure with same paths	two exit0
+modules.md	362–366	text	0f10a572	Actual Discover stdout	exact 5 LF
+modules.md	388–396	java	b363227b	Three SPI descriptors, separate files	spi compile/JVM exit0
+modules.md	400–432	java	ea469cb8	Three SPI source units	spi exit0 exact trace; private-return/constructor variants
+modules.md	438–439	bash	c4d51b18	Actual strict compile and named-module launch	two exit0
+modules.md	443–446	text	976f8eb8	Actual SPI stdout	exact 4 LF
+modules.md	452–453	text	b22a9b09	Actual missing uses handled stdout	exact 2 LF
+modules.md	561–561	text	2630a851	Actual unchanged runner marker	exact 104-byte line
+classloaders.md	18–22	java	42c7edea	Exact contextual sample/Token.java	article.compile/loader exit0
+classloaders.md	36–41	java	7f7274db	Exact sample/Lazy.java	CL06 before CL07
+classloaders.md	47–51	java	5d50cadd	Exact context block in LoaderProbe	CL04/05/06/07 exact
+classloaders.md	69–88	java	3c8d7e96	Exact nested class in contextual LoaderProbe	same name/different Class/CCE
+classloaders.md	94–105	java	6a0d2ea8	Exact main body with byte[] from compiled Token	true,false,true,CCE
+classloaders.md	115–119	java	3461b824	Exact scoped fragment in LoaderProbe	true,true
+classloaders.md	129–132	java	85a4e703	Exact Delegating nested class in Probe	direct vs VM registration
+classloaders.md	136–147	java	3bef4cf0	Exact Probe main fragment	six true + independent checks
+classloaders.md	163–172	java	7c5a5b63	Exact context fragment with previous a	true,true/restored
+classloaders.md	182–184	java	133b55d1	Exact common api/Svc.java	app strict compilation
+classloaders.md	187–191	java	488b3b26	Exact provider-only impl/Provider.java	separate strict compile; resource
+classloaders.md	197–214	java	0a18bd01	Exact originalSPI method context in Probe	false,false,67,67; restored
+classloaders.md	224–240	java	72dc1b2e	Exact MissingProbe.java	runtime copy missing Parent, exit0 two lines
+classloaders.md	246–247	java	462802cb	Exact Parent.java	compiled first, remove only separate output copy
+classloaders.md	251–252	java	52024169	Exact Dependent.java	compiled first, valid and missing runtime contrasted
+classloaders.md	260–263	java	a6946191	Exact Broken nested class	first EIIE then NCDFE
+classloaders.md	267–273	java	86dbd3a5	Exact loop inside Probe	two exact cause lines
+classloaders.md	338–340	java	8933b445	Exact Array fragment with parent/child supplied	loader/component/dimension/length/primitive checked
+classloaders.md	352–358	text	9929280a	Actual Probe stdout subsequence	7 exact lines, no initializer before explicit request

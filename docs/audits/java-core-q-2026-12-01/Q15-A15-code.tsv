@@ -1,0 +1,25 @@
+article	body_lines	language	FNV1a32_UTF16	context	javac_exit	observed_execution
+records.md	16–26	java	720ea3d5	RecordBasics	0	67;2;true;true
+records.md	40–49	java	1811045f	Temperature	0	Check
+records.md	67–101	java	346cb9dc	RecordConstructorDemo	0	Ada;2;67;age
+records.md	111–117	java	3a385b9f	Ratio	0	Check
+records.md	141–153	java	b706749a	RecordEquality	0	false;true;true;true
+records.md	165–180	java	fde8d03e	RecordArrayEquality	0	true;false;true;67
+records.md	190–201	java	865b0c4c	RecordDoubles	0	true;false;false;true
+records.md	215–231	java	03a596c7	BrokenRecordCopy	0	false;false
+records.md	241–254	java	6fe5c76c	Good	0	GoodCheck
+records.md	268–286	java	064d631f	RecordsInContainer	0	NestedCheck
+records.md	317–323	java	094282ac	Packet	0	COMPILE_ONLY
+immutability.md	16–37	java	fe62fc4c	MutableThroughAlias	0	[A, B];[A, B, C]
+immutability.md	47–48	java	183513e1	Q15I	0	embedded; override=67:1
+immutability.md	62–98	java	c32c50d8	ScoresExample	0	67;empty
+immutability.md	112–114	java	105ce46f	Q15I	0	embedded; owned-first=67
+immutability.md	124–139	java	99a95315	ShallowCopyBoundary	0	true;true;67;[1, 0, 0]
+immutability.md	157–183	java	fb95da93	ViewsVersusSnapshots	0	[A, B];[A, B];[A];view rejects add;snapshot rejects add
+immutability.md	201–212	java	36a48014	CopyOfNull	0	NPE from copyOf
+immutability.md	222–237	java	855f99e9	ShallowListElements	0	67
+immutability.md	245–267	java	3e9601b8	CopyMutableElements	0	1
+immutability.md	277–280	java	c33ec241	Q15I	0	embedded; frozen=67,67
+immutability.md	290–317	java	5ae5526f	SafeRecordList	0	[A, B];[A];no add
+immutability.md	339–359	java	92c84870	KeyMutation	0	null (observation)
+immutability.md	386–396	java	e68c48f0	Q15I	0	embedded; identity-memo=3

@@ -1,0 +1,81 @@
+kind	stable_key	priority	original_verdict	q_verdict	mandatory	owner	locus	evidence
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-01	P0	DEPTH	OK	yes	D-A20a	annotations.md 32–38	Annotation grammar, cyclic element and parameter/throws/generic rejection; exact Operation fence.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-02	P0	DEPTH	OK	yes	D-A20a	annotations.md 36–42,50–52	Legal enum/Class/nested/array elements in AnnoQ; invalid element types and dimensions rejected.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-03	P0	DEPTH	OK	yes	D-A20a	annotations.md 40–44	Separate JVM default67→68 with unchanged client binaries; nonconstant, wrong type, enum/Class computed negatives.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-04	P0	DEPTH	OK	yes	D-A20a	annotations.md 54–93	Explicit/absent/empty target, declaration/type distinction; own Dual, nested types, Target negatives.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-05	P0	ERROR	OK	yes	D-A20a	annotations.md 117–165	AN05 ERROR repaired: javap D1 and retention/lambda attributes; declaration locals/lambda params not retained; ordinary parameter contrast.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-06	P0	DEPTH	OK	yes	D-A20a	annotations.md 200–240	Presence vocabulary and own runtime lookup, G1 AN01/20, no inferred CLASS visibility.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-07	P0	OK	OK	no	Q/04	annotations.md 223–238	Exact Family fence; parent lookup vs declared null.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-08	P0	DEPTH	OK	yes	D-A20a	annotations.md 223–240	AnnoQ Child inherited Method has base declaration; Single override lacks marker; interface not inherited.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-09	P0	DEPTH	OK	yes	D-A20a	annotations.md 242–283	Six container constraints, adapted rejection cases; Extra single/repeated reduced target and reverse meta allowed.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-10	P0	DEPTH	OK	yes	D-A20a	annotations.md 265–303	AnnoQ Base/Child/Single/Empty five-column matrix, explicit empty container inherits associated tags.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-11	P0	DEPTH	OK	yes	D-A20a	annotations.md 307–345	Object-equivalent interface method and explicit record accessor; bad Override rejected; SOURCE role.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-12	P0	OK	OK	no	Q/04	annotations.md 319–339	AnnoQ both SAMs 68 with/without annotation; bad functional annotation negative.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-13	P0	DEPTH	OK	yes	D-A20a	annotations.md 341–358	Warn four diagnostics; Shown SOURCE Documented in HTML, Hidden RUNTIME not shown.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-14	P0	DEPTH	OK	yes	D-A20a	annotations.md 36–52	AnnoQ Data enum/Class/nested/array value hash formula and defensive copy, value equality.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-15	P0	OK	OK	no	Q/04	annotations.md 167–198	Explicit selected SOURCE processor two rounds; Input classfile lacks applied Mark; runtime not processing.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-16	P0	OK	OK	no	Q/04	annotations.md 76–93	Exact field lookup and AnnoQ Dual: true:true; nested annotated array traversal.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-17	P0	OK	OK	no	Q/04	annotations.md 360–375	17 exact AN negatives; absent metadata is a runtime observation, not compile failure.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-01	P0	DEPTH	OK	yes	D-A20b	reflection.md 9–41	Exact ClassLookup and ReflectQ primitive/void/array identity, runtime type vs object creation.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-02	P0	DEPTH	OK	yes	D-A20b	reflection.md 31–49	ReflectQ forName overloads, lazy inspection then invoke, EIIE cause identity and NCDFE.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-03	P0	DEPTH	OK	yes	D-A20b	reflection.md 55–98	Exact lookup fences and ReflectQ covariant/bridge, exact tokens and inherited public methods.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-04	P0	DEPTH	OK	yes	D-A20b	reflection.md 55–102	ReflectQ hidden fields 6:7, public lookup order, widening and declared vs inherited.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-05	P0	OK	OK	no	Q/04	reflection.md 61,90,233	G1 RF08/13–15 and ReflectQ constructor discovery vs invocation.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-06	P0	OK	OK	no	Q/04	reflection.md 108–137	Exact ExternalReader + G1 RF19–21: private lookup is not permission.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-07	P0	DEPTH	OK	yes	D-A20b	reflection.md 133–149	ReflectQ receiver checks, per-object flag, same-context nestmates vs top-level denial.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-08	P0	OK	OK	no	Q/04	reflection.md 151–200	Both real module descriptors and exact module-path runs, 3+3 fixture equality; other conditions normative.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-09	P0	DEPTH	OK	yes	D-A20b	reflection.md 231–239	ReflectQ unboxing/widening, rejected narrowing, return boxing/void and receiver checks.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-10	P0	DEPTH	OK	yes	D-A20b	reflection.md 233–241	ReflectQ typed construction, inner enclosing object, abstract/enum failures.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-11	P0	DEPTH	OK	yes	D-A20b	reflection.md 231,250–260	ReflectQ exact target Error/IAE cause and separate initialization failures.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-12	P0	OK	OK	no	Q/04	reflection.md 92,243–248	Exact G1 RF17 runtime missing method; exact RF_N17/N18 and adapted checked negatives.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-13	P0	OK	OK	no	Q/04	reflection.md 133,334–358	G1 RF19/30/31 and exact JdkPrivate: access failure vs suppression failure.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-14	P0	OK	OK	no	Q/04	reflection.md 262–288	Exact GenericIntrospection List/ParameterizedType/String and G1 RF22–24.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-15	P0	ERROR	OK	yes	D-A20b	reflection.md 290–308	RF15 ERROR repaired: eight legal Type categories, nested upper/lower wildcard, illegal direct wildcard negative; Signature attrs.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-16	P0	DEPTH	OK	yes	D-A20b	reflection.md 35–49	ReflectQ primitive vs wrapper/void and array component identity; array name descriptors.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-17	P0	OK	OK	no	Q/04	reflection.md 310–332	Exact StableList sorted and G1 RF32; no reflection member order guarantee.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-18	P0	OK	OK	no	Q/04	reflection.md 334–358	String.value trySetAccessible=false; IOE; no broad workaround.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-18	P1	DEPTH	OK	no	D-A20a	annotations.md 78–82,117–165	Absent target declaration contexts incl type parameter, default CLASS; javap Def and negatives.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-19	P1	DEPTH	OK	no	D-A20a	annotations.md 343–358	Separate warning categories and suppression; javadoc HTML signature actual check.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-20	P1	DEPTH	OK	no	D-A20a	annotations.md 84–113,146–165	Nested array/parameterized type paths, record implicit/explicit/compact, local/lambda attrs.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-21	P1	DEPTH	OK	no	D-A20a	annotations.md 285–303	Five-column repeatable/inherited matrix incl empty container and singleton suppression.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-22	P1	DEPTH	OK	no	D-A20a	annotations.md 169–198	Exact P processor with explicit selection and two rounds, javap output no applied Mark.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-19	P1	DEPTH	OK	no	D-A20b	reflection.md 328–332	Names with/without -parameters, MethodParameters and ACC_BRIDGE/SYNTHETIC.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-20	P1	DEPTH	OK	no	D-A20b	reflection.md 364–366	ReflectQ ordered record components, empty/null, sealed permits set/null.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-21	P1	DEPTH	OK	no	D-A20b	reflection.md 237–260	Own typed conversions, packed varargs, receiver and constructor errors; target cause.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-22	P1	DEPTH	OK	no	D-A20b	reflection.md 362,AN285–303	AnnoQ repeatable associated vs declared matrix reused once, D-A20b sole owner RF22.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-23	P1	DEPTH	OK	no	D-A20b	reflection.md 133–200,358	Per-object flag/reset/receiver, nestmate and final-field write failure; exact module runs.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-23	P2	BOUND	BOUND	no	Q/04	annotations.md 167–198,446–447	BOUND: minimal processor executed, not full generation/build integration.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-24	P2	BOUND	BOUND	no	Q/04	annotations.md 446–447	BOUND: no corrupted annotation metadata evolution or recovery experiments.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/AN-25	P2	BOUND	BOUND	no	Q/04	annotations.md 446–447	BOUND: no framework, proxy, AOP/ORM integration.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-24	P2	BOUND	BOUND	no	Q/04	reflection.md 189–200,452	BOUND: custom loaders/hidden classes/service and complete JPMS graphs not run.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-25	P2	BOUND	BOUND	no	Q/04	reflection.md 452	BOUND: no JIT/JMH/GC/internal-performance experiments.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-26	P2	BOUND	BOUND	no	Q/04	reflection.md 147,452	BOUND: no legacy SecurityManager, agents/instrumentation.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-27	P2	BOUND	BOUND	no	Q/04	reflection.md 368,452	BOUND: no method handles/varhandles/proxies/frameworks.
+requirement	A20/CORE-ANNOTATIONS-REFLECTION.md/RF-28	P2	BOUND	BOUND	no	Q/04	reflection.md 452	BOUND: no JMM/concurrency/serialization/full separate module course.
+finding	JC-A20-N01	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 32–38	Annotation grammar, cyclic element and parameter/throws/generic rejection; exact Operation fence.
+finding	JC-A20-N02	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 40–44	Separate JVM default67→68 with unchanged client binaries; nonconstant, wrong type, enum/Class computed negatives.
+finding	JC-A20-N03	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 36–52	AnnoQ Data enum/Class/nested/array value hash formula and defensive copy, value equality.
+finding	JC-A20-N04	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 54–93	Explicit/absent/empty target, declaration/type distinction; own Dual, nested types, Target negatives.
+finding	JC-A20-N05	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 84–113,146–165	Nested array/parameterized type paths, record implicit/explicit/compact, local/lambda attrs.
+finding	JC-A20-N06	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 117–165	AN05 ERROR repaired: javap D1 and retention/lambda attributes; declaration locals/lambda params not retained; ordinary parameter contrast.
+finding	JC-A20-N07	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 223–240	AnnoQ Child inherited Method has base declaration; Single override lacks marker; interface not inherited.
+finding	JC-A20-N08	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 242–283	Six container constraints, adapted rejection cases; Extra single/repeated reduced target and reverse meta allowed.
+finding	JC-A20-N09	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 265–303	AnnoQ Base/Child/Single/Empty five-column matrix, explicit empty container inherits associated tags.
+finding	JC-A20-N10	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 307–358	Override/SAM/SafeVarargs eligibility, Warn and javadoc independently reproduced.
+finding	JC-A20-N11	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 169–198	Exact P processor with explicit selection and two rounds, javap output no applied Mark.
+finding	JC-A20-N12	P2	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 377–447	Historical stage/CI provenance distinct, current runner replay and exact CI raw marker.
+finding	JC-A20-N13	P2	HIST_FIXED	RESOLVED_PASS	no	D-A20a	annotations.md 448–459	Predictive exercises corroborated by AnnoQ, default evolution, processor and javadoc.
+finding	JC-A20-N14	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 9–41	Exact ClassLookup and ReflectQ primitive/void/array identity, runtime type vs object creation.
+finding	JC-A20-N15	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 31–49	ReflectQ forName overloads, lazy inspection then invoke, EIIE cause identity and NCDFE.
+finding	JC-A20-N16	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 55–98	Exact lookup fences and ReflectQ covariant/bridge, exact tokens and inherited public methods.
+finding	JC-A20-N17	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 55–102	ReflectQ hidden fields 6:7, public lookup order, widening and declared vs inherited.
+finding	JC-A20-N18	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 133–149	ReflectQ receiver checks, per-object flag, same-context nestmates vs top-level denial.
+finding	JC-A20-N19	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 151–200	Both real module descriptors and exact module-path runs, 3+3 fixture equality; other conditions normative.
+finding	JC-A20-N20	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 231–239	ReflectQ unboxing/widening, rejected narrowing, return boxing/void and receiver checks.
+finding	JC-A20-N21	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 233–241	ReflectQ typed construction, inner enclosing object, abstract/enum failures.
+finding	JC-A20-N22	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 231,250–260	ReflectQ exact target Error/IAE cause and separate initialization failures.
+finding	JC-A20-N23	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 290–308	RF15 ERROR repaired: eight legal Type categories, nested upper/lower wildcard, illegal direct wildcard negative; Signature attrs.
+finding	JC-A20-N24	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 328–332	Names with/without -parameters, MethodParameters and ACC_BRIDGE/SYNTHETIC.
+finding	JC-A20-N25	P1	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 364–366	ReflectQ ordered record components, empty/null, sealed permits set/null.
+finding	JC-A20-N26	P2	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 382,436–452	Current status and historical experiments distinguished; exact current runner/CI.
+finding	JC-A20-N27	P2	HIST_FIXED	RESOLVED_PASS	no	D-A20b	reflection.md 384–397	Predictive lookup/dispatch/access/cause/Type tasks tested by ReflectQ; typed public API alternative.

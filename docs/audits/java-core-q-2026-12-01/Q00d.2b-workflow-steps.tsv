@@ -1,0 +1,30 @@
+job_step	workflow_line	name	scope	command_or_action	push_raw_range_1based	conclusion
+2	15	Check out repository	SETUP	actions/checkout@v4	setup metadata only	success
+3	18	Install Java 21	SETUP	actions/setup-java@v4	setup metadata only	success
+4	24	Set up Gradle	SETUP	gradle/actions/setup-gradle@v4	setup metadata only	success
+5	27	Run build and JUnit tests	ROOT_GRADLE_EXTERNAL_LABS	./gradlew clean build --no-daemon --stacktrace	214–303	success
+6	30	Run standalone Java Core example (source-file mode)	CORE_Q01_Q04	java examples/core/ValuesAndReferencesDemo.java ; java examples/core/TypesAndVariablesDemo.java ; java examples/core/ConversionsDemo.java ; java examples/core/ParametersDemo.java ; java examples/core/ClassesAndObjectsDemo.java	304–342	success
+7	38	Compile and run CORE-ACCESS positive and negative cases	CORE_Q05	bash examples/core/access/verify.sh	343–411	success
+8	41	Verify CORE-INHERITANCE positive and negative cases	CORE_Q06	bash examples/core/inheritance/verify.sh	412–506	success
+9	44	Verify CORE-INIT initialization order example	CORE_Q07	bash examples/core/initialization/verify.sh	507–552	success
+10	47	Verify CORE-EQUALITY positive and contract-breaking cases	CORE_Q08	bash examples/core/equality/verify.sh	553–584	success
+11	50	Verify CORE-INTERFACES + CORE-COMPOSITION runnable	CORE_Q09	bash examples/core/interfaces-composition/verify.sh	585–616	success
+12	53	Verify CORE-NESTED + CORE-FUNCTIONS runnable	CORE_Q10	bash examples/core/nested-functions/verify.sh	617–648	success
+13	56	Verify CORE-GENERICS + CORE-ERASURE runnable	CORE_Q11	bash examples/core/generics-erasure/verify.sh	649–681	success
+14	59	Verify CORE-EXCEPTIONS + CORE-RESOURCES runnable	CORE_Q12	bash examples/core/exceptions-resources/verify.sh	682–716	success
+15	62	Verify CORE-STREAMS + CORE-STREAM-ADV runnable	CORE_Q13	bash examples/core/streams/verify.sh	717–775	success
+16	65	Verify CORE-ARRAYS + CORE-STRINGS/BUILDERS runnable	CORE_Q14	bash examples/core/arrays-strings/verify.sh	776–842	success
+17	68	Verify CORE-RECORDS + CORE-IMMUTABLE runnable	CORE_Q15	bash examples/core/records-immutability/verify.sh	843–883	success
+18	71	Verify CORE-SEALED + CORE-PATTERNS Java 21 runnable	CORE_Q16	bash examples/core/sealed-patterns/verify.sh	884–929	success
+19	74	Verify CORE-ENUMS + CORE-CONTROL Java 21 runnable	CORE_Q17	bash examples/core/enums-control/verify.sh	930–944	success
+20	77	Verify CORE-SYNTAX + CORE-OPERATORS Java 21 runnable	CORE_Q18	bash examples/core/syntax-operators/verify.sh	945–959	success
+21	80	Verify CORE-ASSERT + CORE-OPTIONAL Java 21 runnable	CORE_Q19	bash examples/core/assert-optional/verify.sh	960–974	success
+22	83	Verify CORE-ANNOTATIONS + CORE-REFLECTION Java 21 and JPMS runnable	CORE_Q20	bash examples/core/annotations-reflection/verify.sh	975–989	success
+23	86	Verify CORE-MODULES + CORE-CLASSLOADER Java 21 and JPMS runnable	CORE_Q21	bash examples/core/modules-classloader/verify.sh	990–1004	success
+24	89	Verify CORE-NUMBERS + CORE-DATETIME Java 21 runnable	CORE_Q22	bash examples/core/numbers-datetime/verify.sh	1005–1019	success
+25	92	Verify CORE-REGEX + CORE-UTIL Java 21 runnable	CORE_Q23	bash examples/core/regex-util/verify.sh	1020–1034	success
+26	95	Verify CORE-I18N + CORE-SERIAL Java 21 trusted-only runnable	CORE_Q24	bash examples/core/i18n-serialization/verify.sh	1035–1049	success
+27	98	Verify COL-CONTRACTS + COL-HASH Java 21 runnable	COL_C1	bash examples/collections/contracts-hash/verify.sh	1050–1070	success
+28	101	Verify COL-SEQUENTIAL + COL-ITER Java 21 runnable	COL_C2	bash examples/collections/sequential-iter/verify.sh	1071–1091	success
+29	104	Verify COL-SORTED + COL-HEAP Java 21 runnable	COL_C3	bash examples/collections/sorted-heap/verify.sh	1092–1112	success
+30	107	Verify COL-CONCURRENT + COL-TRADEOFFS Java 21 runnable	COL_C4	bash examples/collections/concurrent-tradeoffs/verify.sh	1113–1133	success

@@ -1,0 +1,49 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-01	P0	DEPTH	D-A10	OK	YES	N11–101	inner neither explicit nor implicit static; exact P01/02; Probe local enum/interface/record, Types.Member, separate enclosing owners	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-02	P0	OK	Q	OK	NO	N55–97,186	qualified this and receiver vs access; exact P02; N09/N14; own 67/68/204	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-03	P0	DEPTH	D-A10	OK	YES	N97,152–186,224–253	local static-context capture, anonymous own this and superclass owner; qualified super, diamond/scope cases	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-04	P0	DEPTH	D-A10	OK	YES	N103–150	P03–05 static initialization Java21; N18 and OuterStatic/CaptureStatic/TypeStatic reject	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-05	P0	DEPTH	D-A10	OK	YES	N152–186; F137–178	P06/P16, branch both67/68, enhanced-for suppliers67/68, same assignment/basic for and N03–05/N16 reject	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-06	P0	OK	Q	OK	NO	N188–203; F139–180	P08=68 and adapted array mutation; final local reference not immutable object	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-07	P0	OK	Q	OK	NO	N224–253; F182–219	P07=false,true, N06/N20 reject static this/field; own anonymous distinct identity	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-08	P0	DEPTH	D-A10	OK	YES	F11–63,89	SAM public Object exclusion, not sealed; P17, N15; generic method ref/Functional API composition own; Q09 related rules	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-09	P0	DEPTH	D-A10	OK	YES	F65–91	P09, N07 target missing, generic lambda rejected, generic method ref and Runnable&Serializable actual invocation	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-10	P0	DEPTH	D-A10	OK	YES	F93–135,240–275	throw-only both, missing return, Runnable method invocation discard, N08/N12, checked target vs receiver factory	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-11	P0	OK	Q	OK	NO	F277–310	exact P10 static field and References; Probe static target call counter 0→1; B4a adjacent	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-12	P0	ERROR	B4a	OK	YES	F277–370; README B4a	3/3 exact runner incl tr_TR, historic hi/HI control fails, actual locale agent, exact References and LocaleCaseProbe under three configs	#7162894847
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-13	P0	DEPTH	D-A10	OK	YES	F286–312; N97	P10 ctor, own constructor count deferred, int[]::new length67, super::f 67, innerCtor lexical owner and negative; B4a preserved	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-14	P0	DEPTH	D-A10	OK	YES	F372–435	P11/P12 exact, exact ReceiverTiming 1,3; field reread bound1 late67; receiver factory checked exception; B4a preserved	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-15	P0	DEPTH	D-A10	OK	YES	F437–462	P13 int, N11 ambiguity, RefAmbiguous static/instance competition, explicit lambda 1/67, boxing/unboxing/discard	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-16	P0	OK	Q	OK	NO	N20,205–222	P15 and N13, local record implicit static and explicit component argument; own local record	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-17	P1	DEPTH	D-A10	OK	NO	F221–238; N186	N19, BadLambdaShadow, MixedVar negative; own var pair67, qualified this shadow204	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-18	P1	DEPTH	D-A10	OK	NO	N182–184; F137–178	N16 reject despite later assignment, both blank-local branches valid	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-19	P1	OK	Q	OK	NO	F182–219,435	N06/N20 reject, explicit receiver and field reread own; local EF distinct field	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-20	P1	DEPTH	D-A10	OK	NO	F275,308,312,439	N10/N17 return/arity, CheckedRef/BadEval, boxed/unboxed and void discard	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-21	P1	OK	Q	OK	NO	F464–468	JLS15.27.4 identity unspecified; no lambda identity experiment asserted	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-22	P1	OK	Q	OK	NO	N99–101,276–280	retention design risk, no synthetic-field guarantee or GC claim; owner association tested	historical OK; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-23	P1	DEPTH	D-A10	OK	NO	F89,437–462	generic function descriptor method ref vs lambda, intersection and overload ambiguity; no exhaustive inference	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-24	P1	DEPTH	D-A10	OK	NO	N224–253,278–280; F182–206	P07, own anonymous two objects/same class observation, explicit generic extra/diamond private helper and nonprivate negative; constructor rules	#7225892483
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-25	P2	BOUND	Q	BOUND	NO	N22,296; F464–466	implementation/classfile/invokedynamic separate, no bytecode investigation	historical BOUND; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-26	P2	BOUND	Q	BOUND	NO	F89,462,506	actual generic ref and intersection minimal contrast, full erasure/bridge/inference separate	historical BOUND; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-27	P2	BOUND	Q	BOUND	NO	F89,468,507	intersection Serializable membership observed, serialization not run	historical BOUND; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-28	P2	BOUND	Q	BOUND	NO	F508,531–535	actual streams/advanced/utility links, no pipeline execution in this audit	historical BOUND; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-29	P2	BOUND	Q	BOUND	NO	N203,297; F180,435,468	capture does not imply thread safety; no concurrency test	historical BOUND; Q recheck
+requirement	A10/CORE-NESTED-FUNCTIONS.md/NF-30	P2	BOUND	Q	BOUND	NO	N298; F466,510	performance/allocations not measured	historical BOUND; Q recheck
+finding	JC-A10-B01	BLOCKER	FIXED	B4a	RESOLVED_PASS	YES	F288–370,372–435; README B4a	NF12 (+NF11–14 regression); exact current3/3 JVM config runner, exact historic G1 source and counterfactual hi/HI tr_TR fails; actual codepoints and direct locale probes; no native locale claim	#7162894847
+finding	JC-A10-N01	P1	FIXED	D-A10	RESOLVED_PASS	NO	N11–22,205–222	NF01/16; JLS8.1.3/14.3/9.5; own member/interface implicit static plus local enum/interface/record	#7225892483
+finding	JC-A10-N02	P1	FIXED	D-A10	RESOLVED_PASS	NO	N97	NF01/03; own separate owner67/68, static Sub owner.super, qualified anonymous and static local captures; no synthetic fields guarantee	#7225892483
+finding	JC-A10-N03	P1	FIXED	D-A10	RESOLVED_PASS	NO	N103–150	NF04; P03–05, OuterStatic/CaptureStatic/TypeStatic reject, N18 parser reject; declaration vs static context	#7225892483
+finding	JC-A10-N04	P1	FIXED	D-A10	RESOLVED_PASS	NO	N152–184; F137–178	NF05/18; both branch paths, enhanced-for 67/68, SameValue/BasicFor/N03–05/N16 reject; exact DA/EF norm	#7225892483
+finding	JC-A10-N05	P1	FIXED	D-A10	RESOLVED_PASS	NO	N224–253	NF03/24; implicit constructor norm, extra explicit generic vs diamond private helper valid, nonprivate DiamondExtra reject; enum constant boundary	#7225892483
+finding	JC-A10-N06	P1	FIXED	D-A10	RESOLVED_PASS	NO	N79,186; F221–238	NF02/03/17; Probe id69+68+67=204, local self name valid, LocalScope reject, lambda shadow negatives	#7225892483
+finding	JC-A10-N07	P2	FIXED	D-A10	RESOLVED_PASS	NO	N99–101,276	NF05/22; EF/DA stated as language semantics, no physical stack or motive claim; retention conditional	#7225892483
+finding	JC-A10-N08	P2	FIXED	D-A10	RESOLVED_PASS	NO	N249,278–280	NF24; two evaluations distinct anonymous objects and same runtime Class observed; not lambda identity guarantee	#7225892483
+finding	JC-A10-N09	P1	FIXED	D-A10	RESOLVED_PASS	NO	F65–91	NF08/09/23; generic SAM ref both int/String, GenericLambda reject, intersection call + Serializable membership not serialization	#7225892483
+finding	JC-A10-N10	P1	FIXED	D-A10	RESOLVED_PASS	NO	F47–63	NF08; functional API table actual signatures, primitive vs boxed boundary; compose/andThen 67/68; no performance claim	#7225892483
+finding	JC-A10-N11	P1	FIXED	D-A10	RESOLVED_PASS	NO	F93–135	NF10; both throw-only targets invoked, method call discard, MissingReturn/N12 reject; exact void/value block rule	#7225892483
+finding	JC-A10-N12	P1	FIXED	D-A10	RESOLVED_PASS	NO	F221–238	NF17; var pair67, MixedVar and N19/BadLambdaShadow reject, local scope vs field shadow rule	#7225892483
+finding	JC-A10-N13	P1	FIXED	D-A10	RESOLVED_PASS	NO	F435	NF14/19; bound picks object once, lambda rereads mutable field; observed 1/67; local a EF; not immutable/threadsafe	#7225892483
+finding	JC-A10-N14	P1	FIXED	D-A10	RESOLVED_PASS	NO	F437–462	NF15/20/23; RefAmbiguous rejects, explicit static/instance1/67, boxed/unboxed/discard, N10/N17 return/arity	#7225892483
+finding	JC-A10-N15	P1	FIXED	D-A10	RESOLVED_PASS	NO	F310–312; N97	NF13; constructor invocation delayed own counter, arrays len67, super target67, inner owner and InnerCtor reject	#7225892483
+finding	JC-A10-N16	P1	FIXED	D-A10	RESOLVED_PASS	NO	F240–279	NF10/20; target IOException permitted by Checked and Merged, CheckedRef rejects incompatible, receiver exception creation separate BadEval negative	#7225892483
+finding	JC-A10-N17	P2	FIXED	D-A10	RESOLVED_PASS	NO	F5,13,279,403–435	NF08/12/14; target execution delayed, receiver immediate, null premise explicit and nonsealed wording correct; exact P11/P12 + static/ctor counters + dynamic locale	#7225892483

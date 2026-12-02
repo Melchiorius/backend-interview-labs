@@ -1,0 +1,43 @@
+kind	key	current_evidence	q_result
+fixture	R01	R01=Ada:67	exact G1 source replay and exact tracked fixture match
+fixture	R02	R02=true	exact G1 source replay and exact tracked fixture match
+fixture	R03	R03=true	exact G1 source replay and exact tracked fixture match
+fixture	R04	R04=true	exact G1 source replay and exact tracked fixture match
+fixture	R05	R05=Bob	exact G1 source replay and exact tracked fixture match
+fixture	R06	R06=age	exact G1 source replay and exact tracked fixture match
+fixture	R07	R07=false	exact G1 source replay and exact tracked fixture match
+fixture	R08	R08=true	exact G1 source replay and exact tracked fixture match
+fixture	R09	R09=true	exact G1 source replay and exact tracked fixture match
+fixture	R10	R10=true	exact G1 source replay and exact tracked fixture match
+fixture	R11	R11=false	exact G1 source replay and exact tracked fixture match
+fixture	R12	R12=ok	exact G1 source replay and exact tracked fixture match
+fixture	R13	R13=false	exact G1 source replay and exact tracked fixture match
+fixture	R14	R14=true	exact G1 source replay and exact tracked fixture match
+fixture	R15	R15=person	exact G1 source replay and exact tracked fixture match
+fixture	R16	R16=0	exact G1 source replay and exact tracked fixture match
+fixture	I01	I01=[A, B]	exact G1 source replay and exact tracked fixture match
+fixture	I02	I02=[A]	exact G1 source replay and exact tracked fixture match
+fixture	I03	I03=[A, B]	exact G1 source replay and exact tracked fixture match
+fixture	I04	I04=UOE	exact G1 source replay and exact tracked fixture match
+fixture	I05	I05=NPE	exact G1 source replay and exact tracked fixture match
+fixture	I06	I06=67	exact G1 source replay and exact tracked fixture match
+fixture	I07	I07=67	exact G1 source replay and exact tracked fixture match
+fixture	I08	I08=false	exact G1 source replay and exact tracked fixture match
+fixture	I09	I09=[1, 0, 0]	exact G1 source replay and exact tracked fixture match
+fixture	I10	I10=empty	exact G1 source replay and exact tracked fixture match
+negative	N01_Extends	expected: '{'	isolated javac exit1; expected key matched
+negative	N02_InstanceField	record.cannot.declare.instance.fields	isolated javac exit1; expected key matched
+negative	N03_Initializer	instance.initializer.not.allowed.in.records	isolated javac exit1; expected key matched
+negative	N04_FinalWrite	cant.assign.val.to.var: final	isolated javac exit1; expected key matched
+negative	N05_CompactField	cant.assign.val.to.var: final	isolated javac exit1; expected key matched
+negative	N06_CompactReturn	canonical.cant.have.return.statement	isolated javac exit1; expected key matched
+negative	N07_CanonicalName	canonical.with.name.mismatch	isolated javac exit1; expected key matched
+negative	N08_PrivateCanonical	canonical.must.not.have.stronger.access	isolated javac exit1; expected key matched
+negative	N09_DuplicateComponent	already.defined: kindname.record.component	isolated javac exit1; expected key matched
+negative	N10_AbstractRecord	mod.not.allowed.here: abstract	isolated javac exit1; expected key matched
+negative	N11_ExtendRecord	cant.inherit.from.final: R11	isolated javac exit1; expected key matched
+negative	N12_OverloadNoDelegate	first.statement.must.be.call.to.another.constructor	isolated javac exit1; expected key matched
+negative	N13_AccessorType	accessor.return.type.doesnt.match	isolated javac exit1; expected key matched
+negative	N14_ReservedComponent	illegal.record.component.name	isolated javac exit1; expected key matched
+negative	N15_GenericPrimitive	type.req.ref	isolated javac exit1; expected key matched
+negative	N16_NonCanonicalNoFields	first.statement.must.be.call.to.another.constructor	isolated javac exit1; expected key matched

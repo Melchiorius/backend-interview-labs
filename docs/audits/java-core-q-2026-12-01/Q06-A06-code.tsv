@@ -1,0 +1,34 @@
+start	end	language	evidence
+21	31	java	contextual multiple interfaces; Extra adapted
+47	49	java	contextual upcast, Extra and Probe
+61	94	java	standalone Dispatch manually transcribed; 1149B/FNV 15688c02 matches source; strict compile/run
+98	105	text	six lines observed in Dispatch stdout
+109	112	sh	documented commands; equivalent strict compile with other isolated sources/out, java -cp out Dispatch
+124	130	java	negative return-only overload; exact runner BadReturnOnlyOverload alternative
+144	147	java	contextual Base.kind/Derived.kind in Dispatch
+153	157	java	negative instance for static; exact runner BadInstanceForStatic; independent opposite BadStaticForInstance
+167	174	java	contextual; adapted Probe.FieldBase/FieldChild both directions and different types
+196	209	java	contextual; exact runner private call and child-name contrast
+215	222	java	contextual separate api file; own adapted Origin/Direct plus exact runner base package case
+224	230	java	paired client context with previous block; direct own contrast
+251	271	java	standalone PrivateFinalDemo manually transcribed, 741B/FNV b4de7e3f matches source; strict compile/run
+277	284	java	separate api file; own equivalent StaticBase
+286	297	java	paired client file; own InstanceChild plus Probe wrapper (not literal main)
+307	312	java	contextual positive override; Dispatch and runner
+316	321	java	negative @Override on overload; exact BadOverrideOverload variant
+335	338	java	negative final class; BadExtendsFinal variant
+340	345	java	negative final instance; exact runner BadOverrideFinal variant
+347	352	java	negative final static; exact runner BadHideFinalStatic variant
+362	367	java	contextual wider access; normative JLS8.4.8.3, analogous positive StaticChild and actual Derived public override
+371	376	java	negative narrower access; exact BadNarrowAccess
+382	389	java	covariant contextual; runner result and own static covariance
+395	401	java	negative reference result; exact BadCovariantReturn
+411	421	java	contextual covariance plus narrower checked; exact runner two methods, own static joint contrast
+425	432	java	negative broader checked; BadCheckedThrows and own StaticThrows variants
+442	451	java	contextual commented ambiguity; Probe.Printer adapted plus NullAmbiguous isolated
+463	470	java	contextual abstract/concrete; Probe.Concrete adapted
+476	482	java	contextual class vs default; Extra adapted
+492	504	java	contextual early virtual call; Probe observed0/code67, no literal InitDemo run
+516	531	java	adapted nested MessageStore/SilentStore in Probe
+537	551	java	adapted nested OptionalSaver in Probe; conforming/broken/null cases
+576	578	sh	exact bash runner independently executed after all18 blob checks

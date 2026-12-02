@@ -1,0 +1,84 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-01	P0	DEPTH	D-A18a	OK	YES	S11–28,166–208	JLS7.3/7.6 ordinary/modular; Example exact; Names/Other/package-info/Use compile0 warnings; G1 N16	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-02	P0	DEPTH	D-A18a	OK	YES	S24–28,166–208	Names/Other explicit files package p regardless directory; exact package example, unnamed negative	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-03	P0	DEPTH	D-A18a	OK	YES	S38–57,166–208	ImportDemo and package exact; SyntaxQ Entry/comparingByKey; Names/Use overloaded static/member type	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-04	P0	DEPTH	D-A18a	OK	YES	S59–69,315	G1 SY11–13; Choice mismatch, Shadow/Wild/BothSingle/BothSingleLong own results; JLS6.4.1/15.12.2.1	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-05	P0	DEPTH	D-A18a	OK	YES	S38–57,69,105,166–208	ImportDemo qualified; SyntaxQ type-context obscuring, duplicate/explicit List, canonical name; PK03	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-06	P0	OK	Q/04	OK	NO	S24–28,220	G1 exact SY09/SY10 rejection; Names package-private siblings allowed	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-07	P0	OK	Q/04	OK	NO	S73–95	ScopeDemo exact, SyntaxQ separate blocks; G1 SY03	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-08	P0	OK	Q/04	OK	NO	S76–91	ScopeDemo exact18 and SyntaxProbe SY01/02	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-09	P0	DEPTH	D-A18a	OK	YES	S73–95	G1 SY01; BlockRedeclare/LambdaRedeclare; SyntaxQ nested class exception	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-10	P0	ERROR	D-A18a	OK	YES	S93–95,265–272,289	OwnInitializer DA reject; MissingBefore unresolved; SyntaxQ pre field67 and local7; original ERROR resolved	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-11	P0	DEPTH	D-A18a	OK	YES	S109–126	AssignmentFlow exact67/0; SyntaxQ if(true)67; DAConstant/BlankFinal/G1 SY04	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-12	P0	DEPTH	D-A18a	OK	YES	S128–146	LocalInference exact67; SyntaxQ standalone target, diamond Object, non-denotable, lambda/resource/for positions; G1 SY05–08	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-13	P0	DEPTH	D-A18a	OK	YES	S148–164	CaptureDemo exact68; SyntaxQ branch DA67/68, referent mutation; CaptureSame/Inc/DA	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-14	P0	DEPTH	D-A18a	OK	YES	S30–32,254–259	Launch compile0 Child test1; NoMain/NonStaticMain launcher exit1; SY10 witharg false	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-15	P0	DEPTH	D-A18a	OK	YES	S11,34,230	JLS3.3/3.8/3.9; SyntaxQ var identifier/unicode newline/escape eligibility; VarType/Underscore/UnicodeBad/G1 SY16	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-16	P0	OK	Q/04	OK	NO	S55,224	G1 SY17 exact reject; adapted positive real static imports MIN_PRIORITY/CASE_INSENSITIVE_ORDER	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-01	P0	OK	Q/04	OK	NO	O13–16,18–32	G1 OP01/02 and exact OrderDemo; grouping not scheduling	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-02	P0	DEPTH	D-A18b	OK	YES	O13–34	OpsQ X/X/RAB/RA with exact exception oracle, observable order; G1 OP21/25	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-03	P0	DEPTH	D-A18b	OK	YES	O36–59	IncrementDemo exact67:69:69,4; OpsQ byte/char/Integer/null; G1 OP03/13 and IncValue	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-04	P0	DEPTH	D-A18b	OK	YES	O63–87	AssignmentDemo exact; OpsQ simple/compound array checks/saved LHS; G1 OP02/10 and BoxedCompound	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-05	P0	OK	Q/04	OK	NO	O95–116	PromotionDemo exact MIN; OpsQ int multiply before widening; normative no implicit overflow exception	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-06	P0	ERROR	D-A18b	OK	YES	O118–142,270–272	DivisionDemo exact; OpsQ int/long MIN/-1 and remainder zero, four exact ArithmeticException; literal Zero compile warning/run1; original ERROR resolved	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-07	P0	DEPTH	D-A18b	OK	YES	O95–116,214–216	OpsQ overload hierarchy double/float/long/int and widening timing; exact PromotionDemo/ConditionalDemo	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-08	P0	DEPTH	D-A18b	OK	YES	O144–161	ShiftDemo exact; OpsQ left type even right long, negative distance, discarded bits; G1 OP06/16	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-09	P0	DEPTH	D-A18b	OK	YES	O163–192	BooleanEval exact; OpsQ false&&null/hit skip, exact null condition	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-10	P0	ERROR	D-A18b	OK	YES	O165–192,299,340,390	OpsQ each &,|,^ normal1 and abrupt-left0 exact exceptions; original ERROR resolved	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-11	P0	DEPTH	D-A18b	OK	YES	O165–192	BooleanEval and OpsQ true||null/hit skip; G1 OP14 trace	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-12	P0	DEPTH	D-A18b	OK	YES	O194–216	ConditionalDemo exact; OpsQ both flag branches, numeric types, target lambda, selected null; BadConditionalCondition	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-13	P0	OK	Q/04	OK	NO	O218–238	ConcatDemo exact; G1 OP16/17 and OpsQ static String domain	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-14	P0	DEPTH	D-A18b	OK	YES	O240–258	OpsQ numeric/boolean unbox and ref/null, IncompatibleWrappers and G1 OP12	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-15	P0	DEPTH	D-A18b	OK	YES	O244–258	FloatingEquality exact; OpsQ primitive NaN/zero vs Double.equals; API	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-16	P0	OK	Q/04	OK	NO	O63–87	AssignmentDemo saved a=4; OpsQ saved-array68:1; G1 OP20	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-17	P0	DEPTH	D-A18b	OK	YES	O15–34	OrderDemo exact67:LR; OpsQ earlier argument abort X and receiver null RAB	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-18	P0	DEPTH	D-A18b	OK	YES	O89–91	OpsQ assignment byte type; NonVariableAssignment; G1 OP25 and OP10	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-19	P0	DEPTH	D-A18b	OK	YES	O260–264	OpsQ flags/~ / ! / unary promotion; operator-domain negatives	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-20	P0	DEPTH	D-A18b	OK	YES	O140–142,266–272	Zero runtime vs ConstZeroCase/ConstInvoke/ConstLong/ConstNonFinal; final int k and narrow boxing; G1 OP09/27	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-17	P1	DEPTH	D-A18a	OK	NO	S97–107	SyntaxQ hiding67/68 and type-vs-expression; Obscure cant.deref; links inheritance/access	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-18	P1	DEPTH	D-A18a	OK	NO	S59–69,315	JLS explicit vs on-demand; exact G1 SY11–13; fresh mixed/static overload contrasts and actual javac mismatch	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-19	P1	OK	Q/04	OK	NO	S166–208	Exact 2-file G1 positive & SY15 hidden negative with both sources	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-20	P1	OK	Q/04	OK	NO	S24–28	Names/Other compile0 with two lint warnings; G1 filename rejects; host-rule boundary	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-21	P1	ERROR	D-A18a	OK	YES	S34,128–146	SyntaxQ var/targetless/anonymous/diamond/cast-null/positions; VarType/VarLambda/VarRef/VarArray/VarMixed; original ERROR resolved	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-22	P1	DEPTH	D-A18a	OK	NO	S34,230	SyntaxQ exact raw escape newline and escaped backslash length6 vs Z; UnicodeBad; JLS3.3	#7226790244
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-23	P1	OK	Q/04	OK	NO	S38–69,208	Import scope/access; G1 SY15/SY17 and UnnamedUse; positive package	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-21	P1	OK	Q/04	OK	NO	O220–236	String language + not overloadable user operator; ObjectConcat rejects	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-22	P1	DEPTH	D-A18b	OK	NO	O144–161	OpsQ byte promoted int, right long does not widen left, negative distance; exact ShiftDemo	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-23	P1	DEPTH	D-A18b	OK	NO	O36–59,63–87	OpsQ boxed inc/compound assignment traps; exact IncrementDemo/AssignmentDemo	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-24	P1	DEPTH	D-A18b	OK	NO	O218–238	OpsQ xtruenullnull; ObjectConcat; JLS5.1.11, no fixed lowering/perf	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-25	P1	DEPTH	D-A18b	OK	NO	O194–216	OpsQ both branches and target typing, exact ConditionalDemo; no poly numerical	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-26	P1	DEPTH	D-A18b	OK	NO	O116,266–272	OpsQ narrow-box and constant case; ConstLong/NonFinal/Invoke/ZeroCase; G1 OP15	#7227741384
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-24	P2	BOUND	Q/04	BOUND	NO	S232–234,311	Modular CU norm only; JPMS/preview/alternate launcher/compilers boundary	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-25	P2	BOUND	Q/04	BOUND	NO	S235,311	Classloading/Reflection/IDE boundary explicit	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/SY-26	P2	BOUND	Q/04	BOUND	NO	S236,305	Flow scope delegated to CORE-PATTERNS Q16; not recounted	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-27	P2	BOUND	Q/04	BOUND	NO	O256,276,380	Floating extremes P2 not full experiment	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-28	P2	BOUND	Q/04	BOUND	NO	O277,380	JMM separate, concurrency/semaphore link only, no full JMM	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-29	P2	BOUND	Q/04	BOUND	NO	O278,380	JIT/GC/JMH/bytecode/optimization boundary	original A18; regression Q
+requirement	A18/CORE-SYNTAX-OPERATORS.md/OP-30	P2	BOUND	Q/04	BOUND	NO	O279,380,394	Bounded array/boxing checks, not exhaustive	original A18; regression Q
+finding	JC-A18-N01	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S11–28,166–208	Names/Other/package-info/Use compile0 two expected lint warnings; exact Example/package and G1 filename/grammar negatives	#7226790244
+finding	JC-A18-N02	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S34,144–146,230	SyntaxQ var identifier/Unicode eligibility; VarType/Underscore/UnicodeBad; JLS3.3/3.9	#7226790244
+finding	JC-A18-N03	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S30–32,254–259	Launch exact own sources, Child inherited varargs1, NoMain/NonStaticMain launcher reject; SY10 args false	#7226790244
+finding	JC-A18-N04	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S38–57,69,166–208	SyntaxQ member-type/static import, Names/Use overloaded and member type; canonical/binary/unnamed negative	#7226790244
+finding	JC-A18-N05	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S59–69,315	Fresh mixed Choice rejected cant.apply.symbol on javac; Shadow/Wild/BothSingle/Long contrasts; fresh JLS6.4.1/15.12.2.1 normative discrepancy explicitly preserved	#7226790244
+finding	JC-A18-N06	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S73–95,265–272,289	OwnInitializer/MissingBefore separate DA/name errors; SyntaxQ field pre=67/local7/nested67; block/lambda rejections	#7226790244
+finding	JC-A18-N07	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S97–107	SyntaxQ hiding and type-vs-expression obscuring; Obscure cant.deref; cross inheritance	#7226790244
+finding	JC-A18-N08	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S109–126	SyntaxQ DA if(true), DAConstant/BlankFinal; exact AssignmentFlow; field default distinct	#7226790244
+finding	JC-A18-N09	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S128–146,34	SyntaxQ standalone var/diamond/cast-null/anonymous/for/resource/all-var lambda; 7 specific invalid forms	#7226790244
+finding	JC-A18-N10	P1	FIXED	D-A18a	RESOLVED_PASS	NO	S148–164	SyntaxQ branch-assigned EF, referent mutation; CaptureSame/Inc/DA	#7226790244
+finding	JC-A18-N11	P2	FIXED	D-A18a	RESOLVED_PASS	NO	S242–259,311–317	Historical G1/CI status with exact SHA and no inheritance claim; current marker vs direct replay distinct	#7226790244
+finding	JC-A18-N12	P2	FIXED	D-A18a	RESOLVED_PASS	NO	S261–272,276–305	Independent prediction/diagnosis tasks (scope/import/var/DA) with separate answer and actual probes	#7226790244
+finding	JC-A18-N13	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O13–34,390	OpsQ exact abrupt left/early arg/receiver-null and static-through-expression traces; cross parameters	#7227741384
+finding	JC-A18-N14	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O36–59	OpsQ byte/char/Integer result type, null NPE, non-variable result; exact IncrementDemo and negatives	#7227741384
+finding	JC-A18-N15	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O63–87,390	OpsQ array simple/compound check timing, index exception, saved array value, BoxedCompound	#7227741384
+finding	JC-A18-N16	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O95–116	OpsQ four promotion types and late/early -1889934592/6700000000; exact PromotionDemo	#7227741384
+finding	JC-A18-N17	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O138–142,270–272,390	OpsQ int/long MIN/-1 remainder0, four exact zero exceptions, floorDiv; literal Zero warning then runtime	#7227741384
+finding	JC-A18-N18	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O144–161	OpsQ unary promotions/left shift type & distance/mask/negative; exact ShiftDemo	#7227741384
+finding	JC-A18-N19	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O163–192,299,340,390	OpsQ six abrupt-left exact exceptions for &,|,^, normal per-op counter and short skip/null; G1 and exact BooleanEval	#7227741384
+finding	JC-A18-N20	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O194–216	OpsQ both branches numeric/boolean standalone vs reference poly, selected null; exact ConditionalDemo	#7227741384
+finding	JC-A18-N21	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O240–258	OpsQ primitive+boxed and ref-null, incompatible wrapper negative, NaN/signed-zero contracts	#7227741384
+finding	JC-A18-N22	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O89–91	OpsQ type(dest=67)=byte, NonVariableAssignment; previous side effects retained	#7227741384
+finding	JC-A18-N23	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O260–264	OpsQ bitmask/unary/relational; FloatBitwise/BoolNotInt/ReferenceRelational etc	#7227741384
+finding	JC-A18-N24	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O116,266–272	OpsQ final int constant narrow-box/label, ConstLong/NonFinal/Invoke/ZeroCase; Zero warning and runtime error distinct	#7227741384
+finding	JC-A18-N25	P1	FIXED	D-A18b	RESOLVED_PASS	NO	O218–238	OpsQ static String conversion and null toString; ObjectConcat reject; cross strings96	#7227741384
+finding	JC-A18-N26	P2	FIXED	D-A18b	RESOLVED_PASS	NO	O32,274–279,326,359,378–382	CORE-PARAMS, correct current links, scoped concurrency/semaphore, historical CI/NOT RUN	#7227741384
+finding	JC-A18-N27	P2	FIXED	D-A18b	RESOLVED_PASS	NO	O314–322,299,340,384–394	OpsQ mixed20 and transfer21/false:0 fresh execution, separate answers; escaped OR table, historical attribution	#7227741384

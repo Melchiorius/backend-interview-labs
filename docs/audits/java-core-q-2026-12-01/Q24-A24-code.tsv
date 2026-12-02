@@ -1,0 +1,23 @@
+article	fence_lines	FNV1a64_UTF16	context	javac_exit	JVM_exit	observed_stdout_or_exception
+internationalization.md	15–26	f32373133f6b84c3	normal; imports lifted and context/main supplied	0	0	sr-Latn-RS;sr:Latn:RS;en-US:de-DE;en-US-u-nu-latn
+internationalization.md	34–39	c58eb4c654dc4c37	context + label assertion; imports lifted and context/main supplied	0	0	empty
+internationalization.md	58–72	e8517e42f004ac87	normal; imports lifted and context/main supplied	0	0	12,345.67;12.345,67;44;46
+internationalization.md	78–89	c0b4718dae523ce9	context + pattern/value assertion; imports lifted and context/main supplied	0	0	empty
+internationalization.md	93–100	a2a3ba5e2dd6e783	normal; imports lifted and context/main supplied	0	0	BigDecimal:67.25
+internationalization.md	116–126	30f43e872fcdfe36	intentional runtime failure; imports lifted and context/main supplied	0	1	12345.67:9:13; IllegalArgumentException exit1
+internationalization.md	150–163	f6f0ab0712cfa4c3	normal; imports lifted and context/main supplied	0	0	2;3;68
+internationalization.md	169–175	4fad5e9ec6eb6e78	normal; imports lifted and context/main supplied	0	0	68;67:2
+internationalization.md	183–196	b53bcd73b8327240	normal; imports lifted and context/main supplied	0	0	March 30, 2024;30. März 2024;2024-03-30T12:34:56Z;true
+internationalization.md	204–215	f00730924625351c	normal; imports lifted and context/main supplied	0	0	2024-03-30;๒๕๖๗-๐๓-๓๐;2024-03-31 00:34
+internationalization.md	223–229	10a8d979fb208ac2	normal; imports lifted and context/main supplied	0	0	title;tıtle
+internationalization.md	237–260	ee44ec77a49d0eb2	complete MessagesDemo.java, unmodified	0	0	Welcome;Willkommen
+internationalization.md	276–282	469408719401d63c	normal; imports lifted and context/main supplied	0	0	2;2
+internationalization.md	294–300	de491b5d15b195f2	intentional runtime failure; imports lifted and context/main supplied	0	1	empty; MalformedInputException exit1
+serialization.md	19–37	bb2ab20ff78c605d	context record declaration and own ByteArray roundtrip; imports lifted and context/main supplied	0	0	ready:67
+serialization.md	45–54	c7b639aa52369559	context local Entry declaration; imports lifted and context/main supplied	0	0	67
+serialization.md	64–76	f5887474e8e25b78	context declaration and instantiate/name assertion; comments not executable; imports lifted and context/main supplied	0	0	empty
+serialization.md	88–103	abe2f442a2ba66c5	context cyclic graph construction + assertion; comments not executable; imports lifted and context/main supplied	0	0	empty
+serialization.md	119–130	a45c509be21e5bc3	context record declaration + valid constructor; imports lifted and context/main supplied	0	0	empty
+serialization.md	142–157	c7002b90c7df6f87	context class declaration + instantiation; imports lifted and context/main supplied	0	0	empty
+serialization.md	169–173	e6b38a73d6df76bb	context enum declaration + name assertion; imports lifted and context/main supplied	0	0	empty
+serialization.md	183–192	3171f29ff83b60b5	context stub Node and filter construction + nonnull assertion; actual rejection in runner and Q24c; imports lifted and context/main supplied	0	0	empty

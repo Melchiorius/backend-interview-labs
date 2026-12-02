@@ -1,0 +1,72 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-01	P0	DEPTH	D-A19a	OK	YES	A7–28,96	JLS14.10; exact A31 both modes; A0/A1; AssertQ manual throw independently of flags, ordinary method contract not framework	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-02	P0	OK	Q/04	OK	NO	A9–26,98–122	Exact A12/A31/A105; both modes counts 0:0 vs 2:1; void detail negative	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-03	P0	DEPTH	D-A19a	OK	YES	A53–94,331	13 scoped JVM rows, 9 exact AssertProbe launches; class/package specificity and actual vs desired	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-04	P0	DEPTH	D-A19a	OK	YES	A68–94	-esa user false; -ea -dsa user true, system execution not measured	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-05	P0	DEPTH	D-A19a	OK	YES	A26,193–199	AssertQ exact class, absent/null detail, Throwable cause, catch(Exception) excludes Error and direct throw; A0/A1 AS03/12	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-06	P0	DEPTH	D-A19a	OK	YES	A98–126	AssertQ side effects and abrupt identity; exact A105; AssertDA rejects; JLS16.2.8	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-07	P0	OK	Q/04	OK	NO	A128–158	Exact Request both modes; A0/A1 AS09–11; mandatory checks not assertion policy; security anti-pattern normative	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-08	P0	DEPTH	D-A19a	OK	YES	A160–179	AssertQ identity, factory/get, bound receiver, null-casts, exact message supplier failure; AmbiguousNull	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-09	P0	OK	Q/04	OK	NO	A130–156	Exact Request both modes, G1 AS10/11/13/14; API contract choice	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-10	P0	OK	Q/04	OK	NO	A9–16,279–283	Exact G1 A-N01/02; Boolean null runtime; assert statement not expression	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-11	P0	OK	Q/04	OK	NO	A249–259	Request/UserLookup exact; OptionalQ empty vs exceptions; contrast AS03/AS09–11/OT02	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-01	P0	DEPTH	D-A19b	OK	YES	O25–39	OptionalQ null wrapper NPE, empty-string/zero/collection present; API note not type enforcement	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-02	P0	OK	Q/04	OK	NO	O29–39	OptionalQ of(null) exact NPE, ofNullable null empty; G1 OT03/04	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-03	P0	OK	Q/04	OK	NO	O10–39	Exact RepositoryExample true:false/false:true; G1 OT01/02	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-04	P0	OK	Q/04	OK	NO	O43–56	Exact O46 + OptionalQ get/orElseThrow NSEE; API note not ban	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-05	P0	DEPTH	D-A19b	OK	YES	O74–106	Exact FallbackDemo Java:1/Java:1/fallback:2; OptionalQ eager fail identity	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-06	P0	DEPTH	D-A19b	OK	YES	O74–106	OptionalQ factory/get2:1, null receiver, external null, same-thread get; exact FallbackDemo and G1 OT22/23	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-07	P0	DEPTH	D-A19b	OK	YES	O108–147	Exact O113/O139; OptionalQ nested wildcard Number target, or(null)/null result, G1 O-N07	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-08	P0	DEPTH	D-A19b	OK	YES	O149–190	Exact O154/O183; OptionalQ variance, nested, sync map vs lazy stream and checked failure; G1 O-N05	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-09	P0	DEPTH	D-A19b	OK	YES	O159–190	Exact O162/O183; OptionalQ flatten vs nested, null mapper result NPE; G1 O-N06	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-10	P0	OK	Q/04	OK	NO	O192–219	Exact FilterDemo true/Java/true:0; OptionalQ empty skips; OT17 absent.map not filter	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-11	P0	DEPTH	D-A19b	OK	YES	O221–244	Exact O226; OptionalQ 6 action null cases and eager factories4:2, abrupt identity	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-12	P0	DEPTH	D-A19b	OK	YES	O43–72	Exact O65 Java/missing; OptionalQ checked IO identity, null selected supplier/result; CheckedPresent	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-13	P0	DEPTH	D-A19b	OK	YES	O246–268	Exact StreamBridge [A,B]; OptionalQ sequential0/1, traversed null wrapper NPE	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-14	P0	DEPTH	D-A19b	OK	YES	O270–307	Exact PrimitiveOptional and O299, OptionalQ specialized suppliers/consumers, zero/unbox/flatten; G1 O-N08	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-15	P0	DEPTH	D-A19b	OK	YES	O309–315	OptionalQ empty equality/hash0, mutable alias and value-based nonidentity; API	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-16	P0	DEPTH	D-A19b	OK	YES	O317–348	Exact UserLookup and O337; OptionalQ saved local vs repeated source; field/parameter design not ban	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-17	P0	OK	Q/04	OK	NO	O149–176,350–364	OptionalQ map(null result) empty vs flatMap/or null result NPE; G1 OT13/20/21	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-18	P0	OK	Q/04	OK	NO	O317–330	Exact UserLookup Java/true/key, distinction absence vs invalid key; failure propagation in OptionalQ	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-12	P1	DEPTH	D-A19a	OK	NO	A201–247,333	Exact Direct/Foo bodies -da/-ea, javap 95 lines; JLS14.10 and 12.4.2; unresolved Direct discrepancy explicitly bounded	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-13	P1	OK	Q/04	OK	NO	A124–126	AssertQ Boolean null: -da skip, -ea NPE exact	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-14	P1	DEPTH	D-A19a	OK	NO	A53–94,331	13 scoped JVM plus 9 exact main launches; Nested desired divergence and specificity verified	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-15	P1	DEPTH	D-A19a	OK	NO	A26,193–199,329	AssertQ condition/detail/toString identity FAIL and no extra detail, null/cause	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-16	P1	OK	Q/04	OK	NO	A128–158	Normative no authorization via disabled assert, no security-system experiment	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-17	P1	DEPTH	D-A19a	OK	NO	A180–191,335	AssertQ full Objects present/absent null fallback matrix plus eager factory; OptionalQ external null	#7254640599
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-19	P1	OK	Q/04	OK	NO	O176,219,234–244	OptionalQ null callback args both states; 8 exact NPE	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-20	P1	OK	Q/04	OK	NO	O100–118,234–244	OptionalQ or(null) both NPE, orElseGet(null) present tolerates, empty NPE	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-21	P1	OK	Q/04	OK	NO	O43–56,346	API get note; exact O46 and guarded local get O337	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-22	P1	DEPTH	D-A19b	OK	NO	O309–315	OptionalQ same equality/hash collision and mutable alias, no identity guarantee	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-23	P1	DEPTH	D-A19b	OK	NO	O270–307	OptionalQ primitive supplier/consumer and null unbox, flatten; three adapted primitive absent API negatives	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-24	P1	DEPTH	D-A19b	OK	NO	O332–348	Exact O337 and OptionalQ changed source; pragmatic get/chain	#7256428753
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-18	P2	BOUND	Q/04	BOUND	NO	A247,317,339	Full classloader/JPMS/agents remains BOUND	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-19	P2	BOUND	Q/04	BOUND	NO	A28,318,339	No actual JUnit integration; ordinary method distinct	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/AS-20	P2	BOUND	Q/04	BOUND	NO	A339	JIT/GC/JMH performance BOUND	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-25	P2	BOUND	Q/04	BOUND	NO	O317,442	Framework/serialization not investigated	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-26	P2	BOUND	Q/04	BOUND	NO	O311,443	JMM/value-based runtime/structured concurrency BOUND	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-27	P2	BOUND	Q/04	BOUND	NO	O305,444,448	Targeted NaN/zero passes; full numeric P2 not promoted	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-28	P2	BOUND	Q/04	BOUND	NO	O305,445	Allocation/JIT benchmarks BOUND	original A19; regression Q
+requirement	A19/CORE-ASSERT-OPTIONAL.md/OT-29	P2	BOUND	Q/04	BOUND	NO	O268,446,448	Sequential null-wrapper contrast only; full parallel/collector matrix BOUND	original A19; regression Q
+finding	JC-A19-N01	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A53–94,331	13 scoped JVM actual, package/class order and specificity; -esa/-dsa user-only observation	#7254640599
+finding	JC-A19-N02	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A74,94,331	Class.desiredAssertionStatus API and distinct nested desired values; actual fixed status, earliest init; no late policy test	#7254640599
+finding	JC-A19-N03	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A201–247,333	Exact Direct/Foo both modes and javap; JLS before-completion rule vs direct=false unresolved; accepted bounded P1 not new bug	#7254640599
+finding	JC-A19-N04	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A26,193–199,329	AssertQ exact AssertionError class/detail/cause, toString and exception identity, catch(Exception), direct throw both modes	#7254640599
+finding	JC-A19-N05	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A98–126	AssertQ two counts and abrupt paths; exact SideEffects; AssertDA negative	#7254640599
+finding	JC-A19-N06	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A160–179,335	AssertQ return identity, String eager, supplier factory/get, bound null receiver, null overload/explicit casts/message and FAIL	#7254640599
+finding	JC-A19-N07	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A180–191,335	AssertQ Objects present/absent null fallback, OptionalQ external null; AS17 only a	#7254640599
+finding	JC-A19-N08	P1	FIXED	D-A19a	RESOLVED_PASS	NO	A7–28,96	JLS assert vs ordinary reached call; manual throw in both modes; not JUnit	#7254640599
+finding	JC-A19-N09	P2	FIXED	D-A19a	RESOLVED_PASS	NO	A245,323–339	Actual vs historical evidence separated; AS12 P1 and P2 explicit; current CI not inherited	#7254640599
+finding	JC-A19-N10	P2	FIXED	D-A19a	RESOLVED_PASS	NO	A285–294	AssertQ transfer 0:0/1:1, mandatory NPE both and factory/get trace; answer separate	#7254640599
+finding	JC-A19-N11	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O25–39	OptionalQ null wrapper and present empty/zero payload; API note not enforced	#7256428753
+finding	JC-A19-N12	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O74–106	OptionalQ eager throws, bound receiver NPE, factory2/get1 synchronous; external null; exact FallbackDemo	#7256428753
+finding	JC-A19-N13	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O43–72	OptionalQ checked IO and FAIL identity, selected null supplier/result, no-arg NSEE; CheckedPresent; exact required method	#7256428753
+finding	JC-A19-N14	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O108–147	Exact seven API signatures and O139 target Number; OptionalQ variance and Invariance negative	#7256428753
+finding	JC-A19-N15	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O149–190	Exact map/flatMap fences, OptionalQ nested vs flat, immediate vs Stream.map, checked mapper negative	#7256428753
+finding	JC-A19-N16	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O221–244	OptionalQ 6 action null cases, 4 factories/2 selected, abrupt first/selected fail identity; no universal null validation	#7256428753
+finding	JC-A19-N17	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O246–268	Exact StreamBridge and OptionalQ sequential 0/1, encountered null wrapper NPE; no parallel inference	#7256428753
+finding	JC-A19-N18	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O270–307,448	Primitive typed callbacks, OptionalQ unboxing and NaN/zero, exact flatten and absent APIs; no perf	#7256428753
+finding	JC-A19-N19	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O309–315	OptionalQ empty across T/hash0, alias hash change and equality; API value-based not singleton	#7256428753
+finding	JC-A19-N20	P1	FIXED	D-A19b	RESOLVED_PASS	NO	O317–348	Exact UserLookup/O337, OptionalQ saved local vs two source calls, field/parameter design not prohibition	#7256428753
+finding	JC-A19-N21	P2	FIXED	D-A19b	RESOLVED_PASS	NO	O172,192–219,376,383,452,462	Exact FilterDemo independently replayed true/Java/true:0, OT17 absent.map unchanged; historical attribution retained	#7256428753
+finding	JC-A19-N22	P2	FIXED	D-A19b	RESOLVED_PASS	NO	O403–412,462	OptionalQ transfer hit/miss counters and IO identity, null callbacks, storage fail propagation; separate answer	#7256428753

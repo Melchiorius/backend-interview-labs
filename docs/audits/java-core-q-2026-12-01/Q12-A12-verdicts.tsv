@@ -1,0 +1,54 @@
+kind	stable_key	priority_or_severity	historical_verdict	owner	q_verdict	mandatory	current_locus	own_evidence	historical_acceptance
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-01	P0	DEPTH	D-A12a	OK	YES	E34–79	ExceptionsQ N01 direct Throwable bypass; XThrowable/XException checked; runner P01 hierarchy only	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-02	P0	DEPTH	D-A12a	OK	YES	E81–139,479,538–552	ExceptionsQ N02 literal/typed/eval; XTypedNull, N01/N06/N20, XDuplicateThrows	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-03	P0	DEPTH	D-A12b	OK	YES	E110–123,460,481–503; R454–511	XParentCall, XStaticInit/ImplicitCtor/SecondCtor, N02/N10/N16, XNullAuto, XIntersectionBroad; own named/anonymous, intersection	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-04	P0	DEPTH	D-A12a	OK	YES	E7–32,141–197	runner P02/P07; ExceptionsQ N05 outer catch/finally and joined worker handler	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-05	P0	DEPTH	D-A12a	OK	YES	E199–245	ExceptionsQ N03 specific and empty broad/unchecked handlers; WarningsQ broader catch warning; N03/N07/N19 negatives	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-06	P0	DEPTH	D-A12a	OK	YES	E247–290	ExceptionsQ N04 shared interface LUB both cases, ordinary catch reassignment; N04/N05/N14 rejects	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-07	P0	DEPTH	D-A12a	OK	YES	E292–356	ExceptionsQ N09/N10 identity, trace, wrapper cause, initCause and suppressed; runner P03/P20 bounded	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-08	P0	OK	Q	OK	NO	E197,351–353	read design recommendations as policy not JLS; N09 wrapping evidence	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-09	P0	DEPTH	D-A12a	OK	YES	E385–433	runner P04=67; ExceptionsQ N07=6768 mutable referent vs reassignment	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-10	P0	DEPTH	D-A12b	OK	YES	E418–462; R411–452	runner P05/P06; WarningsQ N08 return/break/continue + own checked; XConditionalFinally/XFinallyOwn; ResourcesQ N21	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-11	P0	DEPTH	D-A12b	OK	YES	R13–49	AutoCloseable/Closeable API and N09/N13, XCloseableBroader; ResourcesQ N14 explicit idempotence/mark-before-fail	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-12	P0	DEPTH	D-A12b	OK	YES	R51–110,434–452	runner P09/P10, ResourcesQ N15 two aliases/two closes and N21 return/break/continue	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-13	P0	DEPTH	D-A12b	OK	YES	R112–228	runner P10, own mutant diff; ResourcesQ N17 self/disabled/Error; JLS translation	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-14	P0	DEPTH	D-A12b	OK	YES	R230–265	runner P11/P17; ResourcesQ N17 close-only self and N18 preexisting deep	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-15	P0	DEPTH	D-A12b	OK	YES	R267–324	runner P12/P13, ResourcesQ N19 wrapper failure registered vs unregistered counts0/1	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-16	P0	DEPTH	D-A12b	OK	YES	R326–385,478–489	runner P14/P15; ResourcesQ N15/N16/N20 final field receiver once/null; N11/N15/XField/Param/HeaderAssign/HeaderScope/CallResource/NoInit/TwoDecl/NullAuto	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-17	P0	OK	Q	OK	NO	R387–409	runner P16/P12; ResourcesQ N22 catch/finally observe failed close attempt	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-18	P0	DEPTH	D-A12b	OK	YES	E464–483; R454–511	N10/N12/N19, XNullAuto/XCloseableBroader/XIntersectionBroad; ResourcesQ N20	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-19	P1	DEPTH	D-A12b	OK	NO	E321–383; R201–265,513–525	ExceptionsQ N10/N23 and ResourcesQ N17/N18; cause and suppressed independent	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-20	P1	OK	Q	OK	NO	E464–481; R476	N12/XParentCall/XDuplicateThrows; declaration not signature	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-21	P1	OK	Q	OK	NO	E121–139,538–552	ExceptionsQ literal/typed/eval N02 and XTypedNull/N06	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-22	P1	DEPTH	D-A12a	OK	NO	E49,184–195,554–584; R47	ExceptionsQ worker Error and N11 true,false,true,true; AutoCloseable API recommendations	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-23	P1	DEPTH	D-A12b	OK	NO	R28–49,454–511	Count and Both no checked, XNullAuto/N10/XIntersectionBroad/N19; static contract	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-24	P1	OK	Q	OK	NO	E462,554–584; R527–533	correct bounded guarantee, no process termination experiment	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-25	P1	DEPTH	D-A12b	OK	NO	R254–265,513–525	ResourcesQ N18 prior/child/deep/cause identities and sole-close retained deep; P10/11/13; ExceptionsQ N23	#7217554712
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-26	P1	DEPTH	D-A12a	OK	NO	E460–536	ExceptionsQ N06/N12, WarningsQ N08, XStaticInit/ImplicitCtor/SecondCtor/Runnable/Receiver, N16/N17	#7212733849
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-27	P2	BOUND	Q	BOUND	NO	E586–588	precise rethrow bounded, no generalized analysis	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-28	P2	BOUND	Q	BOUND	NO	E589	CORE-INIT link, no repeat whole JVM initialization	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-29	P2	BOUND	Q	BOUND	NO	R527–533,590	JDBC/IO contracts and transactions explicitly out of scope	historical OK/BOUND; own Q
+requirement	A12/CORE-EXCEPTIONS-RESOURCES.md/ER-30	P2	BOUND	Q	BOUND	NO	E590; R533	Spring/HTTP/rollback/logging architecture boundary	historical OK/BOUND; own Q
+finding	JC-A12-N01	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E34–79	ExceptionsQ N01; XThrowable/XException; JLS11.1.1	#7212733849
+finding	JC-A12-N02	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E121–139,538–552	ExceptionsQ literal/typed/eval N02; XTypedNull and N06	#7212733849
+finding	JC-A12-N03	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E199–245	ExceptionsQ empty catches + specific; WarningsQ unreachable.catch warning; N03/N07/N19	#7212733849
+finding	JC-A12-N04	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E247–290	ExceptionsQ N04 both LUB methods, ordinary reassignment; N04/N05/N14 negatives	#7212733849
+finding	JC-A12-N05	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E169–195	ExceptionsQ N05 sibling catch/finally escape and joined worker handler; not process-wide shutdown	#7212733849
+finding	JC-A12-N06	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E483–503	ExceptionsQ named both constructors/anonymous; XStaticInit/ImplicitCtor/SecondCtor rejects	#7212733849
+finding	JC-A12-N07	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E420–433	ExceptionsQ N07 mutable returned ref 6768 vs reassignment	#7212733849
+finding	JC-A12-N08	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E435–462	WarningsQ swallow/br/co 67,68,68 and own IOException; XConditionalFinally/XFinallyOwn	#7212733849
+finding	JC-A12-N09	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E323–349	ExceptionsQ N09 same identity and equal trace/top make; wrap, initCause once/null/self	#7212733849
+finding	JC-A12-N10	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E355–383	ExceptionsQ N10 defensive array/cause/disabled/self/null/trace; cause suppressed not inherited	#7212733849
+finding	JC-A12-N11	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E558–582	ExceptionsQ N11 interrupt=true,sleep clears,restore,manual throw leaves true; cleanup	#7212733849
+finding	JC-A12-N12	P1	FIXED	D-A12a	RESOLVED_PASS	NO	E505–536	ExceptionsQ Callable checked invocation and receiver creation before run; XRunnable/XReceiver	#7212733849
+finding	JC-A12-N13	P2	FIXED	D-A12a	RESOLVED_PASS	NO	E83–85,464–481	throws clause not signature; N12 isolated bad override and XDuplicateThrows; no duplicate method recipe	#7212733849
+finding	JC-A12-N14	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R45–49	AutoCloseable API recommendations not guarantees; ResourcesQ N14 Closeable idempotence + mark before failure	#7217554712
+finding	JC-A12-N15	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R94–110	ResourcesQ N15 two aliases count2; cascade ownership caveat	#7217554712
+finding	JC-A12-N16	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R349–385	ResourcesQ field receiver once and var declaration; XField/Param/HeaderAssign/HeaderScope/CallResource/NoInit/TwoDecl, N11/N15	#7217554712
+finding	JC-A12-N17	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R174–228	ResourcesQ same body/close and close-only self, disabled distinct ignored, Error suppressed, outer adds to IAE; JLS translation	#7217554712
+finding	JC-A12-N18	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R250–265	ResourcesQ N18 existing prior, child/deep retained, root cause independent; sole close retains existing suppressed	#7217554712
+finding	JC-A12-N19	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R298–324	ResourcesQ wrapper failure counts0/1; failure-atomic ownership/cascade warning	#7217554712
+finding	JC-A12-N20	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R478–511	ResourcesQ intersection disjoint throws, count1; XNullAuto and XIntersectionBroad actual unreported checked (key mismatch), N10/N19	#7217554712
+finding	JC-A12-N21	P1	FIXED	D-A12b	RESOLVED_PASS	NO	R432–452	ResourcesQ N21 return/break/continue success vs failure; pending non-throw replaced	#7217554712
+finding	JC-A12-N22	P2	FIXED	D-A12b	RESOLVED_PASS	NO	R387–409,574–588; README P16/end	attempts vs successful cleanup, prior publication clearly historical; ResourcesQ N22	#7217554712
+finding	JC-A12-N23	P2	FIXED	D-A12b	RESOLVED_PASS	NO	README P01/P03/P20, R586	runner P01/P20 bounded; XThrowable/XException/N01 checked negative and ExceptionsQ N09/N10/N23 actual cause identity/absence	#7217554712

@@ -1,0 +1,67 @@
+kind	key	observation	q_status
+fixture	JM-base/JM01	JM01=bridge:hello-67	exact independent replay cmp0
+fixture	JM-base/JM02	JM02=hello-67	exact independent replay cmp0
+fixture	JM-base/JM03	JM03=true	exact independent replay cmp0
+fixture	JM-base/JM04	JM04=true	exact independent replay cmp0
+fixture	JM-base/JM05	JM05=false	exact independent replay cmp0
+fixture	JM-base/JM06	JM06=false	exact independent replay cmp0
+fixture	JM-base/JM07	JM07=false	exact independent replay cmp0
+fixture	JM-base/JM08	JM08=false	exact independent replay cmp0
+fixture	JM-base/JM09	JM09=blocked	exact independent replay cmp0
+fixture	JM-base/JM10	JM10=true	exact independent replay cmp0
+fixture	JM-base/JM11	JM11=true	exact independent replay cmp0
+fixture	JM-opened/JM01	JM01=bridge:hello-67	exact independent replay cmp0
+fixture	JM-opened/JM02	JM02=hello-67	exact independent replay cmp0
+fixture	JM-opened/JM03	JM03=true	exact independent replay cmp0
+fixture	JM-opened/JM04	JM04=true	exact independent replay cmp0
+fixture	JM-opened/JM05	JM05=true	exact independent replay cmp0
+fixture	JM-opened/JM06	JM06=true	exact independent replay cmp0
+fixture	JM-opened/JM07	JM07=true	exact independent replay cmp0
+fixture	JM-opened/JM08	JM08=true	exact independent replay cmp0
+fixture	JM-opened/JM09	JM09=67	exact independent replay cmp0
+fixture	JM-opened/JM10	JM10=true	exact independent replay cmp0
+fixture	JM-opened/JM11	JM11=true	exact independent replay cmp0
+fixture	JS-absent/JS01	JS01=false	exact independent replay cmp0
+fixture	JS-absent/JS02	JS02=true	exact independent replay cmp0
+fixture	JS-present/JS01	JS01=true	exact independent replay cmp0
+fixture	JS-present/JS02	JS02=true	exact independent replay cmp0
+fixture	CL/CL01	CL01=true	exact independent replay cmp0
+fixture	CL/CL02	CL02=true	exact independent replay cmp0
+fixture	CL/CL03	CL03=true	exact independent replay cmp0
+fixture	CL/CL04	CL04=sample.Lazy	exact independent replay cmp0
+fixture	CL/CL05	CL05=true	exact independent replay cmp0
+fixture	CL/CL06	CL06=initialized	exact independent replay cmp0
+fixture	CL/CL07	CL07=Lazy	exact independent replay cmp0
+fixture	CL/CL08	CL08=true	exact independent replay cmp0
+fixture	CL/CL09	CL09=true	exact independent replay cmp0
+fixture	CL/CL10	CL10=false	exact independent replay cmp0
+fixture	CL/CL11	CL11=true	exact independent replay cmp0
+fixture	CL/CL12	CL12=false	exact independent replay cmp0
+fixture	CL/CL13	CL13=false	exact independent replay cmp0
+fixture	CL/CL14	CL14=ClassCastException	exact independent replay cmp0
+fixture	CL/CL15	CL15=true	exact independent replay cmp0
+fixture	CL/CL16	CL16=true	exact independent replay cmp0
+fixture	CL/CL17	CL17=true	exact independent replay cmp0
+fixture	CL/CL18	CL18=true	exact independent replay cmp0
+fixture	CL/CL19	CL19=true	exact independent replay cmp0
+fixture	CL/CL20	CL20=true	exact independent replay cmp0
+fixture	CL/CL21	CL21=true	exact independent replay cmp0
+fixture	CE/CE01	CE01=ClassNotFoundException	exact independent replay cmp0
+fixture	CE/CE02	CE02=NoClassDefFoundError	exact independent replay cmp0
+negative	G1/JM_N01_RequiresNonTransitive	compiler.err.package.not.visible	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N02_NotExported	compiler.err.package.not.visible,compiler.err.package.not.visible	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N03_QualifiedExport	compiler.err.package.not.visible	exit1 stdout0; qualified subkey and recipient verified, extra diagnostic operands
+negative	G1/JM_N04_OpensNotExports	compiler.err.package.not.visible,compiler.err.package.not.visible	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N05_DuplicateRequires	compiler.err.duplicate.requires	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N06_SelfRequires	compiler.err.cyclic.requires	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N07_OpenModuleOpens	compiler.err.no.opens.unless.strong	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N08_DuplicateExports	compiler.err.conflicting.exports	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N09_ExportMissingPackage	compiler.err.package.empty.or.not.found	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N10_UsesEnum	compiler.err.service.definition.is.enum	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N11_BadProvider	compiler.err.service.implementation.must.be.subtype.of.service.interface	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N12_StaticJavaBase	compiler.err.mod.not.allowed.here	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N13_DuplicateQualifiedTarget	compiler.err.conflicting.exports.to.module	exit1 stdout0; expected category/reason matched
+negative	G1/JM_N14_UnreadableJavaSql	compiler.err.package.not.visible	exit1 stdout0; expected category/reason matched
+negative	G1/CL_N01_UnhandledForName	compiler.err.unreported.exception.need.to.catch.or.throw	exit1 stdout0; expected category/reason matched
+negative	G1/CL_N02_UnhandledLoadClass	compiler.err.unreported.exception.need.to.catch.or.throw	exit1 stdout0; expected category/reason matched
+negative	G1/CL_N03_OverrideFinalGetParent	compiler.err.override.meth	exit1 stdout0; expected category/reason matched

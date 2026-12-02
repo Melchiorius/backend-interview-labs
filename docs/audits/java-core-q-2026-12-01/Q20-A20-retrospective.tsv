@@ -1,0 +1,83 @@
+kind	key	observation	q_status
+fixture	AN/AN01	AN01=parent	exact independent replay cmp0
+fixture	AN/AN02	AN02=parent	exact independent replay cmp0
+fixture	AN/AN03	AN03=true	exact independent replay cmp0
+fixture	AN/AN04	AN04=true	exact independent replay cmp0
+fixture	AN/AN05	AN05=true	exact independent replay cmp0
+fixture	AN/AN06	AN06=2	exact independent replay cmp0
+fixture	AN/AN07	AN07=2	exact independent replay cmp0
+fixture	AN/AN08	AN08=true	exact independent replay cmp0
+fixture	AN/AN09	AN09=true	exact independent replay cmp0
+fixture	AN/AN10	AN10=true	exact independent replay cmp0
+fixture	AN/AN11	AN11=default	exact independent replay cmp0
+fixture	AN/AN12	AN12=6:7	exact independent replay cmp0
+fixture	AN/AN13	AN13=String	exact independent replay cmp0
+fixture	AN/AN14	AN14=HIGH	exact independent replay cmp0
+fixture	AN/AN15	AN15=method	exact independent replay cmp0
+fixture	AN/AN16	AN16=true	exact independent replay cmp0
+fixture	AN/AN17	AN17=true	exact independent replay cmp0
+fixture	AN/AN18	AN18=true	exact independent replay cmp0
+fixture	AN/AN19	AN19=68	exact independent replay cmp0
+fixture	AN/AN20	AN20=true	exact independent replay cmp0
+fixture	AN/AN21	AN21=true	exact independent replay cmp0
+fixture	AN/AN22	AN22=alpha	exact independent replay cmp0
+fixture	AN/AN23	AN23=true	exact independent replay cmp0
+fixture	RF/RF01	RF01=true	exact independent replay cmp0
+fixture	RF/RF02	RF02=true	exact independent replay cmp0
+fixture	RF/RF03	RF03=false	exact independent replay cmp0
+fixture	RF/RF04	RF04=true	exact independent replay cmp0
+fixture	RF/RF05	RF05=true	exact independent replay cmp0
+fixture	RF/RF06	RF06=false	exact independent replay cmp0
+fixture	RF/RF07	RF07=true	exact independent replay cmp0
+fixture	RF/RF08	RF08=1:2	exact independent replay cmp0
+fixture	RF/RF09	RF09=false	exact independent replay cmp0
+fixture	RF/RF10	RF10=true	exact independent replay cmp0
+fixture	RF/RF11	RF11=67	exact independent replay cmp0
+fixture	RF/RF12	RF12=72	exact independent replay cmp0
+fixture	RF/RF13	RF13=68	exact independent replay cmp0
+fixture	RF/RF14	RF14=true	exact independent replay cmp0
+fixture	RF/RF15	RF15=1	exact independent replay cmp0
+fixture	RF/RF16	RF16=IllegalArgumentException:boom	exact independent replay cmp0
+fixture	RF/RF17	RF17=NoSuchMethodException	exact independent replay cmp0
+fixture	RF/RF17b	RF17b=true	exact independent replay cmp0
+fixture	RF/RF18	RF18=static-init	exact independent replay cmp0
+fixture	RF/RF17c	RF17c=Lazy	exact independent replay cmp0
+fixture	RF/RF19	RF19=IllegalAccessException	exact independent replay cmp0
+fixture	RF/RF20	RF20=true	exact independent replay cmp0
+fixture	RF/RF21	RF21=hidden:67	exact independent replay cmp0
+fixture	RF/RF22	RF22=List	exact independent replay cmp0
+fixture	RF/RF23	RF23=true	exact independent replay cmp0
+fixture	RF/RF24	RF24=java.lang.String	exact independent replay cmp0
+fixture	RF/RF25	RF25=true	exact independent replay cmp0
+fixture	RF/RF26	RF26=true	exact independent replay cmp0
+fixture	RF/RF27	RF27=String	exact independent replay cmp0
+fixture	RF/RF28	RF28=true	exact independent replay cmp0
+fixture	RF/RF29	RF29=true	exact independent replay cmp0
+fixture	RF/RF30	RF30=false	exact independent replay cmp0
+fixture	RF/RF31	RF31=InaccessibleObjectException	exact independent replay cmp0
+fixture	RF/RF32	RF32=[add, fail, hidden, names]	exact independent replay cmp0
+fixture	JM-exportonly/JM01	JM01=67	exact independent replay cmp0
+fixture	JM-exportonly/JM02	JM02=false	exact independent replay cmp0
+fixture	JM-exportonly/JM03	JM03=IllegalAccessException	exact independent replay cmp0
+fixture	JM-opens/JM01	JM01=67	exact independent replay cmp0
+fixture	JM-opens/JM02	JM02=true	exact independent replay cmp0
+fixture	JM-opens/JM03	JM03=67	exact independent replay cmp0
+negative	G1/AN_N01_TargetClass	compiler.err.annotation.type.not.applicable	exit1 stdout0
+negative	G1/AN_N02_MissingValue	compiler.err.annotation.missing.default.value	exit1 stdout0
+negative	G1/AN_N03_ArrayOfArray	compiler.err.invalid.annotation.member.type	exit1 stdout0
+negative	G1/AN_N04_NonconstantDefault	compiler.err.expression.not.allowable.as.annotation.value	exit1 stdout0
+negative	G1/AN_N05_Duplicate	compiler.err.duplicate.annotation.missing.container	exit1 stdout0
+negative	G1/AN_N06_BadRepeatable	compiler.err.invalid.repeatable.annotation.value.return	exit1 stdout0
+negative	G1/AN_N07_NullValue	compiler.err.attribute.value.must.be.constant	exit1 stdout0
+negative	G1/AN_N08_WrongType	compiler.err.prob.found.req	exit1 stdout0
+negative	G1/AN_N09_NewExpression	compiler.err.expression.not.allowable.as.annotation.value	exit1 stdout0
+negative	G1/AN_N10_BadOverride	compiler.err.method.does.not.override.superclass	exit1 stdout0
+negative	G1/AN_N11_BadFunctional	compiler.err.bad.functional.intf.anno.1	exit1 stdout0
+negative	G1/AN_N12_ObjectElement	compiler.err.invalid.annotation.member.type	exit1 stdout0
+negative	G1/AN_N13_VoidElement	compiler.err.invalid.annotation.member.type	exit1 stdout0
+negative	G1/AN_N14_DuplicateNamedValue	compiler.err.duplicate.annotation.member.value	exit1 stdout0
+negative	G1/AN_N15_DoubleToInt	compiler.err.prob.found.req	exit1 stdout0
+negative	G1/AN_N19_RetentionOnClass	compiler.err.annotation.type.not.applicable	exit1 stdout0
+negative	G1/AN_N20_InheritedOnClass	compiler.err.annotation.type.not.applicable	exit1 stdout0
+negative	G1/RF_N17_UnhandledGetMethod	compiler.err.unreported.exception.need.to.catch.or.throw	exit1 stdout0
+negative	G1/RF_N18_UnhandledInvoke	compiler.err.unreported.exception.need.to.catch.or.throw	exit1 stdout0

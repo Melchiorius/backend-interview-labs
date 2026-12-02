@@ -1,0 +1,31 @@
+article	start	end	language	evidence
+nested-classes.md	28	49	java	contextual Envelope; P01 and N02 equivalent, not literal
+nested-classes.md	59	77	java	contextual Outer two owners; P02 and Probe separate own/parent owners, not literal
+nested-classes.md	83	93	java	contextual qualified construction and N01 exact negative
+nested-classes.md	107	133	java	P03–05 exact runner/G1 equivalent static field/initializer contrast
+nested-classes.md	137	146	java	N18 exact rejection and P04 valid static member
+nested-classes.md	156	166	java	P06/Probe branch equivalent, not literal
+nested-classes.md	170	180	java	N03 exact and SameValue adapted, commented fragment not a negative by itself
+nested-classes.md	190	201	java	P08 and Probe array equivalent
+nested-classes.md	209	220	java	P15 plus N13 and Probe LocalRecord, adapted
+nested-classes.md	228	245	java	P07 exact anonymous/lambda this
+functions.md	15	33	java	P17 and Probe SAM equivalent; not literal UseRule
+functions.md	37	43	java	G1 N15 exact equivalent
+functions.md	69	85	java	P09 and N07, target-type cast P13; not literal Targets
+functions.md	97	114	java	P09 and Probe void/value throw/statement expression; not literal Bodies
+functions.md	118	122	java	N12 G1 exact equivalent (different diagnostic key noted)
+functions.md	126	131	java	Probe Runnable discarded invocation actual
+functions.md	141	157	java	P08/P16 and own Probe capture
+functions.md	161	176	java	G1 N05 and N16 separately exact; two-method fragment not compiled combined
+functions.md	186	204	java	P07 exact equivalent
+functions.md	208	217	java	G1 N06/N20 exact separate negatives; commented context not itself negative
+functions.md	225	234	java	G1 N19 exact and Probe var; commented context not itself negative
+functions.md	244	262	java	P14 exact and Probe checked/merged, not literal CheckedExample
+functions.md	264	271	java	N08 G1 exact equivalent
+functions.md	288	306	java	exact References source/strict compile, 3 JVM
+functions.md	324	347	java	exact LocaleCaseProbe source/strict compile, 3 JVM
+functions.md	351	358	sh	adapted launch commands with agent/explicit file.encoding and stdout.encoding; 3 JVM verified
+functions.md	376	401	java	P11 exact, not literal NullReference
+functions.md	407	431	java	exact ReceiverTiming strict compile, 3 JVM
+functions.md	443	458	java	P13 and N11 exact, typed cast vs ambiguity; not literal Overloads, intentional overload lint in tracked code
+functions.md	518	521	sh	isolated exact G1 N11 compile command family

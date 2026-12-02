@@ -1,0 +1,73 @@
+suite	case	files_json	predicted	actual_keys	javac_exit	stdout_bytes
+G1	SY01_DuplicateLocal	{"SY01_DuplicateLocal.java":"class SY01_DuplicateLocal { void f() { int v = 1; int v = 2; } }\n"}	already.defined	compiler.err.already.defined	1	0
+G1	SY02_BeforeDeclaration	{"SY02_BeforeDeclaration.java":"class SY02_BeforeDeclaration { void f() { System.out.println(n); int n = 67; } }\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
+G1	SY03_OutsideBlock	{"SY03_OutsideBlock.java":"class SY03_OutsideBlock { void f() { { int n = 67; } System.out.println(n); } }\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
+G1	SY04_Unassigned	{"SY04_Unassigned.java":"class SY04_Unassigned { int f(boolean condition) { int n; if (condition) n = 67; return n; } }\n"}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+G1	SY05_VarNoInit	{"SY05_VarNoInit.java":"class SY05_VarNoInit { void f() { var n; n = 67; } }\n"}	cant.infer.local.var.type	compiler.err.cant.infer.local.var.type	1	0
+G1	SY06_VarNull	{"SY06_VarNull.java":"class SY06_VarNull { void f() { var n = null; } }\n"}	cant.infer.local.var.type	compiler.err.cant.infer.local.var.type	1	0
+G1	SY07_VarField	{"SY07_VarField.java":"class SY07_VarField { var n = 67; }\n"}	restricted.type.not.allowed.here	compiler.err.restricted.type.not.allowed.here	1	0
+G1	SY08_VarMany	{"SY08_VarMany.java":"class SY08_VarMany { void f() { var a = 1, b = 2; } }\n"}	restricted.type.not.allowed.compound	compiler.err.restricted.type.not.allowed.compound	1	0
+G1	SY09_PublicMismatch	{"SY09_PublicMismatch.java":"public class ActualDifferentName { public static void main(String[] a) {} }\n"}	class.public.should.be.in.file	compiler.err.class.public.should.be.in.file	1	0
+G1	SY10_TwoPublic	{"SY10_TwoPublic.java":"public class SY10_TwoPublic {} public class MoreThanOne {}\n"}	class.public.should.be.in.file	compiler.err.class.public.should.be.in.file	1	0
+G1	SY11_AmbigDemand	{"SY11_AmbigDemand.java":"import java.util.*; import java.awt.*; class SY11_AmbigDemand { List<String> items; }\n"}	ref.ambiguous	compiler.err.ref.ambiguous	1	0
+G1	SY12_AmbigStatic	{"SY12_AmbigStatic.java":"import static java.lang.Math.max; import static java.lang.Integer.max; class SY12_AmbigStatic { int n = max(1,2); }\n"}	ref.ambiguous	compiler.err.ref.ambiguous	1	0
+G1	SY13_TwoSingleImports	{"SY13_TwoSingleImports.java":"import java.util.List; import java.awt.List; class SY13_TwoSingleImports { List names; }\n"}	ref.ambiguous	compiler.err.ref.ambiguous,compiler.err.already.defined.single.import	1	0
+G1	SY14_ReassignedCapture	{"SY14_ReassignedCapture.java":"import java.util.function.IntSupplier; class SY14_ReassignedCapture { int f() { int n=1; IntSupplier s=() -> n; n=2; return s.getAsInt(); } }\n"}	cant.ref.non.effectively.final.var	compiler.err.cant.ref.non.effectively.final.var	1	0
+G1	SY16_ImportAfterClass	{"SY16_ImportAfterClass.java":"class SY16_ImportAfterClass {} import java.util.List;\n"}	expected4	compiler.err.expected4	1	0
+G1	SY17_ImportInstanceField	{"SY17_ImportInstanceField.java":"import static java.awt.Point.x; class SY17_ImportInstanceField { int value = x; }\n"}	cant.resolve.location	compiler.err.cant.resolve.location,compiler.err.cant.resolve.location	1	0
+G1	OP01_LongToInt	{"OP01_LongToInt.java":"class OP01_LongToInt { int n = 67L; }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP02_ShortPlus	{"OP02_ShortPlus.java":"class OP02_ShortPlus { void f() { short s=1; s = s + 1; } }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP03_FinalIncrement	{"OP03_FinalIncrement.java":"class OP03_FinalIncrement { void f() { final int n = 67; n++; } }\n"}	cant.assign.val.to.var	compiler.err.cant.assign.val.to.var	1	0
+G1	OP04_StringUnaryPlus	{"OP04_StringUnaryPlus.java":"class OP04_StringUnaryPlus { String s = +\"x\"; }\n"}	operator.cant.be.applied	compiler.err.operator.cant.be.applied	1	0
+G1	OP05_TernaryMismatch	{"OP05_TernaryMismatch.java":"class OP05_TernaryMismatch { int n = true ? \"x\" : 67; }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP06_BooleanShift	{"OP06_BooleanShift.java":"class OP06_BooleanShift { int n = true << 1; }\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+G1	OP07_BitwiseMixed	{"OP07_BitwiseMixed.java":"class OP07_BitwiseMixed { boolean n = true & 1; }\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+G1	OP08_NumberBoolean	{"OP08_NumberBoolean.java":"class OP08_NumberBoolean { int n = 67 + true; }\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+G1	OP09_NonconstantCase	{"OP09_NonconstantCase.java":"class OP09_NonconstantCase { int f(int n) { int key=67; return switch(n) { case key -> 1; default -> 0; }; } }\n"}	const.expr.req	compiler.err.const.expr.req	1	0
+G1	OP10_UnassignedCompound	{"OP10_UnassignedCompound.java":"class OP10_UnassignedCompound { void f() { int n; n += 1; } }\n"}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+G1	OP11_IntToString	{"OP11_IntToString.java":"class OP11_IntToString { String s = 1 + 2; }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP12_Incomparable	{"OP12_Incomparable.java":"class OP12_Incomparable { boolean test(String s) { return s == 67; } }\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+G1	OP13_NonLvalueIncrement	{"OP13_NonLvalueIncrement.java":"class OP13_NonLvalueIncrement { int f(int a, int b) { return ++(a + b); } }\n"}	unexpected.type	compiler.err.unexpected.type	1	0
+G1	OP14_BadCondition	{"OP14_BadCondition.java":"class OP14_BadCondition { void f() { if (67) {} } }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP15_ByteConstOutOfRange	{"OP15_ByteConstOutOfRange.java":"class OP15_ByteConstOutOfRange { byte b = 127 + 1; }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	OP16_LongShiftToInt	{"OP16_LongShiftToInt.java":"class OP16_LongShiftToInt { int n = 1L << 67; }\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	OwnInitializer	{"T.java":"class T {int n=67; int f(){int n=n;return n;}}\n"}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+adapted	MissingBefore	{"T.java":"class T {int f(){int v=n;int n=67;return v;}}\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
+adapted	BlockRedeclare	{"T.java":"class T {void f(){int n=67;{int n=7;}}}\n"}	already.defined	compiler.err.already.defined	1	0
+adapted	LambdaRedeclare	{"T.java":"class T {void f(){int n=67;Runnable r=()->{int n=7;};}}\n"}	already.defined	compiler.err.already.defined	1	0
+adapted	DAConstant	{"T.java":"class T {int f(){boolean b=true;int n;if(b)n=67;return n;}}\n"}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+adapted	BlankFinal	{"T.java":"class T {int f(){final int n;n=67;n=1;return n;}}\n"}	var.might.already.be.assigned	compiler.err.var.might.already.be.assigned	1	0
+adapted	VarLambda	{"T.java":"class T {void f(){var x=()->67;}}\n"}	cant.infer.local.var.type	compiler.err.cant.infer.local.var.type	1	0
+adapted	VarRef	{"T.java":"class T {void f(){var x=String::length;}}\n"}	cant.infer.local.var.type	compiler.err.cant.infer.local.var.type	1	0
+adapted	VarArray	{"T.java":"class T {void f(){var x={67};}}\n"}	cant.infer.local.var.type	compiler.err.cant.infer.local.var.type	1	0
+adapted	VarReturn	{"T.java":"class T {var f(){return 67;}}\n"}	restricted.type.not.allowed.here	compiler.err.restricted.type.not.allowed.here	1	0
+adapted	VarParam	{"T.java":"class T {void f(var n){}}\n"}	restricted.type.not.allowed.here	compiler.err.restricted.type.not.allowed.here	1	0
+adapted	VarMixed	{"T.java":"class T {java.util.function.IntBinaryOperator op=(var a,b)->a+b;}\n"}	invalid.lambda.parameter.declaration	compiler.err.invalid.lambda.parameter.declaration	1	0
+adapted	VarType	{"T.java":"class var {}\n"}	restricted.type.not.allowed	compiler.err.restricted.type.not.allowed	1	0
+adapted	Underscore	{"T.java":"class T {int _=67;}\n"}	underscore.as.identifier	compiler.err.underscore.as.identifier	1	0
+adapted	CaptureSame	{"T.java":"class T {void f(){int n=67;Runnable r=()->System.out.println(n);n=67;}}\n"}	cant.ref.non.effectively.final.var	compiler.err.cant.ref.non.effectively.final.var	1	0
+adapted	CaptureInc	{"T.java":"class T {void f(){int n=67;Runnable r=()->System.out.println(n);n++;}}\n"}	cant.ref.non.effectively.final.var	compiler.err.cant.ref.non.effectively.final.var	1	0
+adapted	CaptureDA	{"T.java":"class T {void f(boolean b){int n;if(b)n=67;Runnable r=()->System.out.println(n);}}\n"}	var.might.not.have.been.initialized	compiler.err.var.might.not.have.been.initialized	1	0
+adapted	Obscure	{"T.java":"class T {void f(){int java=67;java.util.List.of(67);}}\n"}	cant.deref	compiler.err.cant.deref	1	0
+adapted	ImportConflict	{"T.java":"import java.util.List;import java.awt.List;class T{}\n"}	already.defined.single.import	compiler.err.already.defined.single.import	1	0
+adapted	ImportSubpackage	{"T.java":"import java.util.*;class T {ConcurrentHashMap<String,String> m;}\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
+adapted	BinaryMemberName	{"T.java":"import java.util.Map$Entry;class T{}\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
+adapted	UnicodeBad	{"T.java":"class T {String s=\"\\u00xx\";}\n"}	illegal.unicode.esc	compiler.err.illegal.unicode.esc	1	0
+adapted	BoxedCompound	{"T.java":"class T{void f(){Byte b=1;b+=1;}}\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	NonVariableAssignment	{"T.java":"class T{void f(){int a=1,b=2;(a=b)++;}}\n"}	unexpected.type	compiler.err.unexpected.type	1	0
+adapted	IncompatibleWrappers	{"T.java":"class T{boolean f(Integer a,Long b){return a==b;}}\n"}	incomparable.types	compiler.err.incomparable.types	1	0
+adapted	ObjectConcat	{"T.java":"class T{Object f(Object a,Object b){return a+b;}}\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+adapted	FloatBitwise	{"T.java":"class T{float f(float a,float b){return a&b;}}\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+adapted	BoolNotInt	{"T.java":"class T{boolean f(int n){return !n;}}\n"}	operator.cant.be.applied	compiler.err.operator.cant.be.applied	1	0
+adapted	ReferenceRelational	{"T.java":"class T{boolean f(String a,String b){return a<b;}}\n"}	operator.cant.be.applied.1	compiler.err.operator.cant.be.applied.1	1	0
+adapted	UnaryString	{"T.java":"class T{Object f(){return -\"x\";}}\n"}	operator.cant.be.applied	compiler.err.operator.cant.be.applied	1	0
+adapted	ConstLong	{"T.java":"class T{byte b=67L;}\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	ConstNonFinal	{"T.java":"class T{void f(){int n=67;byte b=n;}}\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	ConstInvoke	{"T.java":"class T{void f(byte x){}void g(){f(67);}}\n"}	prob.found.req	compiler.err.cant.apply.symbol	1	0
+adapted	ConstZeroCase	{"T.java":"class T{int f(int x){return switch(x){case 1/0->67;default->0;};}}\n"}	const.expr.req	compiler.err.const.expr.req	1	0
+adapted	IncBoolean	{"T.java":"class T{void f(){boolean b=true;b++;}}\n"}	operator.cant.be.applied	compiler.err.operator.cant.be.applied	1	0
+adapted	IncValue	{"T.java":"class T{void f(){int n=1;(n++)++;}}\n"}	unexpected.type	compiler.err.unexpected.type	1	0
+adapted	BadConditionalCondition	{"T.java":"class T{int n=67?1:2;}\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+adapted	BadReferenceConditional	{"T.java":"class T{String s=true?\"x\":67;}\n"}	prob.found.req	compiler.err.prob.found.req	1	0
+G1	SY15_Hidden	{"p/Hidden.java":"package p;\nclass Hidden { public static int value=67; }\n","q/UseHidden.java":"package q;\nimport p.Hidden;\npublic class UseHidden { Hidden ref; }\n"}	not.def.public.cant.access	compiler.err.not.def.public.cant.access,compiler.err.not.def.public.cant.access	1	0
+adapted	UnnamedUse	{"Unnamed.java":"public class Unnamed {}\n","q/Use.java":"package q; class Use { Unnamed n; }\n"}	cant.resolve.location	compiler.err.cant.resolve.location	1	0
