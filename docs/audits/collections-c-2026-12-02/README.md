@@ -147,3 +147,9 @@ C07b L60–120,8 OK (6 P0,2 P1), no new finding. Cumulative113/144:86 OK,4 LINK,
 - [C07c adapted probe](C07c-probe.md)
 - [C-C07-N02 P1](C07c-findings.md)
 C07c L121–170:6 OK (4 P0,2 P1),1 DEPTH P1 (fairness tradeoff),1 BOUND P2. Actual five controlled interruptions and two-worker handoffs; no actual wait-state guarantee. Cumulative121/144:92 OK,4 LINK,10 BOUND,12 DEPTH,3 PARTIAL; P0 69/88 OK,6 DEPTH,13 pending. Findings5 BLOCKER/7 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07d L171–205 CCN-20/21/25/26, then C07e N8/provenance/reconciliation. PR draft, no merge.
+
+## C07d checkpoint
+- [C07d report](C07d-report.md)
+- [C07d verdicts (4 original CCN)](C07d-verdicts.tsv)
+- [C07d adapted probe](C07d-probe.md)
+C07d L171–205:2 OK P1,2 BOUND P2; no new finding. All27 original CCN assessed, N8/provenance L206–241 remains C07e. Cumulative125/144:94 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 69/88 OK,6 DEPTH,13 pending. Findings5 BLOCKER/7 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07e N8/provenance/reconciliation, then C08. PR draft, no merge.
