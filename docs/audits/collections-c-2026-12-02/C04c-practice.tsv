@@ -1,0 +1,7 @@
+path	mode	blob_sha	bytes	content_lines	verdict	evidence
+examples/collections/sequential-iter/README.md	100644	f0ba9cc09971e3f7e24ff9bf3a97da9951f5e32c	11066	48	READ_OK	connector only; no terminal LF; 11 relative occurrences/11 targets,0 missing
+examples/collections/sequential-iter/expected.stdout	100644	54dc0f775f2ed45adbaa4d4ce6b1d7c87e00511b	1562	52	EXACT_PASS	local git hash-object matches; cmp/diff exact, source launcher too
+examples/collections/sequential-iter/negative/N01.java	100644	d86db82212c1cf31fa2193339ee51c1c498f0999	169	7	EXACT_PASS	local SHA exact; exit1 isolated; foreach requires array or Iterable
+examples/collections/sequential-iter/negative/N02.java	100644	9b5e891a193ef7ee1f92053336c4477242095738	145	5	EXACT_PASS	local SHA exact; exit1 isolated; missing get(int)
+examples/collections/sequential-iter/src/SequentialIteratorProbe.java	100644	1d09e9334d26eecff7983ff6e060b90de923628a	6079	124	EXACT_PASS	local SHA exact; strict compile/run
+examples/collections/sequential-iter/verify.sh	100755	a38040aa6ec53618d748af2872eb5afebff55077	1072	27	EXACT_PASS	local SHA exact; mode755; bash -n and executable ./verify.sh exit0

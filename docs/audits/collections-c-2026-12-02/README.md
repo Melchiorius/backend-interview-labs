@@ -86,3 +86,10 @@ Cumulative56/144:38 OK,3 LINK,4 BOUND,8 DEPTH,3 PARTIAL; P0 30/88 OK,4 DEPTH. Fi
 - [C04b adapted probe](C04b-probe.md)
 - [C04b finding](C04b-findings.md)
 C04 article16/16 assessed:12 OK,1 LINK,1 DEPTH,1 BOUND,1 PARTIAL; mandatory9/9 OK. Cumulative63/144:43 OK,3 LINK,5 BOUND,9 DEPTH,3 PARTIAL; P0 33/88 OK,4 DEPTH. Findings4 BLOCKER/5 P1/3 P2. Historical8/13 resolved, B2 1/1. C2 exact practice pending C04c. Next six frozen practice files and exact runner/stdout/isolated negatives/provenance, C03/C04 reconciliation.
+
+## C04c checkpoint — C2 shared practice exact PASS, C03/C04 complete with findings
+- [C04c report and reconciliation](C04c-report.md)
+- [C04c exact replay transcript](C04c-replay.md)
+- [C04c practice inventory/verdicts](C04c-practice.tsv)
+- [Verified actual stdout archive](C04c-actual.stdout)
+C2 all six inspected, five exact execution inputs verified, exact 52/52 stdout and two isolated negatives. No new technical finding. Cumulative63/144, mandatory33/88 OK and4 DEPTH,12 findings unchanged (4 BLOCKER/5 P1/3 P2), B2 1/1, historical8/13. Practice12/24 assessed,2/4 exact packages,123/245 stdout,4/8 negatives. C03/C04 completed CHANGES; next C05a sorted article and actual CT requirements, N6. PR draft, no merge.
