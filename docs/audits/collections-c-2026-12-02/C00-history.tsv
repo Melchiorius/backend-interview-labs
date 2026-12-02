@@ -1,0 +1,14 @@
+key	old_report_locus	prior_disposition	stage_owner	current_verdict	acceptance_focus
+B1	215-227	G4_ACCEPTED	C02	PENDING	resize spread stored hash split; 8/6/64 exact conditions; find complexity
+B2	228-237	G4_ACCEPTED	C02	PENDING	ordered links insertion/access; Java21 ends/reversed; LinkedHashSet LRU; C01/C08 cross-check
+N1	255	G4_ACCEPTED	C02	PENDING	weak keys strong values reverse reference
+N2	256	G4_ACCEPTED	C02	PENDING	identity semantics and Map contract
+N3	257	G4_ACCEPTED	C03	PENDING	EnumSet EnumMap primitive varargs and Core prerequisites
+N4	258	G4_ACCEPTED	C03	PENDING	Vector Stack bulk operations
+N5	259	G4_ACCEPTED	C04	PENDING	fail-fast best effort and no-CME observation
+N6	260	G4_ACCEPTED	C05	PENDING	actual mutable stored key and comparator
+N7	261	G4_ACCEPTED	C07	PENDING	ConcurrentMap defaults null/retry vs CHM
+N8	262	G4_ACCEPTED	C07	PENDING	cleanup primary/suppressed/interrupt; shared runner C08
+N9	263	G4_ACCEPTED	C08	PENDING	clarity and decision paths; all stages contribute
+N10	264	DEFERRED	C09	PENDING	reassess boundaries without automatic scope expansion
+R1	G4 comment 7130897952	G4_ACCEPTED	C02	PENDING	exact mapped-null access-order pathways A vs pinned I

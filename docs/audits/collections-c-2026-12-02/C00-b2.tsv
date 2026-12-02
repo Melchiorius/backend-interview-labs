@@ -1,0 +1,2 @@
+key	mandatory	stage	criterion	verdict	locus	evidence
+B2	YES	C02	Ordered hash mechanism, insertion/access order, exact method rules including R1, Java21 ends/reversed, LinkedHashSet, LRU; cross-check C01/C08	PENDING		
