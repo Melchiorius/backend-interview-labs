@@ -181,3 +181,10 @@ C08b L99–169:4 OK (2 P0,2 P1); B2 additional OK1/1 cross-checked, N9 partial r
 - [C08c finding C-C08-N01](C08c-findings.md)
 - [N9 historical reassessment](C08c-history.tsv)
 C08c L170–278:4 OK,1 DEPTH P0,2 BOUND P2. COL-TRADEOFFS19/19:16 OK,1 DEPTH P0,2 BOUND P2; mandatory12/13. All8 articles assessed. Cumulative144/144:110 OK,4 LINK,14 BOUND,13 DEPTH,3 PARTIAL; P0 81/88 OK,7 DEPTH. Findings6 BLOCKER/7 P1/3 P2; N9 historical PARTIAL residual P1, 11/13 resolved, N10 pending; B2 1/1. Practice3/4 exact PASS unchanged. Input exact CI not returned at checkpoint, no PASS claim. Next C08d exact C4 replay then C09 reconciliation and final exact CI. PR draft, no merge.
+
+## C08d checkpoint — all practice complete
+- [C08d report](C08d-report.md)
+- [C08d practice matrix](C08d-practice.tsv)
+- [C08d exact replay](C08d-replay.md)
+- [C08d verified stdout archive](C08d-actual.stdout)
+C4 EXACT_PASS,5/5 execution inputs matched Git and replayed; README READ_OK,14 relative occurrences/13 unique. 71/71 exact stdout and 2/2 isolated negative reasons, N8 10/10. Cumulative practice24/24 assessed,20/20 execution inputs verified,4/4 exact PASS,245/245 stdout,8/8 negatives across four stage replays. Original144/144 unchanged, P0 81/88 OK/7 DEPTH. Findings6 BLOCKER/7 P1/3 P2; historical11/13 resolved, N9 PARTIAL residual P1, N10 pending; B2 1/1. Input CI and preceding HEAD still UNVERIFIED (no run returned); final exact CI prerequisite. Next C09 reconciliation and final recommendation. PR draft, no merge.
