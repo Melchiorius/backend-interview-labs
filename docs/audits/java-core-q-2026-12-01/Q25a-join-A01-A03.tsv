@@ -1,0 +1,62 @@
+stage	kind	canonical_key	priority	historical_verdict_or_frozen_disposition	mandatory_row	canonical_owner	q_verdict	q_manifest	q_line	q_owner_as_recorded	join_note
+A01	requirement	A01/CORE-TYPES.md/TYPES-01	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	2	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-02	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	3	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-03	P0	DEPTH	yes	D-A01	OK	Q01-A01-verdicts.tsv	4	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-04	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	5	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-05	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	6	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-06	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	7	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-07	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	8	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-08	P0	DEPTH	yes	D-A01	OK	Q01-A01-verdicts.tsv	9	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-09	P0	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	10	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-10	P1	OK	no	Q/04	OK	Q01-A01-verdicts.tsv	11	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-11	P1	DEPTH	no	D-A01	OK	Q01-A01-verdicts.tsv	12	NOT_RECORDED	Q01 local ID expanded deterministically; PASS normalized to OK-equivalent; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	requirement	A01/CORE-TYPES.md/TYPES-12	P2	BOUND	no	Q/04	BOUND	Q01-A01-verdicts.tsv	13	NOT_RECORDED	Q01 local ID expanded deterministically; BOUND_ACCEPTED normalized to BOUND, not OK; canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N01	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	14	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N02	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	15	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N03	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	16	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N04	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	17	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N05	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	18	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N06	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	19	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N07	P1	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	20	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N08	P2	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	21	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A01	finding	JC-A01-N09	P2	OPEN	no	D-A01	RESOLVED_PASS	Q01-A01-verdicts.tsv	22	NOT_RECORDED	canonical owner supplied from R0/ledger; absent Q01 owner column
+A02	requirement	A02/CORE-CONVERSIONS.md/L9 (JC-A02-R09)	P0	OK	no	Q/04	OK	Q02-A02-verdicts.tsv	2	Q / 04	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L10 (JC-A02-R10)	P0	OK	no	Q/04	OK	Q02-A02-verdicts.tsv	3	Q / 04	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L11 (JC-A02-R11)	P0/P1	ERROR	yes	D-A02	OK	Q02-A02-verdicts.tsv	4	D-A02 (B1 contribution)	B1 prerequisite contribution, D-A02 final owner; count once
+A02	requirement	A02/CORE-CONVERSIONS.md/L12 (JC-A02-R12)	P0	DEPTH	yes	D-A02	OK	Q02-A02-verdicts.tsv	5	D-A02	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L13 (JC-A02-R13)	P0	DEPTH	yes	D-A02	OK	Q02-A02-verdicts.tsv	6	D-A02	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L14 (JC-A02-R14)	P0	OK	no	Q/04	OK	Q02-A02-verdicts.tsv	7	Q / 04	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L15 (JC-A02-R15)	P0	DEPTH	yes	D-A02	OK	Q02-A02-verdicts.tsv	8	D-A02	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L16 (JC-A02-R16)	P1	DEPTH	no	D-A02	OK	Q02-A02-verdicts.tsv	9	D-A02	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L17 (JC-A02-R17)	P1	OK	no	Q/04	OK	Q02-A02-verdicts.tsv	10	Q / 04	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L18 (JC-A02-R18)	P1	DEPTH	no	D-A02	OK	Q02-A02-verdicts.tsv	11	D-A02	-
+A02	requirement	A02/CORE-CONVERSIONS.md/L19 (JC-A02-R19)	P2	BOUND	no	Q/04	BOUND	Q02-A02-verdicts.tsv	12	Q / 04	-
+A02	finding	JC-A02-B01	BLOCKER	FIXED	no	B1	RESOLVED_PASS	Q02-A02-verdicts.tsv	13	B1	-
+A02	finding	JC-A02-N01	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	14	D-A02	-
+A02	finding	JC-A02-N02	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	15	D-A02	-
+A02	finding	JC-A02-N03	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	16	D-A02	-
+A02	finding	JC-A02-N04	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	17	D-A02	-
+A02	finding	JC-A02-N05	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	18	D-A02	-
+A02	finding	JC-A02-N06	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	19	D-A02	-
+A02	finding	JC-A02-N07	P1	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	20	D-A02	-
+A02	finding	JC-A02-N08	P2	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	21	D-A02	-
+A02	finding	JC-A02-N09	P2	OPEN	no	D-A02	RESOLVED_PASS	Q02-A02-verdicts.tsv	22	D-A02	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R09	P0	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	2	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R10	P0	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	3	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R11	P0	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	4	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R12	P0	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	5	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R13	P0	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	6	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R14	P0	DEPTH	yes	D-A03	OK	Q03-A03-verdicts.tsv	7	D-A03	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R15	P1	DEPTH	no	D-A03	OK	Q03-A03-verdicts.tsv	8	D-A03 (historical package; nonmandatory)	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R16	P1	DEPTH	no	D-A03	OK	Q03-A03-verdicts.tsv	9	D-A03 (historical package; nonmandatory)	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R17	P1	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	10	Q / 04 (D-A03 associated finding)	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R18	P1	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	11	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R19	P1	OK	no	Q/04	OK	Q03-A03-verdicts.tsv	12	Q / 04	-
+A03	requirement	A03/CORE-PARAMS.md/JC-A03-R20	P2	BOUND	no	Q/04	BOUND	Q03-A03-verdicts.tsv	13	Q / 04	-
+A03	finding	JC-A03-N01	P1	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	14	D-A03	-
+A03	finding	JC-A03-N02	P1	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	15	D-A03	-
+A03	finding	JC-A03-N03	P1	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	16	D-A03	-
+A03	finding	JC-A03-N04	P1	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	17	D-A03	-
+A03	finding	JC-A03-N05	P1	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	18	D-A03	-
+A03	finding	JC-A03-N06	P2	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	19	D-A03	-
+A03	finding	JC-A03-N07	P2	OPEN	no	D-A03	RESOLVED_PASS	Q03-A03-verdicts.tsv	20	D-A03	-

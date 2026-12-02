@@ -368,3 +368,8 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q24 — A24 CORE-I18N + CORE-SERIAL COMPLETE / PASS (bounded Java SE21)
 
 [Report](Q24-A24-report.md) · [verdicts](Q24-A24-verdicts.tsv) · [code](Q24-A24-code.tsv) · [negatives/warnings](Q24-A24-negatives.tsv) · [retrospective](Q24-A24-retrospective.tsv) · [a](Q24a-I18N-L001-L144.md)/[b](Q24b-I18N-L145-L424.md)/[c](Q24c-SERIAL-L001-L326.md). 36 historical findings RESOLVED_PASS;77 rows (68 OK+9 BOUND),32 mandatory OK incl S-10. Exact runner3/3, separate fixture replay6 JVM,22 contextual fences/20 normal+2 expected runtime failures,12 isolated negatives+2 warning-only (3 diagnostics), no new Q24 finding. Cumulative499/499,925/925 (796 OK-equivalent+129 BOUND),375/375 mandatory OK. Next Q25 global reconciliation, exact outgoing CI/raw/no drift first. Earlier new Q P2 notes separate; Core NO-GO, C/CON HOLD. No source edits.
+
+
+## Q25a — global structural gate / A01–A06 exact key join COMPLETE; Q25 IN PROGRESS
+
+[Report](Q25a-STRUCTURE-KEYS-A01-A06.md) · [join A01–03](Q25a-join-A01-A03.tsv) · [join A04–06](Q25a-join-A04-A06.tsv). Entry CI46774437505 success34/34 raw exact merge/parents/tree. Own all481 source inventory exact, frozen136/136,42 IDs/41 paths/24 G1+inheritance audit,45 packages/107 edges; A01–06 first global keyed subset 97 requirements (85 OK+12 BOUND),55 findings RESOLVED_PASS,26 mandatory OK; zero post-normalization mismatch, Q01 short IDs/BOUND_ACCEPTED and A02 B1 contribution explicit. Subject totals unchanged499/925/375; independent global join progress55/499,97/925,26/375. Next Q25b A07–A12 key joins; global new findings, cross-topic, #210/#212, practice and final CI/recommendation still pending. No source edits; PR draft, Core NO-GO; C/CON HOLD.
