@@ -1,0 +1,9 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CCN-14	C07c	P0	OK	concurrent.md L121–123	47	A CLQ L24–32/CLD L22–29; I size and CLQ CAS; B package L17–23; local FIFO/deque ends/null/size	sequential traversal observation, not concurrent snapshot or progress proof	
+CCN-15	C07c	P0	OK	concurrent.md L125–141	48	A BQ L20–31 and ABQ; I ABQ L341–440; local full/empty, zero/positive timeout, two-worker handoff	no elapsed-time or exact blocked-state assertion	
+CCN-16	C07c	P0	OK	concurrent.md L143,169	49	A ABQ fixed/LBQ default; B package; local capacity1 and default MAX_VALUE; actual tradeoffs.md L99 and L132/147	capacity counts queue elements, not all in-flight memory; policy analysis, not load test	
+CCN-17	C07c	P0	OK	concurrent.md L145–161,167	50	A BQ/InterruptedException/Thread, ABQ/PBQ class-specific; I interruptible ABQ and PBQ take; real five controlled interrupts, consumeOne restore	latch signals before call, not proof worker reached wait; no strict time or universal concrete interruptibility	
+CCN-18	C07c	P1	DEPTH	concurrent.md L165	51	A ABQ L26 FIFO waiters and explicit throughput/variability/starvation tradeoff; I lock(fair); local fair element FIFO only	article states ordering but omits tradeoff of fair policy; no fairness scheduling/benchmark	C-C07-N02
+CCN-19	C07c	P1	OK	concurrent.md L167	52	A SQ class L24/PBQ L23–27,316–341; I PBQ put/offer and SQ; local rendezvous, priority/null/capacity/preinterrupted put	no measured wait or tie order; timed offer/no checked exception precision optional	
+CCN-23	C07c	P1	OK	concurrent.md L165	56	I ABQ L121–129/274/364–440, LBQ L141–167/326–460, CLQ L209/354–405; B workload caveat	mechanism not performance ranking; no CAS progress proof/benchmark	
+CCN-27	C07c	P2	BOUND	concurrent.md L169	60	A BQ L34; explicit producer stop, consumer count and full queue policy; actual C4 README L38/42/63	no complete shutdown protocol or real executor cancellation proof; N8 separate	

@@ -140,3 +140,10 @@ C07a L1–59,7 P0 OK, N7 RESOLVED_PASS. New P1 precise callback wording/ISE prov
 - [C07b verdicts (8 original CCN)](C07b-verdicts.tsv)
 - [C07b adapted probe](C07b-probe.md)
 C07b L60–120,8 OK (6 P0,2 P1), no new finding. Cumulative113/144:86 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 65/88 OK,6 DEPTH,17 pending. Findings5 BLOCKER/6 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07c L121–170 CCN-14–19/23/27 queue semantics. PR draft, no merge.
+
+## C07c checkpoint
+- [C07c report](C07c-report.md)
+- [C07c verdicts (8 original CCN)](C07c-verdicts.tsv)
+- [C07c adapted probe](C07c-probe.md)
+- [C-C07-N02 P1](C07c-findings.md)
+C07c L121–170:6 OK (4 P0,2 P1),1 DEPTH P1 (fairness tradeoff),1 BOUND P2. Actual five controlled interruptions and two-worker handoffs; no actual wait-state guarantee. Cumulative121/144:92 OK,4 LINK,10 BOUND,12 DEPTH,3 PARTIAL; P0 69/88 OK,6 DEPTH,13 pending. Findings5 BLOCKER/7 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07d L171–205 CCN-20/21/25/26, then C07e N8/provenance/reconciliation. PR draft, no merge.
