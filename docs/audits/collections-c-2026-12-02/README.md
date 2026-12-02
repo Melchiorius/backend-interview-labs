@@ -48,3 +48,10 @@ Cumulative 29/144 assessed: 20 OK,1 LINK,2 BOUND,5 DEPTH,1 PARTIAL; P0 15/88 OK,
 - [B2/R1/N1/N2 historical verdicts](C02c-history.tsv)
 - [Additional mandatory B2 verdict](C02c-b2.tsv)
 COL-HASH 16/16 original questions assessed; 10 OK,4 DEPTH,2 BOUND, mandatory 8/9 OK. Cumulative 31/144: 20 OK,1 LINK,3 BOUND,6 DEPTH,1 PARTIAL; P0 15/88 OK,3 DEPTH. Findings 3 BLOCKER/3 P1/1 P2. B1/B2/R1/N1/N2 5/13 historical resolved, B2 additional 1/1 substantive OK, practice pending. Next C02d exact shared C1 six-file practice and reconciliation, then C03.
+
+## C02d checkpoint — C1 shared practice PASS, C01/C02 complete with findings
+- [C02d report and reconciliation](C02d-report.md)
+- [C02d exact replay transcript](C02d-replay.md)
+- [C02d practice inventory/verdicts](C02d-practice.tsv)
+- [Verified actual stdout archive](C02d-actual.stdout)
+C1 all six inspected, five exact execution inputs verified, exact 71/71 stdout, two isolated negatives, opt-in 17/33/68/129. No new technical finding. Cumulative31/144, mandatory15/88 OK and3 DEPTH, seven findings unchanged (3 BLOCKER/3 P1/1 P2), B2 1/1, historical5/13. Practice6/24 assessed, 1/4 exact packages. C01/C02 completed CHANGES; next C03a sequential article and actual G1 IDs, N3/N4 canonical. PR draft, no merge.
