@@ -17,3 +17,10 @@ C00 inventory/setup only. Содержательная проверка 0/144 + 
 - [C01a verdicts (3 original questions)](C01a-verdicts.tsv)
 - [C01a focused probes](C01a-probes.md)
 Cumulative 3/144 original questions assessed (3 OK P0), 0/1 B2 and 0/13 historical findings final. C01 incomplete; next L79–202 (remaining 12 original CC IDs). C00 matrix stays frozen as baseline; use stage verdicts for reconciliation.
+
+## C01 complete (C01b)
+- [C01b report / consolidated article result](C01b-report.md)
+- [C01b verdicts (12 original questions)](C01b-verdicts.tsv)
+- [C01b focused probes](C01b-probes.md)
+- [C01 new findings](C01-findings.md)
+Cumulative 15/144 assessed: 10 OK, 1 LINK, 1 BOUND, 2 DEPTH, 1 PARTIAL; mandatory 7/9 OK in C01, 2 blockers of final readiness, 1 P2. No final B2/historical reassessment yet. Next C02a, hash-collections L1–104; C02 subdivided by actual evidence. C00 matrix stays baseline; stage rows are current findings.

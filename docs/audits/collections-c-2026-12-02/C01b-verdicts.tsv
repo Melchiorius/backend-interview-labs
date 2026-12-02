@@ -1,0 +1,13 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CC-03	C01b	P0	OK	contracts.md L79–83	53	A Object; Core equality L20–68,154–238; collision/identity probe		
+CC-04	C01b	P0	OK	contracts.md L91–100,134	54	A Collection/List/Map; own UOE/NPE including absent remove		
+CC-05	C01b	P0	OK	contracts.md L100–109	55	A Map/HashMap; four actual booleans; CH L153–169 previous put	put return could be stated locally; central absent/null distinction fulfilled	
+CC-06	C01b	P0	DEPTH	contracts.md L136–150	56	A Map views L409–426; own iterator.remove/values removal; C1 runner L61–77	G1 supported ops/iterator protocol insufficient in article; own probe not teaching	C-C01-N01
+CC-08	C01b	P0	DEPTH	contracts.md L100,152–165	58	A copyOf/of/Collections wrappers; Core I L146–216, UTIL L272–300; own set/null/shallow checks	essential copyOf and wrapper null policies/replacement boundary not local	C-C01-N02
+CC-09	C01b	P0	OK	contracts.md L79–89	59	A List/Set/Map equality; own exact three expressions and cross-implementation checks		
+CC-10	C01b	P1	OK	contracts.md L167–175	60	JLS4.10; own invariance/capture negatives and wildcard probe; Core generics L91–180		
+CC-11	C01b	P1	OK	contracts.md L136–150	61	A Map.Entry L19–23; own setValue/copyOf and UOE/NPE; lifecycle conditions explicit		
+CC-12	C01b	P1	LINK	contracts.md L177	62	A Iterator/HashMap; iteration.md L21–39,71–113 actual rule/example read	full C04 later	
+CC-13	C01b	P1	OK	contracts.md L35–45,100–111	63	A Queue; empty poll/peek/remove/element and null checks; sequential L59–101		
+CC-14	C01b	P2	BOUND	contracts.md L179–181	64	A Map/Collection/Set; self-value lookup local	self-key invalid not executed; no recursive call or detailed cyclic graph	
+CC-15	C01b	P2	PARTIAL	contracts.md L154–165	65	A List unmodifiable section/value-based; identity/monitor explained	serialization boundary explicitly in G1 but absent	C-C01-N03
