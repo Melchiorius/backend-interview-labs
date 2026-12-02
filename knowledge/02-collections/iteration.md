@@ -20,7 +20,7 @@ System.out.println(it.hasNext()); // false
 
 ## Правила Iterator.remove и исключения (CI-02, CI-08, CI-15)
 
-Если `Iterator.remove()` поддерживается, он удаляет **последний элемент, возвращённый `next()`**. Вызвать его до первого `next()` или повторно без нового успешного `next()` нельзя: у поддерживающего удаление итератора возникает `IllegalStateException`. Однако `remove` — **необязательная операция**: реализация, не поддерживающая её, может бросить `UnsupportedOperationException` даже до первого `next()`. Не следует утверждать, что в каждой коллекции возможна одна и та же последовательность исключений.
+Если `Iterator.remove()` поддерживается, он удаляет **последний элемент, возвращённый `next()`**. Вызвать его до первого `next()` или повторно без нового успешного `next()` нельзя: у поддерживающего удаление итератора возникает `IllegalStateException`. Однако `remove` — **необязательная операция**: реализация, не поддерживающая её, может бросить `UnsupportedOperationException` даже до первого `next()`. Не следует утверждать, что в каждой коллекции возможна одна и та же последовательность исключений. Реализация по умолчанию [`Iterator.remove()` (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Iterator.html#remove()) всегда бросает `UnsupportedOperationException` и больше ничего не делает; итератор, поддерживающий удаление, переопределяет этот метод.
 
 ~~~java
 var values = new ArrayList<>(List.of(1, 2, 67));
@@ -66,7 +66,7 @@ it.add(67);
 System.out.println(it.previous()); // 67
 ~~~
 
-Это **состояние итератора**, а не вызов `List.set(index,e)`. Некоторые `ListIterator` не поддерживают необязательные методы изменения вообще, даже если тип интерфейса позволяет их вызвать.
+Это **состояние итератора**, а не вызов `List.set(index,e)`. [`ListIterator` (A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ListIterator.html) заново объявляет `remove()` как абстрактный метод; при этом `remove`, `set` и `add` остаются необязательными операциями, и конкретный итератор вправе их не поддерживать.
 
 ## Изменения через итератор и в обход него (CI-04, CI-05, CI-14)
 
@@ -158,7 +158,44 @@ it.forEachRemaining(System.out::println); // 67, затем 2
 
 ## Spliterator: минимум для понимания параллельного обхода (CI-11)
 
-`Spliterator` поддерживает `tryAdvance`, `forEachRemaining` и попытку разделения работы через `trySplit()`. Его **характеристики** (`ORDERED`, `SIZED`, `IMMUTABLE`, `CONCURRENT` и другие) описывают источник, но не эквивалентны гарантиям атомарности операций над бизнес-состоянием. Некоторые разделяемые итераторы связываются с источником *отложенно* (late-binding), что влияет на момент получения данных и обнаружение изменений. У `ArrayList` детали late-binding и fail-fast требуется понимать по документации/реализации **конкретного класса**, а не переносить на любой `Spliterator`. Стримы и параллельные операции подробнее рассмотрены в [CORE-STREAMS](../01-java-core/streams.md); точные результаты гонок здесь не проверяются.
+[`Spliterator` (Java SE 21, A)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Spliterator.html) позволяет обработать один оставшийся элемент (`tryAdvance`), последовательно обработать остальные (`forEachRemaining`) или выделить часть работы в другой spliterator (`trySplit`). При исчерпании `tryAdvance` возвращает false; `trySplit` может вернуть null, если разделение невозможно или нецелесообразно. Характеристики уточняют контракт обхода:
+
+| Характеристика | Что означает |
+|---|---|
+| `ORDERED` | Определён порядок обхода (encounter order); при успешном разделении возвращённая часть покрывает строгий префикс оставшихся элементов. |
+| `SIZED` | До начала обхода или разделения estimateSize даёт точное конечное число элементов полного обхода при отсутствии структурных изменений источника. |
+| `SUBSIZED` | Все части, полученные через trySplit, включая дальнейшие подразделения, имеют SIZED и SUBSIZED. |
+| `IMMUTABLE` | Элементы источника не могут добавляться, удаляться или заменяться во время обхода; это не глубокая неизменяемость объектов, на которые они ссылаются. |
+| `CONCURRENT` | Источник допускает безопасные конкурентные изменения по своей документированной политике без внешней синхронизации источника. Это не гарантия атомарности бизнес-операций и не разрешение одновременно использовать один spliterator из нескольких потоков. |
+
+### Сравнение конкретных источников (A Java SE 21)
+
+| Источник | Характеристики и модель обхода |
+|---|---|
+| [ArrayList.spliterator()](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html#spliterator()) | ORDERED, SIZED, SUBSIZED; late-binding, fail-fast по возможности |
+| [CopyOnWriteArrayList.spliterator()](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html#spliterator()) | IMMUTABLE, ORDERED, SIZED, SUBSIZED; снимок ссылок на момент создания spliterator, последующие замены/вставки/удаления списка не видны |
+| [ConcurrentHashMap.keySet().spliterator()](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html#keySet()) | CONCURRENT, DISTINCT, NONNULL; слабосогласованный обход, не фиксированный снимок и не гарантия полного точного размера SIZED |
+
+При *отложенном связывании* (`late-binding`) привязка происходит при первом обходе, разделении или запросе оценки размера, а не при создании spliterator. Изменения источника до связывания отражаются в обходе. У ArrayList это контракт конкретного класса; в [закреплённом OpenJDK 21 (I), ArrayList.java L1602–1730](https://github.com/openjdk/jdk21/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/ArrayList.java#L1602-L1730) `fence` и ожидаемый modCount фиксируются при связывании (в `forEachRemaining` есть отдельный путь фиксации границы и счётчика для этого обхода). После связывания структурное изменение может быть обнаружено **по возможности**, причём проверка может выполняться уже после действия над элементом, а при массовом обходе — после серии действий.
+
+~~~java
+var list = new ArrayList<>(List.of(1, 2));
+var before = list.spliterator();
+list.add(67);
+var seen = new ArrayList<Integer>();
+before.forEachRemaining(seen::add);
+System.out.println(seen); // [1, 2, 67]
+
+var after = list.spliterator();
+System.out.println(after.estimateSize()); // 3: связывание
+list.add(68); // намеренно нарушаем протокол
+try { after.tryAdvance(x -> System.out.println("action: " + x)); }
+catch (ConcurrentModificationException e) { System.out.println("CME"); }
+~~~
+
+В проверенном локальном запуске после вывода размера 3 появились строки `action: 1` и `CME`. Это наблюдение конкретного JDK, не гарантия исключения после любой модификации. Уже выполненное действие не откатывается. После нарушения протокола нельзя строить алгоритм на предполагаемом дальнейшем состоянии spliterator.
+
+**Разделение работы не равно потокобезопасности обходчика.** Один экземпляр spliterator следует использовать лишь одним потоком в каждый момент времени; отдельную часть, полученную через trySplit, можно передать другому потоку, предпочтительно до начала её обхода. Даже CONCURRENT относится к источнику, а не к совместному использованию самого обходчика. Разделение не обещает равных частей, ускорения или фиксированного порядка исполнения действий в разных потоках. Подробнее — [CORE-STREAMS](../01-java-core/streams.md) и [CORE-STREAM-ADV, §8 «Spliterator и характеристики источника» (ST-24)](../01-java-core/stream-advanced.md). Точные результаты гонок здесь не проверяются.
 
 Порядок обхода зависит от контракта источника: например, [PriorityQueue](priority-queue.md) гарантирует выбор головы по приоритету, но не отсортированный порядок итератора.
 
@@ -203,3 +240,5 @@ it.forEachRemaining(System.out::println); // 67, затем 2
 **Повторная выборка C (24.11.2026):** [Baeldung](https://www.baeldung.com/java-collections-interview-questions) содержит вопрос о fail-fast/fail-safe; [teamlead (фиксированная ревизия)](https://github.com/teamlead/java-interview-questions/blob/4c0784024412904625e1455189d3c05cba07bebf/README.md) — вопросы об итераторах и `CopyOnWriteArrayList`; [in28minutes](https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/src/main/java/com/in28minutes/java/collections/CollectionHierarchy.java) — об `Iterator` и `ListIterator`; [Q-CHERNYSHOV (фиксированная ревизия)](https://github.com/ViacheslavChernyshov/java-interview-questions-and-answers/blob/597e08112ab6a57d6eac8e3c70c070da606dae73/eng/README.md) — о различии `Iterator`/`ListIterator` и fail-fast/fail-safe. Четыре банка подтверждают **вопросы**, но не нормативную классификацию: `ConcurrentHashMap` слабо согласован, а не обязан создавать снимок; статистика интервью не установлена.
 
 Авторский текст представляет **объяснение API и ограничений, а не воспроизведённый набор локальных запусков**. Отдельная компиляция всех фрагментов кода внутри Markdown, визуальная проверка в Obsidian/IDE, локальный запуск Java-программы и проверка на чистой копии репозитория ролью 02 — **NOT RUN**. Самостоятельный проверочный скрипт и два отдельных сценария ожидаемых ошибок компиляции роли 03 **интегрированы** из технического PR #228; локальное выполнение роли 03 на OpenJDK 21.0.12.1 и технический CI #45358515688 (HEAD `a3c14cb67a2ffee026e335e507af8ebf1e610077`) успешны. Они не доказывают отдельную компиляцию всех Markdown-фрагментов и не заменяют CI нового интегрированного HEAD.
+
+**Дополнение C-R (#419).** Роль 02 отдельно проверила новый фрагмент CI-11 и адаптированные контрасты CI-15, разделения и характеристик ArrayList/COW/CHM во временном `IterationCR.java` с `import java.util.*`, `import java.util.concurrent.*` и обёрткой `main` на Debian OpenJDK/javac 21.0.12.1. Строгая компиляция `javac --release 21 -Xlint:all -Werror`, запуск и сравнение 12 строк stdout с эталоном завершились с кодом 0, stderr пуст. Пробы однопоточные, без измерений и проверки реальных гонок; это не новый обязательный runner и не JUnit. Исторический статус проверки прежних фрагментов не меняется. Адресные результаты — в отчёте C04 PR #420.
