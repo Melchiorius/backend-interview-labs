@@ -373,3 +373,8 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q25a — global structural gate / A01–A06 exact key join COMPLETE; Q25 IN PROGRESS
 
 [Report](Q25a-STRUCTURE-KEYS-A01-A06.md) · [join A01–03](Q25a-join-A01-A03.tsv) · [join A04–06](Q25a-join-A04-A06.tsv). Entry CI46774437505 success34/34 raw exact merge/parents/tree. Own all481 source inventory exact, frozen136/136,42 IDs/41 paths/24 G1+inheritance audit,45 packages/107 edges; A01–06 first global keyed subset 97 requirements (85 OK+12 BOUND),55 findings RESOLVED_PASS,26 mandatory OK; zero post-normalization mismatch, Q01 short IDs/BOUND_ACCEPTED and A02 B1 contribution explicit. Subject totals unchanged499/925/375; independent global join progress55/499,97/925,26/375. Next Q25b A07–A12 key joins; global new findings, cross-topic, #210/#212, practice and final CI/recommendation still pending. No source edits; PR draft, Core NO-GO; C/CON HOLD.
+
+
+## Q25b — A07–A12 exact key join COMPLETE; Q25 IN PROGRESS
+
+[Report](Q25b-KEYS-A07-A12.md) · [join A07–09](Q25b-join-A07-A09.tsv) · [join A10–12](Q25b-join-A10-A12.tsv). Entry CI46775645562 success34/34 exact raw checkout/parents/tree, all481 original unchanged. 166 requirements (135 OK+31 BOUND),104 findings RESOLVED_PASS,57 mandatory OK;270 keyed rows, zero mismatch, shared CI-08/IC-17/GE-02 aliases explicit. Independent Q25 subtotal A01–12:159/499 findings,263/925 rows (220 OK+43 BOUND),83/375 mandatory. Subject totals unchanged499/925/375. Next Q25c A13–18 exact key join; global union/package/new findings/cross-topic/coverage/history/CI pending. No source edits, draft, Core NO-GO, C/CON HOLD.
