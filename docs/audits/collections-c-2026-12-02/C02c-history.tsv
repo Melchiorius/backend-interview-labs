@@ -1,0 +1,5 @@
+key	stage	verdict	locus	evidence	limitations
+B2	C02c	RESOLVED_PASS	hash-collections.md L176–269; contracts L59–78; tradeoffs L112–156	old B2 L228–237; A linked APIs; I pinned links/access/reversed; local order/ends/LRU	shared exact runner C02d pending
+R1	C02c	RESOLVED_PASS	hash-collections.md L196–224	G4 #7130897952; I compute paths/get/replace; local mapped-null and replacement cases	observed I not portable or confirmed upstream bug
+N1	C02c	RESOLVED_PASS	hash-collections.md L272–282; tradeoffs L126	A WeakHashMap; I Entry/queue; actual strong-value local lookup	no GC timing or deterministic disappearance proof
+N2	C02c	RESOLVED_PASS	hash-collections.md L284–300; tradeoffs L127; Core equality L517/immutability L370–410	A IdentityHashMap; I containsMapping; own equal-distinct key/value/view contrasts	graph source read not rerun; CH-13 comparative deficit separate

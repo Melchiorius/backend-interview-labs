@@ -39,3 +39,12 @@ Cumulative 20/144 assessed: 14 OK,1 LINK,1 BOUND,3 DEPTH,1 PARTIAL; P0 11/88 OK,
 - [C02b findings](C02b-findings.md)
 - [B1 historical reassessment](C02b-history.tsv)
 Cumulative 29/144 assessed: 20 OK,1 LINK,2 BOUND,5 DEPTH,1 PARTIAL; P0 15/88 OK,3 DEPTH. Findings 3 BLOCKER/2 P1/1 P2. B1 RESOLVED_PASS (1/13), B2 pending. Next C02c L176–348 (may subdivide), CH-13/16, B2/R1/N1/N2; exact practice separate.
+
+## C02c checkpoint (COL-HASH article assessed)
+- [C02c report](C02c-report.md)
+- [C02c verdicts (CH-13/16)](C02c-verdicts.tsv)
+- [C02c probe](C02c-probe.md)
+- [C02c finding](C02c-findings.md)
+- [B2/R1/N1/N2 historical verdicts](C02c-history.tsv)
+- [Additional mandatory B2 verdict](C02c-b2.tsv)
+COL-HASH 16/16 original questions assessed; 10 OK,4 DEPTH,2 BOUND, mandatory 8/9 OK. Cumulative 31/144: 20 OK,1 LINK,3 BOUND,6 DEPTH,1 PARTIAL; P0 15/88 OK,3 DEPTH. Findings 3 BLOCKER/3 P1/1 P2. B1/B2/R1/N1/N2 5/13 historical resolved, B2 additional 1/1 substantive OK, practice pending. Next C02d exact shared C1 six-file practice and reconciliation, then C03.
