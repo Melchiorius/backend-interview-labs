@@ -1,0 +1,2 @@
+key	mandatory	stage	criterion	verdict	locus	evidence	limitations
+B2	YES	C02c	Ordered hash mechanism, insertion/access order, exact method rules including R1, Java21 ends/reversed, LinkedHashSet, LRU; cross-check C01/C08	OK	hash-collections.md L176–269; contracts L59–78; tradeoffs L112–156	A/I, old B2 and R1, 20-line adapted probe; see report; C02d exact C1 replay; C08a/b actual cross-check and local ordered/LRU checks	No contradictions on frozen BASE; preserve R1 A vs I and policy limits; distinct from144 original rows

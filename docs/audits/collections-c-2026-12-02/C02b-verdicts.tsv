@@ -1,0 +1,10 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CH-05	C02b	P0	DEPTH	hash-collections.md L71–104,139–149	79	A HashMap overview L27–30; I resize, C02a evidence	directional load-factor tradeoff absent; B1 historical accepted	C-C02-N02
+CH-06	C02b	P0	OK	hash-collections.md L77–99,105–116	80	I constants and putVal/treeifyBin/split/removeTreeNode exact	I only, no private reflection	
+CH-07	C02b	P0	OK	hash-collections.md L117–151	81	A conditional get/put; I find, resize; local counter; tradeoffs consistency		
+CH-08	C02b	P0	OK	hash-collections.md L153–166	82	A Map/HashMap; I callback branches; own positive and null checks		
+CH-09	C02b	P0	OK	hash-collections.md L170–172	83	A HashMap/Map/CHM; local sequential check-then-act; concurrent L5–39	not real concurrent test; C07/JMM later	
+CH-10	C02b	P1	OK	hash-collections.md L119–149	84	I find and tieBreakOrder; own count contrast		
+CH-11	C02b	P1	OK	hash-collections.md L170–175	85	A HashMap; I HashIterator; local structural/replacement observations	best effort, not universal	
+CH-14	C02b	P1	DEPTH	hash-collections.md L153–168	88	A callback API; I hash/getNode; own exception and side-effect tests	hashCode/equals exception path absent from article	C-C02-N03
+CH-15	C02b	P2	BOUND	hash-collections.md L119–149	89	I tree fields/find/tieBreakOrder; memory/ordering limits	no exact byte layout or timing required	

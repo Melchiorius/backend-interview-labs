@@ -1,0 +1,3 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CH-13	C02c	P1	DEPTH	hash-collections.md L176–322	87	A linked/identity/weak/TreeMap/Hashtable; I ordered/identity; own null/order/equality probes; linked sorted/CON	IdentityHashMap null/order/sync omissions, comparison completeness; B2 separately accepted	C-C02-N04
+CH-16	C02c	P2	BOUND	hash-collections.md L53,97–103,324–326	90	A HashMap Serializable/Cloneable/clone; I resize; own shallow clone	no serialization run or portable order claim; optional shallow-copy note	

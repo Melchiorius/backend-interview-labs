@@ -1,0 +1,10 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CI-01	C04a	P0	OK	iteration.md L7–19	70	A Iterable/Iterator; own repeated hasNext/next/NSE		
+CI-02	C04a	P0	OK	iteration.md L21–38	71	A Iterator; I Itr.remove; own ISE/UOE/continued traversal		
+CI-03	C04a	P0	OK	iteration.md L40–69	72	A ListIterator; I ArrayList/LinkedList cursor; own state transitions		
+CI-04	C04a	P0	OK	iteration.md L71–85,101–110	73	A ArrayList/Iterator; I expectedModCount and own mutation; local probes	external mutation observation not guarantee	
+CI-05	C04a	P0	OK	iteration.md L71–112	74	A ArrayList/LinkedList best effort; I Itr.hasNext/next; N5 probe	not race or synchronization	
+CI-08	C04a	P0	OK	iteration.md L21–38,58,71–99	77	A Iterator/ListIterator; own four isolated exception categories	no universal precedence or CME guarantee	
+CI-10	C04a	P1	OK	iteration.md L40–69	79	A ListIterator cursor; I ListItr; own index and alternative movement		
+CI-14	C04a	P1	LINK	iteration.md L71–85	83	A List.subList; actual sequential.md L113–127; own sub iterator and invalid view	linked backing/view detail; invalid CME observed only	
+CI-15	C04a	P2	PARTIAL	iteration.md L21–38,69	84	A Iterator default remove L95–96; I Iterator.java; own minimal default vs override	explicit default distinction missing	C-C04-N01

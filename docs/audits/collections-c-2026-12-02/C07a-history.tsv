@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N7	C07a	RESOLVED_PASS	concurrent.md L50–54	old audit L261; PR243 G4 #7129560616; PR250 G4 #7130755053/#7130897952; A CM six defaults and pinned I L76–86/273–295/313–334/355–377/403–436/463–499; local deterministic conditional retry and invalid null-adapter counterexample	adapter is diagnostic, not conforming null-supporting implementation or real race; C-C07-N01 separate

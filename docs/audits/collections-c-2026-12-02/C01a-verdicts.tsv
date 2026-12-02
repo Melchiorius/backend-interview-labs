@@ -1,0 +1,4 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CC-01	C01a	P0	OK	contracts.md L7–34	51	A direct interface declarations; own two separate compiler-negative hierarchy probes	shared exact runner N01 replay C02	
+CC-02	C01a	P0	OK	contracts.md L5,35–58	52	A List Set Queue Deque; own duplicate and priority examples; sorted L35–58 distinction	Set contract vs comparator inconsistency explicitly checked in linked article	
+CC-07	C01a	P0	OK	contracts.md L7–24,59–73	57	A Sequenced* and LinkedHashMap; I pinned reverse delegation; own reverse/snapshot/position/access and HashSet negative probes	B2 canonical C02; no general view mutation visibility guarantee	

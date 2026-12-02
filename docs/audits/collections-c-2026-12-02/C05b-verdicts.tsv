@@ -1,0 +1,9 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CT-09	C05b	P0	OK	sorted.md L142–146	48	A TreeMap/TreeSet class; I search/rotations; actual tradeoffs L35–51	comparison cost conditional, no measured latency	
+CT-10	C05b	P0	OK	sorted.md L128–140	49	A constructors/put/add; I compare/root check; own null and mixed-type probes	custom comparator must support actual domain	
+CT-11	C05b	P0	OK	sorted.md L106–126	50	I put/get stored-key behavior; own safe reinsert and invalid-state observations; N6	invalid results printed only, not API guarantee	
+CT-12	C05b	P1	OK	sorted.md L93–104	51	A Map.Entry/TreeMap; I exportEntry and EntryIterator; own all eight snapshots and valid live entry	no use beyond valid iterator lifetime	
+CT-13	C05b	P1	OK	sorted.md L142–146	52	A TreeMap red-black; I Entry/rotate/fix; analytical invariant	no private layout or rotation count measured	
+CT-15	C05b	P1	LINK	sorted.md L150–160	54	A class contracts; actual tradeoffs L35–51/120–134 and hash L55; local selection contrasts	explicit null policy completed by linked tradeoffs	
+CT-17	C05b	P2	BOUND	sorted.md L146–148	56	I successor/iterator/writeObject/readObject/buildFromSorted; own trusted serialization and CME observations	no topology/wire-format/stress claims	
+CT-18	C05b	P2	OK	sorted.md L128–140	57	JLS4.8/15.12; A constructor; I compare; actual Core generics; own raw and compiler-negative	adapted negative, not shipped N01	

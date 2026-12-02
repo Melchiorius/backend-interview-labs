@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N9	C08c	PARTIAL	tradeoffs.md L87/136–156/172/184/252/255; hash L172; iteration L42; sequential L152; contracts L191	old audit L263 and old e79869614bc5b1fda51ef1b6346bc1188998e308 compare; prior PR250 G3/G4 actual comments; six paths/four answers and other named edits confirmed; 8 current articles no PROPOSED token; L87 class-only code span + literal generic outside code persists	residual P1 under existing N9, not new independent finding; no rendered HTML/GUI; acceptance full generic code span and preserve corrected content

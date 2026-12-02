@@ -1,0 +1,25 @@
+path	mode	blob_sha	bytes	content_lines	verdict	evidence
+examples/collections/concurrent-tradeoffs/expected.stdout	100644	812ab3fa9ee69c69ac3e12d59f4d6df1114cb842	2122	71	EXACT_PASS	local git hash-object matches; separate actual JVM and source launcher cmp/diff exact
+examples/collections/concurrent-tradeoffs/negative/N01.java	100644	abebfa48490fe56c0caf115d802ce1a1734f44dc	264	9	EXACT_PASS	local blob exact; isolated exit1 L7:10 missing put(int) on Queue; no class
+examples/collections/concurrent-tradeoffs/negative/N02.java	100644	40e6881e9d6cd1214569755828628829b8f1a58d	268	9	EXACT_PASS	local blob exact; isolated exit1 L7:22 unhandled InterruptedException; no class
+examples/collections/concurrent-tradeoffs/README.md	100644	955df5b4468674324ecd088dea5680535350d002	21111	65	READ_OK	connector only; terminal LF; 14 relative occurrences/13 targets,0 missing; full R01–06/N8/negative/NOT RUN review
+examples/collections/concurrent-tradeoffs/src/ConcurrentCollectionsProbe.java	100644	8f898569057dd2b26bb908dc7bd997c72c1c29ea	12108	210	EXACT_PASS	local blob/size/mode exact before/after; strict compile/run; N8 10/10 and increments2000
+examples/collections/concurrent-tradeoffs/verify.sh	100755	009626423dabf4d538a030380779e35ac53bcafc	1091	27	EXACT_PASS	local blob exact; mode755; bash -n and executable unchanged ./verify.sh exit0
+examples/collections/contracts-hash/expected.stdout	100644	edc4c3b3c814906de29e77aa6e568808b35e0ee6	2324	71	EXACT_PASS	local git hash-object matches; cmp/diff exact, source launcher too
+examples/collections/contracts-hash/negative/N01.java	100644	0369cb4527a38c102d8fb94509dda8cb7e7ff881	142	5	EXACT_PASS	local git hash-object matches; exit1 isolated; Map→Collection incompatible
+examples/collections/contracts-hash/negative/N02.java	100644	ebc8551d9df6329102a749b697e0461fbe661cbf	181	6	EXACT_PASS	local git hash-object matches; exit1 isolated; invariant generic types
+examples/collections/contracts-hash/README.md	100644	f4cfb8a407285344866820cd1a8cf15efd066551	13988	63	READ_OK	not materialized; 13 relative occurrences/12 targets,0 missing
+examples/collections/contracts-hash/src/ContractsHashProbe.java	100644	34015254cbc43ac63d9d71f4b414e13dcda52acb	11611	230	EXACT_PASS	local git hash-object matches; strict positive compile/run and opt-in
+examples/collections/contracts-hash/verify.sh	100755	61fc8429225f7661f0c13ab4fecef657a5bc1aef	926	22	EXACT_PASS	local git hash-object matches; mode755; bash -n and bash verify.sh exit0
+examples/collections/sequential-iter/expected.stdout	100644	54dc0f775f2ed45adbaa4d4ce6b1d7c87e00511b	1562	52	EXACT_PASS	local git hash-object matches; cmp/diff exact, source launcher too
+examples/collections/sequential-iter/negative/N01.java	100644	d86db82212c1cf31fa2193339ee51c1c498f0999	169	7	EXACT_PASS	local SHA exact; exit1 isolated; foreach requires array or Iterable
+examples/collections/sequential-iter/negative/N02.java	100644	9b5e891a193ef7ee1f92053336c4477242095738	145	5	EXACT_PASS	local SHA exact; exit1 isolated; missing get(int)
+examples/collections/sequential-iter/README.md	100644	f0ba9cc09971e3f7e24ff9bf3a97da9951f5e32c	11066	48	READ_OK	connector only; no terminal LF; 11 relative occurrences/11 targets,0 missing
+examples/collections/sequential-iter/src/SequentialIteratorProbe.java	100644	1d09e9334d26eecff7983ff6e060b90de923628a	6079	124	EXACT_PASS	local SHA exact; strict compile/run
+examples/collections/sequential-iter/verify.sh	100755	a38040aa6ec53618d748af2872eb5afebff55077	1072	27	EXACT_PASS	local SHA exact; mode755; bash -n and executable ./verify.sh exit0
+examples/collections/sorted-heap/expected.stdout	100644	8a92058216e12363b641fd37d511a5a341ad3fed	1416	51	EXACT_PASS	local git hash-object matches; cmp/diff exact, source launcher too
+examples/collections/sorted-heap/negative/N01.java	100644	cd1f706144e3ac75a6c38bc47acb146ab0ae04a8	153	5	EXACT_PASS	local SHA exact; isolated exit1; String cannot be used as Integer key
+examples/collections/sorted-heap/negative/N02.java	100644	e653c0e270e421d4b70569922fbd7f23871591df	144	5	EXACT_PASS	local SHA exact; isolated exit1; missing get(int)
+examples/collections/sorted-heap/README.md	100644	470753f3a4a2f7ddb7272d0ac72b9f68024b5e2c	11720	45	READ_OK	connector only; terminal LF; 14 relative occurrences/14 targets,0 missing
+examples/collections/sorted-heap/src/SortedHeapProbe.java	100644	007e2b673d0ca999a90dacbf206c877474902b8b	6213	110	EXACT_PASS	local SHA exact before/after; strict compile/run
+examples/collections/sorted-heap/verify.sh	100755	ed15f8c35f9815cb7fd78477e9c8c5043f7aa3cd	1046	27	EXACT_PASS	local SHA exact; mode755; bash -n and executable ./verify.sh exit0

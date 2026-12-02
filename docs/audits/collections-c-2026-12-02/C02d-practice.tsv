@@ -1,0 +1,7 @@
+path	mode	blob_sha	bytes	content_lines	verdict	evidence
+examples/collections/contracts-hash/README.md	100644	f4cfb8a407285344866820cd1a8cf15efd066551	13988	63	READ_OK	not materialized; 13 relative occurrences/12 targets,0 missing
+examples/collections/contracts-hash/expected.stdout	100644	edc4c3b3c814906de29e77aa6e568808b35e0ee6	2324	71	EXACT_PASS	local git hash-object matches; cmp/diff exact, source launcher too
+examples/collections/contracts-hash/negative/N01.java	100644	0369cb4527a38c102d8fb94509dda8cb7e7ff881	142	5	EXACT_PASS	local git hash-object matches; exit1 isolated; Map→Collection incompatible
+examples/collections/contracts-hash/negative/N02.java	100644	ebc8551d9df6329102a749b697e0461fbe661cbf	181	6	EXACT_PASS	local git hash-object matches; exit1 isolated; invariant generic types
+examples/collections/contracts-hash/src/ContractsHashProbe.java	100644	34015254cbc43ac63d9d71f4b414e13dcda52acb	11611	230	EXACT_PASS	local git hash-object matches; strict positive compile/run and opt-in
+examples/collections/contracts-hash/verify.sh	100755	61fc8429225f7661f0c13ab4fecef657a5bc1aef	926	22	EXACT_PASS	local git hash-object matches; mode755; bash -n and bash verify.sh exit0

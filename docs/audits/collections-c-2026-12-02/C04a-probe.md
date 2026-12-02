@@ -1,0 +1,57 @@
+# C04a independent adapted probe
+Local Linux Debian OpenJDK/javac21.0.12.1 build21.0.12.1+1-1-deb13u1-Debian, temp /tmp/c04a.Wj1ZI7, LC_ALL=C; unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS. Actual javac --release 21 -Xlint:all -Werror Probe.java >compile.out 2>compile.err; java Probe >run.out 2>run.err, exit0 both, compile.out/err and run.err 0 bytes. Actual 52 LF stdout:
+~~~text
+hasNext1=true
+hasNext2=true
+next=67
+exhausted=false
+exhausted next=NoSuchElementException
+remove before next=IllegalStateException
+first=1
+after remove=[2, 67]
+remove twice=IllegalStateException
+continues=2
+immutable remove before next=UnsupportedOperationException
+immutable remove after next=UnsupportedOperationException
+default remove=UnsupportedOperationException
+nextIndex=1
+previousIndex=0
+alternative next=2
+alternative previous=1
+after add=[1, 67, 2]
+add nextIndex=2
+add previousIndex=1
+remove after add=IllegalStateException
+set after add=IllegalStateException
+previous=67
+after set=[1, 68, 2]
+after iterator remove=[1, 2]
+set after remove=IllegalStateException
+next after remove=2
+previous repeats=2
+set before movement=IllegalStateException
+previous at start=NoSuchElementException
+remove after add start=IllegalStateException
+previous added=67
+end index=3
+next at end=NoSuchElementException
+immutable set=UnsupportedOperationException
+immutable add=UnsupportedOperationException
+immutable list remove=UnsupportedOperationException
+before external add=1
+external add observed=ConcurrentModificationException
+N5 next=1
+N5 hasNext=false
+N5 explicit next observed=ConcurrentModificationException
+safe removal=[67]
+removeIf=[67]
+external set observed=68
+sub next=2
+parent via sub iterator=[1, 67]
+sub iterator continues=67
+sub sees parent set=68
+invalid sub observed=ConcurrentModificationException
+access order=[b, a]
+access get observed=ConcurrentModificationException
+~~~
+SHA256 Probe.java 8a5c9c5fe897fdf1359d1ecd61e27e8997f26f1759741a12b3f317f36934f66c; run.out 6be719ffcb23444e956cf660f8d8ee7cbcce783fadb4eb29dc39ac65942bde3b. eq(label,actual,expected) asserts Objects.equals and prints actual, ex(label,type,Runnable) requires specified RuntimeException subtype and prints actual class, fails if no exception. One implements Iterator<Integer>, boolean more=true, hasNext returns more, next checks more then false and returns67; no remove override. All seven article fences adapted in main; exceptions in commented snippets actually exercised. Separate ListIterator fresh at same cursor for alternatives; one cursor add/set/remove and next/previous alternation; immutable list iterator with prior next, separate attempted mutations. Deliberately invalid external mutation cases are isolated observations in current implementation, not recommended algorithms or portable contract assertions. N5 explicit next invoked separately after hasNext false to see detection; ordinary loop would skip it. Fresh sublist iterator remove, continue, parent set, parent add then invalid sub.size. Access-order map a=1,b=67, iterator before get(a), list order [b,a], next observed CME. No threads, no timing, no reflection, no assertion about private state beyond pinned-source explanation. Full temp source not archived, outline and digests retained. No negative compilation in this range, no exact shipped C2 replay.

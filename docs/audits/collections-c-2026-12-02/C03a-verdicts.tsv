@@ -1,0 +1,7 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CS-01	C03a	P0	OK	sequential.md L7–24	49	JLS10; A ArrayList; I get/add/ensureCapacity; adapted bounds and size probe		
+CS-02	C03a	P0	OK	sequential.md L26–30	50	A ArrayList class; I grow/add; tradeoffs L67–90	no timing or exact growth multiplier guarantee	
+CS-03	C03a	P0	OK	sequential.md L32–43	51	I index insert/set/fastRemove; own shift and overload probe		
+CS-04	C03a	P0	OK	sequential.md L45–57	52	A LinkedList; I node/linkBefore/unlink/ListItr; own cursor probe	known valid cursor, no measured latency	
+CS-05	C03a	P0	OK	sequential.md L59–76,86	53	A Deque/ArrayDeque; I grow/end methods; own FIFO/LIFO/drain/negative probe	not private capacity observation or shipped N02 replay	
+CS-06	C03a	P0	DEPTH	sequential.md L63–86	54	A Queue add/offer/element/peek; own bounded queue and empty probes; linked contracts/concurrent	omitted add capacity failure and inspection/extraction contrast	C-C03-N01

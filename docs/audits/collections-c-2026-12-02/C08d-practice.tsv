@@ -1,0 +1,7 @@
+path	mode	blob_sha	bytes	content_lines	verdict	evidence
+examples/collections/concurrent-tradeoffs/README.md	100644	955df5b4468674324ecd088dea5680535350d002	21111	65	READ_OK	connector only; terminal LF; 14 relative occurrences/13 targets,0 missing; full R01–06/N8/negative/NOT RUN review
+examples/collections/concurrent-tradeoffs/expected.stdout	100644	812ab3fa9ee69c69ac3e12d59f4d6df1114cb842	2122	71	EXACT_PASS	local git hash-object matches; separate actual JVM and source launcher cmp/diff exact
+examples/collections/concurrent-tradeoffs/negative/N01.java	100644	abebfa48490fe56c0caf115d802ce1a1734f44dc	264	9	EXACT_PASS	local blob exact; isolated exit1 L7:10 missing put(int) on Queue; no class
+examples/collections/concurrent-tradeoffs/negative/N02.java	100644	40e6881e9d6cd1214569755828628829b8f1a58d	268	9	EXACT_PASS	local blob exact; isolated exit1 L7:22 unhandled InterruptedException; no class
+examples/collections/concurrent-tradeoffs/src/ConcurrentCollectionsProbe.java	100644	8f898569057dd2b26bb908dc7bd997c72c1c29ea	12108	210	EXACT_PASS	local blob/size/mode exact before/after; strict compile/run; N8 10/10 and increments2000
+examples/collections/concurrent-tradeoffs/verify.sh	100755	009626423dabf4d538a030380779e35ac53bcafc	1091	27	EXACT_PASS	local blob exact; mode755; bash -n and executable unchanged ./verify.sh exit0

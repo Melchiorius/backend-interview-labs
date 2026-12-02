@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N3	C03b	RESOLVED_PASS	contracts.md L75–78; sequential.md L148; tradeoffs L128; Core enums L209–272/utilities L228–270/arrays L290–355	old N3 L257; A EnumSet/EnumMap/Arrays; C01a and current reads; fresh typed primitive and enum probes	no GC/weak-consistency race or benchmark; links satisfy historical scope

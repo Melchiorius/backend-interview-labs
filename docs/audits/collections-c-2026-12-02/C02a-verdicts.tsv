@@ -1,0 +1,6 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CH-01	C02a	P0	OK	hash-collections.md L5–28,77–79	75	A Map; pinned HashMap getNode/putVal; own collision/replacement	L9 editorial precision optional	
+CH-02	C02a	P0	OK	hash-collections.md L29–49	76	A Map mutable key; pinned hash/mask; local null/contains/size/identity; current Core	conditional observation, not guarantee	
+CH-03	C02a	P0	OK	hash-collections.md L5,51–53,69	77	A HashMap/HashSet class overview; I HashSet backing map	ordered B2 later	
+CH-04	C02a	P0	OK	hash-collections.md L55–67	78	A HashMap/Map; own nullable map/Map.of NPE		
+CH-12	C02a	P1	DEPTH	hash-collections.md L5,69	86	A HashSet; I HashSet L90–108,228–230; local duplicate and independent set; B Dev.java	hidden value representation not explained	C-C02-N01

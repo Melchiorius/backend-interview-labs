@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+B1	C02b	RESOLVED_PASS	hash-collections.md L71–151; tradeoffs.md L35–51,83	old audit L215–227; C02a/b exact I and A, own hash count and tree lookup probes	shared exact runner still pending; CH-05 separate new depth finding, no overall GO

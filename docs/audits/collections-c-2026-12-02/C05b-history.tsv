@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N6	C05b	RESOLVED_PASS	sorted.md L106–126,142–148	old audit L260; A TreeMap class; I put/get/Entry/rotate/fix; actual stored identity, safe remove/reinsert, changed comparator observations and stable rebuild	I identity not API guarantee, no race/topology measurement; new C-C05-N01 separate

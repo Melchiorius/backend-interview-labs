@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N4	C03a	RESOLVED_PASS	sequential.md L88–100; contracts.md L115–134	old audit L258; A Vector/Stack; I synchronized methods; actual local sequential compound/legacy probe; bulk C01b and fresh reread	no concurrent race or benchmark; CS-06 new separate gap
