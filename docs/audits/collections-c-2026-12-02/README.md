@@ -11,3 +11,9 @@
 - [Исторические источники и baseline CI](C00-evidence.md)
 
 C00 inventory/setup only. Содержательная проверка 0/144 + 0/1 B2, historical reassessment 0/13. Отсутствие нового finding пока ничего не доказывает. Следующий C01 contracts.md, полный текст L1–202; CC-01..15. Каждый checkpoint: exact BASE/HEAD, raw CI, фактические строки и вопросы, следующий cursor. Не считать текущий индекс финальной сводкой.
+
+## C01a checkpoint
+- [C01a report](C01a-report.md)
+- [C01a verdicts (3 original questions)](C01a-verdicts.tsv)
+- [C01a focused probes](C01a-probes.md)
+Cumulative 3/144 original questions assessed (3 OK P0), 0/1 B2 and 0/13 historical findings final. C01 incomplete; next L79–202 (remaining 12 original CC IDs). C00 matrix stays frozen as baseline; use stage verdicts for reconciliation.
