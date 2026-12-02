@@ -71,7 +71,7 @@ public final class GenericsErasureDemo {
 
         List<? super Integer> consumer = new ArrayList<Number>();
         consumer.add(67);
-        Object readBack = consumer.get(0); // Static read type is Object.
+        Object readBack = consumer.get(0); // Captured result has upper bound Object; safe to use as Object.
 
         List<String> captured = new ArrayList<>(List.of("a", "b"));
         repeatFirst(captured);

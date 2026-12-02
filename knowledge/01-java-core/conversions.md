@@ -68,6 +68,20 @@ System.out.println((long) rounded); // 9007199254740992: точность пот
 
 По [JLS 21 §5.1.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.2) среди расширяющих преобразований примитивов потеря числовой точности возможна только при `int → float`, `long → float`, `long → double`. Остальные сохраняют числовое значение: в частности, `int → long`, `int → double`, `float → double`. Само расширение не выбрасывает исключение. Пример ниже с `Promotion.java` проверяет три пограничных преобразования. Детали представления чисел и округления — [CORE-NUMBERS](numbers.md).
 
+### Сужение `double` до `float`
+
+При явном преобразовании `double → float` значение округляется к ближайшему представимому значению по правилам IEEE 754 ([JLS 21 §5.1.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.3)). Из-за меньшей точности и диапазона `float` возможны потеря значащих разрядов, переполнение до бесконечности или округление ненулевого числа до нуля с исходным знаком. `NaN` остаётся `NaN`, а бесконечность сохраняет знак.
+
+```java
+System.out.println((float) 16_777_217d);       // 1.6777216E7 (16777216)
+System.out.println((float) Double.MAX_VALUE); // Infinity
+System.out.println((float) Double.MIN_VALUE); // 0.0
+System.out.println((float) -Double.MIN_VALUE); // -0.0
+System.out.println((float) Double.NaN);       // NaN
+```
+
+Это не двухшаговое преобразование через целый тип. Подробнее о точности и знаковом нуле — в [CORE-NUMBERS](numbers.md).
+
 ### Сужение чисел с плавающей точкой до целых типов
 
 Здесь важно различать две операции: переход от дробного числа к целому и последующее уменьшение разрядности. [JLS SE 21 §5.1.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.3) задаёт правило для обоих исходных типов — `float` и `double`.
