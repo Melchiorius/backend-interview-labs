@@ -1,0 +1,8 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CI-06	C04b	P0	OK	iteration.md L114–127	75	JLS21 §14.14.2; own sums/evaluation/custom Iterable/negative	adapted negative not shipped N01	
+CI-07	C04b	P0	OK	iteration.md L129–145	76	A COW/CHM; I COW snapshot/CHM Traverser; C04a fail-fast; own contrasts	same-thread interleavings, no exact CHM membership assertions	
+CI-09	C04b	P0	OK	iteration.md L147–157	78	A Iterator; I default and ArrayList; own remaining/action exception/null	no further use after action failure	
+CI-11	C04b	P1	DEPTH	iteration.md L159–163	80	A Spliterator/ArrayList; I fence/split; actual CORE-STREAM-ADV L347–374; local flags/binding	missing precise class-specific binding and flag contrast	C-C04-N02
+CI-12	C04b	P1	OK	iteration.md L83,165–167	81	I AbstractList L604–631 C04a; own custom Iterable and concrete iterator contrasts	not general required algorithm	
+CI-13	C04b	P1	OK	iteration.md L129–145,167	82	A CHM/COW; actual concurrent.md L65–99; own observations	no global atomicity claim	
+CI-16	C04b	P2	BOUND	iteration.md L143,165–167	85	A CHM/Spliterator; linked Core stream-advanced and concurrent; own observations	no stress or deterministic race outcome/parallel speed	

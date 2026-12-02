@@ -79,3 +79,10 @@ C03 article16/16 assessed:11 OK,2 DEPTH,1 LINK,1 BOUND,1 PARTIAL; mandatory9/10 
 - [C04a finding](C04a-findings.md)
 - [N5 historical reassessment](C04a-history.tsv)
 Cumulative56/144:38 OK,3 LINK,4 BOUND,8 DEPTH,3 PARTIAL; P0 30/88 OK,4 DEPTH. Findings4 BLOCKER/4 P1/3 P2. Historical8/13 resolved, N5 PASS; B2 1/1. Practice unchanged. Next C04b L114–205 remaining CI-06/07/09/11/12/13/16, then C04c exact C2 practice.
+
+## C04b checkpoint — COL-ITER article assessed
+- [C04b report](C04b-report.md)
+- [C04b verdicts (7 remaining CI)](C04b-verdicts.tsv)
+- [C04b adapted probe](C04b-probe.md)
+- [C04b finding](C04b-findings.md)
+C04 article16/16 assessed:12 OK,1 LINK,1 DEPTH,1 BOUND,1 PARTIAL; mandatory9/9 OK. Cumulative63/144:43 OK,3 LINK,5 BOUND,9 DEPTH,3 PARTIAL; P0 33/88 OK,4 DEPTH. Findings4 BLOCKER/5 P1/3 P2. Historical8/13 resolved, B2 1/1. C2 exact practice pending C04c. Next six frozen practice files and exact runner/stdout/isolated negatives/provenance, C03/C04 reconciliation.
