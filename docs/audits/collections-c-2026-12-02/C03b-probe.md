@@ -1,0 +1,57 @@
+# C03b adapted independent probe
+Linux Debian OpenJDK/javac21.0.12.1 build21.0.12.1+1-1-deb13u1-Debian, temp /tmp/c03b.AhtRts, LC_ALL=C, JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS unset. Actual javac --release 21 -Xlint:all -Werror Probe.java >compile.out 2>compile.err; java Probe >run.out 2>run.err, exit0 both, compile.out/err and run.err 0 bytes. Actual 52 LF stdout:
+~~~text
+linked null=null
+linked size before poll=1
+linked poll=null
+linked size after poll=0
+arraylist null=null
+deque null=NullPointerException
+parent after set=[1, 67, 3]
+parent after clear=[1]
+view sees parent set=[2, 68]
+parent sees view add=[1, 2, 68, 67]
+invalidated view observed=ConcurrentModificationException
+array=z
+fixed=y
+array length=2
+copy=[z, y, c]
+fixed add=UnsupportedOperationException
+fixed remove present=UnsupportedOperationException
+fixed remove absent observed=false
+factory set=UnsupportedOperationException
+live contents=[b, c]
+snapshot shared element=a67
+copyOf null element=NullPointerException
+copyOf null source=NullPointerException
+primitive list size=1
+primitive same array=true
+boxed=[1, 67]
+reverse not sort=[2, 1, 67]
+reverse writes through=[67, 1, 2, 68]
+reverse sees set=69
+deque reverse=[2, 1, 67]
+deque reverse writes=68
+immutable reverse add=UnsupportedOperationException
+cursor previous=1
+cursor next=1
+descending=67
+ensure no grow observed=67
+ensure grow observed=ConcurrentModificationException
+trim grow-down observed=ConcurrentModificationException
+trim no shrink observed=ConcurrentModificationException
+capacity operations size=1
+enum set order=[NEW, DONE]
+enum map order=[NEW, DONE]
+enum mapped null=true
+enum set null=NullPointerException
+enum map null key=NullPointerException
+removeIf changed=true
+removeIf result=[1]
+toArray reuse=true
+toArray terminator=null
+sort=[1, 2, 67]
+random access=true:false
+parallel ordered result=[1, 2, 67]
+~~~
+SHA256 Probe.java 1ad7325c993ab89ffac1c2b2d9b35f00e89532ca17d8cc5b014202c94cc42666; run.out 161d69537c32b0b11f521b01a9a0891aeb721650cbf39e18478508294bdb195c. show(name,actual,expected) asserts Objects.equals, ex requires specified exception type; check throws AssertionError. Three article fragments adapted into main and additional checks described in report. Capacity probe new ArrayList<Integer>(1), add67, new iterator per operation; ensureCapacity(1), ensureCapacity(100), trimToSize twice; no reflection. Enum Step NEW,SENT,DONE; set of DONE,NEW and map DONE→null,NEW→67; order compared as lists. Typed array Integer[]{9,9,9} with list[1], toArray(arr)==arr and arr[1]==null. No exact elapsed time, private layout, actual race test, GC test, or parallel speed claim. Full temp source not archived, outline and digest retained. No negative compilation here, no shipped runner replay.

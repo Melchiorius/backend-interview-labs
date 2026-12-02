@@ -63,3 +63,11 @@ C1 all six inspected, five exact execution inputs verified, exact 71/71 stdout, 
 - [C03a finding](C03a-findings.md)
 - [N4 historical reassessment](C03a-history.tsv)
 Cumulative37/144:25 OK,1 LINK,3 BOUND,7 DEPTH,1 PARTIAL; P0 20/88 OK,4 DEPTH. Findings4 BLOCKER/3 P1/1 P2. Historical6/13 resolved, N4 PASS; B2 1/1. Practice unchanged. Next C03b L102–213, remaining CS-07–16 and N3; C2 exact practice after C04.
+
+## C03b checkpoint — COL-SEQUENTIAL article assessed
+- [C03b report](C03b-report.md)
+- [C03b verdicts (10 remaining CS)](C03b-verdicts.tsv)
+- [C03b adapted probe](C03b-probe.md)
+- [C03b findings](C03b-findings.md)
+- [N3 historical reassessment](C03b-history.tsv)
+C03 article16/16 assessed:11 OK,2 DEPTH,1 LINK,1 BOUND,1 PARTIAL; mandatory9/10 OK. Cumulative47/144:31 OK,2 LINK,4 BOUND,8 DEPTH,2 PARTIAL; P0 24/88 OK,4 DEPTH. Findings4 BLOCKER/4 P1/2 P2. Historical7/13 resolved, N3 PASS; B2 1/1. C2 practice pending. Next C04a actual iteration headings and G1 CI rows, N5 pending, then C04b/C04c.
