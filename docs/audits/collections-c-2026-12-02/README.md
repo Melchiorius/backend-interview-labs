@@ -166,3 +166,10 @@ C07 L1–241 and27/27 original CCN assessed,23 OK (mandatory17/17),1 DEPTH P1,3 
 - [C08a adapted probe](C08a-probe.md)
 - [C08a N9/B1/B2 intermediate consistency](C08a-history-notes.md)
 C08a L1–98:8 P0 OK. No new formal finding; existing N9 L87 markup residual documented, historical verdict remains pending until full C08. Cumulative133/144:102 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 77/88 OK,6 DEPTH,5 pending. Findings5 BLOCKER/7 P1/3 P2. Historical11/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C08b L99–169 CTR-09/16/17/10. PR draft, no merge.
+
+## C08b checkpoint
+- [C08b report](C08b-report.md)
+- [C08b verdicts (4 original CTR)](C08b-verdicts.tsv)
+- [C08b adapted probe](C08b-probe.md)
+- [C08b B2/N9 history cross-check](C08b-history-notes.md)
+C08b L99–169:4 OK (2 P0,2 P1); B2 additional OK1/1 cross-checked, N9 partial residual still pending final reassessment. No new formal finding. Cumulative137/144:106 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 79/88 OK,6 DEPTH,3 pending. Findings5 BLOCKER/7 P1/3 P2. Historical11/13 resolved. Practice3/4 exact PASS unchanged. Next C08c L170–278 CTR-11/12/13/14/15/18/19 and N9, then exact C4 replay and C09. PR draft, no merge.
