@@ -173,3 +173,11 @@ C08a L1–98:8 P0 OK. No new formal finding; existing N9 L87 markup residual doc
 - [C08b adapted probe](C08b-probe.md)
 - [C08b B2/N9 history cross-check](C08b-history-notes.md)
 C08b L99–169:4 OK (2 P0,2 P1); B2 additional OK1/1 cross-checked, N9 partial residual still pending final reassessment. No new formal finding. Cumulative137/144:106 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 79/88 OK,6 DEPTH,3 pending. Findings5 BLOCKER/7 P1/3 P2. Historical11/13 resolved. Practice3/4 exact PASS unchanged. Next C08c L170–278 CTR-11/12/13/14/15/18/19 and N9, then exact C4 replay and C09. PR draft, no merge.
+
+## C08c checkpoint — all original questions assessed
+- [C08c report](C08c-report.md)
+- [C08c verdicts (7 original CTR)](C08c-verdicts.tsv)
+- [C08c adapted semantic probe](C08c-probe.md)
+- [C08c finding C-C08-N01](C08c-findings.md)
+- [N9 historical reassessment](C08c-history.tsv)
+C08c L170–278:4 OK,1 DEPTH P0,2 BOUND P2. COL-TRADEOFFS19/19:16 OK,1 DEPTH P0,2 BOUND P2; mandatory12/13. All8 articles assessed. Cumulative144/144:110 OK,4 LINK,14 BOUND,13 DEPTH,3 PARTIAL; P0 81/88 OK,7 DEPTH. Findings6 BLOCKER/7 P1/3 P2; N9 historical PARTIAL residual P1, 11/13 resolved, N10 pending; B2 1/1. Practice3/4 exact PASS unchanged. Input exact CI not returned at checkpoint, no PASS claim. Next C08d exact C4 replay then C09 reconciliation and final exact CI. PR draft, no merge.
