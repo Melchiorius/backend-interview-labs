@@ -71,3 +71,11 @@ Cumulative37/144:25 OK,1 LINK,3 BOUND,7 DEPTH,1 PARTIAL; P0 20/88 OK,4 DEPTH. Fi
 - [C03b findings](C03b-findings.md)
 - [N3 historical reassessment](C03b-history.tsv)
 C03 article16/16 assessed:11 OK,2 DEPTH,1 LINK,1 BOUND,1 PARTIAL; mandatory9/10 OK. Cumulative47/144:31 OK,2 LINK,4 BOUND,8 DEPTH,2 PARTIAL; P0 24/88 OK,4 DEPTH. Findings4 BLOCKER/4 P1/2 P2. Historical7/13 resolved, N3 PASS; B2 1/1. C2 practice pending. Next C04a actual iteration headings and G1 CI rows, N5 pending, then C04b/C04c.
+
+## C04a checkpoint
+- [C04a report](C04a-report.md)
+- [C04a verdicts (9 original CI)](C04a-verdicts.tsv)
+- [C04a adapted probe](C04a-probe.md)
+- [C04a finding](C04a-findings.md)
+- [N5 historical reassessment](C04a-history.tsv)
+Cumulative56/144:38 OK,3 LINK,4 BOUND,8 DEPTH,3 PARTIAL; P0 30/88 OK,4 DEPTH. Findings4 BLOCKER/4 P1/3 P2. Historical8/13 resolved, N5 PASS; B2 1/1. Practice unchanged. Next C04b L114–205 remaining CI-06/07/09/11/12/13/16, then C04c exact C2 practice.

@@ -1,0 +1,2 @@
+key	stage	verdict	locus	evidence	limitations
+N5	C04a	RESOLVED_PASS	iteration.md L71–112; hash-collections.md L196–225	old audit L259 and §6.2 L282/332/346; A ArrayList/LinkedList; I Itr.hasNext/next and prior C02c access hook; own same-thread N5 and safe alternatives	observed I only, no race/portable guarantee or exact shipped runner addition
