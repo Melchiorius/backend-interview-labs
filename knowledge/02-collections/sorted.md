@@ -60,16 +60,18 @@ System.out.println(m.get("xy")); // 67
 
 `TreeMap` упорядочивает ключи, `TreeSet` — элементы. Это не порядок вставки `LinkedHashMap`. `TreeSet` не имеет метода get(`int`) (отрицательный пример N02); для выбора элемента по рангу стандартное API дерева не предоставляет индексной операции. Фабрики `TreeSet`.of нет.
 
-Для ключей 10,20,30 в естественном порядке:
+Для ключей карты или элементов множества 10,20,30 в естественном порядке:
 
-| Метод `TreeMap` | Отношение к 20 | Результат |
-|---|---|---|
-| `lowerKey` | строго меньше | 10 |
-| `floorKey` | меньше либо равен | 20 |
-| `ceilingKey` | больше либо равен | 20 |
-| `higherKey` | строго больше | 30 |
+| Метод `NavigableMap` (ключ / запись) | Метод `NavigableSet` (элемент) | Отношение к 20 | Найденный ключ или элемент |
+|---|---|---|---|
+| `lowerKey` / `lowerEntry` | `lower` | ближайший строго меньший | 10 |
+| `floorKey` / `floorEntry` | `floor` | ближайший меньший либо равный | 20 |
+| `ceilingKey` / `ceilingEntry` | `ceiling` | ближайший больший либо равный | 20 |
+| `higherKey` / `higherEntry` | `higher` | ближайший строго больший | 30 |
 
-Отношения определяются компаратором, а не числовым смыслом ключа. Методы поиска соседей возвращают `null` при отсутствии результата. У карты с допустимым `null`-ключом это может быть неоднозначно: используйте entry-вариант, который возвращает `null` при отсутствии записи. `firstKey/lastKey` и `TreeSet.first/last` на пустой структуре бросают `NoSuchElementException`. `firstEntry`/`lastEntry` и `pollFirstEntry/pollLastEntry` пустой карты возвращают `null`. `pollFirst/pollLast` пустого множества тоже возвращают `null`.
+Отношения определяются действующим порядком сравнения, а не числовым смыслом ключа или элемента. Методы поиска соседей возвращают `null` при отсутствии результата. У карты с допустимым `null`-ключом это может быть неоднозначно: используйте entry-вариант, который возвращает `null` при отсутствии записи. У множества такого варианта нет: для компаратора `nullsFirst` и множества `{null, 67}` вызов `lower(67)` находит элемент `null`, а `lower(null)` не находит ничего. Чтобы различить эти ситуации, учитывайте `contains(null)` и отношение искомой границы к `null` по компаратору (при неизменном состоянии множества).
+
+`firstKey/lastKey` и `TreeSet.first/last` на пустой структуре бросают `NoSuchElementException`. `firstEntry`/`lastEntry` и `pollFirstEntry/pollLastEntry` пустой карты возвращают `null`. `pollFirst/pollLast` удаляют и возвращают крайний элемент множества, а на пустом множестве возвращают `null` (если удаление поддерживается). При допустимом `null` результат извлечения тоже неоднозначен: в последовательном сценарии можно проверить пустоту перед удалением. Мутации — необязательные операции интерфейсов; изменяемый `TreeSet` поддерживает эти извлечения. Нормативные контракты: [NavigableMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/NavigableMap.html), [NavigableSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/NavigableSet.html).
 
 ## Диапазонные и обратные представления (CT-07, CT-08, CT-16)
 
@@ -84,9 +86,38 @@ System.out.println(range.get(20)); // changed
 // range.put(30,"x"); // IllegalArgumentException
 ~~~
 
-`headMap(to,false)` ограничивает верхнюю границу, `tailMap(from,true)` — нижнюю; аналогичные методы есть у `NavigableSet`. Двухаргументный `subMap(from,to)` включает `from` и исключает `to`. Все границы определяются действующим компаратором. Представление `TreeMap` связано с исходной картой: поддерживаются вставка и замена значения в диапазоне, удаление и `clear()` в пределах диапазона; изменения отражаются в обе стороны. Вставка вне диапазона вызывает `IllegalArgumentException`. Допустимый диапазон без элементов не является ошибкой. Если `from` следует после `to` по компаратору либо вложенное представление запрашивает границу вне разрешённого диапазона, создание представления может вызвать `IllegalArgumentException`.
+Карта и множество имеют одинаковые правила включения границ диапазона в действующем порядке сравнения.
 
-`descendingMap/descendingSet` и reversed() в Java 21 предоставляют обратный порядок и связанное представление. При использовании `descendingMap` границы задаются уже относительно обратного компаратора: descending.subMap(30,true,10,false) допустим для исходных возрастающих ключей 10..30. Эквивалентность по нулю сравнения при развороте не меняется.
+| Карта / множество без флагов | Вариант с явными флагами | Границы |
+|---|---|---|
+| `headMap(to)` / `headSet(to)` | `headMap(to,false)` / `headSet(to,false)` | строго до `to` |
+| `tailMap(from)` / `tailSet(from)` | `tailMap(from,true)` / `tailSet(from,true)` | начиная с `from` включительно |
+| `subMap(from,to)` / `subSet(from,to)` | `subMap(from,true,to,false)` / `subSet(from,true,to,false)` | от `from` включительно до `to` исключительно |
+
+У перегрузок с флагами `true` означает включение соответствующей границы, `false` — исключение. Возвращаемый тип перегрузок без флагов по интерфейсам — `SortedMap` или `SortedSet`; с флагами — `NavigableMap` или `NavigableSet`. Представление `TreeMap` связано с исходной картой: поддерживаются вставка и замена значения в диапазоне, удаление и `clear()` в пределах диапазона; изменения отражаются в обе стороны. Вставка вне диапазона вызывает `IllegalArgumentException`. Допустимый диапазон без элементов не является ошибкой. Если `from` следует после `to` по компаратору либо вложенное представление запрашивает границу вне разрешённого диапазона, создание представления может вызвать `IllegalArgumentException`.
+
+Диапазонные представления `NavigableSet` также связаны с исходным множеством: поддерживаемые изменения отражаются в обе стороны, а операции изменения остаются необязательными согласно контракту исходного множества. В изменяемом `TreeSet` допустимый `add` добавляет элемент в исходное множество; добавление вне диапазона (включая исключённую границу) вызывает `IllegalArgumentException`, даже если элемент уже есть в исходном множестве. `remove` удаляет элемент из исходного множества в пределах представления, а `clear()` удаляет только элементы данного диапазона. Это не независимая копия и не фильтрация с молчаливым игнорированием недопустимой вставки.
+
+~~~java
+var set = new TreeSet<>(List.of(10, 20, 30));
+System.out.println(List.of(set.lower(20), set.floor(20), set.ceiling(20), set.higher(20))); // [10, 20, 20, 30]
+System.out.println(set.headSet(20) + ":" + set.tailSet(20)); // [10]:[20, 30]
+System.out.println(set.subSet(10, 30)); // [10, 20]
+var range = set.subSet(10, true, 30, false);
+range.add(15);
+set.add(25);
+System.out.println(set + ":" + range); // [10, 15, 20, 25, 30]:[10, 15, 20, 25]
+try { range.add(30); }
+catch (IllegalArgumentException e) { System.out.println("range: IAE"); }
+range.remove(20);
+System.out.println(set); // [10, 15, 25, 30]
+range.clear();
+System.out.println(set); // [30]
+~~~
+
+Пустой допустимый диапазон `set.subSet(20,20)` и недопустимые границы `set.subSet(30,10)` при естественном порядке — разные случаи: первый возвращает пустое представление, второй вызывает `IllegalArgumentException`. Для вложенных представлений действуют границы внешнего. В закреплённом OpenJDK 21 (I) [TreeSet.java L324–378](https://github.com/openjdk/jdk21/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/TreeSet.java#L324-L378) создаёт такие представления на основе представлений внутренней карты, а [L398–447](https://github.com/openjdk/jdk21/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/TreeSet.java#L398-L447) делегирует навигацию карте. Это механизм I, а правила границ и связанности — A.
+
+`descendingMap/descendingSet` и reversed() в Java 21 предоставляют обратный порядок и связанное представление. При использовании `descendingMap` границы задаются уже относительно обратного компаратора: descending.subMap(30,true,10,false) допустим для исходных возрастающих ключей 10..30. Для `TreeSet` с исходными элементами 10,20,30 аналогично: `descendingSet().lower(20)` возвращает 30, `higher(20)` — 10, а `subSet(30,true,10,false)` на обратном представлении содержит 30,20 в этом порядке. Эквивалентность по нулю сравнения при развороте не меняется.
 
 `TreeMap.putFirst/putLast` и `TreeSet.addFirst/addLast` бросают `UnsupportedOperationException`: произвольное позиционирование противоречит порядку сравнения. Удаление первого/последнего элемента при этом поддерживается.
 
@@ -175,3 +206,5 @@ A — Java SE 21: [Comparable](https://docs.oracle.com/en/java/javase/21/docs/ap
 
 
 **Повторная C-выборка:** [teamlead](https://github.com/teamlead/java-interview-questions/blob/4c0784024412904625e1455189d3c05cba07bebf/README.md) — вопросы TreeSet/HashSet, null, TreeMap, Comparable, PriorityQueue; [in28minutes](https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/src/main/java/com/in28minutes/java/collections/CollectionHierarchy.java) — выбор HashMap/TreeMap и HashSet/TreeSet; наличие декларации PriorityQueue не считается самостоятельным вопросом. [Chernyshov, фиксированная ревизия](https://github.com/ViacheslavChernyshov/java-interview-questions-and-answers/blob/597e08112ab6a57d6eac8e3c70c070da606dae73/eng/README.md) — вопросы 432, 434, 436, 437, 449, 450 о деревьях и сравнении. Исторический C4 GAP принятого G1 сохраняется; повторная выборка закрывает его для CT, но отдельный вопрос PriorityQueue у Chernyshov не подтверждён. Baeldung — источник первоначальной G1 выборки, повторно в данном проходе не прочитан. Новых обязательных вопросов вне CT/CP по прочитанным трём источникам не выявлено. C не доказывает корректность ответа или частоту вопросов. B — [dev.java Collections Framework](https://dev.java/learn/api/collections-framework/), объясняющий материал, не замена A21.
+
+**Дополнение C-R (#419).** Роль 02 отдельно проверила новый фрагмент CT-06/CT-07 и контрасты обратного порядка, пустых/недопустимых границ и nullable-навигации во временном `SortedCR.java` (обёртка `main`, `import java.util.*`) на Debian OpenJDK/javac 21.0.12.1. Строгая компиляция `javac --release 21 -Xlint:all -Werror`, запуск и сравнение всех 16 строк stdout с эталоном — exit 0; stderr пуст. Исторический статус проверки прежних фрагментов не меняется; это отдельные однопоточные пробы, не полный runner/JUnit и не измерения. Адресные результаты — в отчёте C05 PR #420.
