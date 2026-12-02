@@ -134,3 +134,9 @@ C3 six files assessed, five execution inputs byte-verified, exact 51/51 stdout a
 - [N7 historical reassessment](C07a-history.tsv)
 - [C-C07-N01 P1](C07a-findings.md)
 C07a L1–59,7 P0 OK, N7 RESOLVED_PASS. New P1 precise callback wording/ISE provenance (safe general rule remains correct, no new mandatory deficit). Cumulative105/144:78 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 59/88 OK,6 DEPTH,23 pending. Findings5 BLOCKER/6 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07b L60–120 CCN-08/09/10/11/12/13/22/24. PR draft, no merge.
+
+## C07b checkpoint
+- [C07b report](C07b-report.md)
+- [C07b verdicts (8 original CCN)](C07b-verdicts.tsv)
+- [C07b adapted probe](C07b-probe.md)
+C07b L60–120,8 OK (6 P0,2 P1), no new finding. Cumulative113/144:86 OK,4 LINK,9 BOUND,11 DEPTH,3 PARTIAL; P0 65/88 OK,6 DEPTH,17 pending. Findings5 BLOCKER/6 P1/3 P2. Historical10/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C07c L121–170 CCN-14–19/23/27 queue semantics. PR draft, no merge.

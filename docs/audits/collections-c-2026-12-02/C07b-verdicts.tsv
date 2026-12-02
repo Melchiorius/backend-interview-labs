@@ -1,0 +1,9 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CCN-08	C07b	P0	OK	concurrent.md L60–62,74	41	A CHM/CM class; analytical two-key trace; own 66→67 and single immutable record update	sequential model, not actual race or transaction proof	
+CCN-09	C07b	P0	OK	concurrent.md L64–74	42	A CM L26, CHM L26, JLS17.4.5; own two-worker publication of plain fields; Core immutability L409–417	reader checked fields inside task before Future.get; no post-publication race executed	
+CCN-10	C07b	P0	OK	concurrent.md L76–88	43	A CHM class L26–27 and keySet/KeySetView; I BaseIterator and KeySetView.add; own backed view and observed traversal	sequential interfering mutation only; traversal set printed, not asserted as contract	
+CCN-11	C07b	P0	OK	concurrent.md L90	44	A CHM L26–27; I sumCount L2570–2578; own sequential emptiness/nonreservation trace	no concurrent partial putAll/clear or aggregate measurements	
+CCN-12	C07b	P0	OK	concurrent.md L92–104	45	A Collections synchronizedMap L1121–1134; I SynchronizedMap L2859–2935; own two-worker wrapper and Thread.holdsLock instrumentation	no unsynchronized backing access or deliberately deadlocking stream	
+CCN-13	C07b	P0	OK	concurrent.md L106–119	46	A COW class L19–22; I iterator/COWIterator L1107–1227; own shallow snapshot and all three UOE	same-thread payload mutation; no iterator shared among threads	
+CCN-22	C07b	P1	OK	concurrent.md L119	55	A COW class; I set/add/addIfAbsent L440–472,670–695 and snapshot field L1161–1169; own no-op return cases	no private layout, allocation/latency/retained heap measurements; no-op copy behavior from I	
+CCN-24	C07b	P1	OK	concurrent.md L64–74	57	A BlockingQueue L70, CLQ class, package memory consistency; I CLQ L94; own two-worker bounded queue publication	successful transfer same object; no subsequent data race or stress; actual code uses ABQ	
