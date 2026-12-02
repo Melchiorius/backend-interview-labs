@@ -1,0 +1,12 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CP-01	C06a	P0	OK	priority-queue.md L5–16,56,73–85	65	A PriorityQueue class; own head/natural poll; I heap invariant	no FIFO or sorted iteration	
+CP-02	C06a	P0	OK	priority-queue.md L7–16,21–31	66	A Comparator/PriorityQueue constructors; actual sorted.md L9–35; own reverse and overflow-sign probes	invalid comparator not used in queue	
+CP-03	C06a	P0	OK	priority-queue.md L33–41,43–50	67	A Queue pairs/PriorityQueue offer; I AbstractQueue remove/element; own empty/nonempty pairs	special values do not suppress invalid-element exceptions	
+CP-04	C06a	P0	OK	priority-queue.md L33–41	68	A PriorityQueue offer/constructors; I offer/siftUp; own nullsFirst, typed noncomparable, mixed natural/custom	invalid-order queue discarded after observed CCE; CP-17 separate	
+CP-05	C06a	P0	OK	priority-queue.md L54–69,73–85	69	A PriorityQueue iterator/spliterator; I toArray; own natural/reverse drain vs observed iterator, copy	observed traversal not asserted as portable array layout	
+CP-06	C06a	P0	OK	priority-queue.md L19–31,43–52	70	A ties arbitrary/remove equals; I indexOf; own distinct compare-zero, multiplicity, explicit sequence	tie selection identity/order not asserted; CP-13 addressability later	
+CP-07	C06a	P0	OK	priority-queue.md L43–52,87–97	71	A class implementation note; I indexOf/removeAt/grow; own remove overloads	operation counts, not measured latency; equals cost also relevant	
+CP-08	C06a	P0	OK	priority-queue.md L71–87	72	I siftUp/siftDown/poll; own drain on legal heap; analytical parent/child proof	no private layout assertion or exact swap count	
+CP-11	C06a	P1	OK	priority-queue.md L89–99	75	I initFromCollection/heapify/constructor branches; A Collection constructor; analytical geometric sum; own bulk vs insert drain	comparison count bound, not benchmark; concrete constructor follow-up in report	
+CP-14	C06a	P1	OK	priority-queue.md L54–69	78	A iterator optional methods/toArray; I Itr/removeAt; actual iteration.md L19–35,71–83; own typed array sort, iterator remove and CME	no exact iteration order or universal CME guarantee	
+CP-16	C06a	P2	BOUND	priority-queue.md L52,69,87–97	80	A remove(Object)/class note; I indexOf/removeAt/forgetMeNot; own arbitrary removal and ordered drain	bounded specialist account; no private exact array, secondary iterator bookkeeping in report	

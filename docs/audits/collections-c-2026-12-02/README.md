@@ -107,3 +107,9 @@ Cumulative73/144:51 OK,3 LINK,5 BOUND,11 DEPTH,3 PARTIAL; P0 39/88 OK,6 DEPTH. F
 - [C05b adapted probe](C05b-probe.md)
 - [N6 historical reassessment](C05b-history.tsv)
 C05 article18/18 assessed:14 OK,2 DEPTH,1 LINK,1 BOUND; mandatory9/11 OK. Cumulative81/144:57 OK,4 LINK,6 BOUND,11 DEPTH,3 PARTIAL; P0 42/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2 unchanged. Historical9/13 resolved, N6 PASS; B2 1/1. C3 practice pending. Next C06a priority-queue.md actual headings and G1 CP-01–17, then C06 remainder and exact C3 replay.
+
+## C06a checkpoint
+- [C06a report](C06a-report.md)
+- [C06a verdicts (11 original CP)](C06a-verdicts.tsv)
+- [C06a adapted probe](C06a-probe.md)
+Cumulative92/144:67 OK,4 LINK,7 BOUND,11 DEPTH,3 PARTIAL; P0 50/88 OK,6 DEPTH. Findings5 BLOCKER/5 P1/3 P2 unchanged. Historical9/13 resolved, B2 1/1. Practice unchanged2/4. C06a L1–99; C06b L100–166 remaining CP-09/10/12/13/15/17, historical PR236 B1 and N10, then C3 exact replay. PR draft, no merge.
