@@ -1,6 +1,6 @@
 # Java Core Q — независимый повторный аудит после B/D
 
-**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q24 COMPLETE, 499/499 historical findings RESOLVED_PASS, 925/925 original rows assessed (796 OK-equivalent +129 BOUND), 375/375 mandatory OK. New P2 notes tracked separately. Q25 IN PROGRESS; Q25a/b structural and A01–12 keyed join complete (159/499 findings,263/925 requirements,83/375 mandatory independently rejoined); next Q25c A13–A18 after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
+**Статус:** Q ACTIVE; Q00a/b/c/d COMPLETE; Q01–Q24 COMPLETE, 499/499 historical findings RESOLVED_PASS, 925/925 original rows assessed (796 OK-equivalent +129 BOUND), 375/375 mandatory OK. New P2 notes tracked separately. Q25 IN PROGRESS; Q25a/b/c structural and A01–18 keyed join complete (325/499 findings,550/925 requirements,222/375 mandatory independently rejoined); next Q25d A19–A24 after exact audit HEAD CI success/evidence and no drift. Java Core NO-GO; C/CON HOLD.  
 **Source BASE:** [cba4f3e190f224b614d7f74136b153cbbde1ec44](https://github.com/Melchiorius/backend-interview-labs/commit/cba4f3e190f224b614d7f74136b153cbbde1ec44), tree 6000d1d8dc0128c7610bb86599d946ae0232fdd0.  
 **Scope:** [Issue #412](https://github.com/Melchiorius/backend-interview-labs/issues/412), [00 authorization](https://github.com/Melchiorius/backend-interview-labs/issues/412#issuecomment-7297088592), [program #254](https://github.com/Melchiorius/backend-interview-labs/issues/254).  
 **Branch:** audit/java-core-q-412, audit-only draft PR. HEAD checkpoint проверяется отдельным GitHub readback/комментарием (не включаем самоссылочный SHA в коммит).
@@ -156,3 +156,8 @@ Q00d.3 complete: [report](Q00d.3-raw-evidence.md), [37 tracked fixtures](Q00d.3-
 ## Q25b — A07–A12 exact key join COMPLETE; Q25 IN PROGRESS
 
 [Report](Q25b-KEYS-A07-A12.md) · [join A07–09](Q25b-join-A07-A09.tsv) · [join A10–12](Q25b-join-A10-A12.tsv). Entry CI46775645562 success34/34 exact raw checkout/parents/tree, all481 original unchanged. 166 requirements (135 OK+31 BOUND),104 findings RESOLVED_PASS,57 mandatory OK;270 keyed rows, zero mismatch, shared CI-08/IC-17/GE-02 aliases explicit. Independent Q25 subtotal A01–12:159/499 findings,263/925 rows (220 OK+43 BOUND),83/375 mandatory. Subject totals unchanged499/925/375. Next Q25c A13–18 exact key join; global union/package/new findings/cross-topic/coverage/history/CI pending. No source edits, draft, Core NO-GO, C/CON HOLD.
+
+
+## Q25c — A13–A18 exact key join COMPLETE; Q25 IN PROGRESS
+
+[Report](Q25c-KEYS-A13-A18.md) · [join A13–15](Q25c-join-A13-A15.tsv) · [join A16–18](Q25c-join-A16-A18.tsv). Entry CI46828064655 success34/34 exact raw checkout/parents/tree, all481 original unchanged. 287 requirements (251 OK+36 BOUND),166 findings RESOLVED_PASS,139 mandatory OK;453 keyed rows, zero mismatch after fixing parser for escaped Markdown pipes, shared I-12 and P1 ERROR preserved,12/12 subset package counts match DAG. Independent Q25 subtotal A01–18:325/499 findings,550/925 rows (471 OK+79 BOUND),222/375 mandatory. Subject totals unchanged499/925/375. Next Q25d A19–24 exact key join; global union/package/new findings/cross-topic/coverage/history/CI pending. No source edits, draft, Core NO-GO, C/CON HOLD.

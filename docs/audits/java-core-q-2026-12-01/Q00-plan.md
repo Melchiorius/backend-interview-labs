@@ -378,3 +378,8 @@ Cumulative347/499,599/925 (512 OK-equivalent+87 BOUND),240/375 mandatory OK. Nex
 ## Q25b — A07–A12 exact key join COMPLETE; Q25 IN PROGRESS
 
 [Report](Q25b-KEYS-A07-A12.md) · [join A07–09](Q25b-join-A07-A09.tsv) · [join A10–12](Q25b-join-A10-A12.tsv). Entry CI46775645562 success34/34 exact raw checkout/parents/tree, all481 original unchanged. 166 requirements (135 OK+31 BOUND),104 findings RESOLVED_PASS,57 mandatory OK;270 keyed rows, zero mismatch, shared CI-08/IC-17/GE-02 aliases explicit. Independent Q25 subtotal A01–12:159/499 findings,263/925 rows (220 OK+43 BOUND),83/375 mandatory. Subject totals unchanged499/925/375. Next Q25c A13–18 exact key join; global union/package/new findings/cross-topic/coverage/history/CI pending. No source edits, draft, Core NO-GO, C/CON HOLD.
+
+
+## Q25c — A13–A18 exact key join COMPLETE; Q25 IN PROGRESS
+
+[Report](Q25c-KEYS-A13-A18.md) · [join A13–15](Q25c-join-A13-A15.tsv) · [join A16–18](Q25c-join-A16-A18.tsv). Entry CI46828064655 success34/34 exact raw checkout/parents/tree, all481 original unchanged. 287 requirements (251 OK+36 BOUND),166 findings RESOLVED_PASS,139 mandatory OK;453 keyed rows, zero mismatch after fixing parser for escaped Markdown pipes, shared I-12 and P1 ERROR preserved,12/12 subset package counts match DAG. Independent Q25 subtotal A01–18:325/499 findings,550/925 rows (471 OK+79 BOUND),222/375 mandatory. Subject totals unchanged499/925/375. Next Q25d A19–24 exact key join; global union/package/new findings/cross-topic/coverage/history/CI pending. No source edits, draft, Core NO-GO, C/CON HOLD.
