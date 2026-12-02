@@ -1,0 +1,9 @@
+question_id	stage	priority	verdict	article_locus	g1_line	evidence	limitations	finding_ids
+CTR-01	C08a	P0	OK	tradeoffs.md L5–11	66	A BigDecimal class/Comparable, PQ iterator; own equal comparison vs unequal equals and set sizes2/1	no timing; no fixed PQ iteration order	
+CTR-02	C08a	P0	OK	tradeoffs.md L13–33	67	A ArrayList/LinkedList/ArrayDeque; I AL get/copy, LL node/linkBefore/ListItr; sum of nearest-end distances; own indexed/iterator sum and cursor	no measured hops, allocation or latency	
+CTR-03	C08a	P0	OK	tradeoffs.md L35–50	68	A HashMap/TreeMap; I HashMap TreeNode.find and TreeMap getFloorEntry; own same-hash missing lookup equals count68 for67 keys (observation); B1 cross-check	no tree topology verification or universal comparison count	
+CTR-04	C08a	P0	OK	tradeoffs.md L52–65	69	A ArrayDeque/PQ; I PQ offer/poll/sift; own FIFO vs priority, duplicates, empty, explicit tie-break	single-owner sequential, no stable tie assumption without explicit comparator	
+CTR-05	C08a	P0	OK	tradeoffs.md L67–79	70	A AL amortized cost, HM conditional cost, PQ class; I AL grow/PQ grow; geometric-sum and worst individual resize reasoning; own growth/drain	no actual capacity, time, p99 or complexity benchmark	
+CTR-06	C08a	P0	OK	tradeoffs.md L81–85	71	A AL capacity, HM class/newHashMap, LHM/LHS size traversal, BQ remainingCapacity; I resize split; own empty ensure/factory and queue nonreservation	no actual private array size, growth count or iteration cost measurement	
+CTR-07	C08a	P0	OK	tradeoffs.md L87–89	72	A JLS5.1.7/10, JVMS2.7; I AL elementData vs LL Node; Core arrays/conversions; own boxed/null distinction	no JOL/GC/locality/bytes or allocation measurement; N9 markup residual tracked separately	
+CTR-08	C08a	P0	OK	tradeoffs.md L65,85,91–97	73	A CHM/COW/BQ; prior C07 actual HB/monitor/queue evidence; own intermediate66 vs67, wrapper and shallow snapshot	sequential model only; no new publication/race/stress test	

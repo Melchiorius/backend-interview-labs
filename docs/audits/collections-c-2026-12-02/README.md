@@ -159,3 +159,10 @@ C07d L171–205:2 OK P1,2 BOUND P2; no new finding. All27 original CCN assessed,
 - [C07e adapted N8 probe](C07e-probe.md)
 - [N8 historical reassessment](C07e-history.tsv)
 C07 L1–241 and27/27 original CCN assessed,23 OK (mandatory17/17),1 DEPTH P1,3 BOUND P2. Article CHANGES P1 only (C-C07-N01/N02); N7/N8 RESOLVED_PASS. Own28 observations on extracted helper incl actual Future failure plus injected cleanup, no exact C4 replay yet. Relative links11/11 valid,10 unique. Cumulative125/144:94 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 69/88 OK,6 DEPTH,13 pending. Findings5 BLOCKER/7 P1/3 P2 unchanged. Historical11/13 resolved (N9/N10 pending), B2 1/1. Practice3/4 exact PASS unchanged. Next C08a tradeoffs L1–98 CTR-01–08, then remaining CTR and shared C4 exact replay. PR draft, no merge.
+
+## C08a checkpoint
+- [C08a report](C08a-report.md)
+- [C08a verdicts (8 original CTR)](C08a-verdicts.tsv)
+- [C08a adapted probe](C08a-probe.md)
+- [C08a N9/B1/B2 intermediate consistency](C08a-history-notes.md)
+C08a L1–98:8 P0 OK. No new formal finding; existing N9 L87 markup residual documented, historical verdict remains pending until full C08. Cumulative133/144:102 OK,4 LINK,12 BOUND,12 DEPTH,3 PARTIAL; P0 77/88 OK,6 DEPTH,5 pending. Findings5 BLOCKER/7 P1/3 P2. Historical11/13 resolved, B2 1/1. Practice3/4 exact PASS unchanged. Next C08b L99–169 CTR-09/16/17/10. PR draft, no merge.
