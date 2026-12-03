@@ -112,3 +112,6 @@ jobs:
 
       - name: Verify CON-RACE Java 21 race conditions runnable
         run: bash examples/concurrency/race-conditions/verify.sh
+
+      - name: Verify CON-MONITOR Java 21 guarded wait runnable
+        run: bash examples/concurrency/monitors/verify.sh

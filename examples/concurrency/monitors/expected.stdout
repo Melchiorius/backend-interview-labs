@@ -1,0 +1,4 @@
+R01 identity/dispatch/expression/release/exceptions/preinterrupt=OK
+R02 false-epoch=rechecked, payload=67, nested/aux=restored
+R03 interrupt=IE/clear, nested=restored, cancelled=true
+R04 ready=67/flag-retained/no-wait, zero=empty/no-wait, positive=timeout, conversion=OK
