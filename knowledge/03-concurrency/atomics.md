@@ -4,11 +4,11 @@
 
 Представим сервис, в котором два клиента претендуют на последнее свободное место, несколько потоков обновляют настройки, а метрики считают запросы. Все задачи связаны с разделяемым состоянием, но требования различны: резервирование должно атомарно проверить и изменить остаток, настройки — сохранить согласованность версии, метрика — накопить обновления. Один и тот же счётчик не обязательно подходит для всех трёх задач.
 
-Потоки A и B ниже — логические участники; в таблицах последовательность действий задаётся аналитически, а не наблюдается в реальном планировщике. Каждый пример начинает работу с указанного корректно опубликованного исходного состояния. Если не сказано иначе, нет иных писателей, сбросов и переполнения.
+A и B ниже — логические участники аналитических сценариев. Стрелки в последовательностях обозначают порядок действий, а не наблюдение работы реального планировщика. В исполняемом примере из раздела 8 эти роли воспроизводит один Java-поток; существующий многопоточный пример RACE указан отдельно. Каждый пример начинает работу с указанного корректно опубликованного исходного состояния. Если не сказано иначе, нет других потоков-писателей, сбросов и переполнения.
 
 ## 1. I01. Какое значение атомарно?
 
-Пакет [java.util.concurrent.atomic](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) предоставляет операции над отдельной переменной, включая неделимый переход read-modify-write (RMW).
+Пакет [java.util.concurrent.atomic](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) предоставляет операции над отдельной переменной, включая неделимый переход чтение–изменение–запись (read-modify-write, RMW).
 
 | Класс | Защищаемое значение | Пример |
 |---|---|---|
@@ -17,7 +17,7 @@
 | AtomicLong | long | Точный счётчик или последовательность в пределах диапазона. |
 | AtomicReference<T> | Ссылка T | Замена текущего объекта или неизменяемого снимка. |
 
-Один экземпляр содержит одну атомарную переменную. Две ссылки на тот же экземпляр обращаются к ней, два экземпляра с числом 67 — к разным переменным. AtomicInteger — изменяемый объект, не замена Integer: два независимо созданных AtomicInteger(67) не равны по числовому содержимому через equals. Не использовать их как ключи с ожидаемой семантикой равенства числа. Наследование Number позволяет извлекать числовое значение, не превращая сам wrapper в immutable value.
+Один экземпляр каждого из четырёх классов в таблице содержит одну атомарную переменную. Две ссылки на тот же экземпляр обращаются к ней, два экземпляра с числом 67 — к разным переменным. `AtomicInteger` — изменяемый объект, не замена `Integer`: два независимо созданных `AtomicInteger(67)` не равны по числовому содержимому через `equals()`. Не используйте их как ключи с ожидаемой семантикой числового равенства. Наследование `Number` позволяет извлекать числовое значение, не превращая сам объект-обёртку в неизменяемое значение.
 
 Различайте три свойства: **атомарность** перехода (неразделимость относительно других операций этого контракта), **эффекты памяти** (порядок и публикация), **прогресс** завершения операции. Из одного свойства другие автоматически не следуют. В частности, atomic не означает «все операции этого класса wait-free» или «всё состояние объекта защищено».
 
@@ -30,7 +30,7 @@
 | Два клиента делают x.set(x.get()+1) | A читает 67, B читает 67, A пишет 68, B пишет 68 | 68 вместо 69. |
 | Два клиента делают incrementAndGet() | Два неделимых увеличения | 69, возвращённые значения 68 и 69 в неизвестном порядке. |
 
-Вторая гарантия проверяется уже существующим [RACE R04](../../examples/concurrency/race-conditions/README.md) с двумя реальными потоками ([исходник](../../examples/concurrency/race-conditions/src/RaceConditionsProbe.java)); первый порядок — допустимый SC-контрпример. RACE R02 реализует раздельные защищённые read/write, а не фактическое исполнение raw volatile++. Не повторяем этот runner.
+Второй результат наблюдается в уже существующем [RACE R04](../../examples/concurrency/race-conditions/README.md) с двумя реальными потоками ([исходник](../../examples/concurrency/race-conditions/src/RaceConditionsProbe.java)); первый порядок — допустимый аналитический SC-контрпример. RACE R02 реализует раздельные защищённые чтение и запись, а не фактическое исполнение `volatile++`. Не повторяем этот исполняемый пример.
 
 Для следующих строк начальное значение каждый раз 67, один вызов, иных изменений нет:
 
@@ -54,7 +54,7 @@ AtomicIntegerArray, AtomicLongArray, AtomicReferenceArray дают атомар�
 
 ### I02. Boolean или witness
 
-CAS (compare-and-set): операция сравнивает текущее значение с expected и только при совпадении устанавливает candidate. Сравнение и условное обновление — один атомарный переход, а не два вызова get/set.
+CAS (compare-and-set): операция сравнивает текущее значение с ожидаемым (`expected`) и только при совпадении устанавливает новое (`candidate`). Сравнение и условное обновление — один атомарный переход, а не два вызова `get()`/`set()`.
 
 | Метод | Успех | Неуспех |
 |---|---|---|
@@ -62,13 +62,13 @@ CAS (compare-and-set): операция сравнивает текущее зн
 | compareAndExchange(expected, candidate), strong | возвращает наблюдавшееся expected; обновляет | возвращает несовпавший witness; записи нет |
 | weakCompareAndSet… | true; обновление выполнено | false при несовпадении либо допустимом spurious failure |
 
-Например, x=67: CAS(67,68) true; затем CAS(67,69) false. exchange(67,69) вернёт 68 без обновления, exchange(68,69) вернёт 68 и установит 69. Возврат exchange — **старый witness**, не новый результат. Успех определяется равенством witness с expected; после возврата значение может снова измениться. Strong false не доказывает, что другой поток выполнялся: expected мог быть неверным изначально.
+Например, при `x=67` вызов `CAS(67,68)` возвращает `true`, следующий `CAS(67,69)` — `false`. Вызов `exchange(67,69)` вернёт 68 без обновления, а `exchange(68,69)` вернёт 68 и установит 69. Здесь `exchange` обозначает `compareAndExchange()`. Его результат — **значение, наблюдавшееся при сравнении (witness)**, а не новое значение. Успех определяется равенством witness с expected; после возврата состояние может снова измениться. `false` сильного CAS не доказывает, что другой поток выполнялся: expected мог быть неверным изначально.
 
 Для AtomicReference сравнение — идентичность ссылки (==), не equals. Пусть a и a2 — отдельно созданные record Key(int value) с 67: a.equals(a2) true, a==a2 false. При текущей ссылке a CAS(a2,b) false, exchange(a2,b) возвращает именно a, CAS(a,b) true. Expected null допустим для текущего null. CAS ссылки не сравнивает состояние полей referent. Weak false не позволяет установить ни конкретный witness, ни обязательный конфликт с другим writer; слабость сравнения и режим памяти — разные характеристики (см. I09). Не обещаем, что weak обязательно удастся за N повторов.
 
 ### I03. Перерасчёт после конфликта и точка линеаризации
 
-Участник A прочитал 67 и вычислил 68. Пока он готовил результат, B успел выполнить CAS(67,68).
+A и B обращаются к одной атомарной переменной с исходным значением 67. A читает 67 и вычисляет 68. Пока он готовит результат, B выполняет `CAS(67,68)`. В таблице — продолжение этой аналитической последовательности.
 
 | Действие | Текущее значение |
 |---|---:|
@@ -76,9 +76,9 @@ CAS (compare-and-set): операция сравнивает текущее зн
 | A: прочитать заново 68, вычислить 69 | 68 |
 | A: CAS(68,69) → true | 69 |
 
-Если заменить только expected на 68, оставив candidate=68, CAS(68,68) успешно запишет прежнее значение, и второй логический increment потеряется. Нужно повторить и наблюдение, и **вычисление**. Можно использовать подходящий witness exchange вместо отдельного чтения; это всё ещё снимок в момент сравнения, не обещание, что значение не менялось позже. Схема идеального повторения (псевдокод, не исполняемый бесконечный тест): read expected → derive candidate → strong CAS → при false вернуться к read; при true завершить. Для прикладной операции может потребоваться отдельный результат исчерпания числа попыток.
+Если заменить только `expected` на 68, оставив `candidate=68`, вызов `CAS(68,68)` успешно запишет прежнее значение, и второй логический инкремент потеряется. Нужно повторить и наблюдение, и **вычисление**. Вместо отдельного чтения можно использовать подходящий witness из `compareAndExchange()`; это всё ещё снимок в момент сравнения, не обещание, что значение не менялось позже. Схема идеального повторения для одного участника (псевдокод, не исполняемый бесконечный тест): прочитать ожидаемое значение → вычислить новое → выполнить сильный CAS → при `false` вернуться к чтению, при `true` завершить. Для прикладной операции может потребоваться отдельный результат исчерпания числа попыток.
 
-Линеаризуемость (linearizability) — свойство корректности истории операций: существует допустимая последовательная история, сохраняющая порядок непересекающихся по времени вызовов. У завершившейся операции можно указать момент в интервале invocation–response, в который она логически произошла. Это не утверждение о физической инструкции или порядке всех действий программы. См. [вторичное изложение Herlihy–Wing](https://mwhittaker.github.io/papers/html/herlihy1990linearizability.html) (B-L). Для конкретной операции «зарезервировать одно место, если оно имеется» рассмотрим следующий полный класс. Остаток изначально 1, никто не пополняет его; все клиенты используют только reserve. Контракт допускает EMPTY (мест нет) и RETRY (лимит попыток исчерпан без захвата, не утверждение о наличии мест).
+Линеаризуемость (linearizability) — свойство корректности истории операций: существует допустимая последовательная история, сохраняющая порядок непересекающихся по времени вызовов. У завершившейся операции можно указать момент в интервале invocation–response, в который она логически произошла. Это не утверждение о физической инструкции или порядке всех действий программы. См. [вторичное изложение Herlihy–Wing](https://mwhittaker.github.io/papers/html/herlihy1990linearizability.html) (B-L). Для конкретной операции «зарезервировать одно место, если оно имеется» рассмотрим следующий полный класс. Участники A и B используют один общий экземпляр `Reservation` и вызывают `reserve(attempts)`. Остаток изначально 1, никто не пополняет его; все клиенты используют только `reserve()`. Контракт допускает EMPTY (мест нет) и RETRY (лимит попыток исчерпан без захвата, не утверждение о наличии мест).
 
 ```java
 import java.util.concurrent.atomic.AtomicInteger;
@@ -110,7 +110,7 @@ class Reservation {
 
 ### I04. Функции обновления
 
-Функции AtomicInteger/AtomicLong/AtomicReference получают наблюдавшееся значение и вычисляют новое. Для binary-функции первый аргумент — текущее значение, второй — переданный x. Таблица для исходного 67 (каждая строка свежая):
+Функции обновления `AtomicInteger`/`AtomicLong`/`AtomicReference` получают наблюдавшееся значение и вычисляют новое. Для функции двух аргументов первый аргумент — текущее значение, второй — переданный `x`. В каждой строке таблицы один участник вызывает указанный метод на новой переменной с исходным значением 67:
 
 | Метод с pure function | Возврат | После |
 |---|---:|---:|
@@ -127,13 +127,13 @@ class Reservation {
 
 ### I05. Инвариант одной версии
 
-Пусть два баланса должны иметь сумму 67. Если A и B — отдельные AtomicInteger, то после A.decrementAndGet() до B.incrementAndGet() наблюдаемое состояние (66,0), сумма 66; две атомарные операции не транзакция. То же относится к двум индексам atomic array и двум ключам ConcurrentHashMap (см. [COL-CONCURRENT](../02-collections/concurrent.md), [COL runner R04](../../examples/collections/concurrent-tradeoffs/README.md)). Единый монитор или lock может защищать оба поля ([MONITOR](monitors.md), [LOCK](locks.md)).
+Пусть два баланса должны иметь сумму 67. Если A и B — отдельные `AtomicInteger` с исходными значениями 67 и 0, поток-писатель выполняет `A.decrementAndGet()`, затем `B.incrementAndGet()`. Между этими вызовами другой поток может наблюдать (66,0), сумма 66; две атомарные операции не транзакция. Здесь A и B — переменные балансов, а не имена потоков. То же относится к двум индексам атомарного массива и двум ключам `ConcurrentHashMap` (см. [COL-CONCURRENT](../02-collections/concurrent.md), [COL runner R04](../../examples/collections/concurrent-tradeoffs/README.md)). Единый монитор или явная блокировка может защищать оба поля ([MONITOR](monitors.md), [LOCK](locks.md)).
 
 Другой вариант — один AtomicReference на неизменяемый Accounts(a,b), оба компонента int, сумма 67. Начальный снимок (67,0); клиент читает одну ссылку old, вычисляет новую допустимую пару (66,1), пытается заменить old на new. Конкурентный успешный перевод заставляет пересчитать пару на основе новой версии (65,2) для второго перевода; простое переиспользование старого кандидата теряет переход. Каждый writer соблюдает этот протокол, читатель сохраняет одну ссылку на версию. Не повторяем целиком уже существующий код [RACE](race-conditions.md), раздел AtomicReference. Если record содержит mutable array/list, одна неизменяемая ссылка не гарантирует глубокую неизменяемость ([CORE-IMMUTABLE](../01-java-core/immutability.md)). CAS не защищает последующие мутации referent или внешних ресурсов.
 
-### I06. Claim не completion
+### I06. Право выполнить работу (claim) не означает её завершения
 
-AtomicBoolean initially false, только CAS(false,true), без reset. Один участник получает true от CAS и право выполнить работу. Если он остановлен до её начала или выбросил исключение, флаг уже true, работа не завершена. Другой участник, увидев true, не вправе считать результат доступным. Для «готово» нужен контракт с состояниями RUNNING/READY/FAILED, опубликованным результатом и при необходимости ожиданием/сигналом. Возврат флага в false по произвольной ошибке может разрешить повторный claim, но не гарантирует отсутствие уже совершённых внешних эффектов. Выбор одного claimant не равен единственному успешному выполнению или exactly-once delivery.
+Общий `AtomicBoolean` изначально равен `false`; участники используют только `CAS(false,true)`, сброса нет. Один участник получает `true` от CAS и право выполнить работу. Если он остановлен до её начала или выбросил исключение, флаг уже `true`, работа не завершена. Другой участник, увидев `true`, не вправе считать результат доступным. Для «готово» нужен контракт с состояниями RUNNING/READY/FAILED, опубликованным результатом и при необходимости ожиданием и сигналом. Возврат флага в `false` по произвольной ошибке может разрешить повторный захват права, но не гарантирует отсутствие уже совершённых внешних эффектов. Выбор одного исполнителя не равен единственному успешному выполнению или доставке ровно один раз (exactly-once).
 
 ## 4. Эффекты памяти: точный режим важен
 
@@ -154,7 +154,7 @@ VarHandle описывает переменную через тип значен
 
 ### I07. Как публикуется обычное значение
 
-Один писатель подготавливает Payload с обычным полем value=67 и один раз публикует ссылку, первоначально null. Holder правильно передан участникам; нет escape до construction, последующих мутаций или других записей в published.
+Два потока используют один корректно переданный экземпляр `ReferenceMessage`. Поток-писатель один раз вызывает `publish()`: создаёт `Payload` с обычным полем `value=67` и публикует ссылку, первоначально `null`. Поток-читатель вызывает `snapshot()`. Нет утечки объекта до окончания конструирования, последующих мутаций или других записей в `published`.
 
 ```java
 import java.util.concurrent.atomic.AtomicReference;
@@ -176,9 +176,9 @@ class ReferenceMessage {
 }
 ```
 
-Reader сохраняет snapshot один раз, проверяет null и лишь при ненулевой ссылке читает value. Через volatile memory effects set/get одной переменной получаем путь от initialization к чтению: PO → соответствующая volatile publication/acquisition → PO. При указанных предпосылках value=67, иначе null допустим до публикации. Та же аргументация для успешного compareAndSet с volatile write effect вместо set. Старое acquire не защищает позднюю мутацию; см. точный HB-разбор в [VOLATILE](volatile.md).
+Поток-читатель сохраняет результат `snapshot()` один раз, проверяет `null` и лишь при ненулевой ссылке читает `value`. Через volatile-эффекты памяти `set()`/`get()` одной переменной получаем путь от инициализации к чтению: порядок действий писателя (PO) → соответствующая volatile-публикация и чтение → порядок действий читателя (PO). При указанных предпосылках ненулевая ссылка даёт `value=67`; до публикации допустим `null`. Та же аргументация для успешного `compareAndSet()` с volatile-эффектом записи вместо `set()`. Прежнее чтение не защищает позднюю мутацию; см. точный HB-разбор в [VOLATILE](volatile.md).
 
-Для одного флага можно использовать matching release/acquire вместо volatile total order:
+Для одного флага можно использовать согласованную публикацию через release/acquire вместо общего volatile-порядка. Поток-писатель вызывает `publish()`, поток-читатель — `read()` на одном экземпляре `AtomicMessage`:
 
 ```java
 import java.util.OptionalInt;
@@ -233,7 +233,7 @@ class AtomicMessage {
 
 ### I10. Почему CAS может быть корректным, а протокол — нет
 
-Три живых объекта a,b,c различны по идентичности. Одна AtomicReference сначала содержит a. Логический клиент A получил ticket: он может действовать только если ресурс не менял владельца/поколение с момента выдачи ticket. Он запомнил expected=a.
+Три живых объекта `a`, `b`, `c` различны по идентичности. Одна общая `AtomicReference` сначала содержит `a`. Логический клиент A получил право действовать (ticket) только при условии, что ресурс не менял владельца или поколение с момента выдачи этого права. A запомнил `expected=a`; B меняет ссылку. Таблица показывает порядок их действий:
 
 | Действие | Значение ссылки |
 |---|---|
@@ -246,7 +246,7 @@ CAS проверяет только текущую идентичность, н�
 
 ### I11. Stamp, mark и новая идентичность
 
-AtomicStampedReference хранит атомарно пару (reference, int stamp). compareAndSet(expectedRef,newRef,expectedStamp,newStamp) сравнивает и identity, и stamp. get(int[1]) возвращает reference и записывает соответствующий stamp в holder; holder должен быть локальным для вызова/участника, без конкурирующего изменения. getReference и getStamp отдельно — две операции: прочитали a, B поменял (a,0) на (b,1), прочитали 1. Получили несогласованную пару (a,1), которой не было в состоянии. Coherent get выбирает одну пару, не фиксирует её на будущее.
+`AtomicStampedReference` хранит атомарно пару (ссылка, целочисленная метка версии `stamp`). `compareAndSet(expectedRef,newRef,expectedStamp,newStamp)` сравнивает идентичность ссылки и stamp. `get(int[1])` возвращает ссылку и записывает соответствующий stamp в переданный массив; массив должен быть локальным для вызова или участника, без конкурирующего изменения. `getReference()` и `getStamp()` отдельно — две операции: A читает `a`, B меняет `(a,0)` на `(b,1)`, A читает 1. A получает несогласованную пару `(a,1)`, которой не было в состоянии. Совместное чтение через `get(holder)` выбирает одну пару, не фиксирует её на будущее.
 
 | История | Проверка stale (a,0) |
 |---|---|
@@ -254,7 +254,7 @@ AtomicStampedReference хранит атомарно пару (reference, int st
 | После coherent get(a,2) | CAS(a,c,2,3) true при отсутствии новых изменений |
 | (a,0)→(b,1)→(a,0) | Stale CAS(a,c,0,3) true, версия повторилась |
 
-Stamp выбирает приложение, класс не увеличивает его автоматически. При обычном int stamp+1 повтор значения возможен через 2^32 увеличений (при строго единичном приращении, без reset; возврат полной пары также требует ту же ссылку). Не выполняем огромный цикл для доказательства. Явный reset/reuse может вернуть пару раньше. attemptStamp(expectedRef,newStamp) проверяет только ссылку, не старый stamp; set меняет пару без сравнения, оба могут разрушить протокол версий.
+Метки версии выбирает приложение, класс не увеличивает их автоматически. При обычном `int stamp+1` повтор значения возможен через 2^32 увеличений (при строго единичном приращении, без сброса; возврат полной пары также требует ту же ссылку). Не выполняем огромный цикл для доказательства. Явный сброс или повторное использование метки может вернуть пару раньше. `attemptStamp(expectedRef,newStamp)` проверяет только ссылку, не старый stamp; `set()` меняет пару без сравнения, оба метода могут разрушить протокол версий.
 
 AtomicMarkableReference хранит (reference, boolean mark); get(boolean[1]) возвращает согласованную пару, compareAndSet проверяет оба компонента. Например logical deletion: (a,false)→(a,true), stale (a,false) не совпадает. При монотонном mark для одной идентичности (никогда обратно false, не переустанавливать прежние deleted pairs) он может быть полезен для такого предиката. Если затем set(a,false), старая пара снова совпадает; mark — не счётчик всех поколений. attemptMark сравнивает только reference. Нельзя обещать универсальное ABA prevention ни от stamp, ни от mark.
 
@@ -304,11 +304,11 @@ AtomicLong даёт точное атомарное изменение отде�
 | sumThenReset() при quiescence | возвращает 65, затем sum=0 |
 | add(67), reset() без concurrent updates | sum=0 |
 
-Reset предназначен для применения при отсутствии конкурентных обновлений. sumThenReset не атомарная граница эпохи: при перекрывающихся add нельзя гарантировать, какие обновления будут учтены в возвращённой сумме и какие относятся к новому периоду. Не утверждаем конкретный внутренний lost-update interleaving. Для точного периодического учёта нужна координация writer/collector или иной протокол.
+Reset предназначен для применения при отсутствии конкурентных обновлений. `sumThenReset()` не атомарная граница периода учёта: при перекрывающихся `add()` нельзя гарантировать, какие обновления будут учтены в возвращённой сумме и какие относятся к новому периоду. Не утверждаем конкретное внутреннее чередование с потерей обновления. Для точного периодического учёта нужна координация потоков, обновляющих и собирающих значения, или иной протокол.
 
 LongAccumulator задаётся функцией и identity. Например LongAccumulator(Long::max, Long.MIN_VALUE) имеет начальное значение MIN_VALUE, accumulate(-7), accumulate(67), accumulate(12) дают get=67 при quiescence; getThenReset возвращает 67 и восстанавливает MIN_VALUE (не 0). Если все значения -7 и -12, корректный max=-7, identity=0 дала бы ложный максимум. Для предсказуемого результата функция чистая, ассоциативная и коммутативная, identity нейтрален. API не обещает порядок накопления; возможна повторная оценка функции. Вычитание (a-b) не коммутативно и не ассоциативно, поэтому фиксированного значения при произвольной группировке ожидать нельзя. get/longValue не atomic snapshot, getThenReset/reset требуют того же внимания к quiescence. LongAdder соответствует суммированию с identity=0, не универсальная замена AtomicLong.
 
-Quiescence — не «поспали 100ms»: нужно знать, что все операции закончились, нет новых writers, корректный HB для чтения итогов (например confirmed joins всех работников или успешное получение результатов Future.get с соответствующим контрактом), нет concurrent reset или замены счётчиков. См. [THREAD](threads.md), [legacy counter](../../labs/concurrency/src/main/java/labs/concurrency/SynchronizedCounter.java), [тест](../../labs/concurrency/src/test/java/labs/concurrency/SynchronizedCounterTest.java) и [legacy README](../../labs/concurrency/README.md): guarded counter и завершение задач уже покрыты, этот тест не проверяет атомики/adder.
+Отсутствие конкурентных обновлений (quiescence) — не «поспали 100ms»: нужно знать, что все операции закончились, нет новых обновляющих потоков, есть корректный HB для чтения итогов (например подтверждённое завершение всех работников через `join()` или успешное получение результатов `Future.get()` с соответствующим контрактом), нет конкурентного сброса или замены счётчиков. См. [THREAD](threads.md), [legacy counter](../../labs/concurrency/src/main/java/labs/concurrency/SynchronizedCounter.java), [тест](../../labs/concurrency/src/test/java/labs/concurrency/SynchronizedCounterTest.java) и [legacy README](../../labs/concurrency/README.md): защищённый счётчик и завершение задач уже покрыты, этот тест не проверяет атомики или adder.
 
 При высокой конкуренции документация LongAdder/Accumulator мотивирует использование ожидаемой пропускной способностью ценой дополнительной памяти; не утверждает универсальное ускорение, фиксированное количество ячеек или измеренный выигрыш в нашем примере. Для статистики допустим частичный concurrent результат; для выдачи ID нужна атомарная операция изменения с возвратом значения (плюс ограничение overflow). Для лимита sum()<limit и затем increment — не резервирование: два клиента могут одновременно пройти проверку; даже AtomicLong.get()<limit, потом incrementAndGet не единая транзакция. Нужен CAS проверенного перехода или общий guard.
 
@@ -322,11 +322,11 @@ Quiescence — не «поспали 100ms»: нужно знать, что вс
 
 | Группа | Проверка |
 |---|---|
-| R01 | Scalar old/new/overflow/claim, ref identity/null, strong boolean/witness. Роли A/B скриптово создают известный конфликт и проверяют fresh recomputation vs stale candidate; pure update/accumulate argument order. |
-| R02 | Same live ref ABA, stale stamped pair fails, refresh succeeds, explicit stamp reuse and mark toggle, mixed separate reads vs coherent get. |
-| R03 | Quiescent LongAdder sum65/reset0, LongAccumulator max67/identity MIN_VALUE/negative-only -7. |
+| R01 | Старое/новое значение, переполнение, захват права на работу, идентичность ссылки и `null`, результат сильного сравнения и witness. В заданной последовательности A/B проверяются повторное вычисление нового значения и ошибочное сохранение прежнего кандидата; порядок аргументов чистых функций обновления. |
+| R02 | ABA с той же живой ссылкой; устаревшая пара со stamp отвергается, свежая принимается; явное повторение stamp и сброс mark; раздельные чтения в сравнении с согласованным чтением пары. |
+| R03 | Последовательная агрегация без конкурентных обновлений: LongAdder sum=65/reset=0, LongAccumulator max=67, нейтральное значение MIN_VALUE, максимум только отрицательных значений -7. |
 
-Все шаги конечные, fresh variables per subcase, одна настоящая Java thread, A/B — имена логических действий. Это воспроизводимый scripted interleaving model и quiescent sequential observation, не новое наблюдение конкуренции, memory-order litmus, scheduler fairness, доказательство progress или throughput. RACE R04 и COL runner остаются прежними. Не запускаем forced weak/spurious failure, stale read, tearing, concurrent inexact sum, unbounded retry или sleep coordination. Нет новых workers/gates/joins, поэтому не имитируем controls для отсутствующего worker harness. Три независимых JVM replays, строгий javac, stable stdout exactly three labeled lines, explicit checks (не disabled assert), fresh temp dirs, sanitized env и watchdog как FAIL, не успех. Не считаем количество callback invocations или печать unstable identity strings. Предсказания условий и ограничения — отдельно от наблюдений.
+Все шаги конечны, для каждого независимого случая создаётся новая переменная; работает один настоящий Java-поток, A/B — имена логических участников. Это воспроизводимая модель заданного чередования вызовов и последовательной агрегации без конкурентных обновлений, не наблюдение конкуренции, не проверка эффектов памяти, справедливости планировщика, прогресса или пропускной способности. RACE R04 и COL runner остаются прежними. Не вызываем принудительный отказ слабого CAS, устаревшее или разорванное чтение, неточную конкурентную сумму, неограниченный повтор или координацию через `sleep()`. Нет новых рабочих потоков, защёлок и `join()`, поэтому не имитируем проверки отсутствующей многопоточной обвязки. Три независимых процесса JVM, строгая компиляция `javac`, точное совпадение трёх подписанных строк stdout, явные проверки (не отключаемый `assert`), новые временные каталоги, очистка окружения и превышение времени как FAIL, не успех. Не считаем вызовы функций обновления и не печатаем нестабильные строки идентичности. Предсказания условий и ограничения — отдельно от наблюдений.
 
 ## Самопроверка
 
@@ -341,4 +341,4 @@ Quiescence — не «поспали 100ms»: нужно знать, что вс
 
 ## Источники и пределы
 
-A: [atomic package](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html), [AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html), [AtomicLong](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html), [AtomicBoolean](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html), [AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html), [VarHandle](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html), [AtomicStampedReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html), [AtomicMarkableReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicMarkableReference.html), [LongAdder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html), [LongAccumulator](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAccumulator.html), [AtomicIntegerArray](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerArray.html), [AtomicIntegerFieldUpdater](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html), [JLS §4.2.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2), [§17.4.4–5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.4). Все точные loci, включая API других arrays, B-P/B-G/B-L/B-A и независимые C (Baeldung Q9–11, Chernyshov 08–11, Teamlead) — в [G1](../../docs/plans/CON-ATOM.md). B-P — доступная копия, B-L — вторичное изложение (первичный PDF Herlihy–Wing не получен при G1), C — вопросы интервью, не нормативные ответы и не частотность. Не копируем утверждения о гарантированной exactly-once initialization, universal ABA cure, fixed CPU timing или all atomics lock-free. I-источники не нужны, утверждений о реализации нет. Три полных Java-класса — самостоятельные фрагменты для компиляции; остальные выражения/таблицы — аналитические примеры. R01–03 проверяются отдельно после интеграции.
+A: [atomic package](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html), [AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html), [AtomicLong](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html), [AtomicBoolean](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html), [AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html), [VarHandle](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html), [AtomicStampedReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html), [AtomicMarkableReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicMarkableReference.html), [LongAdder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html), [LongAccumulator](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAccumulator.html), [AtomicIntegerArray](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerArray.html), [AtomicIntegerFieldUpdater](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html), [JLS §4.2.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2), [§17.4.4–5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.4). Все точные loci, включая API других arrays, B-P/B-G/B-L/B-A и независимые C (Baeldung Q9–11, Chernyshov 08–11, Teamlead) — в [G1](../../docs/plans/CON-ATOM.md). B-P — доступная копия, B-L — вторичное изложение (первичный PDF Herlihy–Wing не получен при G1), C — вопросы интервью, не нормативные ответы и не частотность. Не копируем утверждения о гарантированной exactly-once initialization, universal ABA cure, fixed CPU timing или all atomics lock-free. I-источники не нужны, утверждений о реализации нет. Три полных Java-класса — самостоятельные фрагменты для компиляции; остальные выражения/таблицы — аналитические примеры. R01–03 реализованы в отдельном исполняемом примере из раздела 8.
