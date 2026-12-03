@@ -115,3 +115,6 @@ jobs:
 
       - name: Verify CON-MONITOR Java 21 guarded wait runnable
         run: bash examples/concurrency/monitors/verify.sh
+
+      - name: Verify CON-VOLATILE Java 21 compile-only negatives
+        run: bash examples/concurrency/volatile/verify.sh
