@@ -106,3 +106,6 @@ jobs:
 
       - name: Verify COL-CONCURRENT + COL-TRADEOFFS Java 21 runnable
         run: bash examples/collections/concurrent-tradeoffs/verify.sh
+
+      - name: Verify CON-THREAD Java 21 lifecycle and interruption runnable
+        run: bash examples/concurrency/thread-lifecycle/verify.sh
