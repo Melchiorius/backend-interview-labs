@@ -20,10 +20,15 @@ public class MonitorProbe {
         check(actual != null && actual.getClass() == type, "expected " + type.getSimpleName());
     }
 
+    static void checkControllerInterrupt() throws InterruptedException {
+        if (Thread.interrupted()) throw new InterruptedException("controller interrupted");
+    }
+
     // Each child owns its failure slot; the controller reads it only after termination.
     static final class Child {
         final Thread thread;
         Throwable failure;
+        boolean reported; // controller only
         Child(String name, Action action) {
             thread = new Thread(() -> {
                 try { action.run(); } catch (Throwable e) { failure = e; }
@@ -35,6 +40,10 @@ public class MonitorProbe {
         final long cleanupEnd = end + TimeUnit.SECONDS.toNanos(3);
         final List<Child> children = new ArrayList<>();
         final List<CountDownLatch> gates = new ArrayList<>();
+        private final boolean injectLateInterrupt;
+        Scope() { this(false); }
+        // Test-only injection; true is used only by an isolated test controller.
+        Scope(boolean injectLateInterrupt) { this.injectLateInterrupt = injectLateInterrupt; }
         long left() { return Math.max(0, end - System.nanoTime()); }
         CountDownLatch gate() {
             var gate = new CountDownLatch(1); gates.add(gate); return gate;
@@ -46,9 +55,15 @@ public class MonitorProbe {
             var child = new Child(name, action); children.add(child); child.thread.start(); return child;
         }
         void join(Child child) throws InterruptedException {
-            check(child.thread.join(Duration.ofNanos(left())), "join timeout");
+            checkControllerInterrupt();
+            boolean terminated = child.thread.join(Duration.ofNanos(left()));
+            checkControllerInterrupt();
+            check(terminated, "join timeout");
             check(child.thread.getState() == Thread.State.TERMINATED && !child.thread.isAlive(), "not terminated");
-            if (child.failure != null) throw new AssertionError("child failed", child.failure);
+            if (child.failure != null) {
+                child.reported = true;
+                throw new AssertionError("child failed", child.failure);
+            }
         }
         static AssertionError append(AssertionError first, AssertionError next) {
             if (first == null) return next;
@@ -69,10 +84,14 @@ public class MonitorProbe {
                     }
                     if (child.thread.getState() != Thread.State.TERMINATED) {
                         error = append(error, new AssertionError("cleanup did not confirm termination"));
-                    } else if (child.failure != null) {
+                    } else if (child.failure != null && !child.reported) {
+                        child.reported = true;
                         error = append(error, new AssertionError("child failed during scope", child.failure));
                     }
                 }
+                // All joins are over; a request can arrive without any blocking call throwing IE.
+                if (injectLateInterrupt) Thread.currentThread().interrupt();
+                interrupted |= Thread.interrupted();
                 if (interrupted) error = append(error, new AssertionError("controller interrupted during cleanup"));
                 if (error != null) throw error;
             } finally { if (interrupted) Thread.currentThread().interrupt(); }
@@ -290,28 +309,91 @@ public class MonitorProbe {
         System.out.println("R04 ready=67/flag-retained/no-wait, zero=empty/no-wait, positive=timeout, conversion=OK");
     }
 
-    // Failure controls use a fresh scope and do not consume main's interrupt status.
-    static void failureControl() throws InterruptedException {
-        var scope = new Scope(); var ready = scope.gate(); var release = scope.gate();
+    static void allTerminated(Scope scope, int expectedCount) {
+        check(scope.children.size() == expectedCount, "registered child count");
+        for (Child child : scope.children) {
+            check(!child.thread.isAlive() && child.thread.getState() == Thread.State.TERMINATED,
+                    "control cleanup termination");
+        }
+    }
+
+    // A lone reported failure is not a second cleanup failure. A distinct one is.
+    static void failureControl(boolean secondaryFailure) throws InterruptedException {
+        var scope = new Scope();
         var sentinel = new IllegalStateException("worker sentinel");
+        var secondary = new IllegalArgumentException("cleanup peer sentinel");
+        AssertionError primary = null;
         try {
             try (scope) {
-                scope.start("peer", () -> {
-                    ready.countDown();
-                    try { scope.await(release); }
-                    catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-                });
-                scope.await(ready);
+                if (secondaryFailure) {
+                    var ready = scope.gate(); var release = scope.gate();
+                    scope.start("cleanup peer", () -> {
+                        ready.countDown();
+                        try { scope.await(release); }
+                        catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                        throw secondary;
+                    });
+                    scope.await(ready);
+                }
                 Child broken = scope.start("failure", () -> { throw sentinel; });
-                scope.join(broken);
+                try { scope.join(broken); }
+                catch (AssertionError e) { primary = e; throw e; }
                 throw new AssertionError("masked child failure");
             }
         } catch (AssertionError e) {
-            check(e.getCause() == sentinel && e.getSuppressed().length == 1
-                    && e.getSuppressed()[0].getCause() == sentinel, "primary/suppressed child failure");
-            for (Child child : scope.children) check(child.thread.getState() == Thread.State.TERMINATED, "failure cleanup");
+            check(e == primary && e.getCause() == sentinel, "primary identity/cause");
+            Throwable[] suppressed = e.getSuppressed();
+            if (secondaryFailure) {
+                check(suppressed.length == 1 && suppressed[0].getCause() == secondary
+                        && suppressed[0].getSuppressed().length == 0, "distinct secondary failure");
+            } else {
+                check(suppressed.length == 0, "duplicate reported failure");
+            }
+            allTerminated(scope, secondaryFailure ? 2 : 1);
         }
     }
+
+    static void completedJoinControl() throws InterruptedException {
+        var scope = new Scope();
+        try {
+            try (scope) {
+                Child done = scope.start("completed child", () -> {});
+                scope.join(done);
+                Thread.currentThread().interrupt();
+                scope.join(done);
+                throw new AssertionError("masked completed join interruption");
+            }
+        } catch (InterruptedException e) {
+            check("controller interrupted".equals(e.getMessage()) && !Thread.currentThread().isInterrupted()
+                    && e.getSuppressed().length == 0, "completed join IE/cleanup");
+            allTerminated(scope, 1);
+        }
+    }
+
+    static void lateCleanupControl(boolean withPrimary) throws InterruptedException {
+        var scope = new Scope(true);
+        var primary = new IllegalStateException("controller primary sentinel");
+        try {
+            try (scope) {
+                scope.join(scope.start("completed child", () -> {}));
+                if (withPrimary) throw primary;
+            }
+            throw new AssertionError("masked late cleanup interruption");
+        } catch (RuntimeException | AssertionError e) {
+            Throwable cleanup = e;
+            if (withPrimary) {
+                check(e == primary && e.getSuppressed().length == 1, "late cleanup primary/suppressed");
+                cleanup = e.getSuppressed()[0];
+            }
+            check(cleanup instanceof AssertionError && "controller interrupted during cleanup".equals(cleanup.getMessage())
+                    && cleanup.getSuppressed().length == 0 && Thread.currentThread().isInterrupted(),
+                    "late cleanup error/restored status");
+            allTerminated(scope, 1);
+            // Deliberate test-controller flag, never main's status.
+            Thread.interrupted();
+        }
+    }
+
     static void interruptionControl() throws InterruptedException {
         var scope = new Scope(); var ready = scope.gate(); var release = scope.gate(); var never = scope.gate();
         try {
@@ -331,9 +413,13 @@ public class MonitorProbe {
     }
     public static void main(String[] args) throws InterruptedException {
         r01(); r02(); r03(); r04();
-        failureControl();
+        failureControl(false); failureControl(true);
         try (var scope = new Scope()) {
-            scope.join(scope.start("test controller", MonitorProbe::interruptionControl));
+            scope.join(scope.start("await interrupt control", MonitorProbe::interruptionControl));
+            scope.join(scope.start("completed join control", MonitorProbe::completedJoinControl));
+            scope.join(scope.start("late cleanup control", () -> lateCleanupControl(false)));
+            scope.join(scope.start("late cleanup primary control", () -> lateCleanupControl(true)));
         }
+        checkControllerInterrupt();
     }
 }
