@@ -109,3 +109,6 @@ jobs:
 
       - name: Verify CON-THREAD Java 21 lifecycle and interruption runnable
         run: bash examples/concurrency/thread-lifecycle/verify.sh
+
+      - name: Verify CON-RACE Java 21 race conditions runnable
+        run: bash examples/concurrency/race-conditions/verify.sh

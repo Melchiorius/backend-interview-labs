@@ -1,0 +1,4 @@
+R01 decisions=true,true; accepted=2; remaining=-1
+R02 snapshots=67,67; writes=68,68; final=68; expected=69
+R03 decisions=false,true; accepted=1; remaining=0; invariant=true
+R04 results=68,69; final=69
