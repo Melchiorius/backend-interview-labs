@@ -118,3 +118,6 @@ jobs:
 
       - name: Verify CON-VOLATILE Java 21 compile-only negatives
         run: bash examples/concurrency/volatile/verify.sh
+
+      - name: Verify CON-LOCK Java 21 explicit locks runnable
+        run: bash examples/concurrency/locks/verify.sh
