@@ -1,0 +1,8 @@
+R01 direct=caller, start=worker, plain=67, restart=ISE, builder=67
+R02 NEW old=return, duration=ISE, invalid=IAE, timed=false, released=true
+R03 joiner=IE/clear, prejoin=IE/clear, target=unaffected
+R04 flags=true/true/true/false, sleep/await=IE/clear, restore=true, request=true
+R05 monitor=held/entered/flag, sleep=IE/clear/holdsLock
+R06 normal=3, cpu-cancel=1, wait-cancel=3, acquire=0, cleanup/primary/restore=OK
+R07 join=terminated, handler=worker/exact failure
+R08 daemon=before-start/inherited, live change=ISE, terminated=true
