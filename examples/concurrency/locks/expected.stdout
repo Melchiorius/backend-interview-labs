@@ -1,0 +1,5 @@
+R01 ownership/depth/exceptions/preinterrupt matrix=OK
+R02 busy/partial release/wrong owner/later acquire=OK
+R03 acquisition interrupted/no ownership/later acquire=OK
+R04 false epoch/A=67/B=68/depth and aux restored=OK
+R05 await interrupted/depth restored/condition-first budget=OK
