@@ -121,3 +121,6 @@ jobs:
 
       - name: Verify CON-LOCK Java 21 explicit locks runnable
         run: bash examples/concurrency/locks/verify.sh
+
+      - name: Verify CON-ATOM Java 21 scripted atomics runnable
+        run: bash examples/concurrency/atomics/verify.sh
