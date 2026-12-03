@@ -1,0 +1,3 @@
+R01 sequential API/scripted retry: recompute=69, retained=68; OK
+R02 scripted ABA: same ref/reused stamp/toggled mark succeed; fresh pair checked; OK
+R03 quiescent sequential: sum=65, max=67, negative max=-7; resets OK

@@ -318,7 +318,7 @@ Quiescence — не «поспали 100ms»: нужно знать, что вс
 
 Точный API scope — Java SE21, поддерживаемые modes/типы/координаты; не изучаем все numeric/bitwise signatures, fences, Unsafe, AQS, JIT/CPU/OS, virtual threads/pinning. RWLock/StampedLock — CON-RWLOCK, LockSupport — CON-PARK, detailed deadlock diagnostics — CON-FAILURES. Не обещаем отсутствие starvation, fairness, универсальный latency или bounded retries, не строим production lock-free data structures. Нет полного proof всех histories/JMM executions. Не переносим выводы abstract step model на физический scheduler.
 
-По принятому G1 будет добавлен один **однопоточный** runner R01–03 (N=0, standalone exercise=0); ссылка на его README станет действительной после интеграции ролью 03. Ниже planned acceptance, не результаты нового исполнения:
+По принятому G1 добавлен один **однопоточный** [runner R01–03 с инструкцией запуска](../../examples/concurrency/atomics/README.md) (N=0, standalone exercise=0). Ниже критерии проверки, не доказательство всех конкурентных исполнений:
 
 | Группа | Проверка |
 |---|---|
