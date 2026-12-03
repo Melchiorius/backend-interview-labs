@@ -178,45 +178,61 @@ public class ThreadLifecycleProbe {
         System.out.println("R03 joiner=IE/clear, prejoin=IE/clear, target=unaffected");
     }
 
+    static void checkControllerInterrupt(String phase) throws InterruptedException {
+        // Unlike a boolean assertion, clearing a real request must transfer control.
+        if (Thread.interrupted()) throw new InterruptedException(phase + " controller interrupted");
+    }
+
+    static void r04(Scope scope, boolean injectControllerInterrupt) throws InterruptedException {
+        var ready = scope.gate(); var release = scope.gate(); var never = scope.gate();
+        Thread self = scope.thread("self", () -> {
+            Thread current = Thread.currentThread(); current.interrupt();
+            check(current.isInterrupted() && current.isInterrupted(), "nonclearing");
+            check(Thread.interrupted() && !Thread.interrupted(), "static clearing");
+            current.interrupt(); expect(InterruptedException.class, () -> Thread.sleep(67));
+            check(!current.isInterrupted(), "sleep clear");
+            current.interrupt(); expect(InterruptedException.class, () -> scope.await(never));
+            check(!current.isInterrupted(), "await clear");
+            current.interrupt(); check(current.isInterrupted(), "restore at boundary");
+        });
+        scope.start(self); scope.join(self);
+        Thread worker = scope.thread("requested", () -> {
+            ready.countDown(); scope.checkpoint(release);
+            check(Thread.currentThread().isInterrupted(), "request detected");
+        });
+        scope.start(worker); scope.await(ready); worker.interrupt();
+        // Regression injection at the former destructive assertion.
+        if (injectControllerInterrupt) Thread.currentThread().interrupt();
+        boolean targetInterrupted = worker.isInterrupted();
+        checkControllerInterrupt("R04"); // static read/clear is on the caller, not worker
+        check(targetInterrupted, "caller static vs target instance");
+        release.countDown(); scope.join(worker);
+    }
+
     static void r04() throws InterruptedException {
-        try (var scope = new Scope()) {
-            var ready = scope.gate(); var release = scope.gate(); var never = scope.gate();
-            Thread self = scope.thread("self", () -> {
-                Thread current = Thread.currentThread(); current.interrupt();
-                check(current.isInterrupted() && current.isInterrupted(), "nonclearing");
-                check(Thread.interrupted() && !Thread.interrupted(), "static clearing");
-                current.interrupt(); expect(InterruptedException.class, () -> Thread.sleep(67));
-                check(!current.isInterrupted(), "sleep clear");
-                current.interrupt(); expect(InterruptedException.class, () -> scope.await(never));
-                check(!current.isInterrupted(), "await clear");
-                current.interrupt(); check(current.isInterrupted(), "restore at boundary");
-            });
-            scope.start(self); scope.join(self);
-            Thread worker = scope.thread("requested", () -> {
-                ready.countDown(); scope.checkpoint(release);
-                check(Thread.currentThread().isInterrupted(), "request detected");
-            });
-            scope.start(worker); scope.await(ready); worker.interrupt();
-            check(worker.isInterrupted() && !Thread.interrupted(), "caller static vs target instance");
-            release.countDown(); scope.join(worker);
-        }
+        try (var scope = new Scope()) { r04(scope, false); }
         System.out.println("R04 flags=true/true/true/false, sleep/await=IE/clear, restore=true, request=true");
     }
 
-    static void r05() throws InterruptedException {
-        try (var scope = new Scope()) {
-            Object monitor = new Object(); var intent = scope.gate(); var entered = new CountDownLatch(1);
-            Thread worker = scope.thread("monitor entrant", () -> {
-                intent.countDown();
-                synchronized (monitor) {
-                    check(Thread.currentThread().isInterrupted(), "flag on entry"); entered.countDown();
-                }
-            });
+    static void r05(Scope scope, boolean injectControllerInterrupt) throws InterruptedException {
+        Object monitor = new Object(); var intent = scope.gate(); var entered = new CountDownLatch(1);
+        Thread worker = scope.thread("monitor entrant", () -> {
+            intent.countDown();
             synchronized (monitor) {
-                scope.start(worker); scope.await(intent); worker.interrupt();
-                check(entered.getCount() == 1 && worker.isAlive(), "no entry while held");
+                check(Thread.currentThread().isInterrupted(), "flag on entry"); entered.countDown();
             }
-            scope.join(worker); check(entered.getCount() == 0, "entered after release");
+        });
+        synchronized (monitor) {
+            scope.start(worker); scope.await(intent); worker.interrupt();
+            check(entered.getCount() == 1 && worker.isAlive(), "no entry while held");
+        }
+        scope.join(worker); check(entered.getCount() == 0, "entered after release");
+        // Regression injection immediately before the former controller self-probe.
+        if (injectControllerInterrupt) Thread.currentThread().interrupt();
+        checkControllerInterrupt("R05");
+        Thread controller = Thread.currentThread();
+        Thread sleeper = scope.thread("sleep self-probe", () -> {
+            check(Thread.currentThread() != controller, "sleep must not consume controller flag");
             synchronized (monitor) {
                 Thread.currentThread().interrupt();
                 try {
@@ -226,8 +242,41 @@ public class ThreadLifecycleProbe {
                     check(Thread.holdsLock(monitor) && !Thread.currentThread().isInterrupted(), "sleep catch retains monitor");
                 }
             }
-        }
+        });
+        scope.start(sleeper); scope.join(sleeper);
+    }
+
+    static void r05() throws InterruptedException {
+        try (var scope = new Scope()) { r05(scope, false); }
         System.out.println("R05 monitor=held/entered/flag, sleep=IE/clear/holdsLock");
+    }
+
+    // Deliberate interrupt injections belong to a test controller, not the main controller.
+    static void isolatedControl(String name, Action action) throws InterruptedException {
+        try (var scope = new Scope()) {
+            Thread testController = scope.thread(name, action);
+            scope.start(testController); scope.join(testController);
+        }
+    }
+
+    static void controllerRegression(boolean flagScenario) throws InterruptedException {
+        String phase = flagScenario ? "R04" : "R05";
+        var scope = new Scope();
+        try {
+            try (scope) {
+                if (flagScenario) r04(scope, true); else r05(scope, true);
+                throw new AssertionError(phase + " masked controller interrupt");
+            }
+        } catch (InterruptedException e) {
+            check((phase + " controller interrupted").equals(e.getMessage()), phase + " wrong interruption path");
+            check(!Thread.currentThread().isInterrupted() && e.getSuppressed().length == 0,
+                    phase + " IE propagation and successful cleanup");
+            check(scope.children.size() == (flagScenario ? 2 : 1), phase + " injection point");
+            for (Thread child : scope.children) {
+                check(!child.isAlive() && child.getState() == Thread.State.TERMINATED,
+                        phase + " leaked child");
+            }
+        }
     }
 
     enum Mode { NORMAL, CPU_CANCEL, WAIT_CANCEL, FAILURE, ACQUIRE_FAILURE }
@@ -299,8 +348,7 @@ public class ThreadLifecycleProbe {
         }
     }
 
-    static void r06() throws InterruptedException {
-        for (Mode mode : Mode.values()) cancellation(mode);
+    static void controllerCleanupControls() throws InterruptedException {
         // Inject a controller failure + interrupt; TWR must retain the primary.
         var primary = new IllegalStateException("controller");
         var scope = new Scope(); var ready = scope.gate(); var release = scope.gate();
@@ -334,6 +382,11 @@ public class ThreadLifecycleProbe {
             check(!Thread.currentThread().isInterrupted() && !interruptedChild.isAlive()
                     && e.getSuppressed().length == 0, "propagated IE and cleanup");
         }
+    }
+
+    static void r06() throws InterruptedException {
+        for (Mode mode : Mode.values()) cancellation(mode);
+        isolatedControl("cleanup test controller", ThreadLifecycleProbe::controllerCleanupControls);
         // Negative control: unexpected child failure must not become a successful join.
         var unexpected = new IllegalStateException("unexpected control");
         try {
@@ -381,6 +434,9 @@ public class ThreadLifecycleProbe {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        r01(); r02(); r03(); r04(); r05(); r06(); r07(); r08();
+        r01(); r02(); r03(); r04(); r05();
+        isolatedControl("R04 interruption regression", () -> controllerRegression(true));
+        isolatedControl("R05 interruption regression", () -> controllerRegression(false));
+        r06(); r07(); r08();
     }
 }
