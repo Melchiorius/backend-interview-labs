@@ -54,7 +54,7 @@
 ## 03 — Concurrency & Java Memory Model
 - **[CON-THREAD: Thread lifecycle](../knowledge/03-concurrency/threads.md)**, start/run/join, interrupt, cancellation, shutdown.
 - **[CON-RACE: shared mutable state](../knowledge/03-concurrency/race-conditions.md)**, race conditions, data race, atomicity, visibility, ordering.
-- CON-JMM: happens-before, synchronizes-with, publication, final fields, reordering.
+- **[CON-JMM: Java Memory Model](../knowledge/03-concurrency/java-memory-model.md)**, happens-before, synchronizes-with, publication, final fields, reordering.
 - CON-MONITOR: synchronized, reentrancy, monitor ownership, wait/notify/notifyAll, condition loops.
 - CON-VOLATILE: visibility/order guarantees, read-modify-write limits.
 - CON-LOCK: Lock/ReentrantLock, Condition, fair/timed/interruptible acquisition.
