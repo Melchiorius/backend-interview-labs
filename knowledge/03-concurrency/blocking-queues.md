@@ -53,7 +53,7 @@ final class QueueSignatures {
 
 ### I03. Снимок состояния не резервирует место
 
-При capacity=1 два producer могут увидеть remainingCapacity()==1, затем один успешно выполнит offer(67), другой получит false от offer(7). Проверка остатка не резервирует место. Аналогично !isEmpty() не гарантирует последующий poll != null. Решение о допуске строится на результате собственной операции; size/remainingCapacity/contains — наблюдения. При конкуренции нельзя считать последовательность отдельных чтений атомарным снимком.
+При capacity=1 два producer могут увидеть remainingCapacity()==1, затем один успешно выполнит offer(67), другой получит false от offer(7). Проверка остатка не резервирует место. У очереди без собственной границы capacity remainingCapacity возвращает Integer.MAX_VALUE; это не гарантия наличия такой памяти. Аналогично !isEmpty() не гарантирует последующий poll != null. Решение о допуске строится на результате собственной операции; size/remainingCapacity/contains — наблюдения. При конкуренции нельзя считать последовательность отдельных чтений атомарным снимком.
 
 По контракту отдельные операции BlockingQueue потокобезопасны и дают атомарный эффект операции очереди; это не транзакция нескольких вызовов. Bulk Collection methods (addAll, containsAll, retainAll, removeAll и т. п.) не обязательно атомарны, если конкретная реализация не оговорила иное. Например, addAll двух элементов в пустую очередь capacity1 может вставить первый, затем бросить исключение; нельзя предполагать откат или обязательный конкретный остаток для каждой реализации.
 
@@ -102,7 +102,7 @@ PBQ логически unbounded: put/offer не ждут capacity и при к�
 
 Для локального относительного срока delayed item обычно используют elapsed nanoTime, а не сравнение абсолютных nanoTime с epoch (см. [PARK](lock-support.md)). Не проверяем реальное истечение sleep или точной длительностью в этой теме. Полная реализация Delayed не требуется.
 
-**TransferQueue<E>.** Transfer добавляет семантику receipt: transfer(e) ждёт, пока consumer получит именно элемент; обычный put может только поместить его в очередь. TryTransfer(e) без ожидающего consumer возвращает false и **не оставляет** элемент в очереди. Timed tryTransfer ждёт получение до истечения времени; false или IE при таком ожидании не оставляют элемент enqueued. Успешная передача не подтверждает обработку. HasWaitingConsumer/getWaitingConsumerCount — диагностические оценки, не резервирование получателя. В LinkedTransferQueue (LTQ) логически неограниченное linked хранение, FIFO **для элементов данного producer** согласно class contract; size требует traversal, может быть неточным при изменениях. Не делаем из этого строгого глобального порядка вызовов разных producers. В изолированной очереди без peer tryTransfer(67) и timed0 tryTransfer(67) дают false и пустую очередь; обычный offer(67) может принять элемент, poll получить67.
+**TransferQueue<E>.** Transfer добавляет семантику receipt: transfer(e) ждёт, пока consumer получит именно элемент; обычный put может только поместить его в очередь. При IE во время ожидания transfer элемент не остаётся в очереди. TryTransfer(e) без ожидающего consumer возвращает false и **не оставляет** элемент в очереди. Timed tryTransfer ждёт получение до истечения времени; false или IE при таком ожидании не оставляют элемент enqueued. Успешная передача не подтверждает обработку. HasWaitingConsumer/getWaitingConsumerCount — диагностические оценки, не резервирование получателя. В LinkedTransferQueue (LTQ) логически неограниченное linked хранение, FIFO **для элементов данного producer** согласно class contract; size требует traversal, может быть неточным при изменениях. Не делаем из этого строгого глобального порядка вызовов разных producers. В изолированной очереди без peer tryTransfer(67) и timed0 tryTransfer(67) дают false и пустую очередь; обычный offer(67) может принять элемент, poll получить67.
 
 **Другие варианты:** ConcurrentLinkedQueue — concurrent unbounded FIFO с неблокирующим в смысле API offer/poll (нет put/take/timed waiting API); LinkedBlockingDeque — optionally bounded, блокирующие операции у обоих концов, если нужен deque. Не делаем blanket progress/performance claims. [COL-SEQUENTIAL](../02-collections/sequential.md) объясняет Queue/Deque как интерфейсы; [COL-CONCURRENT](../02-collections/concurrent.md) — выбор коллекций и уже принятые пределы.
 
@@ -129,8 +129,9 @@ flowchart LR
     C["Consumer: получение того же payload"]
     D["Consumer: чтение value = 67"]
     A -->|"PO"| B
-    B -->|"HB по API"| C
+    B -->|"тот же элемент"| C
     C -->|"PO"| D
+    A -->|"HB по API"| D
     classDef initial fill:#e2e8f0,stroke:#64748b,color:#1e293b
     classDef active fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef waiting fill:#fef3c7,stroke:#b45309,color:#78350f
@@ -141,7 +142,7 @@ flowchart LR
     class D active
 ```
 
-Стрелки PO — порядок внутри потока; средняя обозначает гарантию памяти API для данного элемента (не утверждение о внутреннем SW действии JDK). Транзитивно получаем HB запись→чтение. Серый — подготовка, зелёный — действие участника, синий — соответствующее получение. При единственном writer и отсутствии последующей мутации получаем 67. Если объект только просмотрен через peek, также нужно проверить предпосылку доступа к тому же элементу; peek не выдаёт ownership или обязательство эксклюзивной обработки.
+Стрелки PO — порядок внутри потока; связь между помещением и получением обозначает соответствие элемента, а отдельная стрелка A→D — гарантию HB между действиями до помещения и после получения. Это не утверждение о внутреннем SW действии JDK. Серый — подготовка, зелёный — действие участника, синий — соответствующее получение. При единственном writer и отсутствии последующей мутации получаем 67. Если объект только просмотрен через peek, также нужно проверить предпосылку доступа к тому же элементу; peek не выдаёт ownership или обязательство эксклюзивной обработки.
 
 Полный небольшой компонент: производитель один раз создаёт ordinary payload и инициализирует его до успешной вставки, получатель читает именно принятый экземпляр. Controller запускает разные workers, не меняет поля и не посылает дополнительных публикаций после записи до чтения; бюджет общий, положительный, разумного конечного размера. Это компонент, не полноценный batch harness.
 
@@ -306,7 +307,7 @@ flowchart TB
 | Processed | Business action успешно завершилась |
 | Failed / abandoned / unknown | Ошибка или abort; требуется явный учёт, не фиктивный успех |
 
-Пусть consumer получил67, затем выбросил sentinel до ack. Элемент уже извлечён, автоматического rollback нет. Не считать его обработанным, не посылать fake ack. Retry может привести к дублированию эффекта, если работа частично выполнена; idempotency, durable delivery, транзакции и exactly-once — отдельные задачи. При сбое bounded STOP insertion тоже может ждать бесконечно, если полная очередь осталась без живых consumers. Поэтому controller ограничивает все admission/waits общим бюджетом, наблюдает failures/abort, отменяет участников и проверяет termination; **не фабрикует** data, STOP или countDown ради разблокировки аварийного пути.
+Пусть consumer получил67, затем выбросил sentinel до ack. Элемент уже извлечён, автоматического rollback нет. Не считать его обработанным, не посылать fake ack. Retry может привести к дублированию эффекта, если работа частично выполнена; idempotency, durable delivery, транзакции и exactly-once — отдельные задачи. При сбое вставка STOP в ограниченную очередь без таймаута может ждать бесконечно, если полная очередь осталась без живых consumers. Поэтому controller ограничивает все admission/waits общим бюджетом, наблюдает failures/abort, отменяет участников и проверяет termination; **не фабрикует** data, STOP или countDown ради разблокировки аварийного пути.
 
 Успешный сценарий сверяет уникальные ID и поля, отдельно accepted/received/processed и две остановки, не только totals. При failure сохраняется фактически известный эффект операций или unknown/abandoned; interrupt не откатывает уже выполненную вставку или извлечение. Нельзя склеивать локальные списки двух consumers и утверждать, что это точный глобальный dequeue order. Ни успешное получение, ни Future.cancel, ни shutdown не гарантируют прекращение работы или результат. См. [THREAD](threads.md), [LATCH](countdown-latch.md).
 
@@ -314,7 +315,7 @@ flowchart TB
 
 ### Исходные тесты и утверждённые исправления
 
-Прямо прочитаны [исходный класс](../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [тесты](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java) и [README лаборатории](../../labs/concurrency/README.md) на BASE плана (F01–05 в [G1 §5](../../docs/plans/CON-QUEUE.md)). На авторском этапе исходные три теста и README ещё не изменены.
+Прямо прочитаны [исходный класс](../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [тесты](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java) и [README лаборатории](../../labs/concurrency/README.md) на BASE плана (F01–05 в [G1 §5](../../docs/plans/CON-QUEUE.md)). На авторском этапе исходные три теста и README ещё не изменены. F01–05 относятся к историческому BASE, а не к будущей исправленной версии.
 
 F02: старые T02/T03 (blob661f85be725560f94d77e4c53c2a06247ffd17b2, L27–67) запускают один worker через executor, ожидают TimeoutException от Future.get(100ms), затем controller меняет условие (put или take). TimeoutException говорит только, что future не предоставил результат к истечению ожидания. Задача могла даже не начать исполнение. Это не доказательство входа в wait, физического блокирования, правильного monitor state или длительности ожидания; get timeout сам не отменяет задачу.
 
