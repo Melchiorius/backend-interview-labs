@@ -189,63 +189,70 @@ public final class ReadWriteProbe {
     ReentrantReadWriteLock guard = new ReentrantReadWriteLock();
     Lock read = guard.readLock();
     Lock write = guard.writeLock();
-    boolean deliberateFlag = false;
-    boolean unexpectedWriteAcquired = false;
-    boolean interruptedAsExpected = false;
-    try {
-      try (LockLease readHold = acquire(read)) {
-        current.interrupt();
-        deliberateFlag = true;
+    try (LockLease readHold = acquire(read)) {
+      check(readHold.held() && guard.getReadHoldCount() == 1 && guard.getReadLockCount() == 1
+        && guard.getWriteHoldCount() == 0, "initial read hold");
+      current.interrupt();
+      try {
+        boolean rejected = false;
         try {
-          write.lockInterruptibly();
-          unexpectedWriteAcquired = true;
+          read.lockInterruptibly();
         } catch (InterruptedException expected) {
-          interruptedAsExpected = true;
+          check(!current.isInterrupted(), "read lockInterruptibly clears interrupt status");
+          check(readHold.held() && guard.getReadHoldCount() == 1 && guard.getReadLockCount() == 1
+            && guard.getWriteHoldCount() == 0, "read rejection preserves original hold");
+          rejected = true;
         }
-        if (unexpectedWriteAcquired) {
-          try (LockLease unexpectedWrite = new LockLease(write)) {
-            check(unexpectedWrite.held(), "unexpected interruptible acquisition is tracked");
+        if (!rejected) {
+          try (LockLease extraRead = new LockLease(read)) {
+            check(extraRead.held(), "unexpected read reentry is tracked");
           }
+          throw new AssertionError("pre-interrupted reentrant read lockInterruptibly returned normally");
         }
-        check(readHold.held() && guard.getReadHoldCount() == 1,
-        "pre-interrupted acquisition does not change existing read depth");
-      }
-    } finally {
-      if (deliberateFlag && current.isInterrupted()) {
-        Thread.interrupted();
+      } finally {
+        // Only our deliberate flag; a retained flag in the catch has already failed the check.
+        if (current.isInterrupted()) {
+          Thread.interrupted();
+        }
       }
     }
-    check(interruptedAsExpected && !current.isInterrupted()
-    && guard.getReadHoldCount() == 0 && guard.getWriteHoldCount() == 0,
-    "pre-interrupted lockInterruptibly rejects even while read is held");
-    deliberateFlag = false;
-    boolean unexpectedReentry = false;
-    interruptedAsExpected = false;
-    try {
-      try (LockLease writeHold = acquire(write)) {
-        current.interrupt();
-        deliberateFlag = true;
+    check(!current.isInterrupted() && guard.getReadHoldCount() == 0
+      && guard.getReadLockCount() == 0 && guard.getWriteHoldCount() == 0 && !guard.isWriteLocked(),
+      "read interruption control leaves guard clear");
+    try (LockLease writeHold = acquire(write)) {
+      check(writeHold.held() && guard.getWriteHoldCount() == 1 && guard.isWriteLockedByCurrentThread()
+        && guard.getReadHoldCount() == 0 && guard.getReadLockCount() == 0, "initial write hold");
+      current.interrupt();
+      try {
+        boolean rejected = false;
+        boolean acquired = false;
         try {
-          unexpectedReentry = write.tryLock(0, TimeUnit.NANOSECONDS);
+          acquired = write.tryLock(0, TimeUnit.NANOSECONDS);
         } catch (InterruptedException expected) {
-          interruptedAsExpected = true;
+          check(!current.isInterrupted(), "timed write tryLock clears interrupt status");
+          check(writeHold.held() && guard.getWriteHoldCount() == 1 && guard.isWriteLockedByCurrentThread()
+            && guard.getReadHoldCount() == 0 && guard.getReadLockCount() == 0,
+            "timed write rejection preserves original hold");
+          rejected = true;
         }
-        if (unexpectedReentry) {
-          try (LockLease extraWrite = new LockLease(write)) {
-            check(extraWrite.held(), "unexpected timed reentry is tracked");
+        if (!rejected) {
+          if (acquired) {
+            try (LockLease extraWrite = new LockLease(write)) {
+              check(extraWrite.held(), "unexpected timed write reentry is tracked");
+            }
           }
+          throw new AssertionError("pre-interrupted reentrant timed write tryLock returned normally");
         }
-        check(writeHold.held() && guard.getWriteHoldCount() == 1,
-        "pre-interrupted timed attempt preserves existing write depth");
-      }
-    } finally {
-      if (deliberateFlag && current.isInterrupted()) {
-        Thread.interrupted();
+      } finally {
+        // Cleanup cannot turn a failed immediate status check into success.
+        if (current.isInterrupted()) {
+          Thread.interrupted();
+        }
       }
     }
-    check(interruptedAsExpected && !current.isInterrupted()
-    && guard.getWriteHoldCount() == 0,
-    "pre-interrupted timed tryLock rejects even a reentrant acquisition");
+    check(!current.isInterrupted() && guard.getReadHoldCount() == 0
+      && guard.getReadLockCount() == 0 && guard.getWriteHoldCount() == 0 && !guard.isWriteLocked(),
+      "write interruption control leaves guard clear");
   }
   private static void r01() {
     r01ReentrantModesAndDowngrade();
