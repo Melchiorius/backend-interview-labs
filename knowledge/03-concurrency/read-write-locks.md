@@ -276,7 +276,7 @@ final class RefreshableValue {
 
 `readLock().newCondition()` всегда бросает `UnsupportedOperationException`. `writeLock().newCondition()` поддерживается и подчиняется контракту `Condition`/`ReentrantLock` для write lock:
 
-- вызывать методы условия нужно, удерживая W; иначе будет `IllegalMonitorStateException`;
+- вызывать `await`, `signal` и `signalAll` нужно, удерживая W; иначе будет `IllegalMonitorStateException`;
 - `await` освобождает write lock и перед возвратом снова захватывает его, восстанавливая прежнюю глубину W;
 - read holds независимы от write holds: Condition их не проверяет и не освобождает;
 - ожидать Condition, одновременно удерживая R, практически всегда ошибка: поток, который должен изменить предикат и разбудить ожидающего, не сможет получить W;
