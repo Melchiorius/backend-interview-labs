@@ -1,0 +1,3 @@
+R01 RRWL: reentrancy, no-upgrade, downgrade, release/recheck, Condition and interruption; OK
+R02 StampedLock: optimistic copy/validate/fallback, zero and write invalidation; OK
+R03 StampedLock: 3x3 conversions, failed-conversion retention, stamp lifecycle and views; OK
