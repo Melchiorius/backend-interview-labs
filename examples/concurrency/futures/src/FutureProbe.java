@@ -63,13 +63,39 @@ public class FutureProbe {
             left();
         }
         synchronized void record(Throwable e) { failures.putIfAbsent(e, false); }
-        synchronized void reported(Throwable e) { failures.put(e, true); }
+        // Only the delivered wrapper or its immediate cause is evidence here.
+        // Never walk arbitrary cause chains or mark unrelated registry entries.
+        synchronized void delivered(Throwable wrapper) {
+            if (failures.containsKey(wrapper)) {
+                failures.put(wrapper, true);
+            } else if (failures.containsKey(wrapper.getCause())) {
+                failures.put(wrapper.getCause(), true);
+            }
+        }
         synchronized List<Throwable> unreported() {
             var result = new ArrayList<Throwable>();
             for (var entry : failures.entrySet()) {
                 if (!entry.getValue()) { result.add(entry.getKey()); entry.setValue(true); }
             }
             return result;
+        }
+        void deliveredGet(Future<?> handle, ExecutionException error) {
+            // CF.get may unwrap a CompletionException thrown by the actual body.
+            // Our owned completed CFs have no obtrude/external writers; inspect
+            // the stored wrapper by a known-completed join, not a cause-chain walk.
+            if (handle instanceof CompletableFuture<?> cf && cf.isDone()
+                    && handles.stream().anyMatch(f -> f == cf)) {
+                try { cf.join(); }
+                catch (CompletionException wrapper) {
+                    if (wrapper == error.getCause() || wrapper.getCause() == error.getCause()) {
+                        delivered(wrapper);
+                        return;
+                    }
+                } catch (CancellationException ignored) {
+                    // Cancellation is not evidence that an actual body failure was delivered.
+                }
+            }
+            delivered(error);
         }
         <F extends Future<?>> F own(F f) {
             check(handles.stream().noneMatch(x -> x == f), "duplicate handle registration");
@@ -96,6 +122,7 @@ public class FutureProbe {
             T result;
             try { result = handle.get(left(), NS); }
             catch (ExecutionException | TimeoutException | CancellationException e) {
+                if (e instanceof ExecutionException failure) deliveredGet(handle, failure);
                 try { active(); }
                 catch (InterruptedException | RuntimeException | Error pendingError) {
                     pendingError.addSuppressed(e);
@@ -112,6 +139,7 @@ public class FutureProbe {
             T result;
             try { result = handle.join(); }
             catch (CompletionException | CancellationException e) {
+                if (e instanceof CompletionException) delivered(e);
                 try { active(); }
                 catch (InterruptedException | RuntimeException | Error pendingError) {
                     pendingError.addSuppressed(e);
@@ -334,7 +362,7 @@ public class FutureProbe {
             var errorBody = new Body<Integer>("direct failure");
             var errorTask = s.task(errorBody, () -> { throw sentinel; }, false);
             errorTask.run(); ee(s, errorTask, sentinel); failure(errorTask, sentinel);
-            failed(errorBody, sentinel); s.reported(sentinel);
+            failed(errorBody, sentinel);
 
             var root = s.<Integer>root(); running(root);
             check(root.getNow(67) == 67 && !root.isDone(), "incomplete getNow");
@@ -633,6 +661,88 @@ public class FutureProbe {
         } finally { Thread.interrupted(); }
     }
     private static void h05() throws Exception {
+        visibleRawFailure();
+        visibleSupplierFailure(false, false);
+        visibleSupplierFailure(true, false);
+        visibleSupplierFailure(false, true);
+        visibleSupplierFailure(true, true);
+        visibleCompletionException(false);
+        visibleCompletionException(true);
+        hiddenSupplierFailure();
+    }
+    private static void visibleRawFailure() throws Exception {
+        var s = new Scope();
+        var sentinel = new IllegalArgumentException("actual raw failure");
+        var body = new Body<Integer>("visible raw failure");
+        ExecutionException[] delivered = new ExecutionException[1];
+        Thread[] worker = new Thread[1];
+        try (s) {
+            var task = s.task(body, () -> { throw sentinel; }, false);
+            worker[0] = s.start(task);
+            try { s.get(task); }
+            catch (ExecutionException e) { delivered[0] = e; throw e; }
+            throw new AssertionError("raw failure not delivered");
+        } catch (ExecutionException e) {
+            check(e == delivered[0] && e.getCause() == sentinel && e.getSuppressed().length == 0,
+                    "raw primary delivered exactly once");
+            s.terminated(); failed(body, sentinel);
+            check(body.actor == worker[0] && worker[0].getState() == Thread.State.TERMINATED,
+                    "actual raw worker terminated");
+        }
+    }
+    private static void visibleSupplierFailure(boolean join, boolean checked) throws Exception {
+        var s = new Scope();
+        Exception sentinel = checked ? new Exception("actual checked supplier failure")
+                : new IllegalArgumentException("actual runtime supplier failure");
+        var body = new Body<Integer>("visible supplier failure");
+        Throwable[] delivered = new Throwable[1];
+        try (s) {
+            Executor executor = s.executor();
+            var cf = s.own(CompletableFuture.supplyAsync(s.supplier(body, () -> { throw sentinel; }, false), executor));
+            if (join) s.finish(); // actual worker terminated; join is known-completed
+            try {
+                if (join) s.completedJoin(cf); else s.get(cf);
+            } catch (ExecutionException | CompletionException e) {
+                delivered[0] = e;
+                throw e;
+            }
+            throw new AssertionError("supplier failure not delivered");
+        } catch (ExecutionException | CompletionException e) {
+            check(e == delivered[0] && (join ? e instanceof CompletionException : e instanceof ExecutionException)
+                    && e.getCause() == sentinel && e.getSuppressed().length == 0,
+                    "supplier primary delivered exactly once");
+            s.terminated(); failed(body, sentinel);
+            check(s.workers().size() == 1 && body.actor == s.workers().getFirst()
+                    && body.actor.getState() == Thread.State.TERMINATED, "actual supplier worker terminated");
+        }
+    }
+    private static void visibleCompletionException(boolean join) throws Exception {
+        var s = new Scope();
+        var nested = new IllegalArgumentException("nested cause");
+        var sentinel = new CompletionException(nested);
+        var body = new Body<Integer>("body throws CompletionException");
+        Throwable[] delivered = new Throwable[1];
+        try (s) {
+            var cf = s.own(CompletableFuture.supplyAsync(
+                    s.supplier(body, () -> { throw sentinel; }, false), s.executor()));
+            if (join) s.finish();
+            try {
+                if (join) s.completedJoin(cf); else s.get(cf);
+            } catch (ExecutionException | CompletionException e) {
+                delivered[0] = e;
+                throw e;
+            }
+            throw new AssertionError("body CompletionException not delivered");
+        } catch (ExecutionException | CompletionException e) {
+            check(e == delivered[0] && (join ? e == sentinel : e instanceof ExecutionException)
+                    && e.getCause() == nested && e.getSuppressed().length == 0,
+                    "actual CompletionException delivered without duplicate");
+            s.terminated(); failed(body, sentinel);
+            check(s.workers().size() == 1 && body.actor == s.workers().getFirst()
+                    && body.actor.getState() == Thread.State.TERMINATED, "actual wrapper worker terminated");
+        }
+    }
+    private static void hiddenSupplierFailure() throws Exception {
         var s = new Scope();
         var primary = new IllegalStateException("controller primary");
         var sentinel = new IllegalArgumentException("actual hidden supplier failure");
