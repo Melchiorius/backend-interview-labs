@@ -8,7 +8,7 @@
 
 Реализация: `SynchronizedCounter`.
 
-T01 запускает восемь Callable в принадлежащем стенду пуле, каждая выполняет 10 000 инкрементов с кооперативной проверкой abort/interrupt. После восьми действительных нормальных timed get и подтверждённого завершения всех worker проверяется 80 000; частичный счёт не успех. Класс не изменён.
+T01 передаёт восемь задач Callable в принадлежащий стенду пул. Каждая выполняет 10 000 инкрементов, проверяя признак отмены, статус прерывания и остаток бюджета. После получения восьми нормальных результатов через get с ограниченным ожиданием и подтверждения завершения всех рабочих потоков проверяется итог 80 000. Частичный счёт не считается успехом. Класс не изменён.
 
 Отдельные шесть H01–06 тестируют частный harness: pending checkpoint/get, completed pool/worker, live task interrupted cleanup, late flag, независимая ошибка тела даже при cancelled handle, abort и возвращённая никогда не начатая обёртка. Shared elapsed work8s/cleanup3s на fixture; регистрируются фабричные Thread до возврата, NEW не считается terminated; bounded shutdownNow/settlement/awaitTermination/join, abort до permission release, independent failure suppression и восстановление флага. Daemon только containment, незавершение — FAIL. Нет untimed invokeAll/get или ExecutorService.close, не доказываем все расписания.
 
@@ -18,7 +18,7 @@ T01 запускает восемь Callable в принадлежащем ст�
 ./gradlew :labs:concurrency:test --tests 'labs.concurrency.SynchronizedCounterTest' --rerun-tasks --no-daemon
 ```
 
-Windows: gradlew.bat с теми же аргументами. Семь @Test declarations не заменяют фактический JUnit result/XML. [Теория CON-EXEC](../../knowledge/03-concurrency/executors.md), [отдельный runner](../../examples/concurrency/executors/README.md).
+Windows: gradlew.bat с теми же аргументами. Семь объявлений @Test не заменяют фактический результат JUnit и XML-отчёт. [Теория CON-EXEC](../../knowledge/03-concurrency/executors.md), [отдельный runner](../../examples/concurrency/executors/README.md).
 
 Вопросы для разбора:
 - почему `value++` не атомарен;
