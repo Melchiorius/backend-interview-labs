@@ -386,7 +386,7 @@ public final class ReadWriteProbe {
     }
     check(!guarded.isReadLocked() && !guarded.isWriteLocked(),
     "read and write modes fully released");
-    System.out.println("R02 StampedLock: optimistic copy/validate/fallback, zero and write invalidation; OK");
+    System.out.println("R02 StampedLock: optimistic copy/validate/fallback, zero-stamp fallback after W release and write invalidation; OK");
   }
   private enum StampMode {
     READ,
