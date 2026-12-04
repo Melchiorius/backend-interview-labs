@@ -133,3 +133,6 @@ jobs:
 
       - name: Verify CON-BARRIER Java 21 cyclic barrier and phaser runnable
         run: bash examples/concurrency/barriers/verify.sh
+
+      - name: Verify CON-PARK Java 21 LockSupport runnable
+        run: bash examples/concurrency/lock-support/verify.sh
