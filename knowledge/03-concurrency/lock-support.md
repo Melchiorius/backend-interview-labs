@@ -18,7 +18,7 @@
 | A вызывает park при доступном permit | 0 | 0 |
 | Новый unpark(A) | 1 | 0 |
 
-При доступном permit park потребляет его и возвращается без ожидания. При отсутствии permit park **может** приостановить поток, но не обязан реально блокироваться: разрешены и другие причины возврата. Повторный unpark не накапливает второй permit, если первый ещё доступен. После отдельного потребления можно выдать следующий. Permit привязан к потоку, а не к объекту, который он передаёт как blocker; вызовы из разных библиотек в одном потоке используют один и тот же механизм.
+При доступном permit park потребляет его и возвращается без ожидания (для parkNanos с неположительным аргументом отдельное правило no-op, см. I11). При отсутствии permit park **может** приостановить поток, но не обязан реально блокироваться: разрешены и другие причины возврата. Повторный unpark не накапливает второй permit, если первый ещё доступен. После отдельного потребления можно выдать следующий. Permit привязан к потоку, а не к объекту, который он передаёт как blocker; вызовы из разных библиотек в одном потоке используют один и тот же механизм.
 
 ```mermaid
 flowchart LR
@@ -29,7 +29,7 @@ flowchart LR
     B -->|"unpark(t): без накопления"| B
     B -->|"park: потребление"| A
     A -->|"park без permit"| C
-    C -->|"возврат возможен"| A
+    C -->|"например, spurious return без сигнала"| A
     classDef initial fill:#e2e8f0,stroke:#64748b,color:#1e293b
     classDef active fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef waiting fill:#fef3c7,stroke:#b45309,color:#78350f
@@ -192,10 +192,11 @@ final class OneShotGate {
 ### I08. Другие HB в тестовом стенде
 
 ```text
-controller: start(W) <- W: checkpoint до payload
-controller: наблюдает checkpoint -> W(payload=67) -> W(ready=true) -> unpark(W)
-W: R(ready=true) -> R(payload) -> report -> termination
-controller:                                         join успешно
+controller: start(reader)
+reader:       checkpoint -> (ожидание по guard)
+controller: observe checkpoint -> write payload=67 -> write ready=true -> unpark(reader)
+reader:                                read ready=true -> read payload -> report -> termination
+controller:                                                                         join успешно
 ```
 
 Checkpoint направлен от W к controller **до** записи payload. Start предшествует payload; join и report следуют после целевого чтения W. Эти helper действия не должны сами публиковать payload к W перед целевым чтением. Если controller после записи откроет дополнительную защёлку, а reader сначала успешно дождётся её, она создаст альтернативное HB. Если controller запишет payload до start, start тоже может его публиковать. У JLS есть отдельное SW от interrupt к обнаружению прерывания; нельзя использовать normal interrupt для изоляции target volatile edge. Сходные границы — [LATCH](countdown-latch.md), [THREAD](threads.md), [JMM](java-memory-model.md).
@@ -206,7 +207,7 @@ Checkpoint направлен от W к controller **до** записи payload
 
 ### I09. Чтение и очистка флага
 
-park не объявляет checked InterruptedException и сам не очищает interrupt status. Если interrupt уже установлен, park может вернуться без ожидания; прерывание ожидающего позволяет возврат. Не обещаем, что interrupt всегда единственная причина, или какое значение permit осталось после конкурентных событий.
+park не объявляет checked InterruptedException и сам не очищает interrupt status. При уже установленном interrupt вызов park возвращается без ожидания; прерывание ожидающего позволяет возврат. Не обещаем, что interrupt всегда единственная причина, или какое значение permit осталось после конкурентных событий.
 
 | Метод | Действие |
 |---|---|
