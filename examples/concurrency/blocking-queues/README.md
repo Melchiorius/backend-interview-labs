@@ -1,0 +1,24 @@
+# CON-QUEUE — BlockingQueue и producer–consumer
+
+[Теория](../../../knowledge/03-concurrency/blocking-queues.md) · [Принятый G1](../../../docs/plans/CON-QUEUE.md) · [JMM](../../../knowledge/03-concurrency/java-memory-model.md) · [Legacy lab](../../../labs/concurrency/README.md)
+
+Из корня репозитория (JDK21, Linux/WSL, Bash, GNU timeout/coreutils, diff):
+
+```bash
+bash examples/concurrency/blocking-queues/verify.sh
+```
+
+[BlockingQueueProbe.java](src/BlockingQueueProbe.java) — R01–04, H01–06 silent, N0/newExercise0. [expected.stdout](expected.stdout) — четыре строки на JVM. [verify.sh](verify.sh): javac21, LC_ALL=C, unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS JDK_JAVAC_OPTIONS _JAVA_OPTIONS CLASSPATH; строгая компиляция --release 21 -encoding UTF-8 -Xlint:all -Werror -XDrawDiagnostics, пустые compiler stdout/stderr. Три независимые JVM, exit0, пустой stderr, точный diff. Watchdog 30s compile / 90s JVM +2s kill; timeout FAIL. Не JUnit.
+
+| Группа | Проверка |
+|---|---|
+| R01 | LBQ с вместимостью 2 и по умолчанию MAX_VALUE; просмотр и извлечение до двух элементов ABQ; рост PBQ и разные приоритеты; LTQ без получателя: tryTransfer и timed0 возвращают false без вставки, затем offer/poll; отдельные проверки аргументов. |
+| R02 | ABQ вместимостью 1: при заполнении timed offer возвращает false, сохраняется 67; при пустой очереди timed poll возвращает null. Нет участника, способного изменить условие. Положительный интервал ограничен остатком бюджета и 20 мс; отдельные доступные операции при нулевом и отрицательном времени. |
+| R03 | SQ с fairness=true: проверки без партнёра и пустого представления коллекции, затем два действительно запущенных потока получают разрешение на передачу, успешно выполняют timed offer/poll значения 67 и завершаются. Справедливость допуска не измеряется. |
+| R04 | ABQ вместимостью 2, два производителя по три уникальных задания и два потребителя; все четыре потока запущены до разрешения и записи данных. Сверка фактических операций, обработка всех шести заданий до двух типизированных STOP, завершение потоков и пустая очередь. Отдельно: реальное получение элемента, контрольное исключение до обработки/подтверждения и отмена оставшейся работы производителя. |
+
+R04 normal: data fields written by corresponding producer before successful offer; read inside consumer immediately after receipt, before reporting, shared per-ID processing ledger or next operation. Ordinary separate fields, not volatile. Per-ID CAS on a distinct cell AFTER read prevents duplicate processed ack; local ledgers combined only after joins. Outbound processed latch counted down only after successful read and processing, never finally. Both producers joined normally and all6 acknowledgements before any STOP insertions. Intent and start permission precede writes; no post-write inbound gate for reader. No claim excluding all incidental queue/latch/ledger HB; same-item API HB is normative justification. STOP reception not proof of processing; accepted/received/processed exact ID sets, not merged completion order. Abnormal: first actual ID0/value67 accepted/received, sentinel before ack, remaining producer work never permitted, abort opens permission only with recheck; no new data/pill/ack, no rollback. Unknown operation outcome on arbitrary failure is not counted as success. DelayQueue remains analytical.
+
+Scope adapted from [PARK](../lock-support/README.md): 8s shared elapsed work/3s separate cleanup per fixture; positive remaining, actual started registration/remove on start failure, bounded join(Duration), terminal confirmation; non-daemon. Abort before permission release/interrupt, no fake data/STOP/ack. Independent failure slots after termination; primary identity and genuine suppressed once, pending checks before/after waits and completed joins, cleanup collects/restores interrupt and late flag. Six silent H controls: preinterrupted checkpoint, completed join, live false-guard cancellation during interrupted cleanup, late flag, independent primary/secondary, abort before permission plus separate false-guard IE without enabling actor. Intent not physical wait entry. Controlled false-guard probe may see preinterrupt at call. No sleep/poll Thread.State, unbounded controller join or executor close. No universal termination, actual blocking, exact latency, fairness, all-schedules/JMM or benchmark claim.
+
+Учебная очередь имеет десять отдельных объявлений тестовых методов и собственный стенд: [test](../../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java), [class](../../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [filtered command](../../../labs/concurrency/README.md). Класс не изменён. Результаты T01–04/H01–06 нельзя вывести из выполнения данного runner; для них нужны отдельные свидетельства JUnit. Full BQ01–52 trace in article/G1; I01–18/E01–08/F01–05 retained. Historical F02/F03 static analysis, not reproduced hang.

@@ -19,9 +19,19 @@
 
 Реализация: `BoundedBlockingQueue`.
 
-Очередь построена на `ArrayDeque` и intrinsic monitor. Производитель ждёт при заполненной очереди, потребитель — при пустой.
+Очередь построена на `ArrayDeque` и встроенном мониторе объекта. Производитель ждёт при заполненной очереди, потребитель — при пустой.
 
-Тесты проверяют FIFO, ожидание производителя и потребителя, а также пробуждение после изменения состояния.
+Тесты T01–04 проверяют FIFO и вместимость в отдельном потоке, публикацию обычного поля через монитор, намерение производителя вставить элемент в полную очередь с последующим извлечением 7 и 67, а также заранее установленный флаг прерывания при недоступных и доступных операциях. В первом случае ожидаются IE, очищенный флаг и отсутствие изменения очереди; во втором — успех и сохранённый флаг. Сигнал о намерении вызвать операцию не доказывает вход в wait; таймаут Future.get не используется как такое доказательство. Все потенциально блокирующие методы учебной очереди, включая size, выполняются зарегистрированными потоками. Управляющий поток только координирует их и подтверждает завершение. Класс не изменён.
+
+Отдельные шесть именованных H01–06 проверяют именно private legacy harness: pending checkpoint/completed join, interrupted cleanup live participant, late interrupt, independent primary/secondary, abort before permission и false-guard IE без enabling actor. Shared elapsed work8s/отдельный shared cleanup3s на fixture; abort до release/interrupt, bounded joins, no synthetic queue data. Daemon только containment при дефектной nontermination: отсутствие termination означает FAIL, не успешную очистку; intrinsic monitor acquisition не interruptible, внешний CI watchdog 15min. Не гарантируется actual blocking или все расписания.
+
+Из корня, только эти тесты (JDK21):
+
+```bash
+./gradlew :labs:concurrency:test --tests 'labs.concurrency.BoundedBlockingQueueTest' --rerun-tasks --no-daemon
+```
+
+Windows: `.\\gradlew.bat :labs:concurrency:test --tests 'labs.concurrency.BoundedBlockingQueueTest' --rerun-tasks --no-daemon`. Десять объявлений @Test не заменяют фактический результат JUnit и XML-отчёт. [Теория CON-QUEUE](../../knowledge/03-concurrency/blocking-queues.md), [отдельный runner](../../examples/concurrency/blocking-queues/README.md).
 
 Вопросы для разбора:
 - почему условия ожидания проверяются в `while`, а не в `if`;
