@@ -151,10 +151,12 @@ public class ExecutorProbe {
             left();
             check(pool.getQueue().size() == 1 && pool.getQueue().peek() == task.handle,
                     "exact queued wrapper " + task.id);
+            task.admission = "observed-queued";
         }
         void normal(Task<?> task, Object value) {
             check(task.entries == 1 && task.complete && task.failure == null
                     && java.util.Objects.equals(value, task.result), "actual result " + task.id);
+            task.admission = "accepted-normal-result";
         }
         void settledLost(Task<?> task, String disposition) throws Exception {
             active();
@@ -197,12 +199,16 @@ public class ExecutorProbe {
                     check(!worker.isAlive(), "unstarted worker live");
                     continue;
                 }
-                check(worker.join(Duration.ofNanos(left())), "worker join timeout");
-                active();
-                check(worker.getState() == Thread.State.TERMINATED && !worker.isAlive(), "worker not terminated");
+                joinWorker(worker);
             }
             active();
             for (Task<?> task : tasks) if (task.handle != null) check(task.handle.isDone(), "unsettled " + task.id);
+        }
+        void joinWorker(Thread worker) throws InterruptedException {
+            active();
+            check(worker.join(Duration.ofNanos(left())), "worker join timeout");
+            active();
+            check(worker.getState() == Thread.State.TERMINATED && !worker.isAlive(), "worker not terminated");
         }
         private static AssertionError append(AssertionError first, AssertionError next) {
             if (first == null) return next;
@@ -276,13 +282,14 @@ public class ExecutorProbe {
                     error = append(error, new AssertionError("unexpected task/worker failure", failure));
                 }
                 if (late) Thread.currentThread().interrupt();
-                interrupted |= Thread.interrupted();
-                if (interrupted) error = append(error, new AssertionError("controller interrupted during cleanup"));
-                if (error != null) throw error;
             } finally {
                 interrupted |= Thread.interrupted();
-                if (interrupted) Thread.currentThread().interrupt();
+                if (interrupted) {
+                    error = append(error, new AssertionError("controller interrupted during cleanup"));
+                    Thread.currentThread().interrupt();
+                }
             }
+            if (error != null) throw error;
         }
     }
 
@@ -343,6 +350,15 @@ public class ExecutorProbe {
                         "pending completed pool/worker");
             }
             actualTermination(s);
+            Thread worker = s.workers().stream().filter(t -> t.getState() == Thread.State.TERMINATED)
+                    .findFirst().orElseThrow();
+            Thread.currentThread().interrupt();
+            try { s.joinWorker(worker); throw new AssertionError("masked completed worker join"); }
+            catch (InterruptedException e) {
+                check("controller interrupted".equals(e.getMessage()) && !Thread.currentThread().isInterrupted(),
+                        "pending completed worker join");
+            }
+            actualTermination(s);
         }
     }
     private static Task<Integer> interruptible(Scope s, CountDownLatch entered, CountDownLatch permission, boolean[] observed)
@@ -363,10 +379,9 @@ public class ExecutorProbe {
         var entered = new CountDownLatch(1);
         var permission = s.gate();
         boolean[] observed = {false};
-        Task<Integer> task;
         try {
             try (s) {
-                task = interruptible(s, entered, permission, observed);
+                interruptible(s, entered, permission, observed);
                 s.await(entered);
                 check(s.workers().stream().anyMatch(Thread::isAlive), "live participant");
                 Thread.currentThread().interrupt();
@@ -514,7 +529,9 @@ public class ExecutorProbe {
             s.queued(b);
             permission.countDown();
             check(s.get(a) == 67 && s.get(b) == 68, "drain results");
-            s.finish(); s.normal(a, 67); s.normal(b, 68); s.normal(c, 67); actualTermination(s);
+            s.finish(); s.normal(a, 67); s.normal(b, 68); s.normal(c, 67);
+            c.admission = "caller-ran";
+            actualTermination(s);
         }
         shutdownDrop(new ThreadPoolExecutor.CallerRunsPolicy());
         System.out.println("R02 caller=67 shutdown-dropped=true");
@@ -571,10 +588,7 @@ public class ExecutorProbe {
             s.await(entered);
             // Join the actual failed worker (including its UEH), not an arbitrary observation window.
             Thread failed = actor[0];
-            pending();
-            check(failed.join(Duration.ofNanos(s.left())), "failed worker termination");
-            pending();
-            check(failed.getState() == Thread.State.TERMINATED, "failed worker terminal");
+            s.joinWorker(failed);
             var events = s.events();
             check(events.size() == 1 && events.getFirst().worker() == failed && events.getFirst().error() == plain,
                     "exact UEH identity");
