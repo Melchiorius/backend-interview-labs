@@ -142,3 +142,6 @@ jobs:
 
       - name: Verify CON-EXEC Java 21 executor runnable
         run: bash examples/concurrency/executors/verify.sh
+
+      - name: Verify CON-FUTURE Java 21 future and completable future runnable
+        run: bash examples/concurrency/futures/verify.sh
