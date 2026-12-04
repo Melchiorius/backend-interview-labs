@@ -458,7 +458,9 @@ class SynchronizedCounterTest {
                     check(!hold.await(s.left(), NS), "unexpected hold release");
                     throw new AssertionError("H06 hold deadline exhausted");
                 } catch (InterruptedException e) {
-                    check(s.aborted && !Thread.currentThread().isInterrupted(), "actual cleanup interrupt");
+                    // shutdownNow and cancel(true) may both interrupt A; the later
+                    // request can reassert its flag after await threw this real IE.
+                    check(s.aborted, "actual cleanup interrupt after abort");
                     observed[0] = e;
                     throw e;
                 }
