@@ -65,7 +65,7 @@ class LimitedServiceTest {
             f.noEarlyEntry(c, 2);
             a.release.countDown();
             f.finish(a, Outcome.SUCCESS);
-            scope.await(c.entered, "C entry after A release");
+            f.awaitEntry(c, "C entry after A release");
             check(f.active.get() == 2 && b.release.getCount() == 1 && c.release.getCount() == 1,
                     "B and C overlap while both gates remain closed");
             b.release.countDown();
@@ -94,7 +94,7 @@ class LimitedServiceTest {
             f.noEarlyEntry(c, 1);
             a.release.countDown();
             f.finish(a, Outcome.SUCCESS);
-            scope.await(c.entered, "C entry after A release");
+            f.awaitEntry(c, "C entry after A release");
             c.release.countDown();
             f.finish(c, Outcome.SUCCESS);
             f.saturateOne(service, "after cancellation and normal returns");
@@ -109,6 +109,7 @@ class LimitedServiceTest {
         final RuntimeException sentinel;
         final CountDownLatch intent = new CountDownLatch(1);
         final CountDownLatch entered = new CountDownLatch(1);
+        final CountDownLatch entryOrDone = new CountDownLatch(1);
         final CountDownLatch release;
         final AtomicInteger entries = new AtomicInteger();
         Child child;
@@ -140,6 +141,7 @@ class LimitedServiceTest {
             try {
                 peak.accumulateAndGet(now, Math::max);
                 call.entered.countDown();
+                call.entryOrDone.countDown();
                 scope.await(call.release, "gateway release: " + call.name);
                 if (call.sentinel != null) throw call.sentinel;
                 return call.name + ":ok";
@@ -166,6 +168,7 @@ class LimitedServiceTest {
                     call.outcome = Outcome.GATEWAY_ERROR;
                 } finally {
                     current.remove();
+                    call.entryOrDone.countDown();
                 }
             });
             return call;
@@ -173,8 +176,18 @@ class LimitedServiceTest {
 
         Call holder(LimitedService service, String name) throws InterruptedException {
             Call call = start(service, name, null, false);
-            scope.await(call.entered, "actual gateway entry: " + name);
+            awaitEntry(call, "actual gateway entry: " + name);
             return call;
+        }
+
+        // A terminal caller is not evidence of Gateway entry. Surface its real failure
+        // instead of waiting for an entry that can no longer occur (e.g. the student TODO).
+        void awaitEntry(Call call, String label) throws InterruptedException {
+            scope.await(call.entryOrDone, label);
+            if (call.entered.getCount() != 0) {
+                scope.join(call.child);
+                throw new AssertionError("caller completed without gateway entry: " + call.name);
+            }
         }
 
         void finish(Call call, Outcome expected) throws InterruptedException {
@@ -191,7 +204,13 @@ class LimitedServiceTest {
 
         void noEarlyEntry(Call competitor, int capacity) throws InterruptedException {
             scope.await(competitor.intent, "competitor intent: " + competitor.name);
-            scope.observeNoEntry(competitor.entered);
+            if (scope.observeEvent(competitor.entryOrDone)) {
+                if (competitor.entered.getCount() != 0) {
+                    scope.join(competitor.child);
+                    throw new AssertionError("competitor completed without gateway entry: " + competitor.name);
+                }
+                throw new AssertionError("competitor entered during bounded negative observation");
+            }
             check(competitor.entries.get() == 0 && active.get() == capacity && peak.get() <= capacity,
                     "observed excess capacity while holders remain active");
         }
@@ -202,7 +221,7 @@ class LimitedServiceTest {
             noEarlyEntry(probe, 1);
             holder.release.countDown();
             finish(holder, Outcome.SUCCESS);
-            scope.await(probe.entered, phase + " positive reuse");
+            awaitEntry(probe, phase + " positive reuse");
             probe.release.countDown();
             finish(probe, Outcome.SUCCESS);
         }
@@ -270,12 +289,12 @@ class LimitedServiceTest {
             check(reached, "work timeout: " + label);
         }
 
-        void observeNoEntry(CountDownLatch entered) throws InterruptedException {
+        boolean observeEvent(CountDownLatch event) throws InterruptedException {
             checkInterrupt();
             check(left() >= OBSERVATION, "work budget exhausted before observation");
-            boolean early = entered.await(OBSERVATION, TimeUnit.NANOSECONDS);
+            boolean early = event.await(OBSERVATION, TimeUnit.NANOSECONDS);
             checkInterrupt();
-            check(!early, "competitor entered during bounded negative observation");
+            return early;
         }
 
         void join(Child child) throws InterruptedException {
