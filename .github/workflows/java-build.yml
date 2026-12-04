@@ -148,3 +148,6 @@ jobs:
 
       - name: Verify CON-FORKJOIN Java 21 fork/join and parallel stream runnable
         run: bash examples/concurrency/fork-join/verify.sh
+
+      - name: Verify CON-TLOCAL Java 21 thread local and context runnable
+        run: bash examples/concurrency/thread-local/verify.sh

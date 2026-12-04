@@ -1,0 +1,4 @@
+R01 independent=true init=true alias=true
+R02 stale=67 clean=true failure-clean=true
+R03 nested=true captured=A restored=true
+R04 inherited=A parent=B opt-out=true reused=true
