@@ -1,0 +1,4 @@
+R01 sum=87 action=true coverage=true
+R02 failure=true cancel=true shutdown-empty=true
+R03 managed=67 ready=67
+R04 split=true sum=87 ordered=true
