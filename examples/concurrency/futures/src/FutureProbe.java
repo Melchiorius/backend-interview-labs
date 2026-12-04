@@ -417,10 +417,15 @@ public class FutureProbe {
             var all = s.own(CompletableFuture.allOf(f1, f2));
             f1.completeExceptionally(x);
             check(!all.isDone() && !f2.isDone(), "all waits for other input");
-            f2.cancel(false); // aggregate not assumed to choose earliest failure
-            Throwable allCause = expect(ExecutionException.class, () -> s.get(all)).getCause();
-            check(allCause == x || allCause instanceof CancellationException, "allowed all cause");
-            failure(f1, x); cancelled(s, f2);
+            check(f2.complete(7), "settle pending B normally");
+            ee(s, all, x); failure(f1, x); success(f2, 7);
+            var cancelledInput = s.<Integer>root(); var normalInput = s.<Integer>root();
+            var cancelAggregate = s.own(CompletableFuture.allOf(cancelledInput, normalInput));
+            check(cancelledInput.cancel(false) && !cancelAggregate.isDone(), "aggregate waits after cancellation");
+            check(normalInput.complete(67), "settle other input");
+            check(expect(ExecutionException.class, () -> s.get(cancelAggregate)).getCause() instanceof CancellationException
+                    && !cancelAggregate.isCancelled(), "aggregate exceptional rather than direct cancellation");
+            cancelled(s, cancelledInput); success(normalInput, 67);
             var n1 = s.<Integer>root(); var n2 = s.<Integer>root();
             var allNormal = s.own(CompletableFuture.allOf(n1, n2));
             n1.complete(67); n2.complete(7);
@@ -439,7 +444,7 @@ public class FutureProbe {
 
             var original = s.<Integer>root();
             var fallback = s.<Integer>root();
-            int[] calls = new int[6];
+            int[] calls = new int[7];
             var recovered = s.own(original.exceptionally(error -> { s.callback(); check(error == x, "recovery cause"); calls[0]++; return 67; }));
             var handled = s.own(original.handle((v, error) -> { s.callback(); check(v == null && error == x, "handle cause"); calls[1]++; return 68; }));
             var observed = s.own(original.whenComplete((v, error) -> { s.callback(); check(error == x, "observe cause"); calls[2]++; throw y; }));
@@ -450,9 +455,12 @@ public class FutureProbe {
             var nullSource = s.<Integer>root();
             var nullHandle = s.own(nullSource.handle((v, error) -> { s.callback(); check(v == null && error == null, "normal null"); calls[4]++; return 67; }));
             var nullObserve = s.own(nullSource.whenComplete((v, error) -> { s.callback(); check(v == null && error == null, "observe normal null"); calls[5]++; throw y; }));
+            var normalObserve = s.own(nullSource.whenComplete((v, error) -> {
+                s.callback(); check(v == null && error == null, "normal null preserved"); calls[6]++;
+            }));
             var skipped = s.own(nullSource.exceptionally(error -> { throw new AssertionError("normal recovery ran"); }));
             nullSource.complete(null);
-            check(s.get(nullHandle) == 67 && s.get(skipped) == null, "normal path");
+            check(s.get(nullHandle) == 67 && s.get(skipped) == null && s.get(normalObserve) == null, "normal path");
             ee(s, nullObserve, y);
             for (int n : calls) check(n == 1, "actual recovery/observe count");
             s.finish();
@@ -658,12 +666,33 @@ public class FutureProbe {
         var s = new Scope();
         var entered = new CountDownLatch(1); var hold = new CountDownLatch(1);
         var permission = s.gate();
+        var permissionIntent = new CountDownLatch(1);
+        boolean[] abortObserved = {false}, businessAttempt = {false};
+        var staged = new Body<Void>("permission participant");
         var observed = new InterruptedException[1]; var body = new Body<Integer>("live task");
         var unused = new Body<Integer>("never-started raw FutureTask");
         var root = s.<Integer>root();
         var dep = s.own(root.thenApply(v -> { s.callback(); throw new AssertionError("business callback on abort"); }));
         var never = s.task(unused, () -> 67, false);
         try (s) {
+            var waiting = s.task(staged, () -> {
+                permissionIntent.countDown();
+                try {
+                    check(permission.await(s.left(), NS), "permission deadline");
+                } catch (InterruptedException e) {
+                    check(s.aborted, "permission interrupted before abort");
+                    abortObserved[0] = true;
+                    throw e;
+                }
+                if (!s.aborted) {
+                    businessAttempt[0] = true;
+                    throw new AssertionError("unexpected normal permission");
+                }
+                abortObserved[0] = true;
+                // Cancellation policy exit, not a successful business task.
+                return null;
+            }, true);
+            s.start(waiting); s.await(permissionIntent);
             var live = s.task(body, () -> interruptedHold(s, entered, hold, observed), true);
             Thread worker = s.start(live); s.await(entered);
             check(worker.isAlive() && !body.exited && !root.isDone() && !dep.isDone() && !never.isDone(), "actual pending topology");
@@ -672,6 +701,8 @@ public class FutureProbe {
         s.terminated();
         check(s.aborted && permission.getCount() == 0 && hold.getCount() == 1 && observed[0] != null, "abort before release, actual IE");
         failed(body, observed[0]); noRun(unused);
+        check(staged.entries == 1 && staged.exited && abortObserved[0] && !businessAttempt[0],
+                "actual permission participant observed abort, no business action");
         check(root.isCancelled() && dep.isCancelled() && never.isCancelled(), "manual/derived/raw settlement");
     }
     private static void isolated(Action action) throws Exception {
