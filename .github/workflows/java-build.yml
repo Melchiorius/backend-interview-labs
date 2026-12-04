@@ -145,3 +145,6 @@ jobs:
 
       - name: Verify CON-FUTURE Java 21 future and completable future runnable
         run: bash examples/concurrency/futures/verify.sh
+
+      - name: Verify CON-FORKJOIN Java 21 fork/join and parallel stream runnable
+        run: bash examples/concurrency/fork-join/verify.sh

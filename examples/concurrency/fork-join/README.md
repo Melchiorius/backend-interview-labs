@@ -1,0 +1,24 @@
+# CON-FORKJOIN — ForkJoinPool, work stealing, parallel streams
+
+[Теория](../../../knowledge/03-concurrency/fork-join.md) · [Принятый G1](../../../docs/plans/CON-FORKJOIN.md) · [EXEC](../../../knowledge/03-concurrency/executors.md) · [FUTURE](../../../knowledge/03-concurrency/futures.md) · [JMM](../../../knowledge/03-concurrency/java-memory-model.md) · [STREAM-ADV](../../../knowledge/01-java-core/stream-advanced.md)
+
+Из корня репозитория (JDK21, Linux/WSL, Bash, GNU timeout/coreutils, diff):
+
+```bash
+bash examples/concurrency/fork-join/verify.sh
+```
+
+[Исходник](src/ForkJoinProbe.java), [expected.stdout](expected.stdout), [verify.sh](verify.sh): R01–04, H01–06 silent, N0/newExercise0. LC_ALL=C; unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS JDK_JAVAC_OPTIONS _JAVA_OPTIONS CLASSPATH; javac21 --release 21 -encoding UTF-8 -Xlint:all -Werror -XDrawDiagnostics, compiler stdout/stderr empty. Три свежие JVM, точный diff четырёх строк, пустой stderr, exit0. Watchdog30s compile/120s JVM +2s kill; FAIL only, выбран для нескольких независимых fixtures. Не JUnit.
+
+| Группа | Проверка |
+|---|---|
+| R01 | Prebuilt DAG для RecursiveTask/RecursiveAction, [67,7,9,3,1], empty/single, threshold2. Forked left — actual зарегистрированный handle, direct right — plain helper в том же worker. Exact range/entry/visit coverage, сумма последовательного oracle87, action изменяет каждый отдельный слот на +1. Actual root/child identities, известный контекст worker, root exit перед timed get. target2/default mode и отдельный asyncMode=true, invalid constructor; не проверка порядка steal. |
+| R02 | Реальный sentinel в теле, get EE и known-completed join, допускается реконструкция исключения с исходной причиной; отмена живого default FJT через cancel(true) не прерывает удерживаемое тело, после нормального разрешения оно завершает side effect67. Never-admitted handle отменён, orderly shutdown и rejection отдельно; shutdownNow empty проверяется независимо от ledger. |
+| R03 | Actual false на пустой очереди, предложение item67 контроллером, bounded poll или последующая проверка, cached result, одна acquisition. Отдельно already-ready queue с двумя элементами: второй остаётся, block не вызывается. Нет требования физически блокировать worker/наблюдать компенсацию. |
+| R04 | Ordered prefix/suffix и conservation размера SUBSIZED для конкретного массива, отдельный sequential oracle и parallel reduce87, fresh nonconcurrent collect, forEachOrdered и список [68,8,10,4,2]. Реальный явно поданный driver, его actor/termination; не проверка привязки внутренних stream tasks к пулу. |
+
+Work8s shared elapsed и отдельный cleanup3s на fixture; реальные worker instances зарегистрированы фабрикой до возврата, NEW отличается от TERMINATED; daemon не считается успехом. Все собственные FJT зарегистрированы до admission/fork, direct helper не получает фиктивный handle. Контроллер ждёт outbound body-exit checkpoint и timed get; worker joins только конечных ациклических зависимостей. Запрещены unbounded controller join/get/invoke/close/awaitQuiescence, sleep/state polling. Abort до permission release; cancel unresolved, shutdownNow empty contract, interrupt known live workers, bounded awaitTermination и actual joins, ledger settlement и проверка входа/выхода. Нормальное разрешение R02 отдельно от abort. Реальные ошибки тела учитываются отдельно: delivered get/known-completed join сопоставляются с конкретным task и original identity/cause, включая известную реконструкцию и checked adapter, до post-wait checkpoint; child join propagation ассоциируется с исходной ошибкой, но не считается доставкой контроллеру. Независимая скрытая ошибка остаётся один раз; pending/late flag восстановлен. Non-business hold никогда не открывается. No exact timing, steal, compensation, physical wait, fairness, all-schedules or isolated JMM proof. Pure finite pipeline; internal library stream tasks not portable owned handles, commonPool not closed/configured, no arbitrary exceptional pipeline cleanup guarantee.
+
+H01–06 без вывода: H01 — pending перед открытой checkpoint и готовым get; H02 — pending перед completed get и terminated worker join; H03 — real live hold, флаг на входе в cleanup, actual IE участника; H04 — late flag после последнего ожидания; H05 — actual visible task failure through get, propagated child failure, и независимая скрытая ошибка после отмены живого handle, первичная сохранена без повторной вторичной; H06 — live permission participant, abort наблюдается через реальный IE или release после abort, never-started pending handle явно отменён, empty shutdownNow не доказательство отсутствия pending. H01–04 isolated ordinary controller threads, bounded wrapper get/join, не FJP member; H03 не тест вынужденного IE внутри join контроллера.
+
+FJ01–50/I01–16 в статье и G1. Reuse accepted EXEC/FUTURE/JMM/STREAM-ADV; no new exercise or legacy changes. F03/BARRIER N1 remain deferred to whole-CON audit.
