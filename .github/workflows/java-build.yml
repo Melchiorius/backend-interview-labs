@@ -136,3 +136,6 @@ jobs:
 
       - name: Verify CON-PARK Java 21 LockSupport runnable
         run: bash examples/concurrency/lock-support/verify.sh
+
+      - name: Verify CON-QUEUE Java 21 blocking queues runnable
+        run: bash examples/concurrency/blocking-queues/verify.sh

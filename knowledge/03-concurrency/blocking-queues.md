@@ -315,7 +315,7 @@ flowchart TB
 
 ### Исходные тесты и утверждённые исправления
 
-Прямо прочитаны [исходный класс](../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [тесты](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java) и [README лаборатории](../../labs/concurrency/README.md) на BASE плана (F01–05 в [G1 §5](../../docs/plans/CON-QUEUE.md)). На авторском этапе исходные три теста и README ещё не изменены. F01–05 относятся к историческому BASE, а не к будущей исправленной версии.
+Прямо прочитаны [исходный класс](../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [тесты](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java) и [README лаборатории](../../labs/concurrency/README.md) на BASE плана (F01–05 в [G1 §5](../../docs/plans/CON-QUEUE.md)). F01–05 относятся к историческому BASE, а не к интегрированным исправленным тестам и README.
 
 F02: старые T02/T03 (blob661f85be725560f94d77e4c53c2a06247ffd17b2, L27–67) запускают один worker через executor, ожидают TimeoutException от Future.get(100ms), затем controller меняет условие (put или take). TimeoutException говорит только, что future не предоставил результат к истечению ожидания. Задача могла даже не начать исполнение. Это не доказательство входа в wait, физического блокирования, правильного monitor state или длительности ожидания; get timeout сам не отменяет задачу.
 
@@ -323,18 +323,18 @@ F02: старые T02/T03 (blob661f85be725560f94d77e4c53c2a06247ffd17b2, L27–6
 
 F03: последовательный T01 проверяет FIFO67,7, size и capacity, но выполняет unbounded put/take прямо в тестовом controller; аналогично заключительный take T03. При регрессии такие вызовы сами могут не вернуться. Сохраняем семантику, переносим потенциально блокирующие custom calls в зарегистрированные workers, наблюдаемые через bounded coordination/join. Не позволяем controller ждать монитор дефектной очереди на аварийном пути. F04: добавляются isolated interrupt/validation и ordinary payload read inside consumer до report/join. F05: не строим вторую custom queue и не дублируем прежние COL quiescent controls. Класс BoundedBlockingQueue.java остаётся byte-for-byte.
 
-Утверждённая практика legacy (ещё запланирована):
+Интегрированная практика legacy:
 
 - T01: зарегистрированный worker проверяет прежние capacity2, FIFO67/7, size/capacity; контроллер проверяет termination.
 - T02: consumer intent перед take пустой очереди, затем разрешён producer, записывает ordinary payload67 после старта и intent consumer, put; чтение actual payload внутри consumer до report/join. Intent не означает entry в wait; не использовать Future.get timeout как доказательство.
 - T03: capacity1, действительная инициализация7 в worker, producer intent перед put67, только затем разрешить remover, который получает7 и затем67. Все операции custom queue в зарегистрированных workers, нормальное завершение и исходы.
 - T04: изолированные false guard (empty take/full put) с собственным preinterrupt дают IE/clear/no mutation; available fast paths success/preserved, намеренная очистка собственного флага; изолированные invalid capacity/null. Четыре именованных @Test для T01–04 и ещё шесть для H01–06 именно legacy harness, total target10 declarations; фактическое число выполненных тестов требует независимого evidence.
 
-### Standalone runner (план)
+### Standalone runner
 
-R01 — incremental quiescent API: LBQ bound/default, ABQ drainTo/inspect/remove, PBQ distinct priorities/growth, LTQ no-peer tryTransfer immediate/timed0 false no enqueue, offer/poll. R02 — ABQ cap1 clear flag, full timed offer false без remover, empty timed poll null без producer, available zero/negative immediate success. Короткий положительный локальный timeout (20ms) подчинён общему бюджету. Проверяется исход actual queue method, не физический blocking/latency. R03 — SQ выбранный fairness mode, no-partner controls и zero collection view, два реальных started участника до permission release, bounded timed offer/poll и actual67, оба terminated, не доказательство waiter fairness. R04 — ABQ cap2, 2×3 unique ordinary payloads, два consumers, normal protocol I16/I17 с reads до STOP/joins/inbound helpers; отдельно actual received item затем sentinel до ack, abort остальных без fake work. Все data writes после старта участников, проверяем поля, принятые/извлечённые/обработанные ID, два STOP и empty; не фиксированный порядок interleaving.
+[Runner и инструкция запуска](../../examples/concurrency/blocking-queues/README.md). R01 — incremental quiescent API: LBQ bound/default, ABQ drainTo/inspect/remove, PBQ distinct priorities/growth, LTQ no-peer tryTransfer immediate/timed0 false no enqueue, offer/poll. R02 — ABQ cap1 clear flag, full timed offer false без remover, empty timed poll null без producer, available zero/negative immediate success. Короткий положительный локальный timeout (20ms) подчинён общему бюджету. Проверяется исход actual queue method, не физический blocking/latency. R03 — SQ выбранный fairness mode, no-partner controls и zero collection view, два реальных started участника до permission release, bounded timed offer/poll и actual67, оба terminated, не доказательство waiter fairness. R04 — ABQ cap2, 2×3 unique ordinary payloads, два consumers, normal protocol I16/I17 с reads до STOP/joins/inbound helpers; отдельно actual received item затем sentinel до ack, abort остальных без fake work. Все data writes после старта участников, проверяем поля, принятые/извлечённые/обработанные ID, два STOP и empty; не фиксированный порядок interleaving.
 
-Четыре запланированных stable stdout lines: R01 api-contrasts=true; R02 timed-boundaries=true; R03 rendezvous=67; R04 accepted=6 processed=6 stops=2. Три свежих JVM×4 observations, не 12 JUnit tests. R04 abnormal/H silent. DelayQueue только аналитически. Существующая практика COL already covers quiescent empty/full/null/zero and N01/N02, новых N и самостоятельных упражнений нет.
+Четыре stable stdout lines в эталонном fixture: R01 api-contrasts=true; R02 timed-boundaries=true; R03 rendezvous=67; R04 accepted=6 processed=6 stops=2. Три свежих JVM×4 observations, не 12 JUnit tests. R04 abnormal/H silent. DelayQueue только аналитически. Существующая практика COL already covers quiescent empty/full/null/zero and N01/N02, новых N и самостоятельных упражнений нет.
 
 ### Общий бюджет и две независимые проверки harness
 
@@ -350,7 +350,7 @@ H01–06 выполняются **отдельно в каждом из двух
 ./gradlew :labs:concurrency:test --tests 'labs.concurrency.BoundedBlockingQueueTest' --rerun-tasks --no-daemon
 ```
 
-Windows: gradlew.bat с теми же аргументами. Требуется actual test execution и XML counts/failure/skip, если доступны; не выводить 10 passes из 10 объявлений или green build. Fresh CI/runner/legacy repair ещё предстоят 03. Не заявляем результаты, которые не выполнялись.
+Windows: gradlew.bat с теми же аргументами. Требуется actual test execution и XML counts/failure/skip, если доступны; не выводить 10 passes из 10 объявлений или green build. Runner и legacy repair интегрированы; фактическое CI/Gradle evidence фиксируется на точный HEAD. Не заявляем результаты, которые не выполнялись.
 
 ### Переиспользуемые материалы
 
@@ -389,7 +389,7 @@ C — [Baeldung concurrency questions](https://www.baeldung.com/java-concurrency
 
 ## Карта BQ01–52
 
-I01–18 — аналитические случаи, E01–08 — существующие материалы, F01–05 — static findings. R01–04, T01–04 и H01–06 для каждого harness — план интеграции 03, не результаты автора. N0/newExercise0. [Источники G1](../../docs/plans/CON-QUEUE.md).
+I01–18 — аналитические случаи, E01–08 — существующие материалы, F01–05 — static findings. R01–04, T01–04 и H01–06 для каждого harness — интегрированные проверки, фактическое evidence отдельно на точный HEAD. N0/newExercise0. [Источники G1](../../docs/plans/CON-QUEUE.md).
 
 | ID | P | Раздел | I | Источник G1 | R/E/T/H/F |
 |---|---|---|---|---|---|

@@ -21,7 +21,17 @@
 
 Очередь построена на `ArrayDeque` и intrinsic monitor. Производитель ждёт при заполненной очереди, потребитель — при пустой.
 
-Тесты проверяют FIFO, ожидание производителя и потребителя, а также пробуждение после изменения состояния.
+Тесты T01–04 проверяют FIFO/capacity в worker, передачу ordinary payload через монитор, full producer intent с последующими take7/take67, preinterrupt на false guards (IE/clear/no mutation) и доступных fast paths (success/preserved). Intent перед операцией не доказывает вход в wait; Future.get timeout не используется как такое доказательство. Все potentially blocking custom queue calls, включая size, выполняются зарегистрированными workers; controller только координирует и подтверждает actual termination. Класс не изменён.
+
+Отдельные шесть именованных H01–06 проверяют именно private legacy harness: pending checkpoint/completed join, interrupted cleanup live participant, late interrupt, independent primary/secondary, abort before permission и false-guard IE без enabling actor. Shared elapsed work8s/отдельный shared cleanup3s на fixture; abort до release/interrupt, bounded joins, no synthetic queue data. Daemon только containment при дефектной nontermination: отсутствие termination означает FAIL, не успешную очистку; intrinsic monitor acquisition не interruptible, внешний CI watchdog 15min. Не гарантируется actual blocking или все расписания.
+
+Из корня, только эти тесты (JDK21):
+
+```bash
+./gradlew :labs:concurrency:test --tests 'labs.concurrency.BoundedBlockingQueueTest' --rerun-tasks --no-daemon
+```
+
+Windows: `.\\gradlew.bat :labs:concurrency:test --tests 'labs.concurrency.BoundedBlockingQueueTest' --rerun-tasks --no-daemon`. Десять @Test declarations не заменяют фактический JUnit result/XML. [Теория CON-QUEUE](../../knowledge/03-concurrency/blocking-queues.md), [отдельный runner](../../examples/concurrency/blocking-queues/README.md).
 
 Вопросы для разбора:
 - почему условия ожидания проверяются в `while`, а не в `if`;

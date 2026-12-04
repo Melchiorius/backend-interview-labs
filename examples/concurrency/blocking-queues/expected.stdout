@@ -1,0 +1,4 @@
+R01 api-contrasts=true
+R02 timed-boundaries=true
+R03 rendezvous=67
+R04 accepted=6 processed=6 stops=2
