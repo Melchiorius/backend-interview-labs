@@ -139,3 +139,6 @@ jobs:
 
       - name: Verify CON-QUEUE Java 21 blocking queues runnable
         run: bash examples/concurrency/blocking-queues/verify.sh
+
+      - name: Verify CON-EXEC Java 21 executor runnable
+        run: bash examples/concurrency/executors/verify.sh

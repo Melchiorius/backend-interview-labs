@@ -8,7 +8,17 @@
 
 Реализация: `SynchronizedCounter`.
 
-Тест запускает несколько задач в пуле потоков; каждая выполняет 10 000 инкрементов. Проверяется, что все изменения сохранены.
+T01 запускает восемь Callable в принадлежащем стенду пуле, каждая выполняет 10 000 инкрементов с кооперативной проверкой abort/interrupt. После восьми действительных нормальных timed get и подтверждённого завершения всех worker проверяется 80 000; частичный счёт не успех. Класс не изменён.
+
+Отдельные шесть H01–06 тестируют частный harness: pending checkpoint/get, completed pool/worker, live task interrupted cleanup, late flag, независимая ошибка тела даже при cancelled handle, abort и возвращённая никогда не начатая обёртка. Shared elapsed work8s/cleanup3s на fixture; регистрируются фабричные Thread до возврата, NEW не считается terminated; bounded shutdownNow/settlement/awaitTermination/join, abort до permission release, independent failure suppression и восстановление флага. Daemon только containment, незавершение — FAIL. Нет untimed invokeAll/get или ExecutorService.close, не доказываем все расписания.
+
+Из корня, только эти тесты (JDK21):
+
+```bash
+./gradlew :labs:concurrency:test --tests 'labs.concurrency.SynchronizedCounterTest' --rerun-tasks --no-daemon
+```
+
+Windows: gradlew.bat с теми же аргументами. Семь @Test declarations не заменяют фактический JUnit result/XML. [Теория CON-EXEC](../../knowledge/03-concurrency/executors.md), [отдельный runner](../../examples/concurrency/executors/README.md).
 
 Вопросы для разбора:
 - почему `value++` не атомарен;

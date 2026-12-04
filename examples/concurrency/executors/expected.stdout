@@ -1,0 +1,5 @@
+R01 accepted=3 rejected=1
+R02 caller=67 shutdown-dropped=true
+R03 discarded=true evicted=true settled=true
+R04 payload=67 output=68 failures=2
+R05 orderly=true immediate=true never-started=1
