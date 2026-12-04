@@ -349,6 +349,21 @@ public final class ReadWriteProbe {
     Snapshot fallback = store.finishOptimistic(oldStamp, oldX, oldY);
     check(fallback.equals(new Snapshot(66, 1)), "fallback rereads both fields under a real read lock");
     check(store.readLockCount() == 0, "fallback releases its real read hold");
+    store.updatePair(65, 2);
+    long zeroStamp;
+    long zeroWriteStamp = store.tryWriteLock();
+    check(zeroWriteStamp != 0L, "write hold available for zero-stamp branch");
+    try {
+      zeroStamp = store.tryOptimisticRead();
+      check(zeroStamp == 0L, "optimistic read returns zero while W is held");
+    } finally {
+      store.unlockWrite(zeroWriteStamp);
+    }
+    Snapshot zeroFallback = store.finishOptimistic(zeroStamp, oldX, oldY);
+    check(zeroFallback.equals(new Snapshot(65, 2)),
+      "zero-stamp fallback after W release rereads both fields under a real read lock");
+    check(store.readLockCount() == 0,
+      "zero-stamp fallback releases its real read hold");
     long unchangedStamp = store.tryOptimisticRead();
     check(unchangedStamp != 0L, "second optimistic stamp available");
     store.acquireAndReleaseWriteWithoutChange();
