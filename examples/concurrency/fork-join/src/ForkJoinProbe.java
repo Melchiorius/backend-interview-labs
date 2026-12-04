@@ -63,13 +63,14 @@ public class ForkJoinProbe {
     }
     private static final class Job<T> extends RecursiveTask<T> {
         private static final long serialVersionUID = 1L;
-        final Body<T> body;
+        // In-process fixture state is not a serialized task payload.
+        final transient Body<T> body;
         Job(Body<T> body) { this.body = body; }
         @Override protected T compute() { return body.run(); }
     }
     private static final class Act extends RecursiveAction {
         private static final long serialVersionUID = 1L;
-        final Body<Void> body;
+        final transient Body<Void> body;
         Act(Body<Void> body) { this.body = body; }
         @Override protected void compute() { body.run(); }
     }
