@@ -42,7 +42,7 @@ Gradle/JUnit не нужны. Успешный запуск проверяет �
 | Критерии статьи | Основное доказательство | Практическое дополнение |
 |---|---|---|
 | RW-01–04 / I01–I03 | Теория §1 и аналитические compatibility/HB/alias cases | Не утверждается реальный reader overlap |
-| RW-05–17 / I04–I06 | Теория §2 и inline cases | R01: holds, upgrade failure, downgrade, recheck, Condition, interruption, cleanup |
+| RW-05–17 / I04–I06 | Теория §2 и inline cases | R01: holds, upgrade failure, downgrade, recheck, Condition, interruption, cleanup. Создание `writeLock().newCondition()` не требует W; `await`, `signal` и `signalAll` требуют. |
 | RW-18–21 / I07 | Теория §3.1 | R02/R03: O/R/W и matching stamps |
 | RW-22–28 / I08–I10 | Теория §4 и условные memory-effect loci | R02: copy-before-validate, invalidation, whole-pair fallback |
 | RW-29–38, RW-43–44 / I11–I13 | Теория §3.2–3.3 и §5 | R03: conversion matrix, tracked stamps, invalid O, mismatch and views |
