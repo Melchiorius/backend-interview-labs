@@ -9,23 +9,23 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 class BoundedBlockingQueueTest {
-    static void check(boolean condition, String message) {
+    private static void check(boolean condition, String message) {
         if (!condition) throw new AssertionError(message);
     }
-    interface Action { void run() throws InterruptedException; }
-    static void expect(Class<? extends Throwable> type, Action action) throws InterruptedException {
+    private interface Action { void run() throws InterruptedException; }
+    private static void expect(Class<? extends Throwable> type, Action action) throws InterruptedException {
         Throwable actual = null;
         try { action.run(); } catch (Throwable failure) { actual = failure; }
         if (actual instanceof InterruptedException e && type != InterruptedException.class) throw e;
         check(actual != null && actual.getClass() == type, "expected " + type.getSimpleName());
     }
 
-    static void checkControllerInterrupt() throws InterruptedException {
+    private static void checkControllerInterrupt() throws InterruptedException {
         if (Thread.interrupted()) throw new InterruptedException("controller interrupted");
     }
 
     // Each child owns its failure slot; the controller reads it only after termination.
-    static final class Child {
+    private static final class Child {
         final Thread thread;
         Throwable failure;
         boolean reported; // controller only
@@ -36,7 +36,7 @@ class BoundedBlockingQueueTest {
             thread.setDaemon(true); // containment ONLY; unconfirmed termination still fails
         }
     }
-    static final class Scope implements AutoCloseable {
+    private static final class Scope implements AutoCloseable {
         final long started = System.nanoTime();
         volatile boolean aborted; // written before abort release, never to publish normal payload
         final List<Child> children = new ArrayList<>();
@@ -115,15 +115,15 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static final TimeUnit NS = TimeUnit.NANOSECONDS;
+    private static final TimeUnit NS = TimeUnit.NANOSECONDS;
 
-    static long remaining(Scope s) {
+    private static long remaining(Scope s) {
         long left = s.left();
         check(left > 0, "work budget exhausted");
         return left;
     }
     // Only permission gates are released by cleanup, never intent/ack checkpoints.
-    static boolean permitted(Scope s, CountDownLatch gate) throws InterruptedException {
+    private static boolean permitted(Scope s, CountDownLatch gate) throws InterruptedException {
         try {
             s.await(gate);
         } catch (InterruptedException e) {
@@ -133,13 +133,13 @@ class BoundedBlockingQueueTest {
         }
         return !s.aborted;
     }
-    static void active(Scope s) throws InterruptedException {
+    private static void active(Scope s) throws InterruptedException {
         checkControllerInterrupt();
         check(!s.aborted, "aborted before operation");
         remaining(s);
     }
 
-    static final class Payload { int value; }
+    private static final class Payload { int value; }
 
     @Test
     void t01FifoCapacityAndValidation() throws InterruptedException {
@@ -147,11 +147,20 @@ class BoundedBlockingQueueTest {
             s.join(s.start("T01 FIFO", () -> {
                 active(s);
                 var queue = new BoundedBlockingQueue<Integer>(2);
-                queue.put(67); queue.put(7);
+                queue.put(67);
+                active(s);
+                queue.put(7);
+                active(s);
                 check(queue.size() == 2 && queue.capacity() == 2, "capacity");
-                check(queue.take() == 67 && queue.take() == 7 && queue.size() == 0, "FIFO");
+                active(s);
+                check(queue.take() == 67, "FIFO first");
+                active(s);
+                check(queue.take() == 7, "FIFO second");
+                active(s);
+                check(queue.size() == 0, "empty after FIFO");
                 expect(IllegalArgumentException.class, () -> new BoundedBlockingQueue<Integer>(0));
                 var valid = new BoundedBlockingQueue<Integer>(1);
+                active(s);
                 expect(NullPointerException.class, () -> valid.put(null));
                 check(valid.size() == 0, "validation leaves queue empty");
             }));
@@ -227,7 +236,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void preinterrupt(Scope s, boolean put, boolean available) throws InterruptedException {
+    private static void preinterrupt(Scope s, boolean put, boolean available) throws InterruptedException {
         active(s);
         var queue = new BoundedBlockingQueue<Integer>(1);
         if (put != available) queue.put(7); // full for false put or available take
@@ -261,7 +270,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void isolated(Action action) throws InterruptedException {
+    private static void isolated(Action action) throws InterruptedException {
         try (var s = new Scope()) {
             s.join(s.start("isolated test controller", action));
             allTerminated(s, 1);
@@ -276,7 +285,7 @@ class BoundedBlockingQueueTest {
     @Test void h06AbortPermissionAndFalseGuard() throws InterruptedException { isolated(BoundedBlockingQueueTest::abortControl); }
 
     // H01: pending flag before even an already-open checkpoint.
-    static void checkpointControl() throws InterruptedException {
+    private static void checkpointControl() throws InterruptedException {
         var s = new Scope();
         try {
             try (s) {
@@ -294,7 +303,7 @@ class BoundedBlockingQueueTest {
 
     // These are cancellation probes: the checked false guard has no enabling actor.
     // Intent is not proof of actual wait entry; interrupt can be pending at the call.
-    static void cancelledTake(Scope s, BoundedBlockingQueue<Integer> queue,
+    private static void cancelledTake(Scope s, BoundedBlockingQueue<Integer> queue,
                               CountDownLatch intent, boolean[] cancelled) throws InterruptedException {
         active(s);
         intent.countDown();
@@ -308,7 +317,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void interruptedCleanupControl() throws InterruptedException {
+    private static void interruptedCleanupControl() throws InterruptedException {
         var s = new Scope();
         var queue = new BoundedBlockingQueue<Integer>(1);
         var intent = new CountDownLatch(1);
@@ -332,7 +341,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void abortControl() throws InterruptedException {
+    private static void abortControl() throws InterruptedException {
         var s = new Scope();
         var intent = new CountDownLatch(1);
         var permission = s.gate();
@@ -345,6 +354,7 @@ class BoundedBlockingQueueTest {
                     aborted[0] = s.aborted;
                     return;
                 }
+                active(s);
                 attempted[0] = true;
                 queue.put(67);
             });
@@ -366,7 +376,7 @@ class BoundedBlockingQueueTest {
     }
 
     // H05: controller primary and independent worker failure during cleanup.
-    static void primaryControl() throws InterruptedException {
+    private static void primaryControl() throws InterruptedException {
         var s = new Scope();
         var primary = new IllegalStateException("controller primary");
         var secondary = new IllegalArgumentException("independent child");
@@ -392,7 +402,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void allTerminated(Scope scope, int expectedCount) {
+    private static void allTerminated(Scope scope, int expectedCount) {
         check(scope.children.size() == expectedCount, "registered child count");
         for (Child child : scope.children) {
             check(!child.thread.isAlive() && child.thread.getState() == Thread.State.TERMINATED,
@@ -400,7 +410,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void completedJoinControl() throws InterruptedException {
+    private static void completedJoinControl() throws InterruptedException {
         var scope = new Scope();
         try {
             try (scope) {
@@ -417,7 +427,7 @@ class BoundedBlockingQueueTest {
         }
     }
 
-    static void lateCleanupControl(boolean withPrimary) throws InterruptedException {
+    private static void lateCleanupControl(boolean withPrimary) throws InterruptedException {
         var scope = new Scope(true);
         var primary = new IllegalStateException("controller primary sentinel");
         try {
