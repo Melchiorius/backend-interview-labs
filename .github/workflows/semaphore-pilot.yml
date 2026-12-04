@@ -8,6 +8,9 @@ on:
       - '.github/workflows/semaphore-pilot.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   reference-test:
     runs-on: ubuntu-latest
@@ -25,3 +28,179 @@ jobs:
         run: ./gradlew -p exercises/concurrency/semaphore-limited-service compileReferenceJava
       - name: Test reference implementation in isolation
         run: ./gradlew -p exercises/concurrency/semaphore-limited-service test -Preference=true
+
+  evidence-only:
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'content/con-sem' && github.event.pull_request.head.ref == 'evidence/con-sem-c1adcaf'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c1adcaf4b75d86ad9ac0926b17fe335932408ff8
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Confirm exact integrated checkout and protected blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'c1adcaf4b75d86ad9ac0926b17fe335932408ff8'
+          git log -1 --format='TESTED HEAD %H TREE %T'
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git hash-object -- '.github/workflows/semaphore-pilot.yml')" = '5b03b5966fd71ac1ab15ffe4fa8d047b1e2c62bf'
+          printf 'BLOB OK %s %s\n' '5b03b5966fd71ac1ab15ffe4fa8d047b1e2c62bf' '.github/workflows/semaphore-pilot.yml'
+          test "$(git hash-object -- 'build.gradle.kts')" = '916fcfb497cc719d27217d6b572d0ecc1d82f81a'
+          printf 'BLOB OK %s %s\n' '916fcfb497cc719d27217d6b572d0ecc1d82f81a' 'build.gradle.kts'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/README.md')" = '276a1ec1f747c16ee1d565feea9b36118bf07bf6'
+          printf 'BLOB OK %s %s\n' '276a1ec1f747c16ee1d565feea9b36118bf07bf6' 'exercises/concurrency/semaphore-limited-service/README.md'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/build.gradle.kts')" = 'd6c2533a8ede8bb069e942b13b2a868a65650448'
+          printf 'BLOB OK %s %s\n' 'd6c2533a8ede8bb069e942b13b2a868a65650448' 'exercises/concurrency/semaphore-limited-service/build.gradle.kts'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/settings.gradle.kts')" = 'fc1c8ae52cea48b3d9b551840454f038be765cba'
+          printf 'BLOB OK %s %s\n' 'fc1c8ae52cea48b3d9b551840454f038be765cba' 'exercises/concurrency/semaphore-limited-service/settings.gradle.kts'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/src/common/java/edu/labs/semaphore/Gateway.java')" = '7a5b5d24d2cfb75bebcf7abbb84d39e25aaada6e'
+          printf 'BLOB OK %s %s\n' '7a5b5d24d2cfb75bebcf7abbb84d39e25aaada6e' 'exercises/concurrency/semaphore-limited-service/src/common/java/edu/labs/semaphore/Gateway.java'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/src/main/java/edu/labs/semaphore/LimitedService.java')" = 'bbe8f2ce9720fbc377124d7ee03e7273c01bc723'
+          printf 'BLOB OK %s %s\n' 'bbe8f2ce9720fbc377124d7ee03e7273c01bc723' 'exercises/concurrency/semaphore-limited-service/src/main/java/edu/labs/semaphore/LimitedService.java'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/src/reference/java/edu/labs/semaphore/LimitedService.java')" = 'c4278e47c07a34af885927c663a4ad4d866c201e'
+          printf 'BLOB OK %s %s\n' 'c4278e47c07a34af885927c663a4ad4d866c201e' 'exercises/concurrency/semaphore-limited-service/src/reference/java/edu/labs/semaphore/LimitedService.java'
+          test "$(git hash-object -- 'exercises/concurrency/semaphore-limited-service/src/test/java/edu/labs/semaphore/LimitedServiceTest.java')" = '1a073f1f20d528ada131fdbaf30827cf21b68104'
+          printf 'BLOB OK %s %s\n' '1a073f1f20d528ada131fdbaf30827cf21b68104' 'exercises/concurrency/semaphore-limited-service/src/test/java/edu/labs/semaphore/LimitedServiceTest.java'
+          test "$(git hash-object -- 'gradle/wrapper/gradle-wrapper.jar')" = 'e6441136f3d4ba8a0da8d277868979cfbc8ad796'
+          printf 'BLOB OK %s %s\n' 'e6441136f3d4ba8a0da8d277868979cfbc8ad796' 'gradle/wrapper/gradle-wrapper.jar'
+          test "$(git hash-object -- 'gradle/wrapper/gradle-wrapper.properties')" = 'a4413138c96c6ed29b6e2f5e147cd77426ae4409'
+          printf 'BLOB OK %s %s\n' 'a4413138c96c6ed29b6e2f5e147cd77426ae4409' 'gradle/wrapper/gradle-wrapper.properties'
+          test "$(git hash-object -- 'gradlew')" = '8ef643ec593ecd9add793758f26816b7d163d139'
+          printf 'BLOB OK %s %s\n' '8ef643ec593ecd9add793758f26816b7d163d139' 'gradlew'
+          test "$(git hash-object -- 'knowledge/03-concurrency/semaphore.md')" = '8f09572316cae5c387eee76625479c6c992b36ff'
+          printf 'BLOB OK %s %s\n' '8f09572316cae5c387eee76625479c6c992b36ff' 'knowledge/03-concurrency/semaphore.md'
+          test "$(git hash-object -- 'settings.gradle.kts')" = '1fd422dba72a7ca5055efbd425d1b28f5714b08a'
+          printf 'BLOB OK %s %s\n' '1fd422dba72a7ca5055efbd425d1b28f5714b08a' 'settings.gradle.kts'
+          java -version
+          javac -version
+      - name: Run actual reference and expected-red student tests and validate XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=exercises/concurrency/semaphore-limited-service
+          results="$d/build/test-results/test"
+          evidence="$RUNNER_TEMP/sem-evidence"
+          mkdir -p "$evidence/reference" "$evidence/student"
+          cat > "$evidence/classpath.init.gradle" <<'GROOVY'
+          allprojects {
+              tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+                  doFirst {
+                      def refMode = project.providers.gradleProperty('reference').map { it.toBoolean() }.getOrElse(false)
+                      def expectedSet = refMode ? 'reference' : 'main'
+                      def providers = classpath.files.findAll {
+                          it.isDirectory() && new File(it, 'edu/labs/semaphore/LimitedService.class').isFile()
+                      }
+                      println "EVIDENCE runtime mode=" + expectedSet + "; LimitedService providers=" + providers
+                      assert providers.size() == 1
+                      assert providers[0].canonicalFile == project.layout.buildDirectory.dir("classes/java/" + expectedSet).get().asFile.canonicalFile
+                  }
+              }
+          }
+          GROOVY
+          cat > "$evidence/check.py" <<'PY'
+          import pathlib, sys, xml.etree.ElementTree as ET
+          mode, folder = sys.argv[1:]
+          paths = sorted(pathlib.Path(folder).glob("TEST-*.xml"))
+          assert paths, "missing XML"
+          expected = {
+              "validatesArguments", "delegatesAndReturnsResult",
+              "releasesPermitWhenGatewayThrows",
+              "neverRunsMoreThanTwoGatewayCallsConcurrently",
+              "interruptionOfWaitingCallerDoesNotConsumePermit",
+              "harnessPreservesPrimaryAndDistinctCleanupFailure",
+              "harnessHandlesControllerInterruptAndLateCleanup",
+          }
+          seen = {}
+          totals = dict(tests=0, failures=0, errors=0, skipped=0)
+          for path in paths:
+              suite = ET.parse(path).getroot()
+              assert suite.tag == "testsuite"
+              for key in totals:
+                  totals[key] += int(suite.attrib.get(key, "0"))
+              for case in suite.findall("testcase"):
+                  name = case.attrib["name"].removesuffix("()")
+                  assert case.attrib["classname"] == "edu.labs.semaphore.LimitedServiceTest"
+                  assert name not in seen, "duplicate testcase"
+                  failure = case.find("failure")
+                  error = case.find("error")
+                  skipped = case.find("skipped")
+                  status = "FAIL" if failure is not None else "ERROR" if error is not None else "SKIP" if skipped is not None else "PASS"
+                  seen[name] = (status, failure)
+                  print(f"EVIDENCE {mode} {name} {status}", flush=True)
+                  if failure is not None:
+                      print(f"  type={failure.get('type')} message={failure.get('message')}", flush=True)
+                      print(failure.text or "", flush=True)
+          print(f"EVIDENCE {mode} suites={len(paths)} totals={totals}", flush=True)
+          assert set(seen) == expected, "missing or extra tests"
+          assert totals == dict(tests=7, failures=0 if mode=="reference" else 5, errors=0, skipped=0), totals
+          for name, (status, fail) in seen.items():
+              if mode == "reference" or name.startswith("harness"):
+                  assert status == "PASS", (name, status)
+                  continue
+              assert status == "FAIL", (name, status)
+              typ, msg, trace = fail.get("type", ""), fail.get("message", ""), fail.text or ""
+              assert not any(term in msg.lower() for term in ("timeout", "mockito", "initialization")), msg
+              if name == "validatesArguments":
+                  assert typ == "org.opentest4j.AssertionFailedError"
+                  assert "IllegalArgumentException" in msg and "nothing was thrown" in msg.lower(), msg
+              elif name == "delegatesAndReturnsResult":
+                  assert typ == "java.lang.UnsupportedOperationException"
+                  assert "Implement LimitedService.call()" in msg, msg
+              else:
+                  assert typ == "java.lang.AssertionError" and "worker failed: sem-" in msg, (typ, msg)
+                  assert "Caused by: java.lang.UnsupportedOperationException: Implement LimitedService.call()" in trace, trace
+                  assert "work timeout" not in trace and "cleanup not terminated" not in trace, trace
+          print(f"EVIDENCE {mode} XML VALIDATED", flush=True)
+          PY
+          java -version
+          echo 'COMMAND ./gradlew -p exercises/concurrency/semaphore-limited-service compileReferenceJava --rerun-tasks --no-build-cache --console=plain'
+          ./gradlew -p "$d" compileReferenceJava --rerun-tasks --no-build-cache --console=plain
+          echo 'EXIT compileReferenceJava=0'
+          rm -rf -- "$results"
+          echo 'COMMAND ./gradlew -p exercises/concurrency/semaphore-limited-service test -Preference=true --rerun-tasks --no-build-cache --console=plain'
+          ./gradlew -p "$d" test -Preference=true --rerun-tasks --no-build-cache --console=plain -I "$evidence/classpath.init.gradle" | tee "$evidence/reference.log"
+          echo 'EXIT reference=0'
+          grep -Fx '> Task :test' "$evidence/reference.log"
+          cp "$results"/TEST-*.xml "$evidence/reference/"
+          python3 "$evidence/check.py" reference "$evidence/reference"
+          rm -rf -- "$results"
+          echo 'COMMAND ./gradlew -p exercises/concurrency/semaphore-limited-service test --rerun-tasks --no-build-cache --console=plain'
+          set +e
+          ./gradlew -p "$d" test --rerun-tasks --no-build-cache --console=plain -I "$evidence/classpath.init.gradle" 2>&1 | tee "$evidence/student.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf 'EXIT student=%s tee=%s\n' "${statuses[0]}" "${statuses[1]}"
+          test "${statuses[0]}" -eq 1
+          test "${statuses[1]}" -eq 0
+          grep -Fx '> Task :test FAILED' "$evidence/student.log"
+          cp "$results"/TEST-*.xml "$evidence/student/"
+          python3 "$evidence/check.py" student "$evidence/student"
+          test "$(git rev-parse HEAD)" = 'c1adcaf4b75d86ad9ac0926b17fe335932408ff8'
+          git diff --exit-code
+          git diff --cached --exit-code
+          echo 'EVIDENCE PASS: actual reference green; actual student expected red'
+      - name: Preserve reference JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sem-c1adcaf-reference-xml
+          path: ${{ runner.temp }}/sem-evidence/reference/TEST-*.xml
+          if-no-files-found: warn
+      - name: Preserve student JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sem-c1adcaf-student-xml
+          path: ${{ runner.temp }}/sem-evidence/student/TEST-*.xml
+          if-no-files-found: warn
