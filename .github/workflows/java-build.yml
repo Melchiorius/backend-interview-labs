@@ -130,3 +130,6 @@ jobs:
 
       - name: Verify CON-LATCH Java 21 countdown latch runnable
         run: bash examples/concurrency/latch/verify.sh
+
+      - name: Verify CON-BARRIER Java 21 cyclic barrier and phaser runnable
+        run: bash examples/concurrency/barriers/verify.sh

@@ -1,0 +1,6 @@
+R01 CB quiescent API/reuse/timeout/IE/reset=OK
+R02 CB two generations/action/peer slots/indices=OK
+R03 CB initiating IE/peer BBE/action sentinel/quiescent recovery=OK
+R04 Phaser ledger/registration/terminal and hook controls=OK
+R05 Phaser phases 204/213 and deregistration 3/2/0=OK
+R06 Phaser wait failures/I-P status/actual advance/abort=OK
