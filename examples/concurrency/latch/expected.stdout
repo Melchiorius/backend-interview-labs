@@ -1,0 +1,3 @@
+R01 count/await/independence/preinterrupt matrix=OK
+R02 start/config/done/observers before producer joins: A=67 B=68; OK
+R03 cancelled observer leaves count1; done0 includes failed attempt; OK

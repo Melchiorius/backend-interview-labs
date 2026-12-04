@@ -127,3 +127,6 @@ jobs:
 
       - name: Verify CON-RWLOCK Java 21 read/write lock runnable
         run: bash examples/concurrency/rwlocks/verify.sh
+
+      - name: Verify CON-LATCH Java 21 countdown latch runnable
+        run: bash examples/concurrency/latch/verify.sh
