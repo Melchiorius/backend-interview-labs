@@ -86,9 +86,9 @@ public class ParkProbe {
         @Override public void close() {
             long cleanupStarted = System.nanoTime();
             boolean interrupted = Thread.interrupted();
-            abortAndWake();
             AssertionError error = null;
             try {
+                abortAndWake();
                 for (var child : children) {
                     while (child.thread.isAlive()) {
                         long remaining = TimeUnit.SECONDS.toNanos(3) - (System.nanoTime() - cleanupStarted);
@@ -120,6 +120,8 @@ public class ParkProbe {
         int value;
         boolean preserved;
         boolean falseRecheck;
+        boolean businessRead;
+        boolean targetParkCalled;
     }
     static final class Stage {
         volatile int phase; // 0 initial, 1 intent, 2 permission
@@ -160,6 +162,7 @@ public class ParkProbe {
             }
             long left = remaining(s);
             if (stage.phase == 2) {
+                out.targetParkCalled = true;
                 LockSupport.parkNanos(stage, left);
                 if (s.aborted) { out.result = Result.ABORT; return; }
                 check(!Thread.currentThread().isInterrupted(), "unexpected staging interrupt");
@@ -180,7 +183,7 @@ public class ParkProbe {
             LockSupport.unpark(child.thread);
             stage.phase = 2;
             s.join(child);
-            check(stage.phase == 2 && out.result == Result.RETURNED, "staged target returned");
+            check(stage.phase == 2 && out.targetParkCalled && out.result == Result.RETURNED, "staged target returned");
             allTerminated(s, 1);
         }
         System.out.println("R01 early-order=true");
@@ -202,6 +205,7 @@ public class ParkProbe {
             }
             if (message.ready) {
                 out.value = message.payload;
+                out.businessRead = true;
                 out.result = Result.READY;
                 return;
             }
@@ -216,7 +220,8 @@ public class ParkProbe {
             long workLeft = remaining(s);
             long targetLeft = targetBudget - (System.nanoTime() - started);
             if (targetLeft <= 0) { out.result = Result.TIMEOUT; return; }
-            long parkFor = Math.min(workLeft, targetLeft);
+            // A finite slice also permits rechecking if an intervening operation consumed a signal.
+            long parkFor = Math.min(TimeUnit.MILLISECONDS.toNanos(50), Math.min(workLeft, targetLeft));
             check(parkFor > 0, "positive timed park only");
             LockSupport.parkNanos(message, parkFor);
             attemptedPark = true;
@@ -239,7 +244,7 @@ public class ParkProbe {
             message.ready = true;
             LockSupport.unpark(reader.thread);
             s.join(reader);
-            check(out.result == Result.READY && out.value == 67 && out.falseRecheck,
+            check(out.result == Result.READY && out.businessRead && out.value == 67 && out.falseRecheck,
                     "actual false recheck and business payload");
             allTerminated(s, 1);
         }
@@ -274,7 +279,7 @@ public class ParkProbe {
             s.await(intent);
             child.thread.interrupt();
             s.join(child);
-            check(out.result == Result.CANCELLED && out.preserved && !message.ready && out.value == 0,
+            check(out.result == Result.CANCELLED && out.preserved && !message.ready && !out.businessRead,
                     "cancellation is not business readiness");
             allTerminated(s, 1);
         }
@@ -287,7 +292,7 @@ public class ParkProbe {
             s.await(intent);
             s.abortAndWake();
             s.join(child);
-            check(s.aborted && out.result == Result.ABORT && !message.ready && out.value == 0,
+            check(s.aborted && out.result == Result.ABORT && !message.ready && !out.businessRead,
                     "abort before wake without fabricated readiness");
             allTerminated(s, 1);
         }
@@ -320,7 +325,7 @@ public class ParkProbe {
                     guarded(s, message, out, intent, null, TimeUnit.MILLISECONDS.toNanos(20)));
             s.await(intent);
             s.join(child);
-            check(out.result == Result.TIMEOUT && !message.ready && out.value == 0,
+            check(out.result == Result.TIMEOUT && !message.ready && !out.businessRead,
                     "observed target timeout, not readiness");
             allTerminated(s, 1);
         }
@@ -363,7 +368,7 @@ public class ParkProbe {
                     && e.getSuppressed().length == 0 && Thread.currentThread().isInterrupted(),
                     "cleanup reports and restores pending status");
             allTerminated(s, 1);
-            check(out.result == Result.ABORT && !message.ready && out.value == 0, "real cleanup abort");
+            check(out.result == Result.ABORT && !message.ready && !out.businessRead, "real cleanup abort");
         } finally {
             Thread.interrupted(); // isolated deliberate controller flag
         }
@@ -407,7 +412,7 @@ public class ParkProbe {
             check(stage.phase == 1, "no target permission");
         }
         allTerminated(s, 1);
-        check(s.aborted && stage.phase == 1 && out.result == Result.ABORT, "staging abort before target");
+        check(s.aborted && stage.phase == 1 && !out.targetParkCalled && out.result == Result.ABORT, "staging abort before target");
     }
 
     static void allTerminated(Scope scope, int expectedCount) {
