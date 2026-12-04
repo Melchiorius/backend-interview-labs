@@ -1,0 +1,5 @@
+R01 states=true value=67
+R02 nested=68 flat=68 combined=74
+R03 aggregation=true recovery=true
+R04 task-cancel=true cf-body-continued=true
+R05 timeout=true fallback=67 body-continued=true
