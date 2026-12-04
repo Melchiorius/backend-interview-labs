@@ -49,8 +49,9 @@ public class ParkProbe {
         }
         void await(CountDownLatch gate) throws InterruptedException {
             checkControllerInterrupt();
-            check(gate.await(left(), TimeUnit.NANOSECONDS), "checkpoint timeout");
+            check(gate.await(remaining(this), TimeUnit.NANOSECONDS), "checkpoint timeout");
             checkControllerInterrupt();
+            remaining(this);
         }
         Child start(String name, Action action) {
             var child = new Child(name, action); children.add(child);
@@ -60,7 +61,7 @@ public class ParkProbe {
         }
         void join(Child child) throws InterruptedException {
             checkControllerInterrupt();
-            boolean terminated = child.thread.join(Duration.ofNanos(left()));
+            boolean terminated = child.thread.join(Duration.ofNanos(remaining(this)));
             checkControllerInterrupt();
             check(terminated, "join timeout");
             check(child.thread.getState() == Thread.State.TERMINATED && !child.thread.isAlive(), "not terminated");
@@ -68,6 +69,7 @@ public class ParkProbe {
                 child.reported = true;
                 throw new AssertionError("child failed", child.failure);
             }
+            remaining(this);
         }
         static AssertionError append(AssertionError first, AssertionError next) {
             if (first == null) return next;
@@ -158,14 +160,18 @@ public class ParkProbe {
         for (;;) {
             if (s.aborted) { out.result = Result.ABORT; return; }
             if (Thread.currentThread().isInterrupted()) {
-                out.result = Result.CANCELLED; return;
+                out.result = s.aborted ? Result.ABORT : Result.CANCELLED; return;
             }
             long left = remaining(s);
             if (stage.phase == 2) {
                 out.targetParkCalled = true;
                 LockSupport.parkNanos(stage, left);
                 if (s.aborted) { out.result = Result.ABORT; return; }
-                check(!Thread.currentThread().isInterrupted(), "unexpected staging interrupt");
+                if (Thread.currentThread().isInterrupted()) {
+                    out.result = s.aborted ? Result.ABORT : Result.CANCELLED;
+                    return;
+                }
+                remaining(s);
                 out.result = Result.RETURNED;
                 return;
             }
@@ -200,10 +206,13 @@ public class ParkProbe {
             if (s.aborted) { out.result = Result.ABORT; return; }
             if (Thread.currentThread().isInterrupted()) {
                 out.preserved = Thread.currentThread().isInterrupted();
-                out.result = Result.CANCELLED;
+                // Observing the cleanup interrupt follows the prior abort write.
+                // Recheck abort rather than misclassifying that controlled exit as cancellation.
+                out.result = s.aborted ? Result.ABORT : Result.CANCELLED;
                 return;
             }
             if (message.ready) {
+                remaining(s); // global harness deadline is distinct from the target timeout
                 out.value = message.payload;
                 out.businessRead = true;
                 out.result = Result.READY;
