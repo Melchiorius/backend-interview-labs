@@ -440,20 +440,40 @@ public class ExecutorProbe {
     private static void h06() throws Exception {
         var s = single();
         var entered = new CountDownLatch(1);
-        var permission = s.gate();
-        boolean[] observed = {false};
+        // H06 needs the queued wrapper still present when shutdownNow enters STOP.
+        // This is a non-business hold, deliberately NOT a registered permission.
+        // It is never opened, including by close(). Only actual interruption (or
+        // a failing deadline) ends it; abort alone cannot let A vacate the worker.
+        var hold = new CountDownLatch(1);
+        InterruptedException[] observed = {null};
         Task<Integer> a, b;
         try (s) {
-            a = interruptible(s, entered, permission, observed);
+            a = s.submit("H06 running", () -> {
+                entered.countDown();
+                try {
+                    // No active()/held() here: even if abort was set before this
+                    // call, await must observe a real interrupt, not a synthetic IE.
+                    check(!hold.await(s.left(), NS), "unexpected hold release");
+                    throw new AssertionError("H06 hold deadline exhausted");
+                } catch (InterruptedException e) {
+                    check(s.aborted && !Thread.currentThread().isInterrupted(), "actual cleanup interrupt");
+                    observed[0] = e;
+                    throw e;
+                }
+            });
             s.await(entered);
             b = s.submit("H06 queued", () -> 67);
             s.queued(b);
-            check(permission.getCount() == 1, "no business permission");
+            check(hold.getCount() == 1 && !a.handle.isDone(), "non-business hold intact");
         }
         actualTermination(s);
-        check(s.aborted && observed[0] && !a.complete && a.handle.isDone(), "actual running cancellation");
+        check(s.aborted && hold.getCount() == 1 && observed[0] != null && a.entries == 1
+                && a.failure == observed[0] && !a.complete && a.handle.isDone(), "actual running interruption");
+        check(a.handle.isCancelled() || (a.handle.state() == Future.State.FAILED
+                && a.handle.exceptionNow() == observed[0]), "running handle settled according to actual outcome");
         check(s.returned.size() == 1 && s.returned.getFirst() == b.handle
-                && "returned-never-started".equals(b.admission) && b.handle.isCancelled(), "returned identity settled");
+                && "returned-never-started".equals(b.admission) && b.handle.isCancelled()
+                && b.handle.isDone(), "returned identity settled");
         noRun(b);
     }
     // Outer owned executor makes deliberate controller flags independent of main/JUnit.
