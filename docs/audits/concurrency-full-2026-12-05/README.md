@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 IN PROGRESS (A04.1–A04.14 complete; theory matrix complete), A05–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 IN PROGRESS (A04.1–A04.15 complete; theory matrix complete), A05–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A04.15:** fresh C sampling actual interview questions, date/locator/MO mapping and depth; then synthesis. CI source/main push/PR execution and E01–06 scoped reuse verified, prior A04.13 local PASS/4 mutants reported, 3 P2 OPEN. [A04.14](A04.14.md).
+- **Следующий курсор A04.16:** complete A04 synthesis, machine-check 43 final IDs/priority counts and exact loci, findings/evidence limits and topic verdict; only then completed topic count/A05 cursor. Fresh C sampling complete (4 interview banks + supplemental Q&A, 13 groups), 3 P2 OPEN. [A04.15](A04.15.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -16,7 +16,7 @@
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | COMPLETE WITH FINDING — PASS bounded; 34/34 (31 OK / 3 BOUND), full verify PASS, E01–03 3/3, fresh C 3 publishers, 1 P2 OPEN |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | COMPLETE — A03.12 PASS bounded, 40/40 theory (37 OK/3 BOUND), LT01–08/11 fences (3 Java compiled/9 sequential JVM, 8 text), 40/40 relative occurrences, E01–05 5/5, fresh C 3 publishers; P2 N01 OPEN |
-| A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | IN PROGRESS — A04.14, 43/43 theory (42 OK/1 BOUND), 3 P2 OPEN, 10/10 fences, package 5/5, prior local PASS/4 mutants, CI source/main push and E01–06 verified; C/synthesis pending |
+| A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | IN PROGRESS — A04.15, 43/43 theory (42 OK/1 BOUND), 3 P2 OPEN, 10/10 fences, package5/5, prior local PASS/4 mutants, CI/E01–06 and fresh C sample verified; synthesis pending |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
 | A06 | CON-LOCK | 154 | 431 | 48 (39/6/3) | 9 | locks | NOT STARTED |
 | A07 | CON-ATOM | 171 | 344 | 50 (41/6/3) | 3 | atomics | NOT STARTED |
@@ -87,6 +87,7 @@
 | A04.12 | MonitorProbe L12–99/312–425, Scope/Child, all six controls, historical PR436 old/new exact blob and B1/B2 static recheck, budget/gate/failure/interrupt limits | 43/43 MO,155/877 overall unchanged, 3 P2 OPEN; no new finding, local NOT RUN, next A04.13 | [A04.12](A04.12.md) |
 | A04.13 | actual 4 exact Git blob hashes/modes, full verify.sh local PASS 3 JVM/1 N01, 4 strict-compiled mutants rejected by targeted B1/B2 controls, temp removed | 43/43 MO,155/877 overall unchanged, 3 P2 OPEN; no new finding, next A04.14 | [A04.13](A04.13.md) |
 | A04.14 | frozen workflow L1–159/116–117, exact main push and PR raw checkout/step33, E01–06 scoped actual targets and reuse; existing A03-N01/A04-N02 retained | 43/43 MO,155/877 overall unchanged, 3 P2 OPEN, local NOT RUN; next A04.15 | [A04.14](A04.14.md) |
+| A04.15 | actual registered C-B/C-C/C-T reread, independent C-J and supplemental public Q&A; 13 mapped groups, Middle/Middle+/Senior bounded depth, source traps and access limit | 43/43 MO,155/877 overall unchanged, 3 P2 OPEN, local NOT RUN; next A04.16 | [A04.15](A04.15.md) |
 
 ## Независимость, findings, ограничения
 
