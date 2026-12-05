@@ -33,7 +33,7 @@
 
 ## Рекомендуемый цикл для темы
 
-`00 Issue/scope → 01 research plan → 02 article + 03 justified example/exercise → 05 editorial/navigation review → 04 independent review (exact SHA) → 00 decision and merge → 06 status/navigation sync`.
+`00 Issue/scope → 01 research plan → 00 G1 acceptance/G2 assignment → 02 article + 03 justified example/exercise → 05 editorial/navigation review → 04 independent review (exact SHA) → 00 decision and merge → 06 status/navigation sync → 00 coordination`.
 
 Это **контрольные границы, не запрет на параллельную работу**: после принятия исследовательской карты 02 и 03 могут работать совместно. 05 может редактировать по ходу, 06 — проверять инфраструктуру. Но финальные проверки относятся к конкретному интегрированному HEAD SHA.
 
