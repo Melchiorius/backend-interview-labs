@@ -281,7 +281,7 @@ final class RefreshableValue {
 - вызывать `await`, `signal` и `signalAll` нужно, удерживая W; иначе будет `IllegalMonitorStateException`;
 - `await` освобождает write lock и перед возвратом снова захватывает его, восстанавливая прежнюю глубину W;
 - SE21 WriteLock.newCondition документирует read holds как независимые от W, которые Condition не проверяет и не освобождает; это формулировка API и предупреждение о mixed holds.
-- Для корректного протокола ждём с W-only. Не выводим из предупреждения неизбежный deadlock или гарантированное фактическое удержание глобального R в каждой реализации: например, AQS ConditionObject сохраняет состояние захвата и перед ожиданием вызывает полный release(savedState); комбинированное состояние RRWL требует отдельного анализа. Это не обещание корректности mixed-hold await и не runtime свидетельство; не экспериментируем с таким ожиданием. См. [WriteLock SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.WriteLock.html).
+- Для корректного протокола ждём с W-only. Не выводим из предупреждения неизбежный deadlock или гарантированное фактическое удержание глобального R в каждой реализации: в pinned OpenJDK jdk-21+35 [AQS enableWait](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/concurrent/locks/AbstractQueuedSynchronizer.java#L1556-L1575) сохраняет полный state и вызывает release(savedState), а [RRWL Sync.tryRelease](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/concurrent/locks/ReentrantReadWriteLock.java#L370-L381) вычитает releases из комбинированного state. Это I, а не новый переносимый контракт; bookkeeping mixed holds требует отдельного анализа. Это не обещание корректности mixed-hold await и не runtime свидетельство; не экспериментируем с таким ожиданием. См. [WriteLock SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.WriteLock.html).
 - ожидающие потоки сигнализируются в FIFO-порядке, но порядок повторного захвата W после пробуждения определяется политикой RRWL: в non-fair режиме не специфицирован, в fair режиме предпочтение получают дольше ожидавшие.
 
 Как и с любым `Condition`, ожидание строится вокруг предиката в цикле `while`, а не вокруг одного `if`: пробуждение само по себе не означает, что условие уже истинно. Полная семантика ожидания, interrupt и `Condition`-очередей разобрана в [CON-LOCK](locks.md); здесь важно не переносить Condition write lock на read lock или StampedLock.
@@ -390,9 +390,9 @@ Validation проверяет, не приобретался ли write lock э�
 Аналитическая последовательность:
 
 ~~~text
-reader: tryOptimisticRead → validate == true → x=67
-writer:                         writeLock → x=66, y=1 → unlockWrite
-reader:                                                   читает y=1
+1. reader: tryOptimisticRead → validate == true → x=67
+2. writer: writeLock → x=66, y=1 → unlockWrite
+3. reader: читает y=1
 ~~~
 
 Если поля прочитаны **после** validate, writer уже мог изменить их. Поэтому «сначала проверить stamp, потом читать» неверно. Нужна обратная последовательность: локальная копия → validate → использование только этой копии. При исходной паре (67,0) reader из схемы получает (67,1), которая не является ни исходным, ни новым согласованным состоянием (66,1).
@@ -477,7 +477,7 @@ Read-write lock не обязан выигрывать у простого mutex
 2. **Аналитическое расписание** — допустимый порядок действий, показывающий, почему read-to-write upgrade блокируется или почему после release/reacquire надо перепроверить условие.
 3. **Наблюдение runner** — конкретные вызовы API в конкретном запуске.
 
-План R01–R03 для [компактной практики](../../docs/plans/CON-RWLOCK.md) предусматривает один поток и конечные scripted call sequences: RRWL reentrancy/downgrade/release, StampedLock copy-before-validate/fallback и матрицу конверсий. Такой сценарий проверяет результаты последовательности API-вызовов, но **не** наблюдает реальное перекрытие двух reader-потоков, fairness очереди, поведение планировщика, tearing, все JMM executions или универсальную прогресс-гарантию. I01–I15 в статье — аналитические случаи, а не 15 измерений. Практика не должна расширяться worker/gate/join только ради демонстрации совместимости readers без отдельного решения координатора.
+План R01–R03 для [компактной практики](../../docs/plans/CON-RWLOCK.md) предусматривает один поток и конечные scripted call sequences: RRWL reentrancy/downgrade/release, StampedLock copy-before-validate/fallback и матрицу конверсий. Такой сценарий проверяет результаты последовательности API-вызовов, но **не** наблюдает реальное перекрытие двух reader-потоков, fairness очереди, поведение планировщика, tearing, все JMM executions или универсальную прогресс-гарантию. I01–I15 в статье — аналитические случаи, а не 15 измерений. Практика не должна расширяться worker/gate/join только ради демонстрации совместимости readers без отдельного решения координатора. В текущей практике усилены проверка реального sentinel и освобождения, наблюдение маршрута fallback и удержания R, отдельные проверки mode/state. В verify.sh четыре конечных локальных мутанта (early unlock, always-R, no-R, O→W mislabel) проверяются по конкретным отказам, а не по timeout. Для неожиданного ненулевого stamp учитывают полученную capability до отказа и попытки matching cleanup; при явном unlock capability снимают с учёта до вызова, чтобы close не повторял тот же unlock после ошибки. Retirement не подтверждает фактического освобождения. Последние два случая — аналитический учёт failure path, не эксперименты с недействительными stamps. Фактические результаты и пределы проверки — в README runner.
 
 Не проводить в этой теме искусственный blocking upgrade, бесконечные retry, sleep/poll вместо координации, forced stale/tearing outcomes, stamp recycling experiment или benchmark. Пределы важны не меньше положительного результата: отсутствие наблюдения не доказывает невозможность, а один успешный прогон не доказывает корректность всех расписаний.
 
