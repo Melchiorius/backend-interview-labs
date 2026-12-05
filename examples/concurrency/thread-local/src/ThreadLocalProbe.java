@@ -38,6 +38,8 @@ public class ThreadLocalProbe {
         T value;
         Throwable failure;
         volatile boolean exited;
+        Throwable expectedCancellation;
+        InterruptedException independentInterrupt;
         boolean normal;
         int installs, cleanups;
         Body(String id) { this.id = id; }
@@ -53,6 +55,9 @@ public class ThreadLocalProbe {
         final IdentityHashMap<Throwable, Boolean> failures = new IdentityHashMap<>();
         final IdentityHashMap<Future<?>, Body<?>> bodies = new IdentityHashMap<>();
         final List<Body<?>> enteredBodies = new ArrayList<>();
+        final IdentityHashMap<Thread, Boolean> stopActors = new IdentityHashMap<>();
+        final IdentityHashMap<Throwable, String> labels = new IdentityHashMap<>();
+        final List<Thread> poolActors = new ArrayList<>();
         boolean inherit;
         ThreadPoolExecutor pool;
         final boolean late;
@@ -72,7 +77,54 @@ public class ThreadLocalProbe {
             if (aborted) throw new CancellationException("abort policy, not business result");
             left();
         }
-        synchronized void record(Throwable e) { failures.putIfAbsent(e, false); }
+        synchronized void record(Throwable e) { record(e, "unexpected actual body failure"); }
+        synchronized void record(Throwable e, String label) {
+            failures.putIfAbsent(e, false);
+            labels.putIfAbsent(e, label);
+        }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
+        synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
+        synchronized boolean requested(Body<?> body) { return stopActors.containsKey(body.actor); }
+        synchronized Thread newPoolThread(Runnable task) {
+            Thread t = newThread(task);
+            poolActors.add(t);
+            return t;
+        }
+        synchronized void requestPoolStop() {
+            for (Thread t : poolActors) requestStop(t);
+        }
+        // Only these closed fixture operations can associate an observed IE
+        // with the sole owned interrupt request to this actual context owner.
+        void observedCancellation(Body<?> body, InterruptedException error) {
+            check(body.actor == Thread.currentThread(), "context owner");
+            if (requested(body)) body.expectedCancellation = error;
+        }
+        boolean controlledWait(Body<?> body, CountDownLatch gate) throws InterruptedException {
+            try { return gate.await(left(), NS); }
+            catch (InterruptedException error) { observedCancellation(body, error); throw error; }
+        }
+        void controlledActive(Body<?> body) throws InterruptedException {
+            if (Thread.interrupted()) {
+                var error = new InterruptedException("context owner pending at checkpoint");
+                observedCancellation(body, error);
+                throw error;
+            }
+            if (aborted) throw new Abort();
+            left();
+        }
+        void controlledCheckpoint(Body<?> body, CountDownLatch gate) throws InterruptedException {
+            controlledActive(body);
+            check(controlledWait(body, gate), "checkpoint deadline");
+            controlledActive(body);
+        }
+        void independentInterrupt(Body<?> body, InterruptedException error) {
+            check(body.actor == Thread.currentThread() && !requested(body),
+                    "independent origin before owned request");
+            body.independentInterrupt = error;
+        }
         // Match only the actual body associated with this known handle, not
         // arbitrary cause chains or unrelated registry entries.
         synchronized void delivered(Future<?> handle, Throwable wrapper) {
@@ -194,7 +246,7 @@ public class ThreadLocalProbe {
             active();
             check(pool == null, "one owned pool per fixture");
             pool = new ThreadPoolExecutor(1, 1, 1, TimeUnit.SECONDS,
-                    new ArrayBlockingQueue<>(8), this::newThread, new ThreadPoolExecutor.AbortPolicy());
+                    new ArrayBlockingQueue<>(8), this::newPoolThread, new ThreadPoolExecutor.AbortPolicy());
             check(pool.prestartCoreThread(), "actual prestart");
             return command -> {
                 synchronized (commands) {
@@ -204,7 +256,7 @@ public class ThreadLocalProbe {
                 }
             };
         }
-        <T> T body(Body<T> body, Callable<T> work, boolean interruptExpected) throws Exception {
+        <T> T body(Body<T> body, Callable<T> work) throws Exception {
             body.actor = Thread.currentThread();
             body.entries++;
             synchronized (enteredBodies) { enteredBodies.add(body); }
@@ -216,19 +268,24 @@ public class ThreadLocalProbe {
                 return value;
             } catch (Exception | Error e) {
                 body.failure = e;
-                if (!(aborted && e instanceof Abort) && !(interruptExpected && aborted && e instanceof InterruptedException)) record(e);
+                if (!(aborted && e instanceof Abort) && e != body.expectedCancellation) {
+                    String label = e instanceof InterruptedException
+                            ? (e == body.independentInterrupt ? "independent interruption" : "interruption attribution unknown")
+                            : "unexpected actual body failure";
+                    record(e, label);
+                }
                 throw e;
             } finally { body.exited = true; }
         }
-        <T> Supplier<T> supplier(Body<T> body, Callable<T> work, boolean interruptExpected) {
+        <T> Supplier<T> supplier(Body<T> body, Callable<T> work) {
             return () -> {
-                try { return body(body, work, interruptExpected); }
+                try { return body(body, work); }
                 catch (RuntimeException | Error e) { throw e; }
                 catch (Exception e) { throw new CompletionException(e); }
             };
         }
-        <T> FutureTask<T> task(Body<T> body, Callable<T> work, boolean interruptExpected) {
-            return associate(own(new FutureTask<>(() -> body(body, work, interruptExpected))), body);
+        <T> FutureTask<T> task(Body<T> body, Callable<T> work) {
+            return associate(own(new FutureTask<>(() -> body(body, work))), body);
         }
         void joinWorker(Thread worker) throws InterruptedException {
             active();
@@ -274,6 +331,7 @@ public class ThreadLocalProbe {
             try {
                 if (pool != null) {
                     try {
+                        requestPoolStop();
                         drained.addAll(pool.shutdownNow());
                         synchronized (commands) {
                             for (Runnable command : drained)
@@ -284,7 +342,7 @@ public class ThreadLocalProbe {
                     }
                 }
                 for (Thread t : workers()) {
-                    try { if (t.isAlive()) t.interrupt(); }
+                    try { if (t.isAlive()) { requestStop(t); t.interrupt(); } }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("interrupt", e)); }
                 }
                 // Cancel descendants first; never synthesize normal graph completion.
@@ -325,7 +383,7 @@ public class ThreadLocalProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError("unexpected actual body failure", failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
@@ -355,7 +413,7 @@ public class ThreadLocalProbe {
         check(b.entries == 1 && b.actor == worker && b.exited, "same actual worker " + b.id);
     }
     private static <T> FutureTask<T> submit(Scope s, Executor executor, Body<T> b, Callable<T> work) throws Exception {
-        s.active(); var task = s.task(b, work, false); executor.execute(task); return task;
+        s.active(); var task = s.task(b, work); executor.execute(task); return task;
     }
     private static final class Holder { int value = 67; }
     private static void r01() throws Exception {
@@ -369,7 +427,7 @@ public class ThreadLocalProbe {
             var a = new Body<Integer>("A"); var b = new Body<Integer>("B");
             Callable<Integer> first = () -> independent(s, k1, k2, alias, shared, counts, ready, permission, a, "A", 67);
             Callable<Integer> second = () -> independent(s, k1, k2, alias, shared, counts, ready, permission, b, "B", 7);
-            var ta = s.task(a, first, false); var tb = s.task(b, second, false);
+            var ta = s.task(a, first); var tb = s.task(b, second);
             k1.set(99); k2.set("controller");
             try {
                 Thread wa = s.start(ta); Thread wb = s.start(tb);
@@ -392,7 +450,7 @@ public class ThreadLocalProbe {
             check(k1.get() == 1 && k1.get() == 1 && counts.get(me).get() == 1 && k2.get() == null, "lazy first get");
             k1.remove(); k1.set(value); k2.set(id); alias.set(shared); b.installs++;
             check(counts.get(me).get() == 1, "set before get skips init");
-            ready.countDown(); s.await(permission);
+            ready.countDown(); s.controlledCheckpoint(b, permission);
             check(k1.get() == value && id.equals(k2.get()) && alias.get() == shared && alias.get().value == 67,
                     "independent bindings, shared read-only identity");
             k1.set(null); check(k1.get() == null && counts.get(me).get() == 1, "explicit null");
@@ -481,7 +539,7 @@ public class ThreadLocalProbe {
                 check(s.get(submit(s, executor, setup, () -> { context.install(w); setup.installs++; return context.capture(); })) == w, "baseline W");
                 var entered = new CountDownLatch(1); var permission = s.gate();
                 var hold = new Body<Void>("unrelated held worker");
-                var held = submit(s, executor, hold, () -> { entered.countDown(); s.await(permission); return null; });
+                var held = submit(s, executor, hold, () -> { entered.countDown(); s.controlledCheckpoint(hold, permission); return null; });
                 s.await(entered);
                 context.install(a); Binding snapshot = context.capture();
                 var directTask = new Body<Binding>("captured submit");
@@ -490,7 +548,7 @@ public class ThreadLocalProbe {
                 var cfBody = new Body<Binding>("captured continuation");
                 var stage = s.associate(s.own(root.thenApplyAsync(v -> {
                     s.callback(); check(v == 67, "root value");
-                    return s.supplier(cfBody, () -> context.with(cfSnapshot, context::capture, cfBody), false).get();
+                    return s.supplier(cfBody, () -> context.with(cfSnapshot, context::capture, cfBody)).get();
                 }, executor)), cfBody);
                 context.install(b); check(root.complete(67), "complete under B");
                 check(!directTask.exited && !cfBody.exited && permission.getCount() == 1, "actual held worker");
@@ -512,12 +570,12 @@ public class ThreadLocalProbe {
                 probeW(s, executor, worker, context, w, true);
                 var directBody = new Body<Binding>("direct executor");
                 Executor inline = Runnable::run;
-                var direct = s.task(directBody, () -> context.with(a, context::capture, directBody), false);
+                var direct = s.task(directBody, () -> context.with(a, context::capture, directBody));
                 inline.execute(direct); check(s.get(direct) == a && context.capture() == b, "direct restore B");
                 on(directBody, Thread.currentThread()); clean(directBody);
                 s.pool.shutdown();
                 var rejectedBody = new Body<Binding>("rejected");
-                var rejected = s.task(rejectedBody, () -> context.with(a, context::capture, rejectedBody), false);
+                var rejected = s.task(rejectedBody, () -> context.with(a, context::capture, rejectedBody));
                 expect(RejectedExecutionException.class, () -> executor.execute(rejected));
                 check(rejected.cancel(false) && context.capture() == b, "actual rejection preserves caller");
                 s.finish(); noRun(rejectedBody); check(rejectedBody.installs == 0 && rejectedBody.cleanups == 0, "no rejected callback");
@@ -560,7 +618,7 @@ public class ThreadLocalProbe {
                                 && "A-child".equals(custom.get()), "ordinary not inherited, alias and childValue");
                         return inherited.get();
                     } finally { ordinary.remove(); inherited.remove(); alias.remove(); custom.remove(); childBody.cleanups++; }
-                }, false);
+                });
                 Thread t = s.create(child);
                 check(calls.get() == 1 && creator[0] == parent && t.getState() == Thread.State.NEW, "childValue on creator before start");
                 inherited.set("B"); custom.set("B");
@@ -571,7 +629,7 @@ public class ThreadLocalProbe {
                 var optTask = s.task(opt, () -> {
                     try { return inherited.get() == null && custom.get() == null && alias.get() == null && ordinary.get() == null; }
                     finally { inherited.remove(); custom.remove(); alias.remove(); ordinary.remove(); opt.cleanups++; }
-                }, false);
+                });
                 Thread u = s.start(optTask); check(s.get(optTask), "actual opt-out");
                 s.finish(); on(opt, u); check(opt.cleanups == 1 && calls.get() == 1 && "B".equals(custom.get()), "no opt-out childValue");
             }
@@ -616,7 +674,7 @@ public class ThreadLocalProbe {
     private static void h02() throws Exception {
         try (var s = new Scope()) {
             var b = new Body<Integer>("completed raw body");
-            var t = s.task(b, () -> 67, false);
+            var t = s.task(b, () -> 67);
             Thread worker = s.start(t); check(s.get(t) == 67, "actual result"); s.joinWorker(worker);
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.get(t));
@@ -633,7 +691,7 @@ public class ThreadLocalProbe {
         try {
             entered.countDown();
             try {
-                check(!hold.await(s.left(), NS), "nonbusiness hold opened");
+                check(!s.controlledWait(body, hold), "nonbusiness hold opened");
                 throw new AssertionError("hold deadline");
             } catch (InterruptedException e) { actual[0] = e; throw e; }
         } finally { key.remove(); body.cleanups++; }
@@ -644,7 +702,7 @@ public class ThreadLocalProbe {
         var actual = new InterruptedException[1]; var b = new Body<Integer>("live context");
         try {
             try (s) {
-                var t = s.task(b, () -> heldContext(s, b, key, entered, hold, actual), true);
+                var t = s.task(b, () -> heldContext(s, b, key, entered, hold, actual));
                 Thread worker = s.start(t); s.await(entered);
                 check(worker.isAlive() && !b.exited && b.installs == 1, "actual installed live");
                 Thread.currentThread().interrupt();
@@ -662,7 +720,7 @@ public class ThreadLocalProbe {
         try {
             try (s) {
                 var b = new Body<Integer>("late flag worker");
-                var t = s.task(b, () -> 67, false); s.start(t);
+                var t = s.task(b, () -> 67); s.start(t);
                 check(s.get(t) == 67, "actual result"); s.finish(); normal(b, 67);
             }
             throw new AssertionError("masked late flag");
@@ -699,10 +757,10 @@ public class ThreadLocalProbe {
             Future<Integer> t;
             if (cf) {
                 var root = s.<Integer>root();
-                var stage = s.associate(s.own(root.thenApplyAsync(v -> s.supplier(b, work, false).get(), executor)), b);
+                var stage = s.associate(s.own(root.thenApplyAsync(v -> s.supplier(b, work).get(), executor)), b);
                 check(root.complete(67), "start hidden stage"); t = stage;
             } else {
-                var task = s.task(b, work, false); executor.execute(task); t = task;
+                var task = s.task(b, work); executor.execute(task); t = task;
             }
             s.await(entered);
             check(t.cancel(false) && !b.exited, "hidden body still live");
@@ -730,10 +788,10 @@ public class ThreadLocalProbe {
             Future<Integer> handle;
             if (cf) {
                 var root = s.<Integer>root();
-                var stage = s.associate(s.own(root.thenApplyAsync(v -> s.supplier(b, work, false).get(), executor)), b);
+                var stage = s.associate(s.own(root.thenApplyAsync(v -> s.supplier(b, work).get(), executor)), b);
                 check(root.complete(67), "start registered stage"); handle = stage;
             } else {
-                var task = s.task(b, work, false); executor.execute(task); handle = task;
+                var task = s.task(b, work); executor.execute(task); handle = task;
             }
             if (join) s.finish(); // actual worker terminated, stage known completed
             try {
@@ -760,18 +818,18 @@ public class ThreadLocalProbe {
                 key.set(67); live.installs++;
                 try {
                     entered.countDown();
-                    try { check(permission.await(s.left(), NS), "permission deadline"); }
+                    try { check(s.controlledWait(live, permission), "permission deadline"); }
                     catch (InterruptedException e) {
                         check(s.aborted, "abort before actual IE"); sawAbort[0] = true; throw e;
                     }
                     if (s.aborted) { sawAbort[0] = true; throw new Abort(); }
                     business[0] = true; throw new AssertionError("unexpected normal permission");
                 } finally { key.remove(); live.cleanups++; }
-            }, true);
+            });
             never = s.task(unused, () -> {
                 key.set(7); unused.installs++;
                 try { return 7; } finally { key.remove(); unused.cleanups++; }
-            }, false);
+            });
             executor.execute(task); s.await(entered);
             check(!task.isDone() && !never.isDone() && !live.exited && permission.getCount() == 1, "live and pending");
         }
@@ -779,6 +837,83 @@ public class ThreadLocalProbe {
         check(sawAbort[0] && !business[0] && unused.installs == 0 && unused.cleanups == 0
                 && never.isCancelled()
                 && permission.getCount() == 0, "actual abort, never-started settlement and no fabricated cleanup");
+    }
+    private static void causalCancellation(boolean cf, int mode) throws Exception {
+        var s = new Scope(); var key = new ThreadLocal<Integer>();
+        var primary = new IllegalStateException("causal control primary");
+        var b = new Body<Integer>("causal context owner");
+        var entered = new CountDownLatch(1); var closed = new CountDownLatch(1);
+        var actual = new InterruptedException[1]; var cleanup = new InterruptedException[1];
+        boolean[] absent = {false};
+        Future<?>[] handle = new Future<?>[1];
+        try (s) {
+            Callable<Integer> work = () -> {
+                key.set(67); b.installs++;
+                try {
+                    if (mode == 1) {
+                        Thread.currentThread().interrupt();
+                        try {
+                            closed.await(s.left(), NS);
+                            throw new AssertionError("earlier interruption missing");
+                        } catch (InterruptedException error) {
+                            actual[0] = error;
+                            s.independentInterrupt(b, error);
+                        }
+                    }
+                    entered.countDown();
+                    try {
+                        boolean opened = mode == 2 ? closed.await(s.left(), NS) : s.controlledWait(b, closed);
+                        check(!opened, "unexpected hold release");
+                        throw new AssertionError("hold deadline");
+                    } catch (InterruptedException error) {
+                        cleanup[0] = error;
+                        if (mode != 1) actual[0] = error;
+                        Thread.interrupted();
+                        throw actual[0];
+                    }
+                } finally {
+                    try { check(b.actor == Thread.currentThread() && key.get() == 67, "actual owner context"); }
+                    finally {
+                        key.remove(); b.cleanups++;
+                        try { absent[0] = key.get() == null; }
+                        finally { key.remove(); }
+                    }
+                }
+            };
+            if (cf) {
+                Executor executor = s.executor();
+                var root = s.<Integer>root();
+                var stage = s.associate(s.own(root.thenApplyAsync(v -> s.supplier(b, work).get(), executor)), b);
+                check(root.complete(67), "start registered continuation");
+                handle[0] = stage;
+            } else {
+                var task = s.task(b, work);
+                handle[0] = task; s.start(task);
+            }
+            s.await(entered);
+            check(handle[0].cancel(false) && !b.exited, "hidden context owner");
+            throw primary;
+        } catch (IllegalStateException error) {
+            check(error == primary, "same primary");
+            s.terminated(); failed(b, actual[0]); clean(b);
+            check(absent[0] && actual[0] != null && cleanup[0] != null && s.requested(b)
+                    && b.actor.getState() == Thread.State.TERMINATED && handle[0].isCancelled()
+                    && closed.getCount() == 1, "same owner cleanup and actual settlement");
+            Throwable[] suppressed = error.getSuppressed();
+            if (mode == 0) {
+                check(b.expectedCancellation == actual[0] && suppressed.length == 0,
+                        "known cancellation is not an independent failure");
+            } else {
+                check(b.expectedCancellation != actual[0] && suppressed.length == 1
+                        && suppressed[0].getCause() == actual[0] && suppressed[0].getSuppressed().length == 0
+                        && suppressed[0].getMessage().equals(mode == 1
+                                ? "independent interruption" : "interruption attribution unknown"),
+                        "earlier independent or unknown interruption once");
+                if (mode == 1) check(actual[0] != cleanup[0] && b.expectedCancellation == cleanup[0],
+                        "distinct earlier and teardown exceptions");
+            }
+            check(!Thread.currentThread().isInterrupted(), "controller flag clear");
+        }
     }
     private static void isolated(Action action) throws Exception {
         var task = new FutureTask<Void>(() -> { action.run(); return null; });
@@ -812,6 +947,9 @@ public class ThreadLocalProbe {
         r01(); r02(); r03(); r04();
         isolated(ThreadLocalProbe::h01); isolated(ThreadLocalProbe::h02);
         isolated(ThreadLocalProbe::h03); isolated(ThreadLocalProbe::h04);
-        h05(); h06(); pending();
+        h05(); h06();
+        for (boolean cf : new boolean[]{false, true})
+            for (int mode = 0; mode < 3; mode++) causalCancellation(cf, mode);
+        pending();
     }
 }

@@ -31,7 +31,8 @@ public class ForkJoinProbe {
     private static final class Body<T> {
         final Scope scope;
         final Callable<T> work;
-        final boolean expectedInterrupt;
+        Throwable expectedCancellation;
+        InterruptedException independentInterrupt;
         final CountDownLatch exited = new CountDownLatch(1);
         final AtomicInteger entries = new AtomicInteger();
         volatile Thread actor;
@@ -39,11 +40,13 @@ public class ForkJoinProbe {
         volatile boolean normal;
         volatile boolean admitted;
         T value;
-        Body(Scope scope, Callable<T> work, boolean expectedInterrupt) {
-            this.scope = scope; this.work = work; this.expectedInterrupt = expectedInterrupt;
+        Body(Scope scope, Callable<T> work) {
+            this.scope = scope; this.work = work;
         }
         T run() {
             actor = Thread.currentThread();
+            Body<?> previous = scope.current.get();
+            scope.current.set(this);
             try {
                 check(entries.incrementAndGet() == 1, "duplicate actual body");
                 scope.actor();
@@ -53,12 +56,15 @@ public class ForkJoinProbe {
                 return value;
             } catch (Exception | Error e) {
                 failure = e;
-                if (!(e instanceof Abort) && !(expectedInterrupt && scope.aborted && e instanceof InterruptedException))
+                if (!(e instanceof Abort) && e != expectedCancellation)
                     scope.record(this, e);
                 if (e instanceof RuntimeException runtime) throw runtime;
                 if (e instanceof Error error) throw error;
                 throw new CompletionException(e);
-            } finally { exited.countDown(); }
+            } finally {
+                if (previous == null) scope.current.remove(); else scope.current.set(previous);
+                exited.countDown();
+            }
         }
     }
     private static final class Job<T> extends RecursiveTask<T> {
@@ -81,6 +87,10 @@ public class ForkJoinProbe {
         final IdentityHashMap<ForkJoinTask<?>, Body<?>> handles = new IdentityHashMap<>();
         final List<CountDownLatch> permissions = new ArrayList<>();
         final IdentityHashMap<Body<?>, Throwable> actual = new IdentityHashMap<>();
+        final IdentityHashMap<Throwable, String> labels = new IdentityHashMap<>();
+        final ThreadLocal<Body<?>> current = new ThreadLocal<>();
+        final Set<Thread> stopActors = Collections.newSetFromMap(new IdentityHashMap<>());
+        final Set<ForkJoinTask<?>> cancelledByClose = Collections.newSetFromMap(new IdentityHashMap<>());
         final IdentityHashMap<Throwable, Throwable> joinOrigins = new IdentityHashMap<>();
         final Set<Throwable> observed = Collections.newSetFromMap(new IdentityHashMap<>());
         final Set<Throwable> uncaught = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -111,7 +121,42 @@ public class ForkJoinProbe {
                     && t.getPool() == pool && ForkJoinTask.getPool() == pool
                     && workers().stream().anyMatch(w -> w == t), "actual owned actor");
         }
-        synchronized void record(Body<?> body, Throwable e) { actual.putIfAbsent(body, e); }
+        synchronized void record(Body<?> body, Throwable e) {
+            actual.putIfAbsent(body, e);
+            labels.putIfAbsent(e, e instanceof InterruptedException
+                    ? (e == body.independentInterrupt ? "independent interruption" : "interruption attribution unknown")
+                    : "unexpected actual body failure");
+        }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
+        synchronized void requestStop(Thread actor) { stopActors.add(actor); }
+        synchronized boolean requested(Body<?> body) { return stopActors.contains(body.actor); }
+        Body<?> currentBody() {
+            Body<?> body = current.get();
+            check(body != null && body.actor == Thread.currentThread(), "actual nested body context");
+            return body;
+        }
+        // Only explicit operations in closed fixtures, with actual owned actor
+        // request provenance; never tag arbitrary exceptions in Body.run.
+        void observedCancellation(InterruptedException error) {
+            Body<?> body = currentBody();
+            if (requested(body)) body.expectedCancellation = error;
+        }
+        boolean controlledAwait(CountDownLatch gate) throws InterruptedException {
+            try { return gate.await(left(), NS); }
+            catch (InterruptedException error) { observedCancellation(error); throw error; }
+        }
+        void independentInterrupt(InterruptedException error) {
+            Body<?> body = currentBody();
+            check(!requested(body), "independent origin before owned request");
+            body.independentInterrupt = error;
+        }
+        synchronized void cancelForClose(ForkJoinTask<?> task) {
+            // cancel(true) is not a request to interrupt a ForkJoin worker.
+            if (!task.isDone() && task.cancel(true)) cancelledByClose.add(task);
+        }
         // Only a known task's recorded body error is eligible. FJT may reconstruct
         // its exception for an observer; checked adapter adds at most one wrapper.
         private static boolean matches(Throwable cause, Throwable original) {
@@ -135,7 +180,12 @@ public class ForkJoinProbe {
             catch (RuntimeException | Error e) {
                 synchronized (this) {
                     Throwable original = actual.get(handles.get(child));
-                    if (!child.isCancelled() && matches(e, original))
+                    if (e instanceof CancellationException && child.isCancelled()
+                            && cancelledByClose.contains(child)) {
+                        // Only the actual owned child's cancellation as received
+                        // at this join, not arbitrary CE from user work.
+                        currentBody().expectedCancellation = e;
+                    } else if (!child.isCancelled() && matches(e, original))
                         joinOrigins.put(e, canonical(original));
                 }
                 throw e;
@@ -148,12 +198,12 @@ public class ForkJoinProbe {
             all.removeAll(observed);
             return List.copyOf(all);
         }
-        <T> Job<T> task(Callable<T> work, boolean expectedInterrupt) {
-            var body = new Body<T>(this, work, expectedInterrupt);
+        <T> Job<T> task(Callable<T> work) {
+            var body = new Body<T>(this, work);
             var task = new Job<>(body); handles.put(task, body); return task;
         }
         Act action(Callable<Void> work) {
-            var body = new Body<Void>(this, work, false);
+            var body = new Body<Void>(this, work);
             var task = new Act(body); handles.put(task, body); return task;
         }
         void submit(ForkJoinTask<?> task) throws InterruptedException {
@@ -241,15 +291,16 @@ public class ForkJoinProbe {
             aborted = true;
             try {
                 for (ForkJoinTask<?> task : handles.keySet()) {
-                    try { if (!task.isDone()) task.cancel(true); }
+                    try { cancelForClose(task); }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("settlement", e)); }
                 }
                 try {
+                    for (Thread t : workers()) requestStop(t);
                     shutdownEmpty = pool.shutdownNow().isEmpty();
                     check(shutdownEmpty, "FJP shutdownNow always empty");
                 } catch (RuntimeException | Error e) { error = append(error, new AssertionError("shutdown", e)); }
                 for (Thread t : workers()) {
-                    try { if (t.isAlive()) t.interrupt(); }
+                    try { if (t.isAlive()) { requestStop(t); t.interrupt(); } }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("interrupt", e)); }
                 }
                 for (CountDownLatch gate : permissions) gate.countDown();
@@ -278,7 +329,7 @@ public class ForkJoinProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError("unexpected actual body failure", failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
@@ -327,7 +378,7 @@ public class ForkJoinProbe {
             } else { left = null; right = null; }
             if (!ownedHandle) handle = null;
             else if (graph.action) handle = graph.s.action(() -> { calculate(); return null; });
-            else handle = graph.s.task(this::calculate, false);
+            else handle = graph.s.task(this::calculate);
         }
         long calculate() {
             graph.s.work(); graph.s.actor();
@@ -408,7 +459,7 @@ public class ForkJoinProbe {
     private static void r02() throws Exception {
         try (var s = new Scope()) {
             var sentinel = new Sentinel("R02 original");
-            var task = s.<Integer>task(() -> { throw sentinel; }, false);
+            var task = s.<Integer>task(() -> { throw sentinel; });
             s.submit(task); s.await(task.body.exited);
             var ee = expect(ExecutionException.class, () -> s.get(task));
             var je = expect(Sentinel.class, () -> s.completedJoin(task));
@@ -423,11 +474,11 @@ public class ForkJoinProbe {
             var effect = new int[1];
             var live = s.task(() -> {
                 entered.countDown();
-                check(permission.await(s.left(), NS), "permission deadline");
+                check(s.controlledAwait(permission), "permission deadline");
                 s.work(); check(!Thread.currentThread().isInterrupted(), "cancel did not interrupt body");
                 effect[0] = 67; return 67;
-            }, false);
-            var unused = s.task(() -> 7, false);
+            });
+            var unused = s.task(() -> 7);
             check(unused.cancel(true), "before start cancel"); cancelled(s, unused);
             s.submit(live); s.await(entered);
             check(live.cancel(true), "cancel running"); cancelled(s, live);
@@ -438,8 +489,8 @@ public class ForkJoinProbe {
         }
         var s = new Scope();
         try (s) {
-            var t = s.task(() -> 67, false);
-            var rejected = s.task(() -> 7, false);
+            var t = s.task(() -> 67);
+            var rejected = s.task(() -> 7);
             s.submit(t); check(s.result(t) == 67, "normal result");
             s.pool.shutdown();
             expect(RejectedExecutionException.class, () -> s.submit(rejected));
@@ -468,7 +519,8 @@ public class ForkJoinProbe {
         @Override public boolean block() throws InterruptedException {
             scope.work(); blockCalls++;
             if (item != null) return true;
-            check(cache(queue.poll(scope.left(), NS)), "managed poll deadline");
+            try { check(cache(queue.poll(scope.left(), NS)), "managed poll deadline"); }
+            catch (InterruptedException error) { scope.observedCancellation(error); throw error; }
             return true;
         }
         int obtain() throws InterruptedException {
@@ -481,7 +533,7 @@ public class ForkJoinProbe {
         try (var s = new Scope()) {
             var q = new ArrayBlockingQueue<Integer>(2);
             var b = new ItemBlocker(s, q);
-            var task = s.task(b::obtain, false);
+            var task = s.task(b::obtain);
             check(q.isEmpty(), "empty before actual check");
             s.submit(task); s.await(b.firstFalse);
             check(q.offer(67), "actual item offered");
@@ -493,7 +545,7 @@ public class ForkJoinProbe {
             var q = new ArrayBlockingQueue<Integer>(2);
             check(q.offer(67) && q.offer(7), "ready items");
             var b = new ItemBlocker(s, q);
-            var task = s.task(b::obtain, false);
+            var task = s.task(b::obtain);
             s.submit(task); check(s.result(task) == 67, "already ready"); s.finish();
             normal(task.body, 67);
             check(b.blockCalls == 0 && b.falseChecks == 0 && b.acquisitions == 1
@@ -525,7 +577,7 @@ public class ForkJoinProbe {
                 Arrays.stream(INPUT).parallel().map(x -> x + 1).forEachOrdered(ordered::add);
                 check(ordered.equals(mapped), "ordered actions");
                 return ordered;
-            }, false);
+            });
             s.submit(driver); var result = s.result(driver); s.finish();
             normal(driver.body, mapped); check(result.equals(mapped), "actual driver result");
         }
@@ -536,7 +588,7 @@ public class ForkJoinProbe {
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.await(new CountDownLatch(0)));
             check(!Thread.currentThread().isInterrupted(), "pending checkpoint");
-            var task = s.task(() -> 67, false);
+            var task = s.task(() -> 67);
             s.submit(task); check(s.result(task) == 67, "actual result");
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.get(task));
@@ -545,7 +597,7 @@ public class ForkJoinProbe {
     }
     private static void h02() throws Exception {
         try (var s = new Scope()) {
-            var task = s.task(() -> 67, false);
+            var task = s.task(() -> 67);
             s.submit(task); check(s.result(task) == 67, "actual result"); s.finish();
             Thread worker = task.body.actor;
             Thread.currentThread().interrupt();
@@ -560,7 +612,7 @@ public class ForkJoinProbe {
                             InterruptedException[] actual) throws InterruptedException {
         entered.countDown();
         try {
-            check(!closed.await(s.left(), NS), "nonbusiness hold opened");
+            check(!s.controlledAwait(closed), "nonbusiness hold opened");
             throw new AssertionError("hold deadline");
         } catch (InterruptedException e) { actual[0] = e; throw e; }
     }
@@ -568,7 +620,7 @@ public class ForkJoinProbe {
         var s = new Scope();
         var entered = new CountDownLatch(1); var closed = new CountDownLatch(1);
         var actual = new InterruptedException[1];
-        var t = s.task(() -> hold(s, entered, closed, actual), true);
+        var t = s.task(() -> hold(s, entered, closed, actual));
         try {
             try (s) {
                 s.submit(t); s.await(entered);
@@ -587,7 +639,7 @@ public class ForkJoinProbe {
         var s = new Scope(2, false, true);
         try {
             try (s) {
-                var t = s.task(() -> 67, false);
+                var t = s.task(() -> 67);
                 s.submit(t); check(s.result(t) == 67, "actual result"); s.finish(); normal(t.body, 67);
             }
             throw new AssertionError("masked late flag");
@@ -600,7 +652,7 @@ public class ForkJoinProbe {
     private static void h05() throws Exception {
         var visible = new Scope();
         var sentinel = new Sentinel("visible");
-        var t = visible.<Integer>task(() -> { throw sentinel; }, false);
+        var t = visible.<Integer>task(() -> { throw sentinel; });
         ExecutionException[] delivered = new ExecutionException[1];
         try (visible) {
             visible.submit(t); visible.await(t.body.exited);
@@ -614,11 +666,11 @@ public class ForkJoinProbe {
         }
         var nested = new Scope();
         var nestedSentinel = new Sentinel("visible child");
-        var child = nested.<Integer>task(() -> { throw nestedSentinel; }, false);
+        var child = nested.<Integer>task(() -> { throw nestedSentinel; });
         var parent = nested.task(() -> {
             nested.fork(child);
             return (Integer) nested.workerJoin(child);
-        }, false);
+        });
         try (nested) {
             nested.submit(parent); nested.await(parent.body.exited);
             nested.get(parent);
@@ -643,7 +695,7 @@ public class ForkJoinProbe {
             } catch (InterruptedException e) {
                 check(hidden.aborted, "interrupt after abort"); throw secondary;
             }
-        }, false);
+        });
         try (hidden) {
             hidden.submit(h); hidden.await(entered);
             check(h.cancel(false) && h.body.exited.getCount() == 1, "hidden body still live");
@@ -662,14 +714,14 @@ public class ForkJoinProbe {
         boolean[] abortObserved = {false}, business = {false};
         var live = s.task(() -> {
             entered.countDown();
-            try { check(permission.await(s.left(), NS), "permission deadline"); }
+            try { check(s.controlledAwait(permission), "permission deadline"); }
             catch (InterruptedException e) {
                 check(s.aborted, "abort before IE"); abortObserved[0] = true; throw e;
             }
             if (s.aborted) { abortObserved[0] = true; return null; } // abort policy, not business result
             business[0] = true; throw new AssertionError("unexpected normal release");
-        }, true);
-        var unused = s.task(() -> 67, false);
+        });
+        var unused = s.task(() -> 67);
         try (s) {
             s.submit(live); s.await(entered);
             check(live.body.exited.getCount() == 1 && !live.isDone() && !unused.isDone()
@@ -679,6 +731,96 @@ public class ForkJoinProbe {
         check(s.shutdownEmpty && s.aborted && permission.getCount() == 0
                 && abortObserved[0] && !business[0] && live.isCancelled() && unused.isCancelled(),
                 "abort and explicit settlement independent of empty shutdownNow");
+    }
+    private static void causalCancellation(int mode) throws Exception {
+        var s = new Scope();
+        var primary = new IllegalStateException("causal control primary");
+        var unrelated = new CancellationException("unassociated body cancellation");
+        var entered = new CountDownLatch(1);
+        var closed = new CountDownLatch(1);
+        var actual = new InterruptedException[1];
+        var cleanup = new InterruptedException[1];
+        boolean[] finallyRan = {false};
+        var task = s.<Integer>task(() -> {
+            try {
+                if (mode == 1) {
+                    Thread.currentThread().interrupt();
+                    try {
+                        closed.await(s.left(), NS);
+                        throw new AssertionError("earlier interruption missing");
+                    } catch (InterruptedException error) {
+                        actual[0] = error;
+                        s.independentInterrupt(error);
+                    }
+                }
+                entered.countDown();
+                try {
+                    boolean opened = mode == 2 ? closed.await(s.left(), NS)
+                            : s.controlledAwait(closed);
+                    check(!opened, "unexpected hold release");
+                    throw new AssertionError("hold deadline");
+                } catch (InterruptedException error) {
+                    cleanup[0] = error;
+                    if (mode != 1) actual[0] = error;
+                    Thread.interrupted();
+                    if (mode == 3) throw unrelated;
+                    throw actual[0];
+                }
+            } finally { finallyRan[0] = true; }
+        });
+        try (s) {
+            s.submit(task); s.await(entered);
+            check(task.cancel(false) && task.body.exited.getCount() == 1, "hidden body");
+            throw primary;
+        } catch (IllegalStateException error) {
+            check(error == primary, "same primary");
+            s.terminated(); failed(task.body, mode == 3 ? unrelated : actual[0]);
+            check(finallyRan[0] && actual[0] != null && cleanup[0] != null
+                    && s.requested(task.body) && task.isCancelled() && closed.getCount() == 1,
+                    "actual body and worker settlement");
+            Throwable[] suppressed = error.getSuppressed();
+            if (mode == 0) {
+                check(task.body.expectedCancellation == actual[0] && suppressed.length == 0,
+                        "known cancellation is not an independent failure");
+            } else {
+                Throwable distinct = mode == 3 ? unrelated : actual[0];
+                String label = mode == 1 ? "independent interruption"
+                        : mode == 2 ? "interruption attribution unknown" : "unexpected actual body failure";
+                check(task.body.expectedCancellation != distinct && suppressed.length == 1
+                        && suppressed[0].getCause() == distinct && suppressed[0].getSuppressed().length == 0
+                        && suppressed[0].getMessage().equals(label), "distinct or unknown actual failure once");
+                if (mode == 1) check(actual[0] != cleanup[0] && task.body.expectedCancellation == cleanup[0],
+                        "distinct earlier and teardown exceptions");
+            }
+            check(!Thread.currentThread().isInterrupted(), "controller flag clear");
+        }
+    }
+    private static void cancelledChildJoin() throws Exception {
+        var s = new Scope();
+        var primary = new IllegalStateException("join controller primary");
+        var entered = new CountDownLatch(1); var joining = new CountDownLatch(1);
+        var closed = new CountDownLatch(1);
+        var actual = new InterruptedException[1];
+        var child = s.task(() -> hold(s, entered, closed, actual));
+        var parent = s.task(() -> {
+            s.fork(child);
+            joining.countDown();
+            return (Integer) s.workerJoin(child);
+        });
+        try (s) {
+            s.submit(parent); s.await(joining); s.await(entered);
+            check(child.body.exited.getCount() == 1 && parent.body.exited.getCount() == 1,
+                    "actual child and parent pending");
+            throw primary;
+        } catch (IllegalStateException error) {
+            check(error == primary && error.getSuppressed().length == 0, "associated child cancellation not duplicate");
+            s.terminated(); failed(child.body, actual[0]);
+            check(actual[0] != null && child.body.expectedCancellation == actual[0]
+                    && child.isCancelled() && parent.isCancelled() && closed.getCount() == 1
+                    && parent.body.failure instanceof CancellationException
+                    && parent.body.expectedCancellation == parent.body.failure,
+                    "actual cancelled child and parent's associated join failure");
+        }
     }
     // Isolate deliberate controller interrupts on ordinary (non-FJP) threads.
     private static void isolated(Action action) throws Exception {
@@ -713,6 +855,8 @@ public class ForkJoinProbe {
         r01(); r02(); r03(); r04();
         isolated(ForkJoinProbe::h01); isolated(ForkJoinProbe::h02);
         isolated(ForkJoinProbe::h03); isolated(ForkJoinProbe::h04);
-        h05(); h06(); pending();
+        h05(); h06();
+        for (int mode = 0; mode < 4; mode++) causalCancellation(mode);
+        cancelledChildJoin(); pending();
     }
 }
