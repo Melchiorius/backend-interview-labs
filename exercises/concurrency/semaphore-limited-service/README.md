@@ -13,7 +13,7 @@
 - При любом завершении `execute()` — нормальном или исключительном — полученное разрешение возвращается.
 - Если поток прерван во время ожидания разрешения, `call()` завершается `InterruptedException`, не выполняя `execute()` и не возвращая разрешения, которого не получил.
 
-**Нужные понятия:** `Semaphore.acquire/release` и `finally` разобраны в [статье](../../../knowledge/03-concurrency/semaphore.md). `InterruptedException` означает прерывание операции, которая допускает прерывание. Для тестов используются JUnit Jupiter (проверки результата), Mockito (подставной Gateway), `Thread` (запуск рабочих участников) и `CountDownLatch` (ожидание наступления события). Отдельные подробные статьи о последних механизмах будут добавлены по мере развития базы.
+**Нужные понятия:** `Semaphore.acquire/release` и `finally` разобраны в [статье](../../../knowledge/03-concurrency/semaphore.md). `InterruptedException` означает прерывание операции, которая допускает прерывание. Для тестов используются JUnit Jupiter (проверки результата), Mockito (подставной Gateway), [`Thread`](../../../knowledge/03-concurrency/threads.md) (запуск рабочих участников) и [`CountDownLatch`](../../../knowledge/03-concurrency/countdown-latch.md) (ожидание наступления события).
 
 ## Файлы
 

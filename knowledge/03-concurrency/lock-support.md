@@ -2,7 +2,7 @@
 
 **Java SE 21, без preview · Middle, дополнительные нюансы Middle+.** [Принятый план PK01–45](../../docs/plans/CON-PARK.md). Предпосылки: [THREAD](threads.md), [JMM](java-memory-model.md), [VOLATILE](volatile.md), [ATOM](atomics.md), [LOCK](locks.md).
 
-Представим поток, который должен обработать результат другого потока, но пока данных нет. Вместо непрерывного чтения флага можно дать ему возможность приостановить выполнение, а при готовности результата — возможность продолжить. Для большинства прикладных задач подходят готовые синхронизаторы: защёлка, очередь, Condition, Future. LockSupport — более низкоуровневый инструмент построения таких протоколов. Он отвечает за возможность ожидания/возобновления конкретного потока, но не определяет, когда результат готов, кто владеет ресурсом и как передать данные.
+Представим поток, который должен обработать результат другого потока, но пока данных нет. Вместо непрерывного чтения флага можно дать ему возможность приостановить выполнение, а при готовности результата — возможность продолжить. Для большинства прикладных задач подходят готовые синхронизаторы: [защёлка](countdown-latch.md), [очередь](blocking-queues.md), [Condition](locks.md), [Future](futures.md). LockSupport — более низкоуровневый инструмент построения таких протоколов. Он отвечает за возможность ожидания/возобновления конкретного потока, но не определяет, когда результат готов, кто владеет ресурсом и как передать данные.
 
 В примерах ниже используются обычные платформенные потоки (platform threads). **Permit** (разрешение на продолжение), предикат готовности, статус прерывания и завершение потока — четыре разных понятия.
 
@@ -293,7 +293,7 @@ Marker может быть установлен даже вне park, поэто
 
 OneShotGate не годится автоматически для многократных событий, нескольких writers или очереди readers. Два producer могут одновременно менять payload; volatile ready не сделает переходы состояния единым атомарным commit. Несколько уведомлений одному потоку до потребления не означают несколько событий. Unpark неверного reader может позволить продолжение чужого ожидания, оставив нужный reader без сигнала. Нужен атомарный учёт состояний/обязательств и выбор адресата, часто готовая очередь, Semaphore, Condition или другой synchronizer. Для смены поколений требуется новый протокол, не простое обнуление ready. Пример FIFO lock в документации LockSupport строит собственную очередь; FIFO не является обещанием park/unpark.
 
-Не выводим fairness, точный порядок возвратов, физическое блокирование, latency или throughput из permit model. LockSupport принимает Thread; runnable здесь только platform threads, выводов о carrier/pinning virtual threads Java21 или другой версии нет. AQS/Unsafe, реализация native park, очереди ОС, layout и fence mapping за рамками статьи, новых I/implementation assertions нет. Thread dump полезен для поиска места ожидания, но сам по себе не доказывает deadlock или расход permit.
+Не выводим fairness, точный порядок возвратов, физическое блокирование, latency или throughput из permit model. LockSupport принимает Thread; runnable здесь только platform threads, выводов о carrier/pinning нет; границы Java21 рассмотрены в [CON-VIRTUAL](virtual-threads.md). AQS/Unsafe, реализация native park, очереди ОС, layout и fence mapping за рамками статьи, новых I/implementation assertions нет. Thread dump полезен для поиска места ожидания, но сам по себе не доказывает deadlock или расход permit; см. [диагностику нарушений прогресса](failures.md).
 
 ## 7. Практика, проверяемые утверждения и очистка
 
@@ -322,7 +322,7 @@ OneShotGate не годится автоматически для многокр
 - E07 [SEM](semaphore.md), [EX-CON-SEM-01](../../exercises/concurrency/semaphore-limited-service/README.md), [legacy queue test](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java) — intent vs actual admission, не новый exercise.
 - E08 [ATOM runner](../../examples/concurrency/atomics/README.md), [RWLOCK runner](../../examples/concurrency/rwlocks/README.md), [Java-build](../../.github/workflows/java-build.yml) — finite API controls и интеграция отдельного verify step.
 
-Не утверждаем отсутствие косвенных park в этих JDK-вызовах. Не дублируем их runner, не начинаем CON-QUEUE/EXEC/FUTURE/FORKJOIN/TLOCAL/VIRTUAL/FAILURES. Только собственный target API и выбранные проверки.
+Не утверждаем отсутствие косвенных park в этих JDK-вызовах. Не дублируем их runner. Подробности см. в [CON-QUEUE](blocking-queues.md), [CON-EXEC](executors.md), [CON-FUTURE](futures.md), [CON-FORKJOIN](fork-join.md), [CON-TLOCAL](thread-local.md), [CON-VIRTUAL](virtual-threads.md) и [CON-FAILURES](failures.md); здесь только контракт LockSupport и выбранные проверки.
 
 ## Источники и пределы
 

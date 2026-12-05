@@ -22,7 +22,9 @@ flowchart TD
     D --> E["VT A продолжает на доступном carrier"]
     classDef initial fill:#e2e8f0,stroke:#64748b,color:#1e293b,font-size:13px;
     classDef active fill:#dcfce7,stroke:#15803d,color:#14532d,font-size:13px;
-    class A,B,D initial;
+    classDef waiting fill:#fef3c7,stroke:#b45309,color:#78350f,font-size:13px;
+    class A,D initial;
+    class B waiting;
     class C,E active;
 ```
 
@@ -139,9 +141,9 @@ flowchart TD
     D --> E["После shutdown: если set пуст, tryTerminate"]
     A --> F["Реальный body exit / Thread termination отдельно"]
     classDef initial fill:#e2e8f0,stroke:#64748b,color:#1e293b,font-size:13px;
-    classDef risk fill:#fef3c7,stroke:#b45309,color:#78350d,font-size:13px;
+    classDef waiting fill:#fef3c7,stroke:#b45309,color:#78350f,font-size:13px;
     class A,F initial;
-    class B,C,D,E risk;
+    class B,C,D,E waiting;
 ```
 
 В [L104–177](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/concurrent/ThreadPerTaskExecutor.java#L104-L177) tryTerminate использует threads.isEmpty при SHUTDOWN; shutdownNow прерывает учтённые потоки, если executor ещё не terminated, и возвращает пустой список. Отсюда **условный риск учёта**: отмена может убрать живого actor из множества, а дальнейшая остановка executor может не прервать этот actor. Это статический анализ конкретного исходника, не универсальная семантика ExecutorService и не доказательство бага на установленном update JDK. Контракт termination не следует переопределять как «любой набор Future завершён». Не требуем наблюдать преждевременное termination на runtime; не считаем пустой список shutdownNow доказательством отсутствия работы. Не переносим логику TPE drained queue на per-task executor.
@@ -299,7 +301,7 @@ ShutdownOnSuccess не равен anyOf: anyOf может завершиться
 
 join ждёт завершения всех запущенных subtasks **или shutdown scope**. joinUntil(Instant) может выбросить TimeoutException/InterruptedException; само истечение времени ожидания не доказывает отмену или выход всех sibling. Явный shutdown доступен owner или потоку, содержащемуся в scope; запрещает новые запуски и прерывает незавершённые потоки, кроме самого вызывающего shutdown, может разбудить owner раньше окончания тел. Явный shutdown не свидетельствует об успехе всех subtasks; при all-results policy проверяют реальные успешные состояния. Не считаем успешный возврат join после shutdown подтверждением окончания каждой фактической подзадачи.
 
-close инициирует shutdown при необходимости и ждёт окончания фактических потоков. Если owner прерывается во время закрытия, продолжает ожидание и восстанавливает interrupt status согласно SE21 API. После закрытия возможна ошибка структуры, в том числе если owner не предпринял попытку join/joinUntil после fork; это не правило, что любая неуспешная попытка join сама вызывает такую ошибку close. Эта структура упрощает владение lifetime, но close не даёт жёсткой верхней границы ожидания некооперативного тела. Timeout на joinUntil не делает закрытие гарантированно bounded. Здесь не демонстрируем зависание и не компилируем preview; общая обработка отказов — отдельная тема.
+close инициирует shutdown при необходимости и ждёт окончания фактических потоков. Если owner прерывается во время закрытия, продолжает ожидание и восстанавливает interrupt status согласно SE21 API. После закрытия возможна ошибка структуры, в том числе если owner не предпринял попытку join/joinUntil после fork; это не правило, что любая неуспешная попытка join сама вызывает такую ошибку close. Эта структура упрощает владение lifetime, но close не даёт жёсткой верхней границы ожидания некооперативного тела. Timeout на joinUntil не делает закрытие гарантированно bounded. Здесь не демонстрируем зависание и не компилируем preview; анализ нарушений прогресса — в [CON-FAILURES](failures.md).
 
 Источники: [StructuredTaskScope](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/StructuredTaskScope.html), [Subtask](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/StructuredTaskScope.Subtask.html), [ShutdownOnFailure](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/StructuredTaskScope.ShutdownOnFailure.html), [ShutdownOnSuccess](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/StructuredTaskScope.ShutdownOnSuccess.html), [Oracle Structured Concurrency guide SE21](https://docs.oracle.com/en/java/javase/21/core/structured-concurrency.html).
 
@@ -335,7 +337,7 @@ H01–06 отдельно проверяют частный стенд: H01 — 
 
 Стабильный контракт: [Thread SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html), [Thread.Builder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.Builder.html), [Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html), [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html), [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html), [CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html), [Semaphore](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html), [ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html), [InheritableThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/InheritableThreadLocal.html), [JLS §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5).
 
-[План CON-VIRTUAL](../../docs/plans/CON-VIRTUAL.md) содержит полные loci источников и ограничения доступа. [Baeldung](https://www.baeldung.com/java-virtual-thread-vs-thread), [Chernyshov](https://viacheslavchernyshov.github.io/java-interview-questions-and-answers/questions/09-multithreading/22-what-are-virtual-threads-in-java-21/), [alxkm](https://github.com/alxkm/java-concurrency-interview/blob/main/questions/11-virtual-threads.md) помогают определить вопросы, но не являются нормативными; не принимаем их фиксированные оценки стека/worker, универсальное unmount или перенос поздних preview API в Java21. Прямой доступ JEP/JBS ограничен на G1, официальные альтернативы указаны выше; B/C mutable, registry gaps сохраняются, no prevalence. I-P/I-E только выбранные pinned paths; внутренний scheduler/continuations, общий FAILURES, framework migration, benchmark и статус SC/SV вне SE21 за пределами темы.
+[План CON-VIRTUAL](../../docs/plans/CON-VIRTUAL.md) содержит полные loci источников и ограничения доступа. [Baeldung](https://www.baeldung.com/java-virtual-thread-vs-thread), [Chernyshov](https://viacheslavchernyshov.github.io/java-interview-questions-and-answers/questions/09-multithreading/22-what-are-virtual-threads-in-java-21/), [alxkm](https://github.com/alxkm/java-concurrency-interview/blob/main/questions/11-virtual-threads.md) помогают определить вопросы, но не являются нормативными; не принимаем их фиксированные оценки стека/worker, универсальное unmount или перенос поздних preview API в Java21. Прямой доступ JEP/JBS ограничен на G1, официальные альтернативы указаны выше; B/C mutable, registry gaps сохраняются, no prevalence. I-P/I-E только выбранные pinned paths; внутренний scheduler/continuations, [FAILURES](failures.md), framework migration, benchmark и статус SC/SV вне SE21 за пределами темы.
 
 > [!note]- Карта соответствия VT01–49
 > P0 — обязательное самостоятельное объяснение, P1 — существенная граница, P2 — специальные вопросы. Ссылка на практику не означает её выполнение.
