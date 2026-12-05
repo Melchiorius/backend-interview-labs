@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 IN PROGRESS (A04.1–A04.4 complete), A05–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 IN PROGRESS (A04.1–A04.5 complete), A05–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A04.5:** CON-MONITOR article L250–306 I09/I10 guarded suspension, while/if and mixed waiters; plan MO26–29/40 and MO19/30 components. First unread substantive250; MO01–18/20–25/35–37 OK; MO19/30/32/39/41 partial. [A04.4](A04.4.md).
+- **Следующий курсор A04.6:** CON-MONITOR article L307–350 timed guarded wait, MO31/MO30; exact TimedMessage L312–346, System.nanoTime21/Object21/JLS17.2.1. First unread substantive307; MO01–29/35–37/40 OK; MO30/32/39/41 partial. [A04.5](A04.5.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -16,7 +16,7 @@
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | COMPLETE WITH FINDING — PASS bounded; 34/34 (31 OK / 3 BOUND), full verify PASS, E01–03 3/3, fresh C 3 publishers, 1 P2 OPEN |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | COMPLETE — A03.12 PASS bounded, 40/40 theory (37 OK/3 BOUND), LT01–08/11 fences (3 Java compiled/9 sequential JVM, 8 text), 40/40 relative occurrences, E01–05 5/5, fresh C 3 publishers; P2 N01 OPEN |
-| A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | IN PROGRESS — A04.4, 27/43 OK, MO19/30/32/39/41 partial, 7/10 fences (3 Java compiled/6 prior sequential JVM,4 text) |
+| A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | IN PROGRESS — A04.5, 33/43 OK, MO30/32/39/41 partial, 8/10 fences (4 Java compiled/6 prior sequential JVM +3 mixed adapter JVM,4 text) |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
 | A06 | CON-LOCK | 154 | 431 | 48 (39/6/3) | 9 | locks | NOT STARTED |
 | A07 | CON-ATOM | 171 | 344 | 50 (41/6/3) | 3 | atomics | NOT STARTED |
@@ -35,7 +35,7 @@
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
 | Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 3/19 audited (A01 CHANGES; A02/A03 PASS bounded with P2 OPEN) |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 139/877 rows имеют содержательный theory verdict (128 OK / 10 BOUND / 1 DEPTH), 738 pending; DEPTH не PASS; 3/19 topic audits complete with findings (A01 CHANGES; A02/A03 PASS bounded, P2 OPEN), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 145/877 rows имеют содержательный theory verdict (134 OK / 10 BOUND / 1 DEPTH), 732 pending; DEPTH не PASS; 3/19 topic audits complete with findings (A01 CHANGES; A02/A03 PASS bounded, P2 OPEN), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -77,6 +77,7 @@
 | A04.2 | article L95–162 I04/I02/I03, MO03/05–12, JLS14.19/17.1/17.4/3.10.5/5.1.7, exact MonitorExit compile/3 sequential JVM and boundary adapter, 8 relative occurrences | 14/43 MO,126/877 overall, MO37/39 partial, no new finding; next A04.3 | [A04.2](A04.2.md) |
 | A04.3 | article L163–217, I05/I06, direct JLS17.2/3 and Object/Thread21, pinned I-O source, actual text fence, scoped THREAD reuse | 21/43 MO,133/877 overall, MO19/20/32/39/41 partial, no new finding, local NOT RUN; next A04.4 | [A04.3](A04.3.md) |
 | A04.4 | L218–248/I07–08, direct JLS17.2.1–4/Object/Thread21, abstract non-loss/competition/lost-signal traces, text fence and THREAD link; A04.3 direct-source evidence clarified/rechecked | 27/43 MO,139/877 overall, MO19/30/32/39/41 partial, no new finding, local NOT RUN; next A04.5 | [A04.4](A04.4.md) |
+| A04.5 | L250–306/I09–10, JLS17.2/17.4/Object21, same-guard HB, legal if/wrong-waiter traces, actual queue, exact GuardedMessage +3 bounded adapter JVM | 33/43 MO,145/877 overall, MO30/32/39/41 partial, no new finding; next A04.6 | [A04.5](A04.5.md) |
 
 ## Независимость, findings, ограничения
 
