@@ -175,6 +175,7 @@ public class LockProbe {
                         depth(lock, 1);
                         check(!Thread.holdsLock(lock), "explicit != intrinsic");
                         var sentinel = new IllegalStateException("sentinel");
+                        boolean caught = false;
                         try {
                             lock.lock();
                             try { depth(lock, 2); throw sentinel; }
@@ -182,7 +183,9 @@ public class LockProbe {
                         } catch (IllegalStateException e) {
                             check(e == sentinel, "same failure");
                             depth(lock, 1);
+                            caught = true;
                         }
+                        check(caught, "guarded sentinel must escape inner scope");
                         preinterrupt(lock, 1);
                         lock.lock();
                         try {
@@ -399,6 +402,8 @@ public class LockProbe {
 
     record TimedResult(boolean ready, int value, int calls, long elapsed) {}
     // This helper starts its budget after acquisition; acquisition has its own scenario deadline.
+    // Ready and expired branches do not call await or consume pending interrupt.
+    // False with a positive remainder calls interruptible awaitNanos; outer acquisition is separate.
     static TimedResult ownedWait(ReentrantLock l, Condition c, boolean ready, long budget)
             throws InterruptedException {
         depth(l, 1);
@@ -477,6 +482,7 @@ public class LockProbe {
         var scope = new Scope();
         var sentinel = new IllegalStateException("worker sentinel");
         var secondary = new IllegalArgumentException("cleanup peer sentinel");
+        var guard = new ReentrantLock();
         AssertionError primary = null;
         try {
             try (scope) {
@@ -490,7 +496,16 @@ public class LockProbe {
                     });
                     scope.await(ready);
                 }
-                Child broken = scope.start("failure", () -> { throw sentinel; });
+                Child broken = scope.start("guarded failure", () -> {
+                    take(scope, guard);
+                    try {
+                        depth(guard, 1);
+                        throw sentinel;
+                    } finally {
+                        guard.unlock();
+                        depth(guard, 0);
+                    }
+                });
                 try { scope.join(broken); }
                 catch (AssertionError e) { primary = e; throw e; }
                 throw new AssertionError("masked child failure");
@@ -505,6 +520,39 @@ public class LockProbe {
                 check(suppressed.length == 0, "duplicate reported failure");
             }
             allTerminated(scope, secondaryFailure ? 2 : 1);
+            check(!guard.isLocked(), "actual child finally released guard");
+            try (var reacquire = new Scope()) {
+                take(reacquire, guard);
+                try { depth(guard, 1); }
+                finally { guard.unlock(); }
+                depth(guard, 0);
+            }
+        }
+    }
+
+    static void ownedWaitPreinterruptControl() throws InterruptedException {
+        try (var scope = new Scope()) {
+            var lock = new ReentrantLock();
+            Condition condition = lock.newCondition();
+            take(scope, lock); // outer acquisition precedes injection
+            try {
+                Thread.currentThread().interrupt();
+                TimedResult yes = ownedWait(lock, condition, true, 0);
+                check(yes.ready() && yes.value() == 67 && yes.calls() == 0
+                        && Thread.currentThread().isInterrupted(), "ready branch preserves pending flag");
+                check(Thread.interrupted(), "clear deliberately injected ready flag");
+                Thread.currentThread().interrupt();
+                TimedResult expired = ownedWait(lock, condition, false, 0);
+                check(!expired.ready() && expired.calls() == 0
+                        && Thread.currentThread().isInterrupted(), "expired branch preserves pending flag");
+                check(Thread.interrupted(), "clear deliberately injected expired flag");
+                long budget = Math.min(TimeUnit.SECONDS.toNanos(1), remaining(scope));
+                Thread.currentThread().interrupt();
+                expect(InterruptedException.class, () -> ownedWait(lock, condition, false, budget));
+                check(!Thread.currentThread().isInterrupted(), "actual awaitNanos clears pending flag");
+                depth(lock, 1);
+            } finally { lock.unlock(); }
+            depth(lock, 0);
         }
     }
 
@@ -570,6 +618,7 @@ public class LockProbe {
         r01(); r02(); r03(); r04(); r05();
         failureControl(false); failureControl(true);
         try (var scope = new Scope()) {
+            scope.join(scope.start("owned wait preinterrupt control", LockProbe::ownedWaitPreinterruptControl));
             scope.join(scope.start("await interrupt control", LockProbe::interruptionControl));
             scope.join(scope.start("completed join control", LockProbe::completedJoinControl));
             scope.join(scope.start("late cleanup control", () -> lateCleanupControl(false)));

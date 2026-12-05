@@ -87,7 +87,7 @@ final class Inventory {
 
 ### 1.3. I02. Публикация через write → read (RW-03)
 
-У `ReadWriteLock` есть важная гарантия памяти: эффекты синхронизации операций associated `writeLock`, определённые интерфейсом `Lock`, распространяются и на associated `readLock`. Поэтому успешное приобретение read lock видит обновления, выполненные до предшествующего освобождения write lock. Для write lock действуют обычные правила успешных lock/unlock из `Lock`. Не следует из этого делать вывод, что два read lock синхронизируют друг друга, что неудачная попытка захвата публикует данные или что отдельный несвязанный guard создаёт нужный порядок.
+У `ReadWriteLock` есть важная гарантия памяти: эффекты синхронизации операций associated `writeLock`, определённые интерфейсом `Lock`, распространяются и на associated `readLock`. Поэтому успешное приобретение read lock видит обновления, выполненные до предшествующего освобождения write lock. Для write lock действуют обычные правила успешных lock/unlock из `Lock`. Не следует из этого делать вывод, что два read lock синхронизируют друг друга, что неудачная попытка захвата публикует данные или что отдельный несвязанный guard создаёт нужный порядок. Например, для одной пары W/R: A под W пишет x=67 → (PO) полностью освобождает W → (гарантия ReadWriteLock/Lock) B успешно получает associated R → (PO) читает x. При отсутствии иных записей HB даёт 67. Failed acquisition, failed release и reentrant lock/unlock не обязаны давать дополнительные эффекты памяти по Lock; это не замена полному освобождению W и новому захвату R другим участником.
 
 Успешные действия блокировки дают отношение порядка/видимости; диагностические методы конкретной реализации, например `getReadLockCount()` или `isWriteLocked()`, сами по себе такого отношения не создают. Термины program order, synchronizes-with и happens-before разобраны в [CON-JMM](java-memory-model.md); полный контракт `Lock` и безопасное освобождение — в [CON-LOCK](locks.md).
 
@@ -267,7 +267,7 @@ final class RefreshableValue {
 | `getWriteHoldCount()` | Write holds текущего потока. |
 | `isWriteLocked()` | Удерживает ли W какой-либо поток. |
 | `isWriteLockedByCurrentThread()` | Удерживает ли W текущий поток. |
-| `getOwner()` | Защищённый диагностический метод для writer-owner. |
+| `getOwner()` | Защищённый диагностический метод для writer-owner; для вызывающего, не владеющего W, best-effort оценка текущего состояния, может вернуть null даже при ожидающих захвата потоках. |
 | `getQueuedReaderThreads()`, `getQueuedWriterThreads()` | Защищённые best-effort оценки очередей; элементы не упорядочены. |
 
 Между диагностическим чтением и последующим действием состояние может измениться. Например, `if (!isWriteLocked()) { ... }` не захватывает W и не делает следующий код защищённым. Не используйте такие методы вместо lock acquisition.
@@ -280,8 +280,8 @@ final class RefreshableValue {
 
 - вызывать `await`, `signal` и `signalAll` нужно, удерживая W; иначе будет `IllegalMonitorStateException`;
 - `await` освобождает write lock и перед возвратом снова захватывает его, восстанавливая прежнюю глубину W;
-- read holds независимы от write holds: Condition их не проверяет и не освобождает;
-- ожидать Condition, одновременно удерживая R, практически всегда ошибка: поток, который должен изменить предикат и разбудить ожидающего, не сможет получить W;
+- SE21 WriteLock.newCondition документирует read holds как независимые от W, которые Condition не проверяет и не освобождает; это формулировка API и предупреждение о mixed holds.
+- Для корректного протокола ждём с W-only. Не выводим из предупреждения неизбежный deadlock или гарантированное фактическое удержание глобального R в каждой реализации: в pinned OpenJDK jdk-21+35 [AQS enableWait](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/concurrent/locks/AbstractQueuedSynchronizer.java#L1556-L1575) сохраняет полный state и вызывает release(savedState), а [RRWL Sync.tryRelease](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/util/concurrent/locks/ReentrantReadWriteLock.java#L370-L381) вычитает releases из комбинированного state. Это I, а не новый переносимый контракт; bookkeeping mixed holds требует отдельного анализа. Это не обещание корректности mixed-hold await и не runtime свидетельство; не экспериментируем с таким ожиданием. См. [WriteLock SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.WriteLock.html).
 - ожидающие потоки сигнализируются в FIFO-порядке, но порядок повторного захвата W после пробуждения определяется политикой RRWL: в non-fair режиме не специфицирован, в fair режиме предпочтение получают дольше ожидавшие.
 
 Как и с любым `Condition`, ожидание строится вокруг предиката в цикле `while`, а не вокруг одного `if`: пробуждение само по себе не означает, что условие уже истинно. Полная семантика ожидания, interrupt и `Condition`-очередей разобрана в [CON-LOCK](locks.md); здесь важно не переносить Condition write lock на read lock или StampedLock.
@@ -306,7 +306,7 @@ Stamp — **capability для состояния блокировки**, а не
 
 Timed/interruptible варианты `readLock` и `writeLock` используют соответствующий контракт `Lock`: `readLockInterruptibly()` / `writeLockInterruptibly()` могут бросить `InterruptedException`; timed `tryReadLock(time, unit)` / `tryWriteLock(time, unit)` возвращают stamp либо `0`, а при interrupt бросают исключение. Не переносите на StampedLock специальную fair policy RRWL.
 
-### 3.2. I07. Жизненный цикл stamp и освобождение (RW-29, RW-36, RW-37, RW-43, RW-44)
+### 3.2. I13. Жизненный цикл stamp и освобождение (RW-29, RW-36, RW-37, RW-43, RW-44)
 
 Для обычного R/W acquisition храните stamp вместе с текущим режимом и освобождайте его соответствующим методом:
 
@@ -320,7 +320,7 @@ Timed/interruptible варианты `readLock` и `writeLock` использу�
 
 Представление stamp конечно. Документация предупреждает, что значения могут повторно использоваться не ранее чем после года непрерывной работы; stamp, оставленный без использования или проверки дольше этого срока, может валидироваться некорректно. Stamp не криптографический токен, не долговечная версия и не замена `AtomicStampedReference` для истории изменений приложения. StampedLock после десериализации также оказывается unlocked.
 
-`tryUnlockWrite()` и `tryUnlockRead()` освобождают удерживаемый режим без передачи stamp; API описывает их как потенциально полезные для восстановления после ошибок. Это не нормальная схема `finally`: она скрывает, какой именно acquisition освобождается, и не заменяет точное отслеживание успешного захвата. `isReadLocked()`, `isWriteLocked()` и `getReadLockCount()` — диагностические снимки, не средства admission control.
+`tryUnlockWrite()` и `tryUnlockRead()` освобождают удерживаемый режим без передачи stamp; API описывает их как потенциально полезные для восстановления после ошибок. Это не нормальная схема `finally`: она скрывает, какой именно acquisition освобождается, и не заменяет точное отслеживание успешного захвата. `isReadLocked()`, `isWriteLocked()` и `getReadLockCount()` — диагностические снимки, не средства admission control. tryUnlockRead при наличии R снимает ровно один read hold и возвращает true, без R — false; не освобождает все R. tryUnlockWrite возвращает true при фактическом освобождении W, иначе false.
 
 ### 3.3. I13. Lock views (RW-38)
 
@@ -390,12 +390,12 @@ Validation проверяет, не приобретался ли write lock э�
 Аналитическая последовательность:
 
 ~~~text
-reader: tryOptimisticRead → validate == true
-writer:                         writeLock → x=66, y=1 → unlockWrite
-reader:                                                   читает x и y
+1. reader: tryOptimisticRead → validate == true → x=67
+2. writer: writeLock → x=66, y=1 → unlockWrite
+3. reader: читает y=1
 ~~~
 
-Если поля прочитаны **после** validate, writer уже мог изменить их. Поэтому «сначала проверить stamp, потом читать» неверно. Нужна обратная последовательность: локальная копия → validate → использование только этой копии.
+Если поля прочитаны **после** validate, writer уже мог изменить их. Поэтому «сначала проверить stamp, потом читать» неверно. Нужна обратная последовательность: локальная копия → validate → использование только этой копии. При исходной паре (67,0) reader из схемы получает (67,1), которая не является ни исходным, ни новым согласованным состоянием (66,1).
 
 Не всякое чтение безопасно даже до validate. При конкурентной записи ссылка может быть временно несогласованной: она может оказаться `null`, массив — иметь другую длину, индекс — выйти за границы, делитель — оказаться нулём. Вызов произвольного метода может выбросить исключение, изменить состояние или отправить внешний запрос. Поздняя validation не отменит уже случившееся исключение или побочный эффект. Не выполняйте speculative traversal изменяемой map/list, не разыменовывайте непроверенную ссылку и не вызывайте callback, пока не доказана безопасность такого действия для всех промежуточных представлений.
 
@@ -446,13 +446,13 @@ reader:                                                   читает x и y
 
 Если метод не владеет всеми read holds, он не должен молча освобождать чужие или caller-owned holds. Для каждого успешного захвата требуется точный путь освобождения. После освобождения R и до получения W другой writer может изменить состояние — поэтому старое решение нельзя переносить через этот промежуток.
 
-Та же логика для O→W: если конверсия не удалась, получить W отдельным вызовом и заново проверить условие. После W→O или R→O блокировка больше не удерживается; нельзя считать, что прежняя исключительность продолжает действовать. Если используется timeout на несколько последовательных попыток, общий бюджет строится от одного монотонного deadline (`System.nanoTime()`), а не выдаётся заново целиком на каждом retry. Даже timed acquisition не ограничивает автоматически вычисление, fallback, отмену и очистку; универсального обещания завершить всю операцию за заданное время нет.
+Та же логика для O→W: если конверсия не удалась, получить W отдельным вызовом и заново проверить условие. После W→O или R→O освобождается именно конвертированный hold; O сам не удерживает lock. Если до R→O было два R, другой R остаётся и по-прежнему исключает W; нельзя считать, что прежняя исключительность продолжает действовать. Если используется timeout на несколько последовательных попыток, общий бюджет строится от одного монотонного deadline (`System.nanoTime()`), а не выдаётся заново целиком на каждом retry. Даже timed acquisition не ограничивает автоматически вычисление, fallback, отмену и очистку; универсального обещания завершить всю операцию за заданное время нет.
 
 ### 5.3. I13. Unlock, классификаторы и диагностика (RW-29, RW-36, RW-37, RW-43, RW-44)
 
 `StampedLock.isWriteLockStamp(stamp)`, `isReadLockStamp(stamp)` и `isOptimisticReadStamp(stamp)` отвечают, к какому виду относится stamp. Это не проверка, что stamp сейчас валиден, что hold ещё жив, что он принадлежит конкретному потоку или что он уникален. `validate(stamp)` — отдельная операция с отдельным контрактом: для `0` всегда `false`; для stamp текущего удерживаемого lock — `true`; для значения, которое не получено из `tryOptimisticRead()` или locking method именно этого lock, результат не определён.
 
-`tryUnlockWrite()` / `tryUnlockRead()` могут быть полезны при восстановлении после ошибки, но не подходят для обычного cleanup: они не требуют stamp и освобождают удерживаемый режим без точного указания acquisition. `getReadLockCount()`, `isReadLocked()` и `isWriteLocked()` — только мониторинговые снимки. Как и у RRWL, их нельзя использовать для check-then-act.
+`tryUnlockWrite()` / `tryUnlockRead()` могут быть полезны при восстановлении после ошибки, но не подходят для обычного cleanup: они не требуют stamp и освобождают удерживаемый режим без точного указания acquisition. `getReadLockCount()`, `isReadLocked()` и `isWriteLocked()` — только мониторинговые снимки. Как и у RRWL, их нельзя использовать для check-then-act. В частности tryUnlockRead возвращает true только при освобождении одного R, а не всех read holds; без R — false.
 
 ## 6. Выбор механизма и границы доказательства
 
@@ -460,7 +460,7 @@ reader:                                                   читает x и y
 
 | Ситуация | Что рассмотреть | Почему |
 |---|---|---|
-| Короткая критическая секция, много записи, сложный изменяемый граф или Condition | `synchronized` / `ReentrantLock` | Проще один исключительный guard; меньше режимов и lifecycle. |
+| Короткая критическая секция, много записи или сложный изменяемый граф | `synchronized` / `ReentrantLock` | Проще один исключительный guard; monitor wait/notify для одного wait set, explicit Condition через Lock.newCondition у ReentrantLock (или RRWL W, если действительно нужна пара R/W) для отдельных wait sets. |
 | Долгие read-only операции, много чтений, редкие записи, один общий инвариант | `ReadWriteLock` / RRWL | Читатели могут быть совместимы; writer по-прежнему эксклюзивен. |
 | Небольшой набор простых полей, короткое чтение, можно безопасно скопировать примитивы и проверить stamp | `StampedLock` optimistic read | Читатель не удерживает R при успешной validation; требуется аккуратный fallback. |
 | Читатели должны получать готовую неизменяемую версию, а writer заменяет её целиком | Immutable snapshot + подходящая публикация (`volatile`/`AtomicReference`) | Не нужно держать read lock во время использования версии; см. [CON-ATOM](atomics.md), [CON-VOLATILE](volatile.md). |
@@ -477,13 +477,13 @@ Read-write lock не обязан выигрывать у простого mutex
 2. **Аналитическое расписание** — допустимый порядок действий, показывающий, почему read-to-write upgrade блокируется или почему после release/reacquire надо перепроверить условие.
 3. **Наблюдение runner** — конкретные вызовы API в конкретном запуске.
 
-План R01–R03 для [компактной практики](../../docs/plans/CON-RWLOCK.md) предусматривает один поток и конечные scripted call sequences: RRWL reentrancy/downgrade/release, StampedLock copy-before-validate/fallback и матрицу конверсий. Такой сценарий проверяет результаты последовательности API-вызовов, но **не** наблюдает реальное перекрытие двух reader-потоков, fairness очереди, поведение планировщика, tearing, все JMM executions или универсальную прогресс-гарантию. I01–I15 в статье — аналитические случаи, а не 15 измерений. Практика не должна расширяться worker/gate/join только ради демонстрации совместимости readers без отдельного решения координатора.
+[Реализованная практика R01–R03](../../examples/concurrency/rwlocks/README.md) по [принятому G1](../../docs/plans/CON-RWLOCK.md) использует один поток и конечные scripted call sequences: RRWL reentrancy/downgrade/release, StampedLock copy-before-validate/fallback и матрицу конверсий. Такой сценарий проверяет результаты последовательности API-вызовов, но **не** наблюдает реальное перекрытие двух reader-потоков, fairness очереди, поведение планировщика, tearing, все JMM executions или универсальную прогресс-гарантию. I01–I15 в статье — аналитические случаи, а не 15 измерений. Практика не должна расширяться worker/gate/join только ради демонстрации совместимости readers без отдельного решения координатора. В текущей практике усилены проверка реального sentinel и освобождения, наблюдение маршрута fallback и удержания R, отдельные проверки mode/state. В verify.sh четыре конечных локальных мутанта (early unlock, always-R, no-R, O→W mislabel) проверяются по конкретным отказам, а не по timeout. Для неожиданного ненулевого stamp учитывают полученную capability до отказа и попытки matching cleanup; при явном unlock capability снимают с учёта до вызова, чтобы close не повторял тот же unlock после ошибки. Retirement не подтверждает фактического освобождения. Последние два случая — аналитический учёт failure path, не эксперименты с недействительными stamps. Фактические результаты и пределы проверки — в README runner.
 
 Не проводить в этой теме искусственный blocking upgrade, бесконечные retry, sleep/poll вместо координации, forced stale/tearing outcomes, stamp recycling experiment или benchmark. Пределы важны не меньше положительного результата: отсутствие наблюдения не доказывает невозможность, а один успешный прогон не доказывает корректность всех расписаний.
 
 ## 7. Карта покрытия RW-01–48
 
-Таблица связывает каждое требование принятого G1 с точным местом статьи, аналитическим случаем, практикой и существующей опорой. `R01–R03` — согласованные сценарии 03, не результаты уже выполненного запуска. `—` означает, что отдельный runner не является доказательством этого пункта.
+Таблица связывает каждое требование принятого G1 с точным местом статьи, аналитическим случаем, практикой и существующей опорой. `R01–R03` — реализованные сценарии и только указанные части контрактов, а не утверждение о новом запуске на произвольном HEAD. Реальные результаты и ограничения зафиксированы в [COVERAGE](../../docs/COVERAGE.md). `—` означает, что отдельный runner не является доказательством этого пункта.
 
 | ID | Приоритет | Место статьи | I | R | E |
 |---|---|---|---|---|---|
@@ -497,25 +497,25 @@ Read-write lock не обязан выигрывать у простого mutex
 | RW-08 | P0 | §2.4 | I04 | R01 | E01 |
 | RW-09 | P0 | §2.4 | I04 | R01 | E01 |
 | RW-10 | P0 | §2.4 | I04 | R01 | E01 |
-| RW-11 | P0 | §2.5 | I05 | R01 | E01 |
-| RW-12 | P0 | §2.5 | I05 | R01 | E01 |
-| RW-13 | P0 | §2.5 | I05 | R01 | E01 |
+| RW-11 | P0 | §2.5 | I05 | R01 (flag, без contention) | E01 |
+| RW-12 | P0 | §2.5 | I05 | R01 (совместимые hold counts) | E01 |
+| RW-13 | P0 | §2.5 | I05 | R01 (неконкурентный try; не fair contention) | E01 |
 | RW-14 | P0 | §2.6 | I06 | R01 | E01, E04 |
 | RW-15 | P0 | §2.6 | I06 | R01 | E01 |
-| RW-16 | P0 | §2.7 | I06 | R01 | E01 |
-| RW-17 | P0 | §2.7 | I06 | R01 | E01 |
+| RW-16 | P0 | §2.7 | I06 | R01 (W Condition signal без await) | E01 |
+| RW-17 | P0 | §2.7 | I06 | R01 (R newCondition UOE) | E01 |
 | RW-18 | P0 | §3.1 | I07 | R02 | E03 |
 | RW-19 | P0 | §3.1 | I07 | — | E03 |
 | RW-20 | P0 | §3.1 | I07 | R02, R03 | E01 |
-| RW-21 | P0 | §3.1 | I07 | R02 | E01 |
+| RW-21 | P0 | §3.1 | I07 | R02 (обычный try/0; не timed/IE) | E01 |
 | RW-22 | P0 | §4.1 | I08 | R02 | E03 |
 | RW-23 | P0 | §4.1 | I08 | R02 | E02, E03 |
-| RW-24 | P0 | §4.1–4.2 | I08 | R02 | E02 |
+| RW-24 | P0 | §4.1–4.2 | I08, I09 | R02 (scripted invalidation; не смешанная пара) | E02 |
 | RW-25 | P0 | §4.2 | I09 | — | E05, E06 |
 | RW-26 | P0 | §4.2 | I09 | — | E02, E03, E06 |
 | RW-27 | P0 | §4.3 | I10 | — | E02 |
 | RW-28 | P0 | §4.3 | I10 | — | E02 |
-| RW-29 | P0 | §5.3 | I13 | R03 | E03 |
+| RW-29 | P0 | §3.2, §5.1, §5.3 | I11, I13 | R03 | E03 |
 | RW-30 | P0 | §5.1 | I11 | R03 | E03 |
 | RW-31 | P0 | §5.1 | I11 | R03 | E03 |
 | RW-32 | P0 | §5.1 | I11 | R03 | E03 |
@@ -530,7 +530,7 @@ Read-write lock не обязан выигрывать у простого mutex
 | RW-41 | P1 | §2.6 | I06 | — | E01 |
 | RW-42 | P1 | §2.6 | I06 | — | E01 |
 | RW-43 | P1 | §3.2, §5.3 | I13 | — | E03 |
-| RW-44 | P1 | §5.3 | I13 | R03 | E03 |
+| RW-44 | P1 | §3.2, §5.3 | I13 | R03 | E03 |
 | RW-45 | P1 | §5.2, §6.2 | I12, I15 | — | E01, E04 |
 | RW-46 | P2 | §6.1 | I14 | — | E01, E03 |
 | RW-47 | P2 | §6.2 | I15 | — | E03 |
@@ -546,11 +546,11 @@ Read-write lock не обязан выигрывать у простого mutex
 | I02 | §1.3: write release → subsequent associated read acquire, payload 67. | RW-03 | E02 |
 | I03 | §1.4: изменяемая ссылка после освобождения, copy/immutable snapshot. | RW-04 | E02, E03, E06 |
 | I04 | §2.1–2.4: hold counts, запрет upgrade, release/reacquire/recheck, downgrade и cleanup. | RW-05–10 | R01; E01 |
-| I05 | §2.5: non-fair/fair, reader group, waiting writer и tryLock barging. | RW-11–13 | R01; E01 |
-| I06 | §2.6–2.7: interruption, diagnostics, Condition и границы счётчиков. | RW-14–17, RW-41–42 | R01; E01, E04 |
-| I07 | §3.1: Stamped modes, stamps, ownership, reentrancy и best-effort try. | RW-18–21 | R02, R03; E01, E03 |
-| I08 | §4.1: copy-before-validate, zero/false fallback, повторное чтение пары. | RW-22–24 | R02; E02, E03 |
-| I09 | §4.2: representation hazards, side effects, mutable referent. | RW-25–26 | —; E02, E05, E06 |
+| I05 | §2.5: non-fair/fair, reader group, waiting writer и tryLock barging. | RW-11–13 | R01 (flag, совместимые depths и неконкурентные tries); E01 |
+| I06 | §2.6–2.7: interruption, diagnostics, Condition и границы счётчиков. | RW-14–17, RW-41–42 | R01 (в т.ч. signal без await, R newCondition UOE); E01, E04 |
+| I07 | §3.1: Stamped modes, stamps, ownership, reentrancy и best-effort try. | RW-18–21 | R02, R03 (обычные try, не timed/IE StampedLock); E01, E03 |
+| I08 | §4.1–4.2: copy-before-validate, zero/false fallback, повторное чтение пары; позднее чтение — I09. | RW-22–24 | R02 (scripted invalidation); E02, E03 |
+| I09 | §4.2: позднее чтение, representation hazards, side effects, mutable referent. | RW-24–26 | —; E02, E05, E06 |
 | I10 | §4.3: точные условные HB effects и границы согласованного snapshot. | RW-27–28 | —; E02 |
 | I11 | §5.1: полная 3×3 conversion matrix и сохранение исходного hold при неудаче. | RW-29–33 | R03; E03 |
 | I12 | §5.2: release/reacquire fallback, recheck, timeout budget. | RW-34–35, RW-45 | R03; E01, E02 |
@@ -562,7 +562,7 @@ Read-write lock не обязан выигрывать у простого mutex
 
 - **E01 — CON-LOCK:** [теория](locks.md), [runner README](../../examples/concurrency/locks/README.md), [LockProbe.java](../../examples/concurrency/locks/src/LockProbe.java). Уже рассматривает `Lock`/`ReentrantLock`, exclusive ownership, try/timed/interruptible acquisition, Condition и освобождение. Здесь не дублируется полный материал `Lock`; добавлены shared/exclusive pair, RRWL mode depths/downgrade и StampedLock capabilities.
 - **E02 — JMM/RACE/VOLATILE:** [CON-JMM](java-memory-model.md), [CON-RACE](race-conditions.md), [CON-VOLATILE](volatile.md). Здесь используется уже введённая терминология HB и общего guard; добавлены конкретная write-release/read-acquire гарантия `ReadWriteLock` и условный optimistic-read контракт StampedLock.
-- **E03 — CON-ATOM:** [теория](atomics.md), [runner README](../../examples/concurrency/atomics/README.md), [AtomicProbe.java](../../examples/concurrency/atomics/src/AtomicProbe.java). В AtomicReference/AtomicStampedReference stamp — прикладная версия состояния; StampedLock stamp — capability текущего lock mode. Не смешивайте эти назначения и не повторяйте здесь ABA runner.
+- **E03 — CON-ATOM:** [теория](atomics.md), [runner README](../../examples/concurrency/atomics/README.md), [AtomicProbe.java](../../examples/concurrency/atomics/src/AtomicProbe.java). AtomicStampedReference хранит явный int stamp как прикладную версию/метку; AtomicReference сам stamp не имеет, версию можно поместить в referent по собственному протоколу; StampedLock stamp — capability текущего lock mode. Не смешивайте эти назначения и не повторяйте здесь ABA runner.
 - **E04 — THREAD/MONITOR:** [CON-THREAD](threads.md), [thread-lifecycle runner](../../examples/concurrency/thread-lifecycle/README.md), [CON-MONITOR](monitors.md), [monitor runner](../../examples/concurrency/monitors/README.md). Используются границы interruption/cancellation и отличие ожидания/намерения от фактического захвата; новый многопоточный harness не добавляется.
 - **E05 — COL-CONCURRENT:** [конкурентные коллекции](../02-collections/concurrent.md). Отсюда берутся примеры двухключевых инвариантов и границы согласованности коллекций. Сам по себе ConcurrentHashMap не даёт атомарный снимок всей map и не оправдывает произвольный speculative traversal.
 - **E06 — legacy/immutability:** [BoundedBlockingQueue](../../labs/concurrency/src/main/java/labs/concurrency/BoundedBlockingQueue.java), [его тест](../../labs/concurrency/src/test/java/labs/concurrency/BoundedBlockingQueueTest.java), [SynchronizedCounter](../../labs/concurrency/src/main/java/labs/concurrency/SynchronizedCounter.java), [CORE-IMMUTABLE](../01-java-core/immutability.md). Это существующие примеры guarded state, cleanup и immutable/copy boundary, а не доказательства RRWL overlap или StampedLock validation.
@@ -590,4 +590,4 @@ Read-write lock не обязан выигрывать у простого mutex
 
 Группы источников: A — нормативные API/JLS; B — объяснительные публикации; C — интервью-вопросы. A/API и JLS определяют контракт. B помогает сформулировать пример, но не доказывает корректность или производительность. C — выборка вопросов, не статистика распространённости. В статье нет I/implementation-source claims: не делаются утверждения о битах AQS, CPU-инструкциях, fence mapping, layout, pinning или внутренней реализации Condition. План и эта статья не являются полным аудитом всех разделов источников.
 
-**Граница G2-02:** статья и её аналитические примеры подготовлены по принятому G1. R01–R03, runner и CI принадлежат 03 и ещё не являются выполненными наблюдениями на этом этапе. Локальная компиляция/запуск примеров, Gradle/JUnit, clean clone и rendered Obsidian/IDE link-check здесь не заявляются. После интеграции практики нужно перепроверить все ссылки, трассировку P0 и exact HEAD перед G3/G4.
+**Граница свидетельств:** аналитические примеры подготовлены по принятому G1; исторический этап G2-02 не включал исполнение runner. Сейчас R01–R03 реализованы; см. [README](../../examples/concurrency/rwlocks/README.md) и [COVERAGE](../../docs/COVERAGE.md) для результатов на конкретных SHA и границ принятого G6. Эта редактура не заявляет нового локального запуска, Gradle/JUnit, clean clone или визуальной проверки Obsidian/IDE; фактическое повторное исполнение и независимая перепроверка относятся к соответствующим этапам.

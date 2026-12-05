@@ -30,10 +30,34 @@ public class BarrierProbe {
     static final class Child {
         final Thread thread;
         Throwable failure;
+        final boolean cleanupOnly;
+        volatile boolean cleanupRequested;
+        InterruptedException expectedCleanup, independentInterrupt; // actor-owned identities
         boolean reported; // controller only
-        Child(String name, Action action) {
+        boolean cancelledByCleanup() { return failure != null && failure == expectedCleanup; }
+        String diagnostic(String prefix) {
+            if (cancelledByCleanup()) return prefix + ": controlled cleanup cancellation (" + thread.getName() + ")";
+            if (failure instanceof InterruptedException) {
+                String kind = failure == independentInterrupt ? "independent interruption" : "interruption attribution unknown";
+                return prefix + ": " + kind + " (" + thread.getName() + ")";
+            }
+            return prefix;
+        }
+        void atInterruptibleOperation(InterruptedException error) {
+            // Only explicitly enrolled actors with no other interrupt source in this fixture.
+            // A request alone, outside the operation catch, does not classify an error.
+            if (cleanupOnly && cleanupRequested) expectedCleanup = error;
+        }
+        void requestCleanup() {
+            cleanupRequested = true;
+            thread.interrupt();
+        }
+        Child(Scope owner, String name, Action action, boolean cleanupOnly) {
+            this.cleanupOnly = cleanupOnly;
             thread = new Thread(() -> {
+                owner.current.set(this);
                 try { action.run(); } catch (Throwable e) { failure = e; }
+                finally { owner.current.remove(); }
             }, name);
         }
     }
@@ -41,6 +65,7 @@ public class BarrierProbe {
         final long started = System.nanoTime();
         volatile boolean aborted; // written only in cleanup; no normal payload publication
         final List<Child> children = new ArrayList<>();
+        private final ThreadLocal<Child> current = new ThreadLocal<>();
         final List<CountDownLatch> gates = new ArrayList<>();
         final List<Phaser> phasers = new ArrayList<>();
         private final boolean injectLateInterrupt;
@@ -51,14 +76,42 @@ public class BarrierProbe {
         CountDownLatch gate() {
             var gate = new CountDownLatch(1); gates.add(gate); return gate;
         }
+        interface Wait<T> { T run() throws InterruptedException; }
+        <T> T interruptible(Wait<T> operation) throws InterruptedException {
+            try { return operation.run(); }
+            catch (InterruptedException error) {
+                Child child = current.get();
+                if (child != null) child.atInterruptibleOperation(error);
+                throw error;
+            }
+        }
+        void pending() throws InterruptedException {
+            Child child = current.get();
+            if (child == null) { checkControllerInterrupt(); return; }
+            if (Thread.interrupted()) {
+                var error = new InterruptedException("worker pending interrupt: " + child.thread.getName());
+                // Explicit pending-status boundary, not a claim that a wait threw IE.
+                child.atInterruptibleOperation(error);
+                throw error;
+            }
+        }
+        void independent(InterruptedException actual) {
+            Child child = current.get();
+            check(child != null && !child.cleanupRequested, "independent origin before cleanup request");
+            child.independentInterrupt = actual;
+        }
         void await(CountDownLatch gate) throws InterruptedException {
-            checkControllerInterrupt();
-            check(gate.await(left(), TimeUnit.NANOSECONDS), "checkpoint timeout");
-            checkControllerInterrupt();
+            Child child = current.get();
+            if (child == null || !child.cleanupOnly) pending();
+            check(interruptible(() -> gate.await(left(), TimeUnit.NANOSECONDS)), "checkpoint timeout");
+            pending();
         }
         Phaser register(Phaser phaser) { phasers.add(phaser); return phaser; }
-        Child start(String name, Action action) {
-            var child = new Child(name, action); children.add(child);
+        Child start(String name, Action action) { return start(name, action, false); }
+        // Only use for closed fixture roles whose sole interrupt source is this Scope's cleanup.
+        Child startControlled(String name, Action action) { return start(name, action, true); }
+        private Child start(String name, Action action, boolean cleanupOnly) {
+            var child = new Child(this, name, action, cleanupOnly); children.add(child);
             try { child.thread.start(); }
             catch (RuntimeException | Error failure) { children.remove(child); throw failure; }
             return child;
@@ -71,7 +124,7 @@ public class BarrierProbe {
             check(child.thread.getState() == Thread.State.TERMINATED && !child.thread.isAlive(), "not terminated");
             if (child.failure != null && !child.reported) {
                 child.reported = true;
-                throw new AssertionError("child failed", child.failure);
+                throw new AssertionError(child.diagnostic("child failed"), child.failure);
             }
         }
         static AssertionError append(AssertionError first, AssertionError next) {
@@ -83,7 +136,7 @@ public class BarrierProbe {
             aborted = true;
             for (var gate : gates) gate.countDown();
             for (var phaser : phasers) if (!phaser.isTerminated()) phaser.forceTermination();
-            for (var child : children) if (child.thread.isAlive()) child.thread.interrupt();
+            for (var child : children) if (child.thread.isAlive()) child.requestCleanup();
             boolean interrupted = Thread.interrupted();
             AssertionError error = null;
             try {
@@ -96,9 +149,9 @@ public class BarrierProbe {
                     }
                     if (child.thread.getState() != Thread.State.TERMINATED) {
                         error = append(error, new AssertionError("cleanup did not confirm termination"));
-                    } else if (child.failure != null && !child.reported) {
+                    } else if (child.failure != null && !child.reported && !child.cancelledByCleanup()) {
                         child.reported = true;
-                        error = append(error, new AssertionError("child failed during scope", child.failure));
+                        error = append(error, new AssertionError(child.diagnostic("child failed during scope"), child.failure));
                     }
                 }
                 // All joins are over; a request can arrive without any blocking call throwing IE.
@@ -118,10 +171,16 @@ public class BarrierProbe {
         return left;
     }
     static int cross(Scope s, CyclicBarrier barrier) throws Exception {
-        checkControllerInterrupt();
+        s.pending();
         check(!s.aborted, "aborted barrier");
-        int index = barrier.await(remaining(s), NS);
-        checkControllerInterrupt();
+        int index;
+        try { index = barrier.await(remaining(s), NS); }
+        catch (InterruptedException actual) {
+            Child child = s.current.get();
+            if (child != null) child.atInterruptibleOperation(actual);
+            throw actual;
+        }
+        s.pending();
         check(!s.aborted, "aborted barrier return");
         return index;
     }
@@ -179,7 +238,7 @@ public class BarrierProbe {
             Child[] workers = new Child[2];
             for (int id = 0; id < 2; id++) {
                 int party = id;
-                workers[id] = s.start("CB party " + id, () -> {
+                workers[id] = s.startControlled("CB party " + id, () -> {
                     for (int g = 0; g < 2; g++) {
                         slots[g][party] = 67 + 2*g + party;
                         int index = cross(s, barrier);
@@ -267,8 +326,8 @@ public class BarrierProbe {
         check(!fresh.isBroken() && fresh.getNumberWaiting() == 0 && fresh.getParties() == 2, "quiescent recovery");
         try (var s = new Scope()) {
             int[] indices = new int[2];
-            Child a = s.start("CB reset A", () -> indices[0] = cross(s, fresh));
-            Child b = s.start("CB reset B", () -> indices[1] = cross(s, fresh));
+            Child a = s.startControlled("CB reset A", () -> indices[0] = cross(s, fresh));
+            Child b = s.startControlled("CB reset B", () -> indices[1] = cross(s, fresh));
             s.join(a); s.join(b);
             check((indices[0] == 0 && indices[1] == 1) || (indices[0] == 1 && indices[1] == 0), "reset success");
             check(!fresh.isBroken(), "recovered generation");
@@ -348,12 +407,18 @@ public class BarrierProbe {
     }
 
     static void advance(Scope s, Phaser p, int expected) throws Exception {
-        checkControllerInterrupt();
+        s.pending();
         check(!s.aborted, "aborted before arrival");
         int saved = p.arrive();
         check(saved == expected, "arrival phase");
-        int observed = p.awaitAdvanceInterruptibly(saved, remaining(s), NS);
-        checkControllerInterrupt();
+        int observed;
+        try { observed = p.awaitAdvanceInterruptibly(saved, remaining(s), NS); }
+        catch (InterruptedException actual) {
+            Child child = s.current.get();
+            if (child != null) child.atInterruptibleOperation(actual);
+            throw actual;
+        }
+        s.pending();
         check(!s.aborted && observed == expected + 1, "normal nonterminal advance");
     }
 
@@ -400,8 +465,8 @@ public class BarrierProbe {
                     return registered == 0;
                 }
             });
-            Child a = s.start("Phaser A", () -> phaseParty(s, p, 0, slots, sums, finished));
-            Child b = s.start("Phaser B", () -> phaseParty(s, p, 1, slots, sums, finished));
+            Child a = s.startControlled("Phaser A", () -> phaseParty(s, p, 0, slots, sums, finished));
+            Child b = s.startControlled("Phaser B", () -> phaseParty(s, p, 1, slots, sums, finished));
             phaseParty(s, p, 2, slots, sums, finished);
             s.join(a); s.join(b);
             check(finished[0] && finished[1] && finished[2] && hooks[0] == 3
@@ -562,7 +627,7 @@ public class BarrierProbe {
             try (scope) {
                 if (secondaryFailure) {
                     var ready = new CountDownLatch(1); var release = scope.gate();
-                    scope.start("cleanup peer", () -> {
+                    scope.startControlled("cleanup peer", () -> {
                         ready.countDown();
                         try { scope.await(release); }
                         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -633,7 +698,7 @@ public class BarrierProbe {
         var scope = new Scope(); var ready = new CountDownLatch(1); var release = scope.gate(); var never = new CountDownLatch(1);
         try {
             try (scope) {
-                scope.start("peer", () -> {
+                scope.startControlled("peer", () -> {
                     ready.countDown();
                     try { scope.await(release); }
                     catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -646,7 +711,77 @@ public class BarrierProbe {
             for (Child child : scope.children) check(child.thread.getState() == Thread.State.TERMINATED, "interrupt cleanup");
         }
     }
+    // R1: actual controlled IE, known independent IE, and unknown IE; exact identity.
+    static void causalControls() throws InterruptedException {
+        for (int kind = 0; kind < 3; kind++) {
+            var scope = new Scope();
+            var primary = new IllegalStateException("causal controller primary");
+            var ready = new CountDownLatch(1);
+            var hold = new CountDownLatch(1); // never a release gate
+            var origin = new CountDownLatch(1);
+            var actual = new InterruptedException[1];
+            boolean[] exited = {false};
+            final int mode = kind;
+            Child child = null;
+            try {
+                try (scope) {
+                    if (mode == 0) {
+                        child = scope.startControlled("controlled cancellation", () -> {
+                            ready.countDown();
+                            try {
+                                scope.await(hold);
+                                throw new AssertionError("closed hold passed");
+                            } catch (InterruptedException error) {
+                                actual[0] = error;
+                                throw error;
+                            } finally { exited[0] = true; }
+                        });
+                    } else {
+                        child = scope.start("deferred interruption", () -> {
+                            try {
+                                Thread.currentThread().interrupt(); // independent, before abort
+                                try {
+                                    origin.await(scope.left(), TimeUnit.NANOSECONDS);
+                                    throw new AssertionError("missing original IE");
+                                } catch (InterruptedException error) {
+                                    actual[0] = error;
+                                    if (mode == 1) scope.independent(error);
+                                }
+                                ready.countDown();
+                                try {
+                                    check(!hold.await(scope.left(), TimeUnit.NANOSECONDS), "hold opened");
+                                    throw new AssertionError("cleanup interrupt missing");
+                                } catch (InterruptedException cleanup) {
+                                    check(cleanup != actual[0], "distinct actual cleanup IE");
+                                    throw actual[0]; // deliver original only after teardown request
+                                }
+                            } finally { exited[0] = true; }
+                        });
+                    }
+                    scope.await(ready);
+                    throw primary;
+                }
+            } catch (IllegalStateException error) {
+                check(error == primary && child != null && child.thread.getState() == Thread.State.TERMINATED
+                        && actual[0] != null && child.failure == actual[0] && child.cleanupRequested
+                        && exited[0] && hold.getCount() == 1 && origin.getCount() == 1
+                        && !Thread.currentThread().isInterrupted(), "actual causal body and primary");
+                Throwable[] suppressed = error.getSuppressed();
+                if (mode == 0) {
+                    check(child.cancelledByCleanup() && suppressed.length == 0, "known cancellation is not independent failure");
+                } else {
+                    check(!child.cancelledByCleanup() && suppressed.length == 1
+                            && suppressed[0].getCause() == actual[0]
+                            && suppressed[0].getMessage().contains(mode == 1
+                                ? "independent interruption" : "interruption attribution unknown"),
+                            "original distinct/unknown IE retained exactly once");
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) throws Exception {
+        causalControls();
         r01(); r02(); r03(); r04(); r05(); r06();
         forceCleanupControl();
         failureControl(false); failureControl(true);
