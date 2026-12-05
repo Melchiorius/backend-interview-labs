@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 COMPLETE WITH FINDINGS (PASS bounded, 3 P2 OPEN; A04.1–A04.16 complete), A05 COMPLETE WITH FINDINGS (PASS bounded, 2 P2 OPEN; A05.1–A05.11 complete), A06 COMPLETE WITH FINDINGS (PASS bounded, 6 P2 OPEN; A06.1–A06.23 complete), A07 COMPLETE (PASS bounded; A07.1–A07.16 complete), A08 IN PROGRESS (A08.1 complete), A09–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 COMPLETE WITH FINDINGS (PASS bounded, 3 P2 OPEN; A04.1–A04.16 complete), A05 COMPLETE WITH FINDINGS (PASS bounded, 2 P2 OPEN; A05.1–A05.11 complete), A06 COMPLETE WITH FINDINGS (PASS bounded, 6 P2 OPEN; A06.1–A06.23 complete), A07 COMPLETE (PASS bounded; A07.1–A07.16 complete), A08 IN PROGRESS (A08.1–A08.2 complete), A09–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A08.2:** CON-RWLOCK I04 L108–171 RW05–07 reentrancy/upgrade/recheck, second fence L134–169 and actual R01; then RW08–10. [A08.1](A08.1.md): RW01/02/04 OK, RW03 BOUND,4/48 theory (3 OK/1 BOUND),1/5 fences strict compile-only PASS, CON-A08-N01 P2 OPEN. 295/877 theory verdicts,7/19 topics complete.
+- **Следующий курсор A08.3:** CON-RWLOCK I04 L173–233 RW08–10 downgrade/release/ownership, third fence L186–226 and selected R01; then I05 L234 onward. [A08.2](A08.2.md): RW05–07 OK,7/48 theory (6 OK/1 BOUND),2/5 fences strict compile-only PASS, CON-A08-N01 P2 OPEN unchanged. 298/877 theory verdicts,7/19 topics complete.
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -20,7 +20,7 @@
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | COMPLETE WITH FINDINGS — A05.11 PASS bounded,38/38 theory (37 OK/1 BOUND),9/9 fences,5 distinct fragment classes compile verified per reports,11 finite SC/abstract models per reports,dedicated practice PASS R0/N2/exercise0 (3 valid controls),E01–06 and fresh C reconciled,2 P2 OPEN N01/N02 |
 | A06 | CON-LOCK | 154 | 431 | 48 (39/6/3) | 9 | locks | COMPLETE WITH FINDINGS — A06.23 PASS bounded,48/48 theory (45 OK/3 BOUND),9/9 fences,4 distinct article classes compiled,1 arithmetic model147 cases,1 diagnostic JVM,5/5 R static (R01/R05 bounded),exact local wrapper PASS (1 compile/3 JVM/3 diffs),6/6 E,53/53 relative links/25 unique,27 backlinks10/18,fresh C3 accessed/1 unavailable,12 clusters;6 P2 OPEN N01–N06 |
 | A07 | CON-ATOM | 171 | 344 | 50 (41/6/3) | 3 | atomics | COMPLETE — A07.16 PASS bounded,50/50 theory OK,3/3 fences strict compile-only,1 finite SC model, practice bounded PASS (local script3/3+direct3/3,6 mutants+3 controls rejected),E6/6,29 relative links/18 unique,9 backlinks/5 of18,fresh C4 accessed/1 unavailable,no new finding |
-| A08 | CON-RWLOCK | 157 | 593 | 48 (40/5/3) | 5 | rwlocks | IN PROGRESS — A08.1,4/48 theory (3 OK/1 BOUND),44 pending,1/5 fences strict compile-only PASS,CON-A08-N01 P2 OPEN,practice/E/C pending |
+| A08 | CON-RWLOCK | 157 | 593 | 48 (40/5/3) | 5 | rwlocks | IN PROGRESS — A08.2,7/48 theory (6 OK/1 BOUND),41 pending,2/5 fences strict compile-only PASS,CON-A08-N01 P2 OPEN,practice/E/C pending |
 | A09 | CON-SEM | 174 | 388 | 42 (34/5/3) | 7 | SEM pilot | NOT STARTED |
 | A10 | CON-LATCH | 133 | 347 | 38 (30/5/3) | 6 | latch | NOT STARTED |
 | A11 | CON-BARRIER | 173 | 390 | 53 (44/6/3) | 6 | barriers | NOT STARTED |
@@ -35,7 +35,7 @@
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
 | Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 7/19 audited (A01 CHANGES; A02–A06 PASS bounded with P2 OPEN; A07 PASS bounded no new finding) |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 295/877 rows имеют содержательный theory verdict (278 OK / 16 BOUND / 1 DEPTH), 582 pending; DEPTH не PASS; 7/19 topic audits complete (A01 CHANGES; A02/A03/A04/A05/A06 PASS bounded, P2 OPEN; A07 PASS bounded, no new finding), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 298/877 rows имеют содержательный theory verdict (281 OK / 16 BOUND / 1 DEPTH), 579 pending; DEPTH не PASS; 7/19 topic audits complete (A01 CHANGES; A02/A03/A04/A05/A06 PASS bounded, P2 OPEN; A07 PASS bounded, no new finding), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -140,6 +140,7 @@
 | A07.15 | actual R01–03 full source/script/fixture/README, byte-exact local Java21, selected mutants and harness rejection | practice bounded PASS,50/50 theory unchanged,291/877 overall,reuse/C pending,no new finding; next A07.16 | [A07.15](A07.15.md) |
 | A07.16 | E01–06, fresh C4/1 unavailable, backlinks, final reconciliation | COMPLETE PASS bounded,50/50 theory,291/877 overall,7/19 topics complete,no new finding; next A08.1 | [A07.16](A07.16.md) |
 | A08.1 | L1–105 RW01–04, direct Java21 API/JLS, Inventory fence strict local compile, HB/alias analysis | 4/48 (3 OK/1 BOUND),295/877 overall,CON-A08-N01 P2 OPEN; next A08.2 | [A08.1](A08.1.md) |
+| A08.2 | L108–171 RW05–07, direct Java21 RRWL/ReadLock/WriteLock, Cache strict local compile and R01 selected loci | 7/48 (6 OK/1 BOUND),298/877 overall,no new finding; next A08.3 | [A08.2](A08.2.md) |
 
 ## Независимость, findings, ограничения
 
