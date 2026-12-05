@@ -154,3 +154,6 @@ jobs:
 
       - name: Verify CON-VIRTUAL Java 21 virtual thread and resource runnable
         run: bash examples/concurrency/virtual-threads/verify.sh
+
+      - name: Verify CON-FAILURES Java 21 liveness and diagnostic runnable
+        run: bash examples/concurrency/failures/verify.sh
