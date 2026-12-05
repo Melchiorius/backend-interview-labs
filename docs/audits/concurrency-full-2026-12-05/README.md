@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 COMPLETE WITH FINDINGS (PASS bounded, 3 P2 OPEN; A04.1–A04.16 complete), A05 IN PROGRESS (A05.1–A05.9 complete), A06–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 COMPLETE WITH FINDING (PASS, P2 OPEN; A03.1–A03.12 complete), A04 COMPLETE WITH FINDINGS (PASS bounded, 3 P2 OPEN; A04.1–A04.16 complete), A05 IN PROGRESS (A05.1–A05.10 complete), A06–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A05.10:** CON-VOLATILE reconcile E01–06 actual reuse against G1 L100–108 and current article/runner paths/line loci, source A/B/C registry and targeted fresh C sampling (not normative/frequency); split if necessary. [A05.9](A05.9.md): dedicated R0/N2/exercise0 practice PASS, local exact blob script run 3 valid/2 negative controls, historical N1–N3 intact. 38/38 theory (37 OK/1 BOUND), 2 P2 OPEN N01/N02; reuse/C/synthesis pending.
+- **Следующий курсор A05.11:** CON-VOLATILE final topic synthesis; reconcile all 38 final IDs/priorities/loci across A05.1–10, all V01–14/N01–02/E01–06, 9 fences, five distinct inline classes, 11 finite models, dedicated practice and fresh C sample, exact CI, two P2 OPEN and A20 candidates. [A05.10](A05.10.md): E01–06 reuse reconciled and fresh C sample complete, no new CON-VOLATILE finding. A05 not yet closed.
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -17,7 +17,7 @@
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | COMPLETE WITH FINDING — PASS bounded; 34/34 (31 OK / 3 BOUND), full verify PASS, E01–03 3/3, fresh C 3 publishers, 1 P2 OPEN |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | COMPLETE — A03.12 PASS bounded, 40/40 theory (37 OK/3 BOUND), LT01–08/11 fences (3 Java compiled/9 sequential JVM, 8 text), 40/40 relative occurrences, E01–05 5/5, fresh C 3 publishers; P2 N01 OPEN |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | COMPLETE WITH FINDINGS — PASS bounded, 43/43 theory (42 OK/1 BOUND), 3 P2 OPEN, 10/10 fences, package5/5, prior local PASS/4 mutants reported, CI/E01–06/C sample and exact synthesis verified |
-| A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | IN PROGRESS — A05.9,38/38 theory (37 OK/1 BOUND),9/9 fences,5 distinct fragment classes compile verified per reports,11 finite SC/abstract models per reports, dedicated practice PASS R0/N2/exercise0 (3 valid controls),2 P2 OPEN N01/N02; reuse/C/synthesis pending |
+| A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | IN PROGRESS — A05.10,38/38 theory (37 OK/1 BOUND),9/9 fences,5 distinct fragment classes compile verified per reports,11 finite SC/abstract models per reports, dedicated practice PASS R0/N2/exercise0 (3 valid controls), E01–06 and fresh C reconciled,2 P2 OPEN N01/N02; synthesis pending |
 | A06 | CON-LOCK | 154 | 431 | 48 (39/6/3) | 9 | locks | NOT STARTED |
 | A07 | CON-ATOM | 171 | 344 | 50 (41/6/3) | 3 | atomics | NOT STARTED |
 | A08 | CON-RWLOCK | 157 | 593 | 48 (40/5/3) | 5 | rwlocks | NOT STARTED |
@@ -98,6 +98,7 @@
 | A05.7 | L280–299 V13, VO26–28/30/34, direct JLS21/AtomicInteger21, RACE actual source R01/R02/R04, four executed finite abstract models | 32/38 VO OK,187/877 overall,9/9 fences unchanged, no new finding; next A05.8 | [A05.7](A05.7.md) |
 | A05.8 | L300–332 V14/API/bounds, exact remaining six G1 IDs, fresh VarHandle/AtomicInteger/Latch/Semaphore/CHM/JLS21, actual linked sources, stable guard and HB paths | 38/38 VO theory (37 OK/1 BOUND VO37),193/877 overall, N01 extended and N02 P2 OPEN; next A05.9 practice | [A05.8](A05.8.md) |
 | A05.9 | exact four practice blobs, JLS21 N01/N02, complete script and workflow, actual isolated Git-blob verified local compile-only run, N1–N3 follow-up | practice PASS (3 valid/2 negative),193/877 unchanged,2 P2 OPEN unchanged; next A05.10 | [A05.9](A05.9.md) |
+| A05.10 | E01–06 reuse reconciliation against frozen targets, A/B/C registry and B-O, independent fresh C question samples (CalliCoder/Hruday/jcqa/Amigoscode) | E01–06 reconciled, C sampled within scope,193/877 unchanged,2 P2 OPEN unchanged; next A05.11 synthesis | [A05.10](A05.10.md) |
 
 ## Независимость, findings, ограничения
 
