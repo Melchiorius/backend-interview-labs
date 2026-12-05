@@ -41,7 +41,9 @@ public class FailureProbe {
         Thread actor;
         T value;
         Throwable failure;
-        volatile boolean exited;
+        volatile boolean exited, normalRequested;
+        Throwable expectedCancellation;
+        InterruptedException normalInterrupt, independentInterrupt;
         boolean normal;
         int installs, cleanups;
         Body(String id) { this.id = id; }
@@ -57,6 +59,9 @@ public class FailureProbe {
         final IdentityHashMap<Throwable, Boolean> failures = new IdentityHashMap<>();
         final IdentityHashMap<Future<?>, Body<?>> bodies = new IdentityHashMap<>();
         final List<Body<?>> enteredBodies = new ArrayList<>();
+        final IdentityHashMap<Thread, Boolean> stopActors = new IdentityHashMap<>();
+        final IdentityHashMap<Throwable, String> labels = new IdentityHashMap<>();
+        final List<Thread> poolActors = new ArrayList<>();
         ThreadPoolExecutor pool;
         final boolean late;
         Scope() { this(false); }
@@ -71,7 +76,57 @@ public class FailureProbe {
             check(!aborted, "normal work after abort");
             left();
         }
-        synchronized void record(Throwable e) { failures.putIfAbsent(e, false); }
+        synchronized void record(Throwable e) { record(e, "unexpected actual body failure"); }
+        synchronized void record(Throwable e, String label) {
+            failures.putIfAbsent(e, false);
+            labels.putIfAbsent(e, label);
+        }
+        synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
+        synchronized boolean requested(Body<?> b) { return stopActors.containsKey(b.actor); }
+        synchronized Thread newPoolThread(Runnable task) {
+            Thread t = newThread(task);
+            poolActors.add(t);
+            return t;
+        }
+        synchronized void requestPoolStop() {
+            for (Thread t : poolActors) requestStop(t);
+        }
+        void requestNormalInterrupt(Body<?> b, Thread actor) {
+            check(!aborted && b.actor == actor && !b.exited
+                    && workers().stream().anyMatch(t -> t == actor), "explicit request to actual cycle actor");
+            b.normalRequested = true;
+        }
+        // Only at specified operations of closed fixtures with owned interrupt sources.
+        void observedInterrupt(Body<?> b, InterruptedException error) {
+            check(b.actor == Thread.currentThread(), "controlled operation actor");
+            if (requested(b)) b.expectedCancellation = error;
+            else if (b.normalRequested) b.normalInterrupt = error;
+        }
+        boolean controlledWait(Body<?> b, CountDownLatch gate, long nanos) throws InterruptedException {
+            try { return gate.await(nanos, NS); }
+            catch (InterruptedException error) { observedInterrupt(b, error); throw error; }
+        }
+        boolean controlledLock(Body<?> b, ReentrantLock lock) throws InterruptedException {
+            try { return lock.tryLock(left(), NS); }
+            catch (InterruptedException error) { observedInterrupt(b, error); throw error; }
+        }
+        void controlledActive(Body<?> b) throws InterruptedException {
+            if (Thread.interrupted()) {
+                var error = new InterruptedException("worker pending at controlled checkpoint");
+                observedInterrupt(b, error);
+                throw error;
+            }
+            if (aborted) throw new Abort();
+            left();
+        }
+        void activeFor(Body<?> b) throws InterruptedException {
+            if (b == null) active(); else controlledActive(b);
+        }
+        void independentInterrupt(Body<?> b, InterruptedException error) {
+            check(b.actor == Thread.currentThread() && !requested(b) && !b.normalRequested,
+                    "independent origin before request");
+            b.independentInterrupt = error;
+        }
         // Match only the actual body associated with this known handle, not
         // arbitrary cause chains or unrelated registry entries.
         synchronized void delivered(Future<?> handle, Throwable wrapper) {
@@ -111,20 +166,25 @@ public class FailureProbe {
             active();
             gate.countDown();
         }
-        <T> T get(Future<T> handle) throws Exception {
-            active();
+        <T> T get(Future<T> handle) throws Exception { return get(handle, null); }
+        <T> T get(Future<T> handle, Body<?> owner) throws Exception {
+            activeFor(owner);
             T result;
             try { result = handle.get(left(), NS); }
+            catch (InterruptedException error) {
+                if (owner != null) observedInterrupt(owner, error);
+                throw error;
+            }
             catch (ExecutionException | TimeoutException | CancellationException e) {
                 if (e instanceof ExecutionException failure) delivered(handle, failure);
-                try { active(); }
+                try { activeFor(owner); }
                 catch (InterruptedException | RuntimeException | Error pendingError) {
                     pendingError.addSuppressed(e);
                     throw pendingError;
                 }
                 throw e;
             }
-            active();
+            activeFor(owner);
             return result;
         }
         Thread newThread(Runnable task) {
@@ -158,7 +218,7 @@ public class FailureProbe {
             active();
             check(pool == null, "one owned pool per fixture");
             pool = new ThreadPoolExecutor(1, 1, 1, TimeUnit.SECONDS,
-                    new ArrayBlockingQueue<>(8), this::newThread, new ThreadPoolExecutor.AbortPolicy());
+                    new ArrayBlockingQueue<>(8), this::newPoolThread, new ThreadPoolExecutor.AbortPolicy());
             check(pool.prestartCoreThread(), "actual prestart");
             return command -> {
                 synchronized (commands) {
@@ -168,7 +228,7 @@ public class FailureProbe {
                 }
             };
         }
-        <T> T body(Body<T> body, Callable<T> work, boolean interruptExpected) throws Exception {
+        <T> T body(Body<T> body, Callable<T> work) throws Exception {
             body.actor = Thread.currentThread();
             body.entries++;
             synchronized (enteredBodies) { enteredBodies.add(body); }
@@ -182,12 +242,19 @@ public class FailureProbe {
                 return value;
             } catch (Exception | Error e) {
                 body.failure = e;
-                if (!(aborted && e instanceof Abort) && !(interruptExpected && aborted && e instanceof InterruptedException)) record(e);
+                if (!(aborted && e instanceof Abort) && e != body.expectedCancellation) {
+                    String label = e instanceof InterruptedException
+                            ? (e == body.independentInterrupt ? "independent interruption"
+                                : e == body.normalInterrupt ? "explicitly requested interruption"
+                                : "interruption attribution unknown")
+                            : "unexpected actual body failure";
+                    record(e, label);
+                }
                 throw e;
             } finally { body.exited = true; }
         }
-        <T> FutureTask<T> task(Body<T> body, Callable<T> work, boolean interruptExpected) {
-            return associate(own(new FutureTask<>(() -> body(body, work, interruptExpected))), body);
+        <T> FutureTask<T> task(Body<T> body, Callable<T> work) {
+            return associate(own(new FutureTask<>(() -> body(body, work))), body);
         }
         void joinWorker(Thread worker) throws InterruptedException {
             active();
@@ -234,6 +301,7 @@ public class FailureProbe {
                 if (pool != null) {
                     try {
                         synchronized (commands) {
+                            requestPoolStop();
                             drained.addAll(pool.shutdownNow());
                             for (Runnable command : drained)
                                 check(commands.stream().anyMatch(x -> x == command)
@@ -244,7 +312,7 @@ public class FailureProbe {
                     }
                 }
                 for (Thread t : workers()) {
-                    try { if (t.isAlive()) t.interrupt(); }
+                    try { if (t.isAlive()) { requestStop(t); t.interrupt(); } }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("interrupt", e)); }
                 }
                 // Cancel descendants first; never synthesize normal graph completion.
@@ -286,7 +354,7 @@ public class FailureProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError("unexpected actual body failure", failure));
+                    error = append(error, new AssertionError(labels.get(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
@@ -316,14 +384,17 @@ public class FailureProbe {
         check(b.entries == 1 && b.actor == worker && b.exited, "same actual worker " + b.id);
     }
     private static <T> FutureTask<T> submit(Scope s, Executor executor, Body<T> b, Callable<T> work) throws Exception {
-        s.active(); var task = s.task(b, work, false); executor.execute(task); return task;
+        s.active(); var task = s.task(b, work); executor.execute(task); return task;
     }
-    private static void waitGate(Scope s, CountDownLatch gate) throws InterruptedException {
-        check(gate.await(s.left(), NS), "worker gate deadline");
+    private static void waitGate(Scope s, Body<?> b, CountDownLatch gate) throws InterruptedException {
+        check(s.controlledWait(b, gate, s.left()), "worker gate deadline");
         if (s.aborted) throw new Abort();
     }
     private static void acquire(Scope s, ReentrantLock lock) throws InterruptedException {
         check(lock.tryLock(s.left(), NS), "lock acquisition deadline");
+    }
+    private static void acquire(Scope s, Body<?> b, ReentrantLock lock) throws InterruptedException {
+        check(s.controlledLock(b, lock), "lock acquisition deadline");
     }
     private static void releaseOwned(ReentrantLock lock) {
         check(lock.isHeldByCurrentThread() && lock.getHoldCount() == 1, "actual sole owner");
@@ -340,16 +411,17 @@ public class FailureProbe {
     private static CycleOutcome cycle(Scope s, Body<?> b, ReentrantLock first, ReentrantLock second,
             CountDownLatch held, CountDownLatch permission, CountDownLatch intent,
             AtomicBoolean stop) throws InterruptedException {
-        acquire(s, first);
+        acquire(s, b, first);
         b.installs++;
         try {
-            held.countDown(); waitGate(s, permission);
+            held.countDown(); waitGate(s, b, permission);
             if (stop.get()) throw new Abort();
             intent.countDown();
             try {
                 second.lockInterruptibly(); // sole non-timed acquisition: controlled breakable cycle
             } catch (InterruptedException e) {
-                if (!stop.get() && !s.aborted) throw e;
+                s.observedInterrupt(b, e);
+                if (e != b.normalInterrupt && e != b.expectedCancellation) throw e;
                 return new CycleOutcome(false, e);
             }
             try {
@@ -367,13 +439,13 @@ public class FailureProbe {
                         && x.getIdentityHashCode() == requested.getIdentityHashCode());
     }
     private record Diagnosis(long a, long b, int scans) {}
-    private static Diagnosis diagnose(Scope s, Thread a, Thread b, CountDownLatch stop)
+    private static Diagnosis diagnose(Scope s, Body<?> observer, Thread a, Thread b, CountDownLatch stop)
             throws InterruptedException {
         var bean = ManagementFactory.getThreadMXBean();
         check(bean.isSynchronizerUsageSupported(), "ownable synchronizer monitoring unsupported");
         long x = a.threadId(), y = b.threadId();
         for (int scans = 1; scans <= 80; scans++) {
-            s.active(); check(stop.getCount() == 1, "diagnostic stopped");
+            s.controlledActive(observer); check(stop.getCount() == 1, "diagnostic stopped");
             long[] found = bean.findDeadlockedThreads();
             if (contains(found, x) && contains(found, y)) {
                 ThreadInfo[] info = bean.getThreadInfo(new long[]{x, y}, false, true);
@@ -385,10 +457,10 @@ public class FailureProbe {
                         && ownsDescription(info[1], info[0].getLockInfo()), "owned synchronizer descriptions");
                 long[] monitors = bean.findMonitorDeadlockedThreads();
                 check(!contains(monitors, x) && !contains(monitors, y), "monitor-only excludes actual pair");
-                s.active();
+                s.controlledActive(observer);
                 return new Diagnosis(x, y, scans);
             }
-            if (scans < 80) check(!stop.await(Math.min(s.left(), TimeUnit.MILLISECONDS.toNanos(100)), NS),
+            if (scans < 80) check(!s.controlledWait(observer, stop, Math.min(s.left(), TimeUnit.MILLISECONDS.toNanos(100))),
                     "diagnostic stopped");
         }
         throw new AssertionError("positive cycle not observed within scan budget");
@@ -400,14 +472,14 @@ public class FailureProbe {
             var permission = s.gate(); var observerStop = new CountDownLatch(1);
             var stop = new AtomicBoolean();
             var a = new Body<CycleOutcome>("owner X"); var b = new Body<CycleOutcome>("owner Y");
-            var f = s.task(a, () -> cycle(s, a, x, y, held, permission, intent, stop), true);
-            var g = s.task(b, () -> cycle(s, b, y, x, held, permission, intent, stop), true);
+            var f = s.task(a, () -> cycle(s, a, x, y, held, permission, intent, stop));
+            var g = s.task(b, () -> cycle(s, b, y, x, held, permission, intent, stop));
             Thread ta = s.start(f), tb = s.start(g);
             check(!ta.isVirtual() && !tb.isVirtual() && !ta.isDaemon() && !tb.isDaemon() && ta != tb, "actual platform owners");
             try {
                 s.await(held); s.release(permission); s.await(intent);
                 var diagnostic = new Body<Diagnosis>("owned observer");
-                var d = s.task(diagnostic, () -> diagnose(s, ta, tb, observerStop), true);
+                var d = s.task(diagnostic, () -> diagnose(s, diagnostic, ta, tb, observerStop));
                 Thread td = s.start(d);
                 check(td != ta && td != tb && !td.isDaemon() && !td.isVirtual(), "separate actual observer");
                 Diagnosis found = s.get(d);
@@ -415,10 +487,12 @@ public class FailureProbe {
                         && found.scans() >= 1 && found.scans() <= 80, "actual supported positive");
                 s.joinWorker(td); on(diagnostic, td);
                 stop.set(true); observerStop.countDown();
+                s.requestNormalInterrupt(a, ta);
                 ta.interrupt();
                 CycleOutcome av = s.get(f), bv = s.get(g);
                 s.finish();
-                check(av.interruption() != null && !av.secondAcquired(), "actual A acquisition IE");
+                check(av.interruption() != null && av.interruption() == a.normalInterrupt
+                        && !av.secondAcquired(), "actual A acquisition IE");
                 check(bv.secondAcquired() != (bv.interruption() != null), "actual B acquisition or IE");
                 on(a, ta); on(b, tb); clean(a); clean(b);
                 check(!x.isLocked() && !y.isLocked(), "actual owners released");
@@ -440,9 +514,9 @@ public class FailureProbe {
         if (from.rank == to.rank) throw new IllegalArgumentException("duplicate rank");
         Account first = from.rank < to.rank ? from : to;
         Account second = first == from ? to : from;
-        acquire(s, first.lock);
+        acquire(s, b, first.lock);
         try {
-            acquire(s, second.lock);
+            acquire(s, b, second.lock);
             try {
                 check(first.lock.isHeldByCurrentThread() && second.lock.isHeldByCurrentThread(), "both acquired");
                 b.installs++;
@@ -462,11 +536,11 @@ public class FailureProbe {
             var ready = new CountDownLatch(2); var go = s.gate();
             var a = new Body<Boolean>("transfer X to Y"); var b = new Body<Boolean>("transfer Y to X");
             var f = s.task(a, () -> {
-                ready.countDown(); waitGate(s, go); return transfer(s, x, y, 3, a, null);
-            }, false);
+                ready.countDown(); waitGate(s, a, go); return transfer(s, x, y, 3, a, null);
+            });
             var g = s.task(b, () -> {
-                ready.countDown(); waitGate(s, go); return transfer(s, y, x, 2, b, null);
-            }, false);
+                ready.countDown(); waitGate(s, b, go); return transfer(s, y, x, 2, b, null);
+            });
             Thread ta = s.start(f), tb = s.start(g);
             s.await(ready); s.release(go);
             check(s.get(f) && s.get(g), "two actual commits");
@@ -475,16 +549,16 @@ public class FailureProbe {
             check(ta != tb && x.balance == 66 && y.balance == 8 && x.balance + y.balance == 74, "balances");
             check(!x.lock.isLocked() && !y.lock.isLocked(), "both released");
             var same = new Body<Boolean>("same resource");
-            var alias = s.task(same, () -> transfer(s, x, x, 3, same, null), false);
+            var alias = s.task(same, () -> transfer(s, x, x, 3, same, null));
             s.start(alias); check(!s.get(alias), "same object no-op");
             var equal = new Account(1, 7); var duplicate = new Body<Boolean>("duplicate rank");
-            var dup = s.task(duplicate, () -> transfer(s, x, equal, 3, duplicate, null), false);
+            var dup = s.task(duplicate, () -> transfer(s, x, equal, 3, duplicate, null));
             s.start(dup);
             var error = expect(ExecutionException.class, () -> s.get(dup));
             check(error.getCause() instanceof IllegalArgumentException, "distinct equal rank rejected");
             var fail = new Body<Boolean>("before commit");
             var sentinel = new IllegalStateException("before commit actual");
-            var bad = s.task(fail, () -> transfer(s, x, y, 3, fail, sentinel), false);
+            var bad = s.task(fail, () -> transfer(s, x, y, 3, fail, sentinel));
             Thread tf = s.start(bad);
             check(expect(ExecutionException.class, () -> s.get(bad)).getCause() == sentinel, "actual sentinel");
             s.finish();
@@ -502,16 +576,17 @@ public class FailureProbe {
             Executor executor = s.executor();
             Thread worker = s.workers().getFirst();
             var child = new Body<Integer>("queued child");
-            var c = s.task(child, () -> 67, false);
+            var c = s.task(child, () -> 67);
             var parent = new Body<Boolean>("one slot parent");
             var enqueued = new CountDownLatch(1); var confirmed = s.gate();
             var p = submit(s, executor, parent, () -> {
                 check(Thread.currentThread() == worker, "actual one slot owner");
                 executor.execute(c); enqueued.countDown();
-                waitGate(s, confirmed);
-                s.active();
-                expect(TimeoutException.class, () -> c.get(Math.min(s.left(), TimeUnit.MILLISECONDS.toNanos(100)), NS));
-                s.active();
+                waitGate(s, parent, confirmed);
+                s.controlledActive(parent);
+                try { expect(TimeoutException.class, () -> c.get(Math.min(s.left(), TimeUnit.MILLISECONDS.toNanos(100)), NS)); }
+                catch (InterruptedException error) { s.observedInterrupt(parent, error); throw error; }
+                s.controlledActive(parent);
                 check(!c.isDone() && !c.isCancelled() && child.entries == 0, "timeout did not cancel");
                 check(c.cancel(false) && c.isCancelled(), "explicit cancel before parent releases slot");
                 return true;
@@ -527,11 +602,11 @@ public class FailureProbe {
             // Different owned actor for prerequisite, one worker for dependent.
             Executor executor = s.executor();
             var child = new Body<Integer>("independent prerequisite");
-            var c = s.task(child, () -> 67, false);
+            var c = s.task(child, () -> 67);
             Thread prerequisite = s.start(c);
             var parent = new Body<Integer>("corrected dependent");
             var p = submit(s, executor, parent, () -> {
-                int value = s.get(c); s.active(); return value + 1;
+                int value = s.get(c, parent); s.controlledActive(parent); return value + 1;
             });
             check(s.get(p) == 68, "actual corrected result"); s.finish();
             normal(child, 67); normal(parent, 68); on(child, prerequisite);
@@ -543,16 +618,16 @@ public class FailureProbe {
             CountDownLatch[] held, CountDownLatch[] attempted, AtomicInteger commits) throws InterruptedException {
         int conflicts = 0;
         for (int i = 0; i < held.length; i++) {
-            acquire(s, first); b.installs++;
+            acquire(s, b, first); b.installs++;
             try {
-                held[i].countDown(); waitGate(s, held[i]);
+                held[i].countDown(); waitGate(s, b, held[i]);
                 boolean got = second.tryLock();
                 if (got) {
                     try { if (s.aborted) throw new Abort(); commits.incrementAndGet(); throw new AssertionError("unexpected second acquisition"); }
                     finally { releaseOwned(second); }
                 }
                 conflicts++;
-                attempted[i].countDown(); waitGate(s, attempted[i]);
+                attempted[i].countDown(); waitGate(s, b, attempted[i]);
             } finally { releaseOwned(first); b.cleanups++; }
         }
         // Finite budget exhausted, not a proof of infinite livelock.
@@ -565,8 +640,8 @@ public class FailureProbe {
             var commits = new AtomicInteger();
             for (int i = 0; i < 3; i++) { held[i] = s.gate(2); attempted[i] = s.gate(2); }
             var a = new Body<Integer>("retry A"); var b = new Body<Integer>("retry B");
-            var f = s.task(a, () -> collisions(s, a, x, y, held, attempted, commits), false);
-            var g = s.task(b, () -> collisions(s, b, y, x, held, attempted, commits), false);
+            var f = s.task(a, () -> collisions(s, a, x, y, held, attempted, commits));
+            var g = s.task(b, () -> collisions(s, b, y, x, held, attempted, commits));
             Thread ta = s.start(f), tb = s.start(g);
             check(s.get(f) == 3 && s.get(g) == 3, "actual retry exhaustion both");
             s.finish(); on(a, ta); on(b, tb); normal(a, 3); normal(b, 3);
@@ -578,10 +653,10 @@ public class FailureProbe {
             var a = new Body<Integer>("corrected A"); var b = new Body<Integer>("corrected B");
             var f = s.task(a, () -> {
                 int v = orderedCommit(s, a, x, y, commits); turn.countDown(); return v;
-            }, false);
+            });
             var g = s.task(b, () -> {
-                waitGate(s, turn); return orderedCommit(s, b, y, x, commits);
-            }, false);
+                waitGate(s, b, turn); return orderedCommit(s, b, y, x, commits);
+            });
             Thread ta = s.start(f), tb = s.start(g);
             check(s.get(f) == 1 && s.get(g) == 1, "actual corrected commits");
             s.finish(); on(a, ta); on(b, tb); clean(a); clean(b);
@@ -591,9 +666,9 @@ public class FailureProbe {
     }
     private static int orderedCommit(Scope s, Body<?> b, ReentrantLock first, ReentrantLock second,
                                      AtomicInteger commits) throws InterruptedException {
-        acquire(s, first);
+        acquire(s, b, first);
         try {
-            acquire(s, second);
+            acquire(s, b, second);
             try {
                 b.installs++;
                 if (s.aborted) throw new Abort();
@@ -604,7 +679,7 @@ public class FailureProbe {
     private static void h01() throws Exception {
         try (var s = new Scope()) {
             var b = new Body<Integer>("actual completed task");
-            var f = s.task(b, () -> 67, false);
+            var f = s.task(b, () -> 67);
             s.start(f); check(s.get(f) == 67, "actual result");
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.await(new CountDownLatch(0)));
@@ -618,7 +693,7 @@ public class FailureProbe {
     private static void h02() throws Exception {
         try (var s = new Scope()) {
             var b = new Body<Integer>("completed raw body");
-            var t = s.task(b, () -> 67, false);
+            var t = s.task(b, () -> 67);
             Thread worker = s.start(t); check(s.get(t) == 67, "actual result"); s.joinWorker(worker);
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.get(t));
@@ -638,15 +713,15 @@ public class FailureProbe {
             try {
                 try (s) {
                     var t = s.task(b, () -> {
-                        acquire(s, x); b.installs++;
+                        acquire(s, b, x); b.installs++;
                         try {
                             intent.countDown();
                             try { y.lockInterruptibly(); }
-                            catch (InterruptedException e) { actual[0] = e; throw e; }
+                            catch (InterruptedException e) { s.observedInterrupt(b, e); actual[0] = e; throw e; }
                             try { throw new AssertionError("unexpected second acquisition"); }
                             finally { releaseOwned(y); }
                         } finally { releaseOwned(x); b.cleanups++; }
-                    }, true);
+                    });
                     Thread worker = s.start(t); s.await(intent);
                     check(x.isLocked() && y.isHeldByCurrentThread() && worker.isAlive() && !b.exited,
                             "actual first owner and second owner held");
@@ -667,7 +742,7 @@ public class FailureProbe {
         try {
             try (s) {
                 var b = new Body<Integer>("late flag worker");
-                var t = s.task(b, () -> 67, false); s.start(t);
+                var t = s.task(b, () -> 67); s.start(t);
                 check(s.get(t) == 67, "actual result"); s.finish(); normal(b, 67);
             }
             throw new AssertionError("masked late flag");
@@ -685,7 +760,7 @@ public class FailureProbe {
         try (visible) {
             var executor = visible.executor();
             var task = submit(visible, executor, b, () -> {
-                acquire(visible, lock); b.installs++;
+                acquire(visible, b, lock); b.installs++;
                 try { throw sentinel; } finally { releaseOwned(lock); b.cleanups++; }
             });
             try { visible.get(task); }
@@ -704,7 +779,7 @@ public class FailureProbe {
         try (hidden) {
             var executor = hidden.executor();
             var task = submit(hidden, executor, h, () -> {
-                acquire(hidden, lock); h.installs++;
+                acquire(hidden, h, lock); h.installs++;
                 try {
                     entered.countDown();
                     try {
@@ -736,19 +811,19 @@ public class FailureProbe {
         FutureTask<Integer> never;
         try (s) {
             var executor = s.executor();
-            never = s.task(unused, () -> 67, false);
+            never = s.task(unused, () -> 67);
             var task = s.task(live, () -> {
-                acquire(s, lock); live.installs++;
+                acquire(s, live, lock); live.installs++;
                 try {
                     entered.countDown();
-                    try { check(permission.await(s.left(), NS), "permission deadline"); }
+                    try { check(s.controlledWait(live, permission, s.left()), "permission deadline"); }
                     catch (InterruptedException e) {
                         check(s.aborted, "abort before actual IE"); sawAbort[0] = true; throw e;
                     }
                     if (s.aborted) { sawAbort[0] = true; throw new Abort(); }
                     business[0] = true; throw new AssertionError("unexpected normal permission");
                 } finally { releaseOwned(lock); live.cleanups++; }
-            }, true);
+            });
             executor.execute(task); s.await(entered); executor.execute(never);
             check(!task.isDone() && !never.isDone() && !live.exited
                     && permission.getCount() == 1 && lock.isLocked()
@@ -759,6 +834,83 @@ public class FailureProbe {
                 && never.isCancelled() && !lock.isLocked()
                 && s.drained.stream().anyMatch(x -> x == never)
                 && permission.getCount() == 0, "actual abort, exact drained child and settlement");
+    }
+    private static void causalCancellation(boolean pooled, int mode) throws Exception {
+        var s = new Scope();
+        var primary = new IllegalStateException("causal control primary");
+        var b = new Body<Integer>("causal lock owner");
+        var x = new ReentrantLock(); var y = new ReentrantLock();
+        var entered = new CountDownLatch(1); var closed = new CountDownLatch(1);
+        var actual = new InterruptedException[1]; var cleanup = new InterruptedException[1];
+        FutureTask<?>[] handle = new FutureTask<?>[1];
+        acquire(s, y); // real opposing owner; stays closed through actual cleanup
+        try {
+            try (s) {
+                Callable<Integer> work = () -> {
+                    acquire(s, b, x); b.installs++;
+                    try {
+                        if (mode == 1) {
+                            Thread.currentThread().interrupt();
+                            try {
+                                closed.await(s.left(), NS);
+                                throw new AssertionError("earlier interruption missing");
+                            } catch (InterruptedException error) {
+                                actual[0] = error;
+                                s.independentInterrupt(b, error);
+                            }
+                        }
+                        entered.countDown();
+                        try {
+                            boolean got = mode == 2 ? y.tryLock(s.left(), NS) : s.controlledLock(b, y);
+                            if (got) {
+                                try { throw new AssertionError("unexpected second acquisition"); }
+                                finally { releaseOwned(y); }
+                            }
+                            throw new AssertionError("second lock deadline");
+                        } catch (InterruptedException error) {
+                            cleanup[0] = error;
+                            if (mode != 1) actual[0] = error;
+                            Thread.interrupted();
+                            throw actual[0];
+                        }
+                    } finally { releaseOwned(x); b.cleanups++; }
+                };
+                if (pooled) handle[0] = submit(s, s.executor(), b, work);
+                else { var task = s.task(b, work); handle[0] = task; s.start(task); }
+                s.await(entered);
+                check(handle[0].cancel(false) && !b.exited && x.isLocked() && y.isHeldByCurrentThread(),
+                        "cancelled handle, actual opposing owners");
+                throw primary;
+            } catch (IllegalStateException error) {
+                check(error == primary, "same primary");
+                s.terminated(); failed(b, actual[0]); clean(b);
+                check(actual[0] != null && cleanup[0] != null && s.requested(b)
+                        && b.actor.getState() == Thread.State.TERMINATED && handle[0].isCancelled()
+                        && !x.isLocked() && y.isHeldByCurrentThread() && closed.getCount() == 1,
+                        "actual lock release, second owner retained and settlement");
+                Throwable[] suppressed = error.getSuppressed();
+                if (mode == 0) {
+                    check(b.expectedCancellation == actual[0] && suppressed.length == 0,
+                            "known cancellation is not an independent failure");
+                } else {
+                    check(b.expectedCancellation != actual[0] && suppressed.length == 1
+                            && suppressed[0].getCause() == actual[0] && suppressed[0].getSuppressed().length == 0
+                            && suppressed[0].getMessage().equals(mode == 1
+                                    ? "independent interruption" : "interruption attribution unknown"),
+                            "earlier independent or unknown interruption once");
+                    if (mode == 1) check(actual[0] != cleanup[0] && b.expectedCancellation == cleanup[0],
+                            "distinct earlier and teardown exceptions");
+                }
+                check(!Thread.currentThread().isInterrupted(), "controller flag clear");
+            }
+        } finally { releaseOwned(y); }
+        check(x.tryLock(1, TimeUnit.SECONDS), "later acquisition of first lock");
+        try {
+            check(y.tryLock(1, TimeUnit.SECONDS), "later acquisition of second lock");
+            try { check(x.isHeldByCurrentThread() && y.isHeldByCurrentThread(), "actual later owners"); }
+            finally { releaseOwned(y); }
+        } finally { releaseOwned(x); }
+        check(!x.isLocked() && !y.isLocked(), "both free");
     }
     private static void isolated(Action action) throws Exception {
         var task = new FutureTask<Void>(() -> { action.run(); return null; });
@@ -792,6 +944,9 @@ public class FailureProbe {
         r01(); r02(); r03(); r04();
         isolated(FailureProbe::h01); isolated(FailureProbe::h02);
         isolated(FailureProbe::h03); isolated(FailureProbe::h04);
-        h05(); h06(); pending();
+        h05(); h06();
+        for (boolean pooled : new boolean[]{false, true})
+            for (int mode = 0; mode < 3; mode++) causalCancellation(pooled, mode);
+        pending();
     }
 }
