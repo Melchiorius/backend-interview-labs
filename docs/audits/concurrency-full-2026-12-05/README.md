@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 IN PROGRESS (A03.1–A03.4 complete), A04–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03 IN PROGRESS (A03.1–A03.5 complete), A04–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A03.5:** CON-JMM article `knowledge/03-concurrency/java-memory-model.md` L181–244 (LT01–05/G/F/A/H), plan JM21–25 L61–65 and analytical acceptance. First unread substantive article181; lookahead only. JM01–20 OK, 20/40; JM21/22 theory checked, LT04/05 pending. [A03.4 report](A03.4.md).
+- **Следующий курсор A03.6:** CON-JMM article `knowledge/03-concurrency/java-memory-model.md` L245 onward JG10/11 (publication/class init/static holder; actual section boundary), plan JM26/27 L66–67. First unread substantive article245; earlier lookahead only. JM01–25 OK, 25/40; [A03.5 report](A03.5.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -15,7 +15,7 @@
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | COMPLETE WITH FINDING — PASS bounded; 34/34 (31 OK / 3 BOUND), full verify PASS, E01–03 3/3, fresh C 3 publishers, 1 P2 OPEN |
-| A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | IN PROGRESS — A03.4, 20/40 OK, JM21/22 theory checked pending LT04/05, 4/11 fences static; P2 N01 OPEN |
+| A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | IN PROGRESS — A03.5, 25/40 OK, LT01–05 verified, 4/11 fences static; P2 N01 OPEN |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
 | A06 | CON-LOCK | 154 | 431 | 48 (39/6/3) | 9 | locks | NOT STARTED |
@@ -35,7 +35,7 @@
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
 | Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 2/19 audited (A01 CHANGES; A02 PASS with P2 OPEN) |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 92/877 rows имеют содержательный theory verdict (84 OK / 7 BOUND / 1 DEPTH), 785 pending; DEPTH не PASS; 2/19 topic audits complete with findings (A01 CHANGES; A02 PASS bounded, P2 OPEN), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 97/877 rows имеют содержательный theory verdict (89 OK / 7 BOUND / 1 DEPTH), 780 pending; DEPTH не PASS; 2/19 topic audits complete with findings (A01 CHANGES; A02 PASS bounded, P2 OPEN), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -65,6 +65,7 @@
 | A03.2 | plan L48–54/article L71–122, JLS17.2–3/17.4.4–5 and API21, JM08–14 OK; wait/volatile/default graph checks, 3 relative occurrences | 14/40 JM, 86/877 overall, CON-A03-N01 P2 OPEN (L90 stale monitor navigation); next A03.3 | [A03.2](A03.2.md) |
 | A03.3 | plan L55–57/article L123–136, 8 direct API21 contracts + package, JG08 analytical graphs, C4/SEM/lab scoped reuse, 6 relative occurrences | 17/40 JM, 89/877 overall, no new confirmed finding; next A03.4 | [A03.3](A03.3.md) |
 | A03.4 | plan L58–62/article L137–180, JLS17.4.5–8, JG09 six HB candidate checks; JM18–20 OK, JM21/22 definitions checked | 20/40 JM, 92/877 overall, LT04/05 pending for JM21/22, no new finding; next A03.5 | [A03.4](A03.4.md) |
+| A03.5 | plan JM21–25/LT01–05 contract, article L181–244, direct JLS examples, actual finite SC/SO/conditional/HB checks | JM21–25 OK, 25/40 JM, 97/877 overall, no new finding; next A03.6 | [A03.5](A03.5.md) |
 
 ## Независимость, findings, ограничения
 
