@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 IN PROGRESS (A02.1–A02.7 complete), A03–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 IN PROGRESS (A02.1–A02.8 complete), A03–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A02.8:** `examples/concurrency/race-conditions/src/RaceConditionsProbe.java` L198–267 (tracked controls/main), exact full verify and targeted controls. First unread substantive runner198. Theory 34/34, business R01–04 4/4 subset verified; controls/full verify/E01–03/fresh C/synthesis pending. [A02.7 report](A02.7.md).
+- **Следующий курсор A02.9:** E01–03 reuse, G1 L74–85 exact referenced loci: THREAD README/R01/§7, COL C4 README/code/article, lab README/counter/test/queue. Standalone 4/4 files, R01–04/controls verified with full verify PASS; E01–03, fresh C and A02 synthesis pending. [A02.8 report](A02.8.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -14,7 +14,7 @@
 |---|---|---:|---:|---|---:|---|---|
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
-| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | IN PROGRESS — A02.7, theory 34/34 (31 OK / 3 BOUND), support/Scope and R01–04 4/4 subset verified; controls/full verify/C pending |
+| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | IN PROGRESS — A02.8, theory 34/34 (31 OK / 3 BOUND), standalone 4/4 files inspected; R01–04/controls full verify PASS; E01–03/C pending |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | NOT STARTED |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
@@ -58,6 +58,7 @@
 | A02.5 | plan L111–138/article L387–428; RC24/30 OK, RC34 BOUND; latch/monitor HB proof, limits, consolidated 34-ID ledger; 34/34 relative occurrences | 34/34 theory, 72/877 overall, CON-A02-N01 extended L410; practice/C pending, next A02.6 | [A02.5](A02.5.md) |
 | A02.6 | practice README36/script24/fixture4, runner L1–101; ownership/deadlines/dedup/interrupt/TWR, 6 README links; exact prefix strict compile and 3 ScopeAudit JVMs | no new defect, 34/34 theory and 72/877 unchanged; actual business/controls/full verify pending, next A02.7 | [A02.6](A02.6.md) |
 | A02.7 | runner L102–197; R01–04 actual HB/monitor/atomic/invariant and slots/gates, strict exact-prefix compile and 3 BusinessAudit JVMs (4×3 scenario executions) | business 4/4 subset verified, no new defect; theory 34/34 and 72/877 unchanged; controls/full verify pending A02.8 | [A02.7](A02.7.md) |
+| A02.8 | runner L198–267 controls/main, exact full verify 3 calls/9 JVM, 2 mutants rejected, 3 independent preinterrupted cleanup JVMs | standalone 4/4 files fully inspected, R01–04/controls verified; no new defect, 72/877 unchanged; E01–03/C/synthesis pending A02.9 | [A02.8](A02.8.md) |
 
 ## Независимость, findings, ограничения
 
