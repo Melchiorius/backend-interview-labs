@@ -2,6 +2,9 @@
 // Theory: knowledge/02-collections/tradeoffs.md
 import java.util.*;
 import java.util.concurrent.*;
+import java.time.Duration;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ConcurrentCollectionsProbe {
     static void check(String label, Object expected, Object actual) {
@@ -164,31 +167,239 @@ public class ConcurrentCollectionsProbe {
         m.merge("b", 1, Integer::sum);
         check("final total", 67, m.get("a") + m.get("b"));
         var counts = new ConcurrentHashMap<String, Integer>();
-        var start = new CountDownLatch(1);
-        var pool = Executors.newFixedThreadPool(2, task -> {
-            var t = new Thread(task); t.setDaemon(true); return t;
-        });
-        var futures = new ArrayList<Future<?>>();
+        var batch = new IncrementBatch(false);
         runWithCleanup(() -> {
-            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
-            for (int i = 0; i < 2; i++) futures.add(pool.submit(() -> {
-                start.await();
+            for (int i = 0; i < 2; i++) batch.submit(task -> {
+                if (!batch.awaitPermission(task, batch.start)) return;
                 for (int n = 0; n < 1000; n++) {
-                    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+                    if (batch.abort.get()) { task.cancelled = true; return; }
+                    if (Thread.currentThread().isInterrupted()) {
+                        throw new IllegalStateException("unexpected worker interrupt outside controlled permission");
+                    }
                     counts.merge("x", 1, Integer::sum);
                 }
-                return null;
-            }));
-            start.countDown();
-            for (var f : futures) f.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
+            });
+            batch.start.countDown();
+            for (var task : batch.tasks) batch.get(task);
             check("completed per-key increments", 2000, counts.get("x"));
-        }, () -> {
-            start.countDown();
-            for (var f : futures) f.cancel(true);
-            pool.shutdownNow();
-            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) throw new IllegalStateException("worker cleanup timeout");
-        });
+        }, batch::cleanup);
+        require(batch.terminated(), "actual batch actors and handles settled");
     }
+
+    // Narrow ownership harness for the two C4 workers. Not a general executor abstraction.
+    static void require(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
+    }
+
+    @FunctionalInterface
+    interface OwnedWork { void run(IncrementTask task) throws InterruptedException; }
+
+    static final class IncrementTask {
+        volatile Thread actor;
+        volatile boolean entered, exited, cancelled, requested;
+        volatile Throwable failure;
+        boolean delivered; // controller only, after get
+        FutureTask<Void> handle;
+    }
+
+    static final class IncrementBatch {
+        private static final TimeUnit NS = TimeUnit.NANOSECONDS;
+        final AtomicBoolean abort = new AtomicBoolean();
+        final CountDownLatch start = new CountDownLatch(1);
+        final List<IncrementTask> tasks = new ArrayList<>();
+        final List<Thread> actors = new ArrayList<>();
+        final ExecutorService pool = Executors.newFixedThreadPool(2, command -> {
+            Thread t = Thread.ofPlatform().daemon(false).unstarted(command);
+            synchronized (actors) { actors.add(t); }
+            return t;
+        });
+        final long workStart = System.nanoTime();
+        final boolean injectLate;
+        IncrementBatch(boolean injectLate) { this.injectLate = injectLate; }
+
+        long left() {
+            long n = TimeUnit.SECONDS.toNanos(10) - (System.nanoTime() - workStart);
+            require(n > 0, "work budget"); return n;
+        }
+        List<Thread> snapshot() {
+            synchronized (actors) { return List.copyOf(actors); }
+        }
+        IncrementTask submit(OwnedWork work) {
+            require(!abort.get(), "admission after abort");
+            var task = new IncrementTask();
+            task.handle = new FutureTask<>(() -> {
+                task.actor = Thread.currentThread(); task.entered = true;
+                try {
+                    if (abort.get()) { task.cancelled = true; return null; }
+                    work.run(task); return null;
+                } catch (Exception | Error error) {
+                    task.failure = error; throw error;
+                } finally { task.exited = true; }
+            });
+            tasks.add(task); // actual handle owned before execute
+            pool.execute(task.handle);
+            return task;
+        }
+        boolean awaitPermission(IncrementTask task, CountDownLatch permission) throws InterruptedException {
+            // In this private fixture only cleanup may interrupt workers; classify
+            // only the designated permission await, not arbitrary task exceptions.
+            try {
+                require(permission.await(left(), NS), "permission deadline");
+            } catch (InterruptedException error) {
+                if (!task.requested) throw error;
+                task.cancelled = true;
+                Thread.currentThread().interrupt();
+                return false;
+            }
+            if (abort.get()) { task.cancelled = true; return false; }
+            return true;
+        }
+        void get(IncrementTask task) throws InterruptedException, ExecutionException, TimeoutException {
+            if (Thread.interrupted()) throw new InterruptedException("pending before get");
+            try { task.handle.get(left(), NS); }
+            catch (ExecutionException error) {
+                if (error.getCause() == task.failure) task.delivered = true;
+                throw error;
+            }
+            if (Thread.interrupted()) throw new InterruptedException("pending after get");
+        }
+        boolean terminated() {
+            return pool.isTerminated() && snapshot().stream().allMatch(t -> t.getState() == Thread.State.TERMINATED
+                    || t.getState() == Thread.State.NEW)
+                    && tasks.stream().allMatch(t -> t.handle.isDone() && (!t.entered || t.exited));
+        }
+        static long cleanupLeft(long startNanos) {
+            return TimeUnit.SECONDS.toNanos(5) - (System.nanoTime() - startNanos);
+        }
+        static AssertionError append(AssertionError first, AssertionError next) {
+            if (first == null) return next;
+            if (first != next) first.addSuppressed(next);
+            return first;
+        }
+        void cleanup() {
+            long budgetStart = System.nanoTime();
+            boolean interrupted = Thread.interrupted();
+            AssertionError failure = null;
+            abort.set(true); // never release start before publishing abort
+            try {
+                try { pool.shutdown(); }
+                catch (RuntimeException | Error e) { failure = append(failure, new AssertionError("stop admissions", e)); }
+                for (IncrementTask task : tasks) {
+                    task.requested = true;
+                    try { if (!task.handle.isDone()) task.handle.cancel(false); }
+                    catch (RuntimeException | Error e) { failure = append(failure, new AssertionError("settle handle", e)); }
+                }
+                try {
+                    for (Runnable command : pool.shutdownNow()) {
+                        require(tasks.stream().anyMatch(t -> t.handle == command), "unknown drained command");
+                    }
+                } catch (RuntimeException | Error e) {
+                    failure = append(failure, new AssertionError("shutdown/drain", e));
+                }
+                for (Thread t : snapshot()) {
+                    try { if (t.isAlive()) t.interrupt(); }
+                    catch (RuntimeException | Error e) { failure = append(failure, new AssertionError("actor interrupt", e)); }
+                }
+                start.countDown();
+                while (!pool.isTerminated()) {
+                    long left = cleanupLeft(budgetStart);
+                    if (left <= 0) break;
+                    try { pool.awaitTermination(left, NS); }
+                    catch (InterruptedException e) { interrupted = true; }
+                    catch (RuntimeException | Error e) {
+                        failure = append(failure, new AssertionError("pool cleanup", e)); break;
+                    }
+                }
+                if (!pool.isTerminated()) failure = append(failure, new AssertionError("pool not terminated"));
+                for (Thread t : snapshot()) {
+                    if (t.getState() == Thread.State.NEW) continue;
+                    boolean joined = false;
+                    while (!joined) {
+                        long left = cleanupLeft(budgetStart);
+                        if (left <= 0) break;
+                        try { joined = t.join(Duration.ofNanos(left)); }
+                        catch (InterruptedException e) { interrupted = true; }
+                        catch (RuntimeException | Error e) {
+                            failure = append(failure, new AssertionError("actor cleanup", e)); break;
+                        }
+                    }
+                    if (!joined || t.getState() != Thread.State.TERMINATED)
+                        failure = append(failure, new AssertionError("actual actor not terminated"));
+                }
+                if (!terminated()) failure = append(failure, new AssertionError("unsettled batch"));
+                var seen = Collections.newSetFromMap(new IdentityHashMap<Throwable, Boolean>());
+                for (IncrementTask task : tasks) if (task.delivered && task.failure != null) seen.add(task.failure);
+                for (IncrementTask task : tasks) if (task.failure != null && seen.add(task.failure))
+                    failure = append(failure, new AssertionError("actual independent/unknown worker failure", task.failure));
+                if (injectLate) Thread.currentThread().interrupt(); // isolated late-flag test hook
+            } finally {
+                interrupted |= Thread.interrupted();
+                if (interrupted) {
+                    failure = append(failure, new AssertionError("controller interrupted during batch cleanup"));
+                    Thread.currentThread().interrupt();
+                }
+            }
+            if (failure != null) throw failure;
+        }
+    }
+
+    static void actualCleanupControls() throws InterruptedException, ExecutionException, TimeoutException {
+        // Separate actual workers, permission closed; no task may increment after abort.
+        var batch = new IncrementBatch(false);
+        var ready = new CountDownLatch(2);
+        var effect = new AtomicInteger();
+        var primary = new TimeoutException("controller primary");
+        try {
+            Throwable failure = captureFailure(() -> runWithCleanup(() -> {
+                for (int i = 0; i < 2; i++) batch.submit(task -> {
+                    ready.countDown();
+                    if (batch.awaitPermission(task, batch.start)) effect.incrementAndGet();
+                });
+                require(ready.await(batch.left(), TimeUnit.NANOSECONDS), "actual workers ready");
+                require(batch.start.getCount() == 1, "permission closed");
+                Thread.currentThread().interrupt();
+                throw primary;
+            }, batch::cleanup));
+            require(failure == primary && failure.getSuppressed().length == 1
+                    && "controller interrupted during batch cleanup".equals(failure.getSuppressed()[0].getMessage())
+                    && Thread.currentThread().isInterrupted(), "pending cleanup preserves primary and flag");
+            require(batch.terminated() && batch.snapshot().size() == 2 && effect.get() == 0
+                    && batch.tasks.stream().allMatch(t -> t.entered && t.exited && t.cancelled && t.handle.isCancelled()),
+                    "actual abort before permission and actor settlement");
+        } finally { Thread.interrupted(); }
+
+        var hidden = new IncrementBatch(true);
+        var hold = new CountDownLatch(1); // non-permission, never opened
+        var entered = new CountDownLatch(1);
+        var sentinel = new IllegalArgumentException("distinct worker failure");
+        var controller = new IllegalStateException("controller primary");
+        var actualIE = new AtomicBoolean();
+        try {
+            Throwable failure = captureFailure(() -> runWithCleanup(() -> {
+                hidden.submit(task -> {
+                    entered.countDown();
+                    try {
+                        require(!hold.await(hidden.left(), TimeUnit.NANOSECONDS), "hold opened");
+                        throw new AssertionError("hold timeout");
+                    } catch (InterruptedException e) {
+                        actualIE.set(true); throw sentinel;
+                    }
+                });
+                require(entered.await(hidden.left(), TimeUnit.NANOSECONDS), "actual body entered");
+                throw controller;
+            }, hidden::cleanup));
+            require(failure == controller && failure.getSuppressed().length == 1
+                    && failure.getSuppressed()[0].getCause() == sentinel
+                    && failure.getSuppressed()[0].getSuppressed().length == 1
+                    && "controller interrupted during batch cleanup".equals(
+                            failure.getSuppressed()[0].getSuppressed()[0].getMessage())
+                    && Thread.currentThread().isInterrupted(), "distinct hidden cause once and late flag");
+            require(actualIE.get() && hold.getCount() == 1 && hidden.terminated()
+                    && hidden.tasks.getFirst().handle.isCancelled()
+                    && hidden.tasks.getFirst().exited, "actual IE, hidden failure, actor settled");
+        } finally { Thread.interrupted(); }
+    }
+
     static void views() {
         Map<String, Integer> wrapper = Collections.synchronizedMap(new HashMap<>());
         synchronized (wrapper) {
@@ -205,6 +416,6 @@ public class ConcurrentCollectionsProbe {
         check("stable size", 3, m.size());
     }
     public static void main(String[] args) throws InterruptedException, ExecutionException, TimeoutException {
-        transitions(); queues(); snapshot(); atomicity(); views(); cleanupDiagnostics();
+        transitions(); queues(); snapshot(); atomicity(); views(); cleanupDiagnostics(); actualCleanupControls();
     }
 }

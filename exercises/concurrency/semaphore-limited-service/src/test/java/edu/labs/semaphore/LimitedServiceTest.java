@@ -235,17 +235,41 @@ class LimitedServiceTest {
     private interface Action { void run() throws Exception; }
 
     private static void checkInterrupt() throws InterruptedException {
-        if (Thread.interrupted()) throw new InterruptedException("controller/worker interrupted");
+        if (Thread.interrupted()) throw new InterruptedException("controller interrupted");
     }
 
     private static final class Child {
         final Thread thread;
         Throwable failure;
+        final boolean cleanupOnly;
+        volatile boolean cleanupRequested;
+        InterruptedException expectedCleanup, independentInterrupt; // actor-owned identities
         boolean reported; // controller only
+        boolean cancelledByCleanup() { return failure != null && failure == expectedCleanup; }
+        String diagnostic(String prefix) {
+            if (cancelledByCleanup()) return prefix + ": controlled cleanup cancellation (" + thread.getName() + ")";
+            if (failure instanceof InterruptedException) {
+                String kind = failure == independentInterrupt ? "independent interruption" : "interruption attribution unknown";
+                return prefix + ": " + kind + " (" + thread.getName() + ")";
+            }
+            return prefix;
+        }
+        void atInterruptibleOperation(InterruptedException error) {
+            // Only explicitly enrolled actors with no other interrupt source in this fixture.
+            // A request alone, outside the operation catch, does not classify an error.
+            if (cleanupOnly && cleanupRequested) expectedCleanup = error;
+        }
+        void requestCleanup() {
+            cleanupRequested = true;
+            thread.interrupt();
+        }
 
-        Child(String name, Action action) {
+        Child(Scope owner, String name, Action action, boolean cleanupOnly) {
+            this.cleanupOnly = cleanupOnly;
             thread = new Thread(() -> {
+                owner.current.set(this);
                 try { action.run(); } catch (Throwable e) { failure = e; }
+                finally { owner.current.remove(); }
             }, "sem-" + name);
         }
     }
@@ -257,6 +281,7 @@ class LimitedServiceTest {
         private final long start = System.nanoTime();
         private final List<CountDownLatch> releases = new ArrayList<>();
         private final List<Child> children = new ArrayList<>();
+        private final ThreadLocal<Child> current = new ThreadLocal<>();
         private final boolean injectLateInterrupt;
 
         Scope() { this(false); }
@@ -270,8 +295,11 @@ class LimitedServiceTest {
             return gate;
         }
 
-        Child start(String name, Action action) {
-            Child child = new Child(name, action);
+        Child start(String name, Action action) { return start(name, action, false); }
+        // Only use for closed fixture roles whose sole interrupt source is this Scope's cleanup.
+        Child startControlled(String name, Action action) { return start(name, action, true); }
+        private Child start(String name, Action action, boolean cleanupOnly) {
+            Child child = new Child(this, name, action, cleanupOnly);
             children.add(child);
             try {
                 child.thread.start();
@@ -282,10 +310,35 @@ class LimitedServiceTest {
             return child;
         }
 
+        interface Wait<T> { T run() throws InterruptedException; }
+        <T> T interruptible(Wait<T> operation) throws InterruptedException {
+            try { return operation.run(); }
+            catch (InterruptedException error) {
+                Child child = current.get();
+                if (child != null) child.atInterruptibleOperation(error);
+                throw error;
+            }
+        }
+        void pending() throws InterruptedException {
+            Child child = current.get();
+            if (child == null) { checkInterrupt(); return; }
+            if (Thread.interrupted()) {
+                var error = new InterruptedException("worker pending interrupt: " + child.thread.getName());
+                // Explicit pending-status boundary, not a claim that a wait threw IE.
+                child.atInterruptibleOperation(error);
+                throw error;
+            }
+        }
+        void independent(InterruptedException actual) {
+            Child child = current.get();
+            check(child != null && !child.cleanupRequested, "independent origin before cleanup request");
+            child.independentInterrupt = actual;
+        }
         void await(CountDownLatch latch, String label) throws InterruptedException {
-            checkInterrupt();
-            boolean reached = latch.await(left(), TimeUnit.NANOSECONDS);
-            checkInterrupt();
+            Child child = current.get();
+            if (child == null || !child.cleanupOnly) pending();
+            boolean reached = interruptible(() -> latch.await(left(), TimeUnit.NANOSECONDS));
+            pending();
             check(reached, "work timeout: " + label);
         }
 
@@ -304,7 +357,7 @@ class LimitedServiceTest {
             check(ended && !child.thread.isAlive(), "work join timeout: " + child.thread.getName());
             if (child.failure != null && !child.reported) {
                 child.reported = true;
-                throw new AssertionError("worker failed: " + child.thread.getName(), child.failure);
+                throw new AssertionError(child.diagnostic("worker failed: " + child.thread.getName()), child.failure);
             }
         }
 
@@ -317,7 +370,7 @@ class LimitedServiceTest {
         @Override public void close() {
             long cleanupStart = System.nanoTime();
             for (var gate : releases) gate.countDown();
-            for (var child : children) if (child.thread.isAlive()) child.thread.interrupt();
+            for (var child : children) if (child.thread.isAlive()) child.requestCleanup();
             boolean interrupted = Thread.interrupted();
             AssertionError error = null;
             try {
@@ -330,9 +383,9 @@ class LimitedServiceTest {
                     }
                     if (child.thread.isAlive() || child.thread.getState() != Thread.State.TERMINATED) {
                         error = append(error, new AssertionError("cleanup not terminated: " + child.thread.getName()));
-                    } else if (child.failure != null && !child.reported) {
+                    } else if (child.failure != null && !child.reported && !child.cancelledByCleanup()) {
                         child.reported = true;
-                        error = append(error, new AssertionError("cleanup worker failure: " + child.thread.getName(),
+                        error = append(error, new AssertionError(child.diagnostic("cleanup worker failure: " + child.thread.getName()),
                                 child.failure));
                     }
                 }
@@ -372,7 +425,7 @@ class LimitedServiceTest {
                 if (peerFailure) {
                     var ready = new CountDownLatch(1);
                     var release = scope.releaseGate();
-                    scope.start("peer", () -> {
+                    scope.startControlled("peer", () -> {
                         ready.countDown();
                         try { scope.await(release, "peer release"); }
                         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -416,7 +469,7 @@ class LimitedServiceTest {
                 } else {
                     var ready = new CountDownLatch(1);
                     var release = scope.releaseGate();
-                    scope.start("blocked", () -> {
+                    scope.startControlled("blocked", () -> {
                         ready.countDown();
                         try { scope.await(release, "control release"); }
                         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -457,4 +510,77 @@ class LimitedServiceTest {
             Thread.interrupted(); // deliberate flag, in isolated control thread only
         }
     }
+    @Test
+    void harnessDistinguishesCausalInterruption() throws InterruptedException { causalControls(); }
+
+    // R1: actual controlled IE, known independent IE, and unknown IE; exact identity.
+    private static void causalControls() throws InterruptedException {
+        for (int kind = 0; kind < 3; kind++) {
+            var scope = new Scope();
+            var primary = new IllegalStateException("causal controller primary");
+            var ready = new CountDownLatch(1);
+            var hold = new CountDownLatch(1); // never a release gate
+            var origin = new CountDownLatch(1);
+            var actual = new InterruptedException[1];
+            boolean[] exited = {false};
+            final int mode = kind;
+            Child child = null;
+            try {
+                try (scope) {
+                    if (mode == 0) {
+                        child = scope.startControlled("controlled cancellation", () -> {
+                            ready.countDown();
+                            try {
+                                scope.await(hold, "closed causal hold");
+                                throw new AssertionError("closed hold passed");
+                            } catch (InterruptedException error) {
+                                actual[0] = error;
+                                throw error;
+                            } finally { exited[0] = true; }
+                        });
+                    } else {
+                        child = scope.start("deferred interruption", () -> {
+                            try {
+                                Thread.currentThread().interrupt(); // independent, before abort
+                                try {
+                                    origin.await(scope.left(), TimeUnit.NANOSECONDS);
+                                    throw new AssertionError("missing original IE");
+                                } catch (InterruptedException error) {
+                                    actual[0] = error;
+                                    if (mode == 1) scope.independent(error);
+                                }
+                                ready.countDown();
+                                try {
+                                    check(!hold.await(scope.left(), TimeUnit.NANOSECONDS), "hold opened");
+                                    throw new AssertionError("cleanup interrupt missing");
+                                } catch (InterruptedException cleanup) {
+                                    check(cleanup != actual[0], "distinct actual cleanup IE");
+                                    throw actual[0]; // deliver original only after teardown request
+                                }
+                            } finally { exited[0] = true; }
+                        });
+                    }
+                    scope.await(ready, "causal participant ready");
+                    throw primary;
+                }
+            } catch (IllegalStateException error) {
+                check(error == primary && child != null && child.thread.getState() == Thread.State.TERMINATED
+                        && actual[0] != null && child.failure == actual[0] && child.cleanupRequested
+                        && exited[0] && hold.getCount() == 1 && origin.getCount() == 1
+                        && !Thread.currentThread().isInterrupted(), "actual causal body and primary");
+                Throwable[] suppressed = error.getSuppressed();
+                if (mode == 0) {
+                    check(child.cancelledByCleanup() && suppressed.length == 0, "known cancellation is not independent failure");
+                } else {
+                    check(!child.cancelledByCleanup() && suppressed.length == 1
+                            && suppressed[0].getCause() == actual[0]
+                            && suppressed[0].getMessage().contains(mode == 1
+                                ? "independent interruption" : "interruption attribution unknown"),
+                            "original distinct/unknown IE retained exactly once");
+                }
+            }
+        }
+    }
+
+
 }

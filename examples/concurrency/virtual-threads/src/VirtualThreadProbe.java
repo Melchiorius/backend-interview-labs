@@ -33,11 +33,13 @@ public class VirtualThreadProbe {
     private static final class Body<T> {
         final String id;
         int entries;
-        Thread actor;
+        volatile Thread actor;
         T value;
         Throwable failure;
-        volatile boolean exited;
-        boolean normal;
+        volatile boolean exited, normalRequested;
+        Throwable expectedCancellation;
+        InterruptedException normalInterrupt, independentInterrupt;
+        boolean normal, poolOwned;
         int cleanups;
         boolean mustReconcile;
         Body(String id) { this.id = id; }
@@ -54,6 +56,8 @@ public class VirtualThreadProbe {
         final IdentityHashMap<Future<?>, Body<?>> bodies = new IdentityHashMap<>();
         final List<Body<?>> enteredBodies = new ArrayList<>();
         final List<Body<?>> ownedBodies = new ArrayList<>();
+        final IdentityHashMap<Thread, Boolean> stopActors = new IdentityHashMap<>();
+        final IdentityHashMap<Throwable, String> labels = new IdentityHashMap<>();
         boolean inherit;
         ExecutorService pool;
         final boolean late;
@@ -73,7 +77,52 @@ public class VirtualThreadProbe {
             if (aborted) throw new CancellationException("abort policy, not business result");
             left();
         }
-        synchronized void record(Throwable e) { failures.putIfAbsent(e, false); }
+        synchronized void record(Throwable e) { record(e, "unexpected actual body failure"); }
+        synchronized void record(Throwable e, String label) {
+            failures.putIfAbsent(e, false);
+            labels.putIfAbsent(e, label);
+        }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
+        synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
+        synchronized boolean requested(Body<?> b) { return stopActors.containsKey(b.actor); }
+        void requestHandleStop(Future<?> f) {
+            Body<?> b = bodies.get(f);
+            if (!(f instanceof CompletableFuture<?>) && b != null && b.actor != null && !b.exited)
+                requestStop(b.actor);
+        }
+        void requestExecutorStop() {
+            synchronized (enteredBodies) {
+                for (Body<?> b : enteredBodies) if (b.poolOwned && !b.exited) requestStop(b.actor);
+            }
+        }
+        void requestNormalInterrupt(Body<?> b, Thread actor) {
+            check(!aborted && b.actor == actor && !b.exited
+                    && workers().stream().anyMatch(t -> t == actor), "explicit request to actual actor");
+            b.normalRequested = true;
+        }
+        // Only at actual closed fixture operations, never an arbitrary body IE.
+        // Normal explicit cancellation remains recorded until get/acknowledge.
+        void observedInterrupt(Body<?> b, InterruptedException error) {
+            check(b.actor == Thread.currentThread(), "actual virtual/platform actor");
+            if (requested(b)) b.expectedCancellation = error;
+            else if (b.normalRequested) b.normalInterrupt = error;
+        }
+        boolean controlledWait(Body<?> b, CountDownLatch gate) throws InterruptedException {
+            try { return gate.await(left(), NS); }
+            catch (InterruptedException error) { observedInterrupt(b, error); throw error; }
+        }
+        boolean controlledAcquire(Body<?> b, Semaphore semaphore) throws InterruptedException {
+            try { return semaphore.tryAcquire(left(), NS); }
+            catch (InterruptedException error) { observedInterrupt(b, error); throw error; }
+        }
+        void independentInterrupt(Body<?> b, InterruptedException error) {
+            check(b.actor == Thread.currentThread() && !requested(b) && !b.normalRequested,
+                    "independent origin before request");
+            b.independentInterrupt = error;
+        }
         // Match only the actual body associated with this known handle, not
         // arbitrary cause chains or unrelated registry entries.
         synchronized void delivered(Future<?> handle, Throwable wrapper) {
@@ -87,7 +136,8 @@ public class VirtualThreadProbe {
             bodies.put(handle, body); return handle;
         }
         synchronized void acknowledgeInterrupt(Body<?> b, InterruptedException actual) {
-            check(actual != null && b.failure == actual && b.exited && failures.containsKey(actual), "actual expected IE");
+            check(actual != null && b.failure == actual && b.normalInterrupt == actual
+                    && b.exited && failures.containsKey(actual), "actual explicitly requested IE");
             failures.put(actual, true);
         }
         synchronized List<Throwable> unreported() {
@@ -204,16 +254,16 @@ public class VirtualThreadProbe {
                     : Executors.newThreadPerTaskExecutor(this::newThread);
             return pool;
         }
-        <T> Future<T> submit(Body<T> b, Callable<T> work, boolean interruptExpected,
+        <T> Future<T> submit(Body<T> b, Callable<T> work,
                              boolean convenience) throws InterruptedException {
             active(); preown(b);
-            b.mustReconcile = convenience;
+            b.mustReconcile = convenience; b.poolOwned = true;
             // Public submit returns its actual Future only after admission.
             // Body owned first; instrumented factory independently owns Thread.
-            Future<T> f = pool.submit(() -> body(b, work, interruptExpected));
+            Future<T> f = pool.submit(() -> body(b, work));
             return associate(own(f), b);
         }
-        <T> T body(Body<T> body, Callable<T> work, boolean interruptExpected) throws Exception {
+        <T> T body(Body<T> body, Callable<T> work) throws Exception {
             body.actor = Thread.currentThread();
             register(body.actor); // immediate/convenience entry before business work
             body.entries++;
@@ -228,20 +278,27 @@ public class VirtualThreadProbe {
                 return value;
             } catch (Exception | Error e) {
                 body.failure = e;
-                if (!(aborted && e instanceof Abort) && !(interruptExpected && aborted && e instanceof InterruptedException)) record(e);
+                if (!(aborted && e instanceof Abort) && e != body.expectedCancellation) {
+                    String label = e instanceof InterruptedException
+                            ? (e == body.independentInterrupt ? "independent interruption"
+                                : e == body.normalInterrupt ? "explicitly requested interruption"
+                                : "interruption attribution unknown")
+                            : "unexpected actual body failure";
+                    record(e, label);
+                }
                 throw e;
             } finally { body.exited = true; }
         }
-        <T> Supplier<T> supplier(Body<T> body, Callable<T> work, boolean interruptExpected) {
+        <T> Supplier<T> supplier(Body<T> body, Callable<T> work) {
             return () -> {
-                try { return body(body, work, interruptExpected); }
+                try { return body(body, work); }
                 catch (RuntimeException | Error e) { throw e; }
                 catch (Exception e) { throw new CompletionException(e); }
             };
         }
-        <T> FutureTask<T> task(Body<T> body, Callable<T> work, boolean interruptExpected) {
+        <T> FutureTask<T> task(Body<T> body, Callable<T> work) {
             preown(body);
-            return associate(own(new FutureTask<>(() -> body(body, work, interruptExpected))), body);
+            return associate(own(new FutureTask<>(() -> body(body, work))), body);
         }
         void joinWorker(Thread worker) throws InterruptedException {
             active();
@@ -299,16 +356,16 @@ public class VirtualThreadProbe {
                 // Cancel descendants first; never synthesize normal graph completion.
                 for (int i = handles.size() - 1; i >= 0; i--) {
                     Future<?> f = handles.get(i);
-                    try { if (!f.isDone()) f.cancel(true); }
+                    try { if (!f.isDone()) { requestHandleStop(f); f.cancel(true); } }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("settlement", e)); }
                 }
                 if (pool != null) {
-                    try { drained.addAll(pool.shutdownNow()); }
+                    try { requestExecutorStop(); drained.addAll(pool.shutdownNow()); }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("shutdownNow", e)); }
                 }
                 // No drained-list identity or empty-list inference.
                 for (Thread t : workers()) {
-                    try { if (t.isAlive()) t.interrupt(); }
+                    try { if (t.isAlive()) { requestStop(t); t.interrupt(); } }
                     catch (RuntimeException | Error e) { error = append(error, new AssertionError("interrupt", e)); }
                 }
                 for (CountDownLatch gate : permissions) gate.countDown();
@@ -343,7 +400,7 @@ public class VirtualThreadProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError("unexpected actual body failure", failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
@@ -372,8 +429,8 @@ public class VirtualThreadProbe {
     private static void on(Body<?> b, Thread worker) {
         check(b.entries == 1 && b.actor == worker && b.exited, "same actual worker " + b.id);
     }
-    private static void waitGate(Scope s, CountDownLatch gate) throws InterruptedException {
-        check(gate.await(s.left(), NS), "worker gate deadline");
+    private static void waitGate(Scope s, Body<?> b, CountDownLatch gate) throws InterruptedException {
+        check(s.controlledWait(b, gate), "worker gate deadline");
         if (s.aborted) throw new Abort();
     }
     private static int held(Scope s, Body<?> b, CountDownLatch entered, CountDownLatch hold,
@@ -381,7 +438,7 @@ public class VirtualThreadProbe {
         entered.countDown();
         try {
             try {
-                check(!hold.await(s.left(), NS), "diagnostic hold opened");
+                check(!s.controlledWait(b, hold), "diagnostic hold opened");
                 throw new AssertionError("diagnostic hold deadline");
             } catch (InterruptedException e) { actual[0] = e; throw e; }
         } finally { b.cleanups++; }
@@ -393,8 +450,8 @@ public class VirtualThreadProbe {
         try (var s = new Scope()) {
             var v = new Body<Thread>("raw virtual");
             var p = new Body<Thread>("raw platform");
-            var vt = s.task(v, Thread::currentThread, false);
-            var pt = s.task(p, Thread::currentThread, false);
+            var vt = s.task(v, Thread::currentThread);
+            var pt = s.task(p, Thread::currentThread);
             Thread a = s.create(vt), b = s.platform(pt);
             check(a.getState() == Thread.State.NEW && b.getState() == Thread.State.NEW
                     && a.isVirtual() && !b.isVirtual(), "unstarted identities");
@@ -415,13 +472,15 @@ public class VirtualThreadProbe {
             var body = new Body<Integer>("immediate start");
             var entered = new CountDownLatch(1); var hold = new CountDownLatch(1);
             var actual = new InterruptedException[1];
-            var task = s.task(body, () -> held(s, body, entered, hold, actual), false);
+            var task = s.task(body, () -> held(s, body, entered, hold, actual));
             Thread t = s.immediate(body, task); s.await(entered);
             check(t == body.actor && t.isVirtual() && !body.exited, "actual immediate actor reconciled");
+            s.requestNormalInterrupt(body, t);
             t.interrupt();
             var e = expect(ExecutionException.class, () -> s.get(task));
             s.joinWorker(t);
-            check(e.getCause() == actual[0] && actual[0] != null && hold.getCount() == 1, "actual IE");
+            check(e.getCause() == actual[0] && actual[0] != null && body.normalInterrupt == actual[0]
+                    && hold.getCount() == 1, "actual IE");
             failed(body, actual[0]); clean(body); s.finish();
         }
         System.out.println("R01 virtual=true platform=true lifecycle=true");
@@ -430,14 +489,14 @@ public class VirtualThreadProbe {
         try (var s = new Scope()) {
             ExecutorService executor = s.executor(true);
             var one = new Body<Thread>("convenience one"); var two = new Body<Thread>("convenience two");
-            Thread a = s.get(s.submit(one, Thread::currentThread, false, true));
-            Thread b = s.get(s.submit(two, Thread::currentThread, false, true));
+            Thread a = s.get(s.submit(one, Thread::currentThread, true));
+            Thread b = s.get(s.submit(two, Thread::currentThread, true));
             var root = s.<Integer>root(); var cf = new Body<Thread>("explicit CF actor");
-            s.preown(cf); cf.mustReconcile = true;
+            s.preown(cf); cf.mustReconcile = true; cf.poolOwned = true;
             var stage = s.associate(s.own(root.thenApplyAsync(v -> {
                 return s.supplier(cf, () -> {
                     check(v == 67, "actual root input"); return Thread.currentThread();
-                }, false).get();
+                }).get();
             }, executor)), cf);
             check(root.complete(67), "start registered continuation");
             Thread c = s.get(stage);
@@ -449,12 +508,12 @@ public class VirtualThreadProbe {
         try (var s = new Scope()) {
             ExecutorService executor = s.executor(false);
             var normal = new Body<Integer>("normal");
-            check(s.get(s.submit(normal, () -> 67, false, false)) == 67, "actual normal result");
+            check(s.get(s.submit(normal, () -> 67, false)) == 67, "actual normal result");
             var bad = new Body<Integer>("failure");
             var sentinel = new IllegalStateException("R02 actual");
             var failure = s.submit(bad, () -> {
                 try { throw sentinel; } finally { bad.cleanups++; }
-            }, false, false);
+            }, false);
             check(expect(ExecutionException.class, () -> s.get(failure)).getCause() == sentinel, "actual sentinel");
             var continued = new Body<Integer>("cancel false");
             var entered = new CountDownLatch(1); var permission = s.gate();
@@ -462,11 +521,11 @@ public class VirtualThreadProbe {
             var live = s.submit(continued, () -> {
                 entered.countDown();
                 try {
-                    waitGate(s, permission);
+                    waitGate(s, continued, permission);
                     check(!Thread.currentThread().isInterrupted(), "cancel false did not interrupt");
                     effect.incrementAndGet(); return 67;
                 } finally { continued.cleanups++; }
-            }, false, false);
+            }, false);
             s.await(entered); Thread t = continued.actor;
             check(live.cancel(false) && live.isCancelled(), "actual cancel false");
             expect(CancellationException.class, () -> s.get(live));
@@ -477,8 +536,9 @@ public class VirtualThreadProbe {
             var interrupted = new Body<Integer>("cancel true");
             var started = new CountDownLatch(1); var hold = new CountDownLatch(1);
             var actual = new InterruptedException[1];
-            var cancelled = s.submit(interrupted, () -> held(s, interrupted, started, hold, actual), false, false);
+            var cancelled = s.submit(interrupted, () -> held(s, interrupted, started, hold, actual), false);
             s.await(started); Thread u = interrupted.actor;
+            s.requestNormalInterrupt(interrupted, u);
             check(cancelled.cancel(true), "actual cancel true");
             expect(CancellationException.class, () -> s.get(cancelled));
             s.joinWorker(u);
@@ -487,7 +547,7 @@ public class VirtualThreadProbe {
             s.acknowledgeInterrupt(interrupted, actual[0]);
             executor.shutdown();
             var rejected = new Body<Integer>("rejected");
-            var rejectedTask = s.task(rejected, () -> 7, false);
+            var rejectedTask = s.task(rejected, () -> 7);
             expect(RejectedExecutionException.class, () -> executor.execute(rejectedTask));
             check(rejectedTask.cancel(false), "settle rejected handle");
             s.finish(); normal(normal, 67); failed(bad, sentinel); clean(bad); noRun(rejected);
@@ -509,18 +569,18 @@ public class VirtualThreadProbe {
                 int id = i; var b = new Body<Integer>("resource " + id); bodies.add(b);
                 handles.add(s.submit(b, () -> {
                     entered.countDown();
-                    check(semaphore.tryAcquire(s.left(), NS), "acquire deadline");
+                    check(s.controlledAcquire(b, semaphore), "acquire deadline");
                     try {
                         if (s.aborted) throw new Abort();
                         int n = active.incrementAndGet();
                         try {
                             peak.accumulateAndGet(n, Math::max);
                             check(n <= 2, "capacity"); admitted.countDown();
-                            waitGate(s, permission);
+                            waitGate(s, b, permission);
                             return id;
                         } finally { active.decrementAndGet(); }
                     } finally { semaphore.release(); b.cleanups++; }
-                }, false, false));
+                }, false));
             }
             s.await(entered); s.await(admitted);
             check(active.get() == 2 && peak.get() == 2 && semaphore.availablePermits() == 0, "actual admitted held tasks");
@@ -536,24 +596,24 @@ public class VirtualThreadProbe {
             var acquired = new CountDownLatch(1); var permission = s.gate();
             var owner = new Body<Integer>("permit owner");
             var h = s.submit(owner, () -> {
-                check(semaphore.tryAcquire(s.left(), NS), "owner acquire");
-                try { if (s.aborted) throw new Abort(); acquired.countDown(); waitGate(s, permission); return 67; }
+                check(s.controlledAcquire(owner, semaphore), "owner acquire");
+                try { if (s.aborted) throw new Abort(); acquired.countDown(); waitGate(s, owner, permission); return 67; }
                 finally { semaphore.release(); owner.cleanups++; }
-            }, false, false);
+            }, false);
             s.await(acquired);
             var entry = new CountDownLatch(1); var contender = new Body<Integer>("contender");
             var actual = new InterruptedException[1]; var obtained = new AtomicInteger();
             var c = s.submit(contender, () -> {
                 entry.countDown();
-                try { check(semaphore.tryAcquire(s.left(), NS), "contender deadline"); }
+                try { check(s.controlledAcquire(contender, semaphore), "contender deadline"); }
                 catch (InterruptedException e) { actual[0] = e; throw e; }
                 try { obtained.incrementAndGet(); throw new AssertionError("unexpected permit"); }
                 finally { semaphore.release(); contender.cleanups++; }
-            }, false, false);
-            s.await(entry); contender.actor.interrupt();
+            }, false);
+            s.await(entry); s.requestNormalInterrupt(contender, contender.actor); contender.actor.interrupt();
             var e = expect(ExecutionException.class, () -> s.get(c));
             s.joinWorker(contender.actor);
-            check(actual[0] != null && e.getCause() == actual[0] && obtained.get() == 0
+            check(actual[0] != null && e.getCause() == actual[0] && contender.normalInterrupt == actual[0] && obtained.get() == 0
                     && contender.cleanups == 0 && permission.getCount() == 1
                     && semaphore.availablePermits() == 0, "actual IE before acquisition, no release");
             failed(contender, actual[0]);
@@ -582,7 +642,7 @@ public class VirtualThreadProbe {
                 var ready = new CountDownLatch(2); var permission = s.gate();
                 Callable<Integer> first = () -> localHeld(s, key, 67, a, ready, permission);
                 Callable<Integer> second = () -> localHeld(s, key, 68, b, ready, permission);
-                var ta = s.task(a, first, false); var tb = s.task(b, second, false);
+                var ta = s.task(a, first); var tb = s.task(b, second);
                 Thread x = s.create(ta), y = s.create(tb);
                 s.startCreated(x); s.startCreated(y); s.await(ready);
                 check(x != y && key.get() == 7, "caller unaffected"); s.release(permission);
@@ -595,7 +655,7 @@ public class VirtualThreadProbe {
                 var task = s.task(b, () -> {
                     try { check(key.get() == null, "ordinary not inherited"); return inherited.get(); }
                     finally { key.remove(); inherited.remove(); b.cleanups++; }
-                }, false);
+                });
                 Thread t = s.create(task); check(t.getState() == Thread.State.NEW, "created under A");
                 inherited.set("B"); s.startCreated(t);
                 check("A".equals(s.get(task)), "created A started B");
@@ -605,7 +665,7 @@ public class VirtualThreadProbe {
                 var optTask = s.task(opt, () -> {
                     try { return inherited.get() == null && key.get() == null; }
                     finally { inherited.remove(); key.remove(); opt.cleanups++; }
-                }, false);
+                });
                 Thread u = s.start(optTask); check(s.get(optTask), "actual opt-out");
                 s.finish(); on(opt, u); virtual(opt); clean(opt);
                 check("B".equals(inherited.get()) && key.get() == 7, "parent unchanged");
@@ -613,11 +673,11 @@ public class VirtualThreadProbe {
             try (var s = new Scope()) {
                 s.executor(false);
                 var a = new Body<Integer>("first per-task local"); var b = new Body<Integer>("fresh per-task local");
-                check(s.get(s.submit(a, () -> local(key, 67, a), false, false)) == 67, "actual first");
+                check(s.get(s.submit(a, () -> local(key, 67, a), false)) == 67, "actual first");
                 check(s.get(s.submit(b, () -> {
                     try { check(key.get() == null, "fresh thread default"); return 68; }
                     finally { key.remove(); b.cleanups++; }
-                }, false, false)) == 68, "actual second");
+                }, false)) == 68, "actual second");
                 s.finish(); virtual(a); virtual(b); clean(a); clean(b);
                 check(a.actor != b.actor && key.get() == 7, "fresh per-task identity");
             }
@@ -628,7 +688,7 @@ public class VirtualThreadProbe {
                                  CountDownLatch ready, CountDownLatch permission) throws InterruptedException {
         check(key.get() == null, "ordinary default");
         key.set(value); int result;
-        try { ready.countDown(); waitGate(s, permission); result = key.get(); }
+        try { ready.countDown(); waitGate(s, b, permission); result = key.get(); }
         finally { key.remove(); b.cleanups++; }
         try { check(key.get() == null, "same actor remove probe"); }
         finally { key.remove(); }
@@ -637,7 +697,7 @@ public class VirtualThreadProbe {
     private static void h01() throws Exception {
         try (var s = new Scope()) {
             var b = new Body<Integer>("actual completed task");
-            var f = s.task(b, () -> 67, false);
+            var f = s.task(b, () -> 67);
             s.start(f); check(s.get(f) == 67, "actual result");
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.await(new CountDownLatch(0)));
@@ -651,7 +711,7 @@ public class VirtualThreadProbe {
     private static void h02() throws Exception {
         try (var s = new Scope()) {
             var b = new Body<Integer>("completed raw body");
-            var t = s.task(b, () -> 67, false);
+            var t = s.task(b, () -> 67);
             Thread worker = s.start(t); check(s.get(t) == 67, "actual result"); s.joinWorker(worker);
             Thread.currentThread().interrupt();
             expect(InterruptedException.class, () -> s.get(t));
@@ -667,7 +727,7 @@ public class VirtualThreadProbe {
         var actual = new InterruptedException[1]; var b = new Body<Integer>("live actual VT");
         try {
             try (s) {
-                var t = s.task(b, () -> held(s, b, entered, hold, actual), true);
+                var t = s.task(b, () -> held(s, b, entered, hold, actual));
                 Thread worker = s.start(t); s.await(entered);
                 check(worker.isVirtual() && worker.isAlive() && !b.exited, "actual live virtual actor");
                 Thread.currentThread().interrupt();
@@ -685,7 +745,7 @@ public class VirtualThreadProbe {
         try {
             try (s) {
                 var b = new Body<Integer>("late flag worker");
-                var t = s.task(b, () -> 67, false); s.start(t);
+                var t = s.task(b, () -> 67); s.start(t);
                 check(s.get(t) == 67, "actual result"); s.finish(); normal(b, 67);
             }
             throw new AssertionError("masked late flag");
@@ -703,7 +763,7 @@ public class VirtualThreadProbe {
             visible.executor(false);
             var task = visible.submit(b, () -> {
                 try { throw sentinel; } finally { b.cleanups++; }
-            }, false, false);
+            }, false);
             try { visible.get(task); }
             catch (ExecutionException e) { delivered[0] = e; throw e; }
             throw new AssertionError("failure not delivered");
@@ -727,7 +787,7 @@ public class VirtualThreadProbe {
                         check(hidden.aborted, "real IE after abort"); throw secondary;
                     }
                 } finally { h.cleanups++; }
-            }, false, false);
+            }, false);
             hidden.await(entered);
             check(task.cancel(false) && !h.exited && h.actor.isAlive(), "cancelled handle, actual body live");
             expect(CancellationException.class, () -> hidden.get(task)); throw primary;
@@ -750,15 +810,15 @@ public class VirtualThreadProbe {
             var task = s.submit(live, () -> {
                 entered.countDown();
                 try {
-                    try { check(permission.await(s.left(), NS), "permission deadline"); }
+                    try { check(s.controlledWait(live, permission), "permission deadline"); }
                     catch (InterruptedException e) {
                         check(s.aborted, "abort before actual IE"); sawAbort[0] = true; throw e;
                     }
                     if (s.aborted) { sawAbort[0] = true; throw new Abort(); }
                     business[0] = true; throw new AssertionError("unexpected normal permission");
                 } finally { live.cleanups++; }
-            }, true, false);
-            never = s.task(unused, () -> 67, false); neverActor = s.create(never);
+            }, false);
+            never = s.task(unused, () -> 67); neverActor = s.create(never);
             s.await(entered);
             check(!task.isDone() && !never.isDone() && !live.exited
                     && permission.getCount() == 1 && neverActor.getState() == Thread.State.NEW, "live and pending");
@@ -767,6 +827,79 @@ public class VirtualThreadProbe {
         check(sawAbort[0] && !business[0] && !live.normal && unused.cleanups == 0
                 && never.isCancelled() && neverActor.getState() == Thread.State.NEW && !neverActor.isAlive()
                 && permission.getCount() == 0, "actual abort, never-started distinct and settled");
+    }
+    private static void causalCancellation(int actorKind, int mode) throws Exception {
+        var s = new Scope();
+        var primary = new IllegalStateException("causal control primary");
+        var b = new Body<Integer>("causal virtual owner");
+        var entered = new CountDownLatch(1); var closed = new CountDownLatch(1);
+        var actual = new InterruptedException[1]; var cleanup = new InterruptedException[1];
+        var resource = new Semaphore(1);
+        Future<?>[] handle = new Future<?>[1];
+        try (s) {
+            Callable<Integer> work = () -> {
+                check(s.controlledAcquire(b, resource), "actual resource acquisition");
+                try {
+                    if (mode == 1) {
+                        Thread.currentThread().interrupt();
+                        try {
+                            closed.await(s.left(), NS);
+                            throw new AssertionError("earlier interruption missing");
+                        } catch (InterruptedException error) {
+                            actual[0] = error;
+                            s.independentInterrupt(b, error);
+                        }
+                    }
+                    entered.countDown();
+                    try {
+                        boolean opened = mode == 2 ? closed.await(s.left(), NS) : s.controlledWait(b, closed);
+                        check(!opened, "unexpected hold release");
+                        throw new AssertionError("hold deadline");
+                    } catch (InterruptedException error) {
+                        cleanup[0] = error;
+                        if (mode != 1) actual[0] = error;
+                        Thread.interrupted();
+                        throw actual[0];
+                    }
+                } finally {
+                    check(b.actor == Thread.currentThread(), "actual resource owner");
+                    resource.release(); b.cleanups++;
+                }
+            };
+            if (actorKind == 0) {
+                var task = s.task(b, work); handle[0] = task; s.start(task);
+            } else {
+                boolean convenience = actorKind == 2;
+                s.executor(convenience); handle[0] = s.submit(b, work, convenience);
+            }
+            s.await(entered);
+            check(handle[0].cancel(false) && !b.exited && resource.availablePermits() == 0,
+                    "cancelled handle, actual owner still held");
+            throw primary;
+        } catch (IllegalStateException error) {
+            check(error == primary, "same primary");
+            s.terminated(); failed(b, actual[0]); clean(b); virtual(b);
+            check(actual[0] != null && cleanup[0] != null && s.requested(b)
+                    && b.actor.getState() == Thread.State.TERMINATED && handle[0].isCancelled()
+                    && closed.getCount() == 1 && resource.availablePermits() == 1
+                    && s.workers().stream().anyMatch(t -> t == b.actor)
+                    && (actorKind == 2 ? b.mustReconcile : s.factoryCommands.containsKey(b.actor)),
+                    "actual actor/owner cleanup and settlement");
+            Throwable[] suppressed = error.getSuppressed();
+            if (mode == 0) {
+                check(b.expectedCancellation == actual[0] && suppressed.length == 0,
+                        "known cancellation is not an independent failure");
+            } else {
+                check(b.expectedCancellation != actual[0] && suppressed.length == 1
+                        && suppressed[0].getCause() == actual[0] && suppressed[0].getSuppressed().length == 0
+                        && suppressed[0].getMessage().equals(mode == 1
+                                ? "independent interruption" : "interruption attribution unknown"),
+                        "earlier independent or unknown interruption once");
+                if (mode == 1) check(actual[0] != cleanup[0] && b.expectedCancellation == cleanup[0],
+                        "distinct earlier and teardown exceptions");
+            }
+            check(!Thread.currentThread().isInterrupted(), "controller flag clear");
+        }
     }
     private static void isolated(Action action) throws Exception {
         var task = new FutureTask<Void>(() -> { action.run(); return null; });
@@ -800,6 +933,9 @@ public class VirtualThreadProbe {
         r01(); r02(); r03(); r04();
         isolated(VirtualThreadProbe::h01); isolated(VirtualThreadProbe::h02);
         isolated(VirtualThreadProbe::h03); isolated(VirtualThreadProbe::h04);
-        h05(); h06(); pending();
+        h05(); h06();
+        for (int kind = 0; kind < 3; kind++)
+            for (int mode = 0; mode < 3; mode++) causalCancellation(kind, mode);
+        pending();
     }
 }
