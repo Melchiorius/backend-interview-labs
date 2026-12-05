@@ -64,7 +64,7 @@ Wait-for graph содержит A→B и B→A. В модели одного э�
 
 ### I06. Reentrancy, monitor и собственные зависимости
 
-ReentrantLock и intrinsic monitor позволяют одному владельцу повторно захватывать ту же блокировку, но не исключают цикл на разных ресурсах. Для блокировки без повторного входа возможна зависимость потока от освобождения блокировки, которой он сам владеет. Поток, ожидающий самого себя через join без тайм-аута, не создаёт независимого завершителя. Попытка повысить read lock до write в ReentrantReadWriteLock без освобождения read lock не поддерживается; освободите read, приобретите write и заново проверьте условие. StampedLock не является reentrant. См. [RWLOCK](read-write-locks.md).
+ReentrantLock и intrinsic monitor позволяют одному владельцу повторно захватывать ту же блокировку, но не исключают цикл на разных ресурсах. Для блокировки без повторного входа возможна зависимость потока от освобождения блокировки, которой он сам владеет. Поток, ожидающий самого себя через join без тайм-аута, не создаёт независимого завершителя. Попытка повысить read lock до write в ReentrantReadWriteLock без освобождения read lock не поддерживается; для reader-only потока освободите все его read holds (при глубине >1 одного unlock недостаточно), приобретите write и заново проверьте условие. Это не касается уже владеющего W потока и допустимого downgrade. StampedLock не является reentrant. См. [RWLOCK](read-write-locks.md).
 
 Вход в synchronized monitor не становится прерываемым от Thread.interrupt. Object.wait освобождает только тот monitor, на котором вызывается wait, сохраняя владение другими. Если A держит X, ждёт завершения B, а B для завершения нужен X, join внутри synchronized добавляет ребро зависимости. См. [MONITOR](monitors.md). Не исполняем учебный неразрываемый monitor cycle.
 
@@ -210,9 +210,9 @@ ReentrantLock может использовать park; такой waiter не �
 | API | Семантика SE21 |
 |---|---|
 | getAllThreadIds, getThreadCount | Идентификаторы/число живых platform threads, не инвентаризация всех virtual threads. |
-| getThreadInfo(id), getThreadInfo(ids,...) | Диагностические сведения; для неизвестного, умершего или виртуального Thread возвращается null (в массиве — null на соответствующей позиции). |
+| getThreadInfo(id), getThreadInfo(ids,...) | Диагностические сведения; для корректного положительного ID неизвестного, умершего или виртуального Thread возвращается null (в массиве — null на соответствующей позиции); неположительный ID недопустим (IllegalArgumentException). |
 | findMonitorDeadlockedThreads() | Находит циклы platform threads, ожидающих захвата object monitors, включая повторный захват после wait. Не анализирует произвольные условия Object.wait или запросы внешних ресурсов. |
-| findDeadlockedThreads() | Находит циклы platform threads, ожидающих object monitors или ownable synchronizers. Не все типы Lock/зависимостей обязаны иметь представимое ownership. |
+| findDeadlockedThreads() | Находит циклы platform threads, ожидающих object monitors или ownable synchronizers. Не все типы Lock/зависимостей обязаны иметь представимое ownership. | Ownable synchronizer в смысле LockInfo SE21 — синхронизатор с исключительным владением, использующий AbstractOwnableSynchronizer для его учёта (например ReentrantLock и write lock RRWL, но не read lock RRWL).
 | dumpAllThreads(lockedMonitors, lockedSynchronizers) | Снимки platform threads, при запрошенных и поддерживаемых опциях — информация о владении. |
 
 Циклы, включающие virtual threads (в том числе смешанные), не входят в область этих двух detector методов SE21. При поддерживаемом успешном поиске null означает, что подходящий цикл не найден, не отсутствие всех deadlock в программе. isSynchronizerUsageSupported и isObjectMonitorUsageSupported позволяют проверить поддержку соответствующих деталей; запрос неподдерживаемой информации может бросить UnsupportedOperationException. Отказ доступа (SecurityException) и неподдерживаемая диагностика — не отрицательный результат detector. Проверяем условия конкретной среды, включая разрешения и версию.
