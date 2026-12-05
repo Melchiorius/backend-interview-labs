@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 IN PROGRESS (A02.1–A02.9 complete), A03–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 COMPLETE WITH FINDING (PASS, P2 OPEN; A02.1–A02.10 complete), A03–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A02.10:** fresh independent interview C sampling (>=2 independent publishers, actual loci/date/limits and RC mapping), then A02 synthesis. Theory 34/34, standalone 4/4 files/R01–04/controls full verify PASS, E01–03 3/3 scoped reuse verified. C/synthesis pending. [A02.9 report](A02.9.md).
+- **Следующий курсор A03.1:** CON-JMM plan `docs/plans/CON-JMM.md` L1–40 + relevant G1 rows; article `knowledge/03-concurrency/java-memory-model.md` L1–70 (JG01–03). First substantive A03 cursor plan/article L1. A02 COMPLETE with P2 OPEN; [A02.10 synthesis](A02.10.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -14,7 +14,7 @@
 |---|---|---:|---:|---|---:|---|---|
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
-| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | IN PROGRESS — A02.9, theory 34/34 (31 OK / 3 BOUND), standalone full verify PASS, E01–03 scoped reuse 3/3; fresh C/synthesis pending |
+| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | COMPLETE WITH FINDING — PASS bounded; 34/34 (31 OK / 3 BOUND), full verify PASS, E01–03 3/3, fresh C 3 publishers, 1 P2 OPEN |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | NOT STARTED |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
@@ -33,9 +33,9 @@
 | A18 | CON-VIRTUAL | 145 | 394 | 49 (42/5/2) | 7 | virtual-threads | NOT STARTED |
 | A19 | CON-FAILURES | 145 | 371 | 52 (47/3/2) | 5 | failures | NOT STARTED |
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
-| Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 1/19 audited (A01 CHANGES) |
+| Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 2/19 audited (A01 CHANGES; A02 PASS with P2 OPEN) |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 72/877 rows имеют содержательный theory verdict (64 OK / 7 BOUND / 1 DEPTH), 805 pending; DEPTH не PASS; 1/19 topic audit complete with findings (A01 CHANGES), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 72/877 rows имеют содержательный theory verdict (64 OK / 7 BOUND / 1 DEPTH), 805 pending; DEPTH не PASS; 2/19 topic audits complete with findings (A01 CHANGES; A02 PASS bounded, P2 OPEN), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -60,6 +60,7 @@
 | A02.7 | runner L102–197; R01–04 actual HB/monitor/atomic/invariant and slots/gates, strict exact-prefix compile and 3 BusinessAudit JVMs (4×3 scenario executions) | business 4/4 subset verified, no new defect; theory 34/34 and 72/877 unchanged; controls/full verify pending A02.8 | [A02.7](A02.7.md) |
 | A02.8 | runner L198–267 controls/main, exact full verify 3 calls/9 JVM, 2 mutants rejected, 3 independent preinterrupted cleanup JVMs | standalone 4/4 files fully inspected, R01–04/controls verified; no new defect, 72/877 unchanged; E01–03/C/synthesis pending A02.9 | [A02.8](A02.8.md) |
 | A02.9 | E01–03 actual reuse loci, historical vs hardened E03 provenance, C4 abnormal cleanup boundary | 3/3 reuse, no new confirmed RACE defect; A20 C4 static candidate, 72/877 unchanged; fresh C/synthesis A02.10 | [A02.9](A02.9.md) |
+| A02.10 | fresh C 3 publishers (Baeldung + CalliCoder + CodeBegun), direct JLS17.4.5 reconciliation, 34-ID ledger/I01–09/10 fences/practice/reuse/finding synthesis | A02 COMPLETE WITH FINDING / PASS bounded, 1 P2 OPEN, 2/19 topics complete; next A03.1 | [A02.10](A02.10.md) |
 
 ## Независимость, findings, ограничения
 
