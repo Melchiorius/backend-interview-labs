@@ -163,12 +163,12 @@ jobs:
               elif name == "delegatesAndReturnsResult":
                   assert typ == "java.lang.UnsupportedOperationException"
                   assert "Implement LimitedService.call()" in msg, msg
-                      assert "at edu.labs.semaphore.LimitedService.call(" in trace, trace
+                  assert "at edu.labs.semaphore.LimitedService.call(" in trace, trace
               else:
                   assert typ == "java.lang.AssertionError" and "worker failed: sem-" in msg, (typ, msg)
                   assert "Caused by: java.lang.UnsupportedOperationException: Implement LimitedService.call()" in trace, trace
                   assert "at edu.labs.semaphore.LimitedService.call(" in trace, trace
-                      assert not any(term in trace for term in ("work timeout", "work join timeout", "cleanup not terminated", "controller interrupted during cleanup")), trace
+                  assert not any(term in trace for term in ("work timeout", "work join timeout", "cleanup not terminated", "controller interrupted during cleanup")), trace
           print(f"EVIDENCE {mode} XML VALIDATED", flush=True)
           PY
           java -version
