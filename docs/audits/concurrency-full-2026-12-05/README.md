@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 IN PROGRESS (A01.1–A01.6 complete; theory audit 38/38 with open DEPTH), A02–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 IN PROGRESS (A01.1–A01.7 complete; theory audit 38/38 with open DEPTH), A02–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A01.7:** `examples/concurrency/thread-lifecycle/src/ThreadLifecycleProbe.java` L136–297 (R02–R05, isolatedControl/controllerRegression; first unread substantive L136), B1 regression and safe targeted local controls. R01 and actual repo N01 verified; common Scope P02 duplicate failure reproduced. Remaining R06–08/main L298–442, full verify and fresh C pending. [A01.6 report](A01.6.md).
+- **Следующий курсор A01.8:** `examples/concurrency/thread-lifecycle/src/ThreadLifecycleProbe.java` L298–442 (R06/cancellation/controllerCleanupControls/R07/R08/main; first unread substantive L298). R01–05/N01 verified, both B1 controls + separate mutants checked, common Scope P02 open. Reconcile R06 cleanup and P02, full exact local verify if available, then fresh C and A01 overall decision. [A01.7 report](A01.7.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -13,7 +13,7 @@
 | Этап | Тема | G1 lines | Article lines | IDs (P0/P1/P2) | Fences статьи | Практика | Статус |
 |---|---|---:|---:|---|---:|---|---|
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
-| A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | IN PROGRESS — A01.6 theory 38/38 (33 OK / 4 BOUND / 1 DEPTH); R01/N01 verified, Scope P02 open; R02–08/B1/C pending |
+| A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | IN PROGRESS — A01.7 theory 38/38 (33 OK / 4 BOUND / 1 DEPTH); R01–05/N01/B1 verified, Scope P02 open; R06–08/main/C pending |
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | NOT STARTED |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | NOT STARTED |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
@@ -48,11 +48,12 @@
 | A01.4 | article L320–425, plan L78–114; TH-18/19/20/25/26/33 OK; 3 positive fences strict compile + 9 local adapter JVMs, 1 negative exact compiler rejection | 35/38 TH, 35/877 rows, 0/19 topics complete; N01 extended L415, no new separate finding; next A01.5 | [A01.4](A01.4.md) |
 | A01.5 | article L426–488, plan L115–135; TH-22/23/24 OK, 3 static HB diagrams, 38-ID reconciliation, all 13 fences accounted, 23 relative link occurrences resolve | 38/38 theory, 38/877, 0/19 topics complete; P01 confirmed, N01 extended L468; practice/B1/C pending A01.6 | [A01.5](A01.5.md) |
 | A01.6 | practice README/script/fixture/N01 complete, runner L1–135, R01 static + 3 targeted local runs, exact repo N01 reject; 7 relative README links resolve | 38/38 theory unchanged, R01/N01 verified, new P02 duplicate actual failure reproduced 3/3; next R02–05/B1 A01.7 | [A01.6](A01.6.md) |
+| A01.7 | runner L136–297, R02–05 static and 3 fresh bounded subset replays; both B1 regressions passed, two separate old-defect mutants rejected exit1 | 5/8 practice scenarios + N01, P02 extended with duplicate-cause diagnostics, R06–08/main/full verify/C pending A01.8 | [A01.7](A01.7.md) |
 
 ## Независимость, findings, ограничения
 
 Прежние G4/00/G6 — исторические свидетельства, не новые verdict. Собственный существенный авторский вклад 04 в проверяемый учебный артефакт не установлен на A00; на каждом этапе сверить provenance с prior author/G2 и при обнаружении конфликта не сертифицировать свою работу, передать 00. Роли принимают отдельные решения.
 
-CON-A01-N01 P2 OPEN expanded (THREAD L23/L218/L415/L468 stale future references to existing VIRTUAL/FAILURES/FUTURE/JMM/RACE; accurate scope/link). CON-A01-P01 P1 OPEN — TH-03 P0 factory contract omitted (DEPTH confirmed after full article read; mandatory disposition). CON-A01-N02 P2 OPEN — THREAD L252 clarify separate retained monitor m != worker for join cycle (I-T wait releases receiver monitor). CON-A01-P02 P1 OPEN — Scope.join L63–68 and close L87–91 report same actual child Throwable twice (primary cause and suppressed cause identical, reproduced 3/3); actual primary retained, no false PASS; severity/independent secondary policy reconcile R06. Обязательные открытые точки: CON-A14-P01 (EXEC F03/C4, deferred, static risk); CON-A11-N01 (BARRIER N1, deferred clarification); CON-A00-N01 (COVERAGE L3, confirmed editorial P2). Дополнительно перенести SEM N1/N2 и прежние B1 fixes в A09/A20, не считать их новыми автоматически. A20 сверяет полноту и канонические IDs, не удаляет наблюдения.
+CON-A01-N01 P2 OPEN expanded (THREAD L23/L218/L415/L468 stale future references to existing VIRTUAL/FAILURES/FUTURE/JMM/RACE; accurate scope/link). CON-A01-P01 P1 OPEN — TH-03 P0 factory contract omitted (DEPTH confirmed after full article read; mandatory disposition). CON-A01-N02 P2 OPEN — THREAD L252 clarify separate retained monitor m != worker for join cycle (I-T wait releases receiver monitor). CON-A01-P02 P1 OPEN — Scope.join L63–68 and close L87–91 report same actual child Throwable twice (primary cause and suppressed cause identical, reproduced 3/3); actual primary retained, no false PASS; both B1 mutation failure logs also show duplicate cause; severity/independent secondary policy reconcile R06. Обязательные открытые точки: CON-A14-P01 (EXEC F03/C4, deferred, static risk); CON-A11-N01 (BARRIER N1, deferred clarification); CON-A00-N01 (COVERAGE L3, confirmed editorial P2). Дополнительно перенести SEM N1/N2 и прежние B1 fixes в A09/A20, не считать их новыми автоматически. A20 сверяет полноту и канонические IDs, не удаляет наблюдения.
 
 Перед новым checkpoint читать live main, exact frozen SHA, current audit branch HEAD, этот index и последний отчёт, actual PR state. При смещении main — остановить перенос findings на новый main, exact diff →00; без решения не менять базу. При ограниченном бюджете commit verified portion, статус IN PROGRESS, exact cursor и self-handoff. При отсутствии local runtime NOT RUN. Не изменять учебные файлы и не начинать remediation или другой раздел. 
