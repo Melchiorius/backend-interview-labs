@@ -132,7 +132,8 @@ public final class ReadWriteProbe {
     } catch (RuntimeException actual) {
       observed = actual;
     }
-    check(observed == sentinel && exceptional.getWriteHoldCount() == 0,
+    check(observed == sentinel && sentinel.getSuppressed().length == 0
+      && exceptional.getWriteHoldCount() == 0 && !exceptional.isWriteLocked(),
     "try-with-resources releases own write hold and preserves protected exception identity");
   }
   private static void r01ReleaseReacquireAndConditions() {
@@ -261,10 +262,16 @@ public final class ReadWriteProbe {
     System.out.println("R01 RRWL: reentrancy, no-upgrade, downgrade, release/recheck, Condition and interruption; OK");
   }
   private record Snapshot(int x, int y) {}
+  private enum ReadRoute { OPTIMISTIC, LOCKED }
   private static final class PairStore {
     private final StampedLock guard = new StampedLock();
     private int x = 67;
     private int y;
+    // Single-thread fixture observations only, never touched while copying speculative locals.
+    private ReadRoute route;
+    private int readHoldObserved;
+    ReadRoute route() { return route; }
+    int readHoldObserved() { return readHoldObserved; }
     Snapshot snapshot() {
       long stamp = guard.tryOptimisticRead();
       int copiedX = 0;
@@ -277,6 +284,8 @@ public final class ReadWriteProbe {
     }
     Snapshot finishOptimistic(long stamp, int copiedX, int copiedY) {
       if (stamp != 0L && guard.validate(stamp)) {
+        route = ReadRoute.OPTIMISTIC; // after successful validation
+        readHoldObserved = guard.getReadLockCount();
         return new Snapshot(copiedX, copiedY);
       }
       return readUnderLock();
@@ -286,6 +295,8 @@ public final class ReadWriteProbe {
       try {
         int currentX = x;
         int currentY = y;
+        route = ReadRoute.LOCKED;
+        readHoldObserved = guard.getReadLockCount();
         return new Snapshot(currentX, currentY);
       } finally {
         guard.unlockRead(readStamp);
@@ -345,7 +356,8 @@ public final class ReadWriteProbe {
     PairStore store = new PairStore();
     Snapshot valid = store.snapshot();
     check(valid.equals(new Snapshot(67, 0)), "valid optimistic snapshot returns copied pair");
-    check(store.readLockCount() == 0, "valid optimistic path leaves no read hold");
+    check(store.route() == ReadRoute.OPTIMISTIC && store.readHoldObserved() == 0
+      && store.readLockCount() == 0, "valid optimistic path is not a real read acquisition");
     long oldStamp = store.beginOptimisticRead();
     check(oldStamp != 0L, "optimistic stamp available without writer");
     int oldX = store.copyX();
@@ -355,7 +367,8 @@ public final class ReadWriteProbe {
     check(!store.validate(oldStamp), "write acquisition invalidates prior optimistic stamp");
     Snapshot fallback = store.finishOptimistic(oldStamp, oldX, oldY);
     check(fallback.equals(new Snapshot(66, 1)), "fallback rereads both fields under a real read lock");
-    check(store.readLockCount() == 0, "fallback releases its real read hold");
+    check(store.route() == ReadRoute.LOCKED && store.readHoldObserved() == 1
+      && store.readLockCount() == 0, "fallback observes actual read hold and releases it");
     store.updatePair(65, 2);
     long zeroStamp;
     long zeroWriteStamp = store.tryWriteLock();
@@ -369,21 +382,19 @@ public final class ReadWriteProbe {
     Snapshot zeroFallback = store.finishOptimistic(zeroStamp, oldX, oldY);
     check(zeroFallback.equals(new Snapshot(65, 2)),
       "zero-stamp fallback after W release rereads both fields under a real read lock");
-    check(store.readLockCount() == 0,
-      "zero-stamp fallback releases its real read hold");
+    check(store.route() == ReadRoute.LOCKED && store.readHoldObserved() == 1 && store.readLockCount() == 0,
+      "zero-stamp fallback observes actual read hold and releases it");
     long unchangedStamp = store.tryOptimisticRead();
     check(unchangedStamp != 0L, "second optimistic stamp available");
     store.acquireAndReleaseWriteWithoutChange();
     check(!store.validate(unchangedStamp), "write acquisition invalidates even without payload change");
     StampedLock guarded = new StampedLock();
-    long writeStamp = guarded.writeLock();
-    try {
+    try (StampLease ownedWrite = writeLease(guarded)) {
+      check(StampedLock.isWriteLockStamp(ownedWrite.stamp()), "actual original W");
       check(guarded.tryOptimisticRead() == 0L && !guarded.validate(0L),
       "optimistic attempt while W held yields zero and zero is invalid");
-      check(guarded.tryReadLock() == 0L && guarded.tryWriteLock() == 0L,
-      "try read/write attempts fail while W held");
-    } finally {
-      guarded.unlockWrite(writeStamp);
+      expectZeroStamp(guarded, guarded.tryReadLock(), StampMode.READ, "try read fails while W held");
+      expectZeroStamp(guarded, guarded.tryWriteLock(), StampMode.WRITE, "try write fails while W held");
     }
     long readStamp = guarded.readLock();
     try {
@@ -423,18 +434,35 @@ public final class ReadWriteProbe {
       mode = nextMode;
     }
     void release() {
-      switch (mode) {
-        case READ -> lock.unlockRead(stamp);
-        case WRITE -> lock.unlockWrite(stamp);
-        case OPTIMISTIC, NONE -> { }
-      }
+      // Retire the attempted capability before calling unlock. If unlock fails,
+      // propagate that error; automatic close must not retry the same capability.
+      // Retirement is not proof the underlying lock was released.
+      long current = stamp;
+      StampMode currentMode = mode;
       stamp = 0L;
       mode = StampMode.NONE;
+      switch (currentMode) {
+        case READ -> lock.unlockRead(current);
+        case WRITE -> lock.unlockWrite(current);
+        case OPTIMISTIC, NONE -> { }
+      }
     }
     @Override
     public void close() {
       release();
     }
+  }
+  // Analytic failure path: a nonzero returned capability is accounted for before
+  // failing the expectation. No invalid-capability or blocking upgrade experiment.
+  private static void expectZeroStamp(StampedLock lock, long returned, StampMode mode, String message) {
+    if (returned == 0L) return;
+    try (StampLease unexpected = new StampLease(lock, returned, mode)) {
+      check(unexpected.stamp() == returned, "actual returned capability tracked");
+      throw new AssertionError(message);
+    }
+  }
+  private static void clear(StampedLock lock, String message) {
+    check(!lock.isWriteLocked() && !lock.isReadLocked() && lock.getReadLockCount() == 0, message);
   }
   private static StampLease readLease(StampedLock lock) {
     return new StampLease(lock, lock.readLock(), StampMode.READ);
@@ -477,6 +505,7 @@ public final class ReadWriteProbe {
       check(!writeSameLock.isWriteLocked() && writeSameLock.getReadLockCount() == 1,
       "W-to-R leaves one read hold");
     }
+    clear(writeSameLock, "W-to-W-to-R fixture fully released");
     StampedLock readSameLock = new StampedLock();
     try (StampLease lease = readLease(readSameLock)) {
       long converted = convertToRead(readSameLock, lease);
@@ -489,27 +518,36 @@ public final class ReadWriteProbe {
       check(readSameLock.isWriteLocked() && readSameLock.getReadLockCount() == 0,
       "R-to-W consumes the read hold");
     }
+    clear(readSameLock, "R-to-R-to-W fixture fully released");
     StampedLock optimisticToWrite = new StampedLock();
     try (StampLease lease = optimisticLease(optimisticToWrite)) {
       check(StampedLock.isOptimisticReadStamp(lease.stamp()), "valid O classifier");
       long write = convertToWrite(optimisticToWrite, lease);
-      check(write != 0L && StampedLock.isWriteLockStamp(write), "O-to-W succeeds when available");
+      check(write != 0L && StampedLock.isWriteLockStamp(write)
+        && optimisticToWrite.isWriteLocked() && optimisticToWrite.getReadLockCount() == 0,
+        "O-to-W succeeds and actual W held");
     }
+    clear(optimisticToWrite, "O-to-W fixture fully released");
     StampedLock optimisticToRead = new StampedLock();
     try (StampLease lease = optimisticLease(optimisticToRead)) {
       long read = convertToRead(optimisticToRead, lease);
-      check(read != 0L && StampedLock.isReadLockStamp(read), "O-to-R succeeds when available");
+      check(read != 0L && StampedLock.isReadLockStamp(read)
+        && !optimisticToRead.isWriteLocked() && optimisticToRead.getReadLockCount() == 1,
+        "O-to-R succeeds and actual R held");
       long unexpectedWrite = optimisticToRead.tryWriteLock();
       if (unexpectedWrite != 0L) {
         optimisticToRead.unlockWrite(unexpectedWrite);
       }
       check(unexpectedWrite == 0L, "converted read hold excludes writer");
     }
+    clear(optimisticToRead, "O-to-R fixture fully released");
     StampedLock optimisticSame = new StampedLock();
     try (StampLease lease = optimisticLease(optimisticSame)) {
       long converted = convertToOptimistic(optimisticSame, lease);
       check(converted != 0L && optimisticSame.validate(converted), "O-to-O returns a valid observation");
+      clear(optimisticSame, "O-to-O owns no R/W");
     }
+    clear(optimisticSame, "O-to-O fixture fully clear");
   }
   private static void r03ReadToOptimisticAndInvalidation() {
     StampedLock readToOptimistic = new StampedLock();
@@ -520,6 +558,7 @@ public final class ReadWriteProbe {
       check(write != 0L, "no residual read hold after R-to-O");
       readToOptimistic.unlockWrite(write);
     }
+    clear(readToOptimistic, "R-to-O fixture fully released");
     StampedLock writeToOptimistic = new StampedLock();
     try (StampLease lease = writeLease(writeToOptimistic)) {
       long optimistic = convertToOptimistic(writeToOptimistic, lease);
@@ -528,16 +567,20 @@ public final class ReadWriteProbe {
       check(write != 0L, "no residual write hold after W-to-O");
       writeToOptimistic.unlockWrite(write);
     }
+    clear(writeToOptimistic, "W-to-O fixture fully released");
     StampedLock invalidLock = new StampedLock();
     long stale = invalidLock.tryOptimisticRead();
     check(stale != 0L, "initial stale-test optimistic stamp exists");
     long writer = invalidLock.writeLock();
     invalidLock.unlockWrite(writer);
     check(!invalidLock.validate(stale), "intervening write invalidates O");
-    check(invalidLock.tryConvertToWriteLock(stale) == 0L
-    && invalidLock.tryConvertToReadLock(stale) == 0L
-    && invalidLock.tryConvertToOptimisticRead(stale) == 0L,
-    "all conversions reject invalid optimistic stamp");
+    expectZeroStamp(invalidLock, invalidLock.tryConvertToWriteLock(stale), StampMode.WRITE,
+      "write conversion rejects invalid optimistic stamp");
+    expectZeroStamp(invalidLock, invalidLock.tryConvertToReadLock(stale), StampMode.READ,
+      "read conversion rejects invalid optimistic stamp");
+    expectZeroStamp(invalidLock, invalidLock.tryConvertToOptimisticRead(stale), StampMode.OPTIMISTIC,
+      "optimistic conversion rejects invalid optimistic stamp");
+    clear(invalidLock, "invalid O fixture fully clear");
   }
   private static void r03FailedConversionAndFallback() {
     StampedLock lock = new StampedLock();
@@ -553,6 +596,7 @@ public final class ReadWriteProbe {
       check(lock.isWriteLocked() && lock.getReadLockCount() == 0,
       "successful retry consumes only remaining R");
     }
+    clear(lock, "failed conversion and successful retry fixture fully released");
     StampedLock fallbackLock = new StampedLock();
     boolean[] ready = {false};
     int[] value = {0};
@@ -580,6 +624,7 @@ public final class ReadWriteProbe {
         "release/reacquire fallback rechecks and skips redundant mutation");
       }
     }
+    clear(fallbackLock, "release/reacquire fixture fully released");
   }
   private static void r03MismatchAndViews() {
     StampedLock mismatch = new StampedLock();
