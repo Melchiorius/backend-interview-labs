@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 COMPLETE WITH FINDINGS (CHANGES; A01.1–A01.9 complete), A02 IN PROGRESS (A02.1 complete), A03–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A02.1:** CON-RACE `docs/plans/CON-RACE.md` L1–44 (intro/sources, RC-01–08), `knowledge/03-concurrency/race-conditions.md` L1–113 (§1–3, fences L17–30/L55–63); first unread plan1/article1. 34 rows all pending; full provenance/primary/practice/C checks required. A01 completed with CHANGES, findings not waived. [A01.9 synthesis](A01.9.md).
+- **Следующий курсор A02.2:** `docs/plans/CON-RACE.md` L45–56 (RC09–20), `knowledge/03-concurrency/race-conditions.md` L114–196 (composite operations, fences L120–136/L151–167/L175–187). First unread substantive plan45/article114. RC01–04/08/25 OK, RC05–07 partial; revisit actual proof and RC09–12. [A02.1 report](A02.1.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -14,7 +14,7 @@
 |---|---|---:|---:|---|---:|---|---|
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
 | A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | COMPLETE WITH FINDINGS — CHANGES; 38/38 (33 OK / 4 BOUND / 1 DEPTH), practice 8/8 inspected, full verify PASS with P02, fresh C 2 sources, 2 P1 / 2 P2 OPEN |
-| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | NOT STARTED |
+| A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | IN PROGRESS — A02.1, 6/34 OK, RC05–07 partial |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | NOT STARTED |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
 | A05 | CON-VOLATILE | 119 | 332 | 38 (30/5/3) | 9 | volatile | NOT STARTED |
@@ -35,7 +35,7 @@
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
 | Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 1/19 audited (A01 CHANGES) |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 38/877 rows имеют содержательный theory verdict (33 OK / 4 BOUND / 1 DEPTH), 839 pending; DEPTH не PASS; 1/19 topic audit complete with findings (A01 CHANGES), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 44/877 rows имеют содержательный theory verdict (39 OK / 4 BOUND / 1 DEPTH), 833 pending; DEPTH не PASS; 1/19 topic audit complete with findings (A01 CHANGES), not educational acceptance. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -51,6 +51,7 @@
 | A01.7 | runner L136–297, R02–05 static and 3 fresh bounded subset replays; both B1 regressions passed, two separate old-defect mutants rejected exit1 | 5/8 practice scenarios + N01, P02 extended with duplicate-cause diagnostics, R06–08/main/full verify/C pending A01.8 | [A01.7](A01.7.md) |
 | A01.8 | runner L298–442, R06–08/main, full exact blob-matched local verify exit0 (3×8), independent secondary actual control 3/3, targeted diagnostic mutant exit1 at R06 | practice 8/8 inspected, P02 confirmed oracle dependency, P01/P02 open; fresh C/synthesis A01.9 | [A01.8](A01.8.md) |
 | A01.9 | fresh targeted C sample 2 publishers (Baeldung + new Java-HandsOn), normative correction and mapping, full theory/practice/links/finding synthesis | A01 COMPLETE WITH FINDINGS / CHANGES, 2 P1 + 2 P2 open; 1/19 topics audited, next A02.1 | [A01.9](A01.9.md) |
+| A02.1 | plan L1–44 + targeted RC25 L61, article L1–113; RC01–04/08/25 OK, strict Aliases compile + 3 adapter JVMs, HB text static | 6/34 RC, 44/877 overall, RC05–07 partial, no new finding; next A02.2 | [A02.1](A02.1.md) |
 
 ## Независимость, findings, ограничения
 
