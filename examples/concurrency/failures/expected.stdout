@@ -1,0 +1,4 @@
+R01 cycle=true owners=true released=true
+R02 ordered=true balances=66,8 clean=true
+R03 queued=true timeout=true corrected=68
+R04 conflicts=6 exhausted=true corrected=2
