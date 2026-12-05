@@ -1,0 +1,4 @@
+R01 virtual=true platform=true lifecycle=true
+R02 distinct=true value=67 cancel=true
+R03 peak=2 permits=2 interrupted=true
+R04 local=true inherited=A opt-out=true
