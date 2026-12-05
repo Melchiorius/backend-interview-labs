@@ -2,6 +2,7 @@
 // Theory: knowledge/01-java-core/resources.md
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Semaphore;
@@ -30,7 +31,30 @@ public class ThreadLifecycleProbe {
         final long cleanupEnd = workEnd + TimeUnit.SECONDS.toNanos(3);
         final List<Thread> children = new ArrayList<>();
         final List<CountDownLatch> gates = new ArrayList<>();
-        final AtomicReference<Throwable> unexpected = new AtomicReference<>();
+        // Keep first-failure detection, but track distinct actual failures by identity.
+        // Only the exact failure delivered by join is marked, never clear the ledger.
+        final List<Throwable> unexpected = new ArrayList<>();
+        final IdentityHashMap<Throwable, Boolean> delivered = new IdentityHashMap<>();
+        synchronized void recordFailure(Throwable failure) {
+            if (!delivered.containsKey(failure)) {
+                unexpected.add(failure);
+                delivered.put(failure, false);
+            }
+        }
+        synchronized AssertionError joinFailure() {
+            if (unexpected.isEmpty()) return null;
+            Throwable actual = unexpected.getFirst();
+            delivered.put(actual, true);
+            return new AssertionError("unexpected child failure", actual);
+        }
+        synchronized List<Throwable> remainingFailures() {
+            var remaining = new ArrayList<Throwable>();
+            for (Throwable actual : unexpected) if (!delivered.get(actual)) {
+                remaining.add(actual);
+                delivered.put(actual, true);
+            }
+            return remaining;
+        }
 
         long left() { return Math.max(0, workEnd - System.nanoTime()); }
         CountDownLatch gate() {
@@ -56,15 +80,15 @@ public class ThreadLifecycleProbe {
             }, name);
         }
         void start(Thread thread) {
-            thread.setUncaughtExceptionHandler((t, e) -> unexpected.compareAndSet(null, e));
+            thread.setUncaughtExceptionHandler((t, e) -> recordFailure(e));
             children.add(thread);
             thread.start();
         }
         void join(Thread thread) throws InterruptedException {
             check(thread.join(Duration.ofNanos(left())), "join timeout: " + thread.getName());
             check(!thread.isAlive() && thread.getState() == Thread.State.TERMINATED, "not terminated");
-            Throwable failure = unexpected.get();
-            if (failure != null) throw new AssertionError("unexpected child failure", failure);
+            AssertionError failure = joinFailure();
+            if (failure != null) throw failure;
         }
         @Override public void close() {
             for (var gate : gates) gate.countDown();
@@ -84,11 +108,11 @@ public class ThreadLifecycleProbe {
                         if (failure == null) failure = timeout; else failure.addSuppressed(timeout);
                     }
                 }
-                Throwable childFailure = unexpected.get();
-                if (childFailure != null) {
+                for (Throwable childFailure : remainingFailures()) {
                     var error = new AssertionError("child failed", childFailure);
                     if (failure == null) failure = error; else failure.addSuppressed(error);
                 }
+                interrupted |= Thread.interrupted();
                 if (interrupted) {
                     var error = new AssertionError("controller interrupted during cleanup");
                     if (failure == null) failure = error; else failure.addSuppressed(error);
@@ -384,21 +408,65 @@ public class ThreadLifecycleProbe {
         }
     }
 
+    static void distinctChildFailures() throws InterruptedException {
+        var scope = new Scope();
+        var primary = new IllegalStateException("first actual child");
+        var secondary = new IllegalArgumentException("distinct actual child");
+        var permit = new Semaphore(1); var outcome = new Outcome();
+        var ready = scope.gate();
+        var hold = new CountDownLatch(1); // not a release gate
+        Thread peer = scope.thread("independent child", () -> {
+            check(permit.tryAcquire(scope.left(), TimeUnit.NANOSECONDS), "actual permit");
+            try (var resource = new Permit(permit, outcome, false)) {
+                check(resource.semaphore == permit, "owned permit");
+                ready.countDown();
+                try {
+                    check(!hold.await(scope.left(), TimeUnit.NANOSECONDS), "hold opened");
+                    throw new AssertionError("hold timeout");
+                } catch (InterruptedException expected) { throw secondary; }
+            }
+        });
+        Thread first = scope.thread("first failure", () -> { throw primary; });
+        AssertionError deliveredPrimary = null;
+        try {
+            try (scope) {
+                scope.start(peer); scope.await(ready);
+                scope.start(first);
+                try { scope.join(first); }
+                catch (AssertionError error) { deliveredPrimary = error; throw error; }
+                throw new AssertionError("missing first child failure");
+            }
+        } catch (AssertionError error) {
+            check(error == deliveredPrimary && error.getCause() == primary
+                    && error.getSuppressed().length == 1
+                    && error.getSuppressed()[0].getCause() == secondary
+                    && error.getSuppressed()[0].getSuppressed().length == 0,
+                    "delivered primary plus distinct actual secondary exactly once");
+            check(first.getState() == Thread.State.TERMINATED && peer.getState() == Thread.State.TERMINATED
+                    && hold.getCount() == 1 && permit.availablePermits() == 1
+                    && outcome.releases == 1 && !Thread.currentThread().isInterrupted(),
+                    "independent actual child exit and permit release");
+        }
+    }
+
     static void r06() throws InterruptedException {
         for (Mode mode : Mode.values()) cancellation(mode);
         isolatedControl("cleanup test controller", ThreadLifecycleProbe::controllerCleanupControls);
         // Negative control: unexpected child failure must not become a successful join.
         var unexpected = new IllegalStateException("unexpected control");
+        var failing = new Scope();
+        Thread worker = failing.thread("failing control", () -> { throw unexpected; });
         try {
-            try (var failing = new Scope()) {
-                Thread worker = failing.thread("failing control", () -> { throw unexpected; });
+            try (failing) {
                 failing.start(worker); failing.join(worker);
+                throw new AssertionError("missing child failure");
             }
-            throw new AssertionError("missing child failure");
         } catch (AssertionError e) {
-            check(e.getCause() == unexpected && e.getSuppressed().length == 1,
-                    "child failure retained through cleanup");
+            check(e.getCause() == unexpected && e.getSuppressed().length == 0,
+                    "delivered child failure must not be duplicated");
+            check(worker.getState() == Thread.State.TERMINATED, "actual failing child terminated");
         }
+        isolatedControl("distinct failure controller", ThreadLifecycleProbe::distinctChildFailures);
         System.out.println("R06 normal=3, cpu-cancel=1, wait-cancel=3, acquire=0, cleanup/primary/restore=OK");
     }
 
