@@ -1,11 +1,11 @@
 # Полный независимый аудит Concurrency — Issue #500
 
-Статус: **A00 COMPLETE (инвентарь), A01 IN PROGRESS (A01.1–A01.2 complete), A02–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
+Статус: **A00 COMPLETE (инвентарь), A01 IN PROGRESS (A01.1–A01.3 complete), A02–A20 NOT STARTED; CON ACTIVE 19/19 Implemented, NOT FINAL GO**. Никаких новых образовательных approvals на A00.
 
 - Frozen source/main: `a6b18b1bd0f7b953dfee02f235b40c3da394262f`, root `70f901ae75a8d7c13c606962c2b63d8191a97455`.
 - Задание: [Issue #500](https://github.com/Melchiorius/backend-interview-labs/issues/500), [00 → 04](https://github.com/Melchiorius/backend-interview-labs/issues/500#issuecomment-7429807269).
 - Ветка `audit/concurrency-full-500`, один draft PR в main. HEAD определяется при readback GitHub (не самоссылочный SHA в коммите); checkpoint permalink в Issue. Только новые отчёты под этим каталогом. #259 untouched.
-- **Следующий курсор A01.3:** `knowledge/03-concurrency/threads.md` L220–319; sequential `docs/plans/CON-THREAD.md` L58–65 (TH-19–26), targeted TH-29/31/32/34/35/36/37 at L68/70–71/73–76 as loci allow. First unread article L220; sequential plan cursor L58 (later rows previewed/targeted in A01.2). TH-10–18 pending, TH-27/28/30 OK, TH-38 BOUND, TH-03 DEPTH. [A01.2 report](A01.2.md).
+- **Следующий курсор A01.4:** `knowledge/03-concurrency/threads.md` L320–425; `docs/plans/CON-THREAD.md` L78–114 (examples/I/R/N/practice), revisit TH-18/19/20/25/26/33 as loci allow. First unread article L320, plan L78; TH-22–24 later HB section. 29/38 verdicts, 9 pending. [A01.3 report](A01.3.md).
 - [A00 — протокол, evidence и открытые точки](A00.md). [Теория A01–05](inventory-A01-A05.md), [A06–10](inventory-A06-A10.md), [A11–15](inventory-A11-A15.md), [A16–19](inventory-A16-A19.md): все exact paths/blob SHA/LF counts, headings, fenced ranges и исходные ID/priority/plan line. [Практика 1](practice-01.md), [2](practice-02.md), [3](practice-03.md), [4](practice-04.md), [5](practice-05.md), [SEM/labs/build](practice-sem-labs.md): exact paths, blob, mode, size, lines, fences. Исправление структурной метрики @Test см. A00 §3; она не число выполненных тестов.
 
 ## План работ
@@ -13,7 +13,7 @@
 | Этап | Тема | G1 lines | Article lines | IDs (P0/P1/P2) | Fences статьи | Практика | Статус |
 |---|---|---:|---:|---|---:|---|---|
 | A00 | Inventory/freeze | — | — | — | — | evidence policy | COMPLETE |
-| A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | IN PROGRESS — A01.2, 13/38 verdicts (11 OK / 1 BOUND / 1 DEPTH) |
+| A01 | CON-THREAD | 135 | 488 | 38 (26/8/4) | 13 | thread-lifecycle | IN PROGRESS — A01.3, 29/38 verdicts (24 OK / 4 BOUND / 1 DEPTH) |
 | A02 | CON-RACE | 138 | 428 | 34 (24/7/3) | 10 | race-conditions | NOT STARTED |
 | A03 | CON-JMM | 121 | 469 | 40 (32/5/3) | 11 | — | NOT STARTED |
 | A04 | CON-MONITOR | 144 | 412 | 43 (34/6/3) | 10 | monitors | NOT STARTED |
@@ -35,7 +35,7 @@
 | A20 | Cross-topic + summary | — | — | reconciliation | — | CI/final synthesis | NOT STARTED |
 | Всего | 19 G1 / 19 articles | 2858 | 8165 | 877 (722/104/51) | 157 | 17 standalone packages, 1 existing exercise | 0/19 audited |
 
-Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 13/877 rows имеют содержательный verdict в проверенных границах (11 OK / 1 BOUND / 1 DEPTH), 864 pending; DEPTH не PASS. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
+Для каждого этапа отдельные отчёты Axx(.n)-...md, не уничтожать предыдущие checkpoints. Разбиение по фактическим заголовкам/границам fences из inventory; ориентир 120–180 строк статьи и 10–15 G1 rows за подэтап, при сложных доказательствах меньше; длинные runner (сотни строк) отдельными смысловыми диапазонами, practice и fresh C sampling отдельными подэтапами. Номера подэтапов не предписывают число ответов. 29/877 rows имеют содержательный verdict в проверенных границах (24 OK / 4 BOUND / 1 DEPTH), 848 pending; DEPTH не PASS. A01–07 не имеют поздней табличной ID/P формы; в A08–19 586 rows совпадают с G1 после нормализации дефиса; это не подтверждает полноту ответов.
 
 ## Журнал контрольных точек
 
@@ -44,11 +44,12 @@
 | A00 | frozen tree, структура 19/19 plans/articles, 877 distinct IDs, 157 fenced ranges, 70/70 standalone files, SEM/labs/build inventory, raw published CI and historical SEM provenance | historical checkpoint: содержательно 0/19, fresh C sampling 0/19, local NOT RUN | [A00](A00.md) |
 | A01.1 | plan L1–47/article L1–95, TH-01/02/04/05 OK, 2 fences strict compile, 3+3 bounded local runs; new P2 CON-A01-N01 | 4/38 TH, 4/877 rows, 0/19 topics complete; TH-03/06–08 pending, next A01.2 | [A01.1](A01.1.md) |
 | A01.2 | plan L48–57 + targeted rows L66/67/69/77, article L96–219, TH-06–09/27/28/30 OK, TH-38 BOUND, TH-03 DEPTH; 2 Java fences strict compile + 6 fresh bounded JVM runs, Mermaid static | 13/38 TH, 13/877 rows, 0/19 topics complete; new CON-A01-P01 mandatory depth gap, N01 extended; next A01.3 | [A01.2](A01.2.md) |
+| A01.3 | article L220–319, plan L58–65 + targeted L68/70–71/73–76; TH-10–17/21/29/31/32/34 OK, TH-35–37 BOUND; I-T source; FlagDemo strict compile + 3 fresh bounded JVM runs | 29/38 TH, 29/877 rows, 0/19 topics complete; new CON-A01-N02 P2 scope clarification; next A01.4 | [A01.3](A01.3.md) |
 
 ## Независимость, findings, ограничения
 
 Прежние G4/00/G6 — исторические свидетельства, не новые verdict. Собственный существенный авторский вклад 04 в проверяемый учебный артефакт не установлен на A00; на каждом этапе сверить provenance с prior author/G2 и при обнаружении конфликта не сертифицировать свою работу, передать 00. Роли принимают отдельные решения.
 
-CON-A01-N01 P2 OPEN expanded (THREAD L23/L218 stale future references to existing VIRTUAL/FAILURES; accurate scope/link). CON-A01-P01 P1 OPEN — TH-03 P0 factory contract omitted (DEPTH, mandatory disposition; reconcile at full A01). Обязательные открытые точки: CON-A14-P01 (EXEC F03/C4, deferred, static risk); CON-A11-N01 (BARRIER N1, deferred clarification); CON-A00-N01 (COVERAGE L3, confirmed editorial P2). Дополнительно перенести SEM N1/N2 и прежние B1 fixes в A09/A20, не считать их новыми автоматически. A20 сверяет полноту и канонические IDs, не удаляет наблюдения.
+CON-A01-N01 P2 OPEN expanded (THREAD L23/L218 stale future references to existing VIRTUAL/FAILURES; accurate scope/link). CON-A01-P01 P1 OPEN — TH-03 P0 factory contract omitted (DEPTH, mandatory disposition; reconcile at full A01). CON-A01-N02 P2 OPEN — THREAD L252 clarify separate retained monitor m != worker for join cycle (I-T wait releases receiver monitor). Обязательные открытые точки: CON-A14-P01 (EXEC F03/C4, deferred, static risk); CON-A11-N01 (BARRIER N1, deferred clarification); CON-A00-N01 (COVERAGE L3, confirmed editorial P2). Дополнительно перенести SEM N1/N2 и прежние B1 fixes в A09/A20, не считать их новыми автоматически. A20 сверяет полноту и канонические IDs, не удаляет наблюдения.
 
 Перед новым checkpoint читать live main, exact frozen SHA, current audit branch HEAD, этот index и последний отчёт, actual PR state. При смещении main — остановить перенос findings на новый main, exact diff →00; без решения не менять базу. При ограниченном бюджете commit verified portion, статус IN PROGRESS, exact cursor и self-handoff. При отсутствии local runtime NOT RUN. Не изменять учебные файлы и не начинать remediation или другой раздел. 
