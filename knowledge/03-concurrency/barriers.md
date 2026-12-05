@@ -214,7 +214,7 @@ final class ThreePhases extends Phaser {
 
 Unchecked exception или Error из onAdvance распространяется в продвигающего участника; переход не выполняется. Это не CB broken state и не автоматический BBE другим. Например, Phaser(1) с hook, бросающим sentinel, на последнем arrive может остаться на той же фазе без нормального advancement. Не обещайте rollback внутренних счётчиков или безопасную повторную попытку arrive; зафиксируйте failure и abort.
 
-`forceTermination()` прекращает phaser, освобождает ожидающих с terminal outcome, не изменяя число зарегистрированных parties. Повторный вызов не нужен для восстановления. Не является arrival, успешным окончанием фазы, deregistration или interrupt других потоков. После этого работа потоков может продолжаться, поэтому для очистки нужны явные abort/cancel и подтверждение termination workers. Для иерархии прекращает всё дерево (I15).
+`forceTermination()` прекращает phaser, освобождает ожидающих с terminal outcome, не изменяя число зарегистрированных parties. По [Phaser SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Phaser.html#forceTermination()) повторный forceTermination у уже завершённого phaser не оказывает эффекта. Возобновить terminated phaser нельзя; для новой работы нужен новый экземпляр и согласованный новый набор участников. Не является arrival, успешным окончанием фазы, deregistration или interrupt других потоков. После этого работа потоков может продолжаться, поэтому для очистки нужны явные abort/cancel и подтверждение termination workers. Для иерархии прекращает всё дерево (I15).
 
 ### I09. Phase number, возврат из методов и терминальный знак
 
