@@ -212,8 +212,10 @@ ReentrantLock может использовать park; такой waiter не �
 | getAllThreadIds, getThreadCount | Идентификаторы/число живых platform threads, не инвентаризация всех virtual threads. |
 | getThreadInfo(id), getThreadInfo(ids,...) | Диагностические сведения; для корректного положительного ID неизвестного, умершего или виртуального Thread возвращается null (в массиве — null на соответствующей позиции); неположительный ID недопустим (IllegalArgumentException). |
 | findMonitorDeadlockedThreads() | Находит циклы platform threads, ожидающих захвата object monitors, включая повторный захват после wait. Не анализирует произвольные условия Object.wait или запросы внешних ресурсов. |
-| findDeadlockedThreads() | Находит циклы platform threads, ожидающих object monitors или ownable synchronizers. Не все типы Lock/зависимостей обязаны иметь представимое ownership. | Ownable synchronizer в смысле LockInfo SE21 — синхронизатор с исключительным владением, использующий AbstractOwnableSynchronizer для его учёта (например ReentrantLock и write lock RRWL, но не read lock RRWL).
+| findDeadlockedThreads() | Находит циклы platform threads, ожидающих object monitors или ownable synchronizers. Не все типы Lock/зависимостей обязаны иметь представимое ownership. |
 | dumpAllThreads(lockedMonitors, lockedSynchronizers) | Снимки platform threads, при запрошенных и поддерживаемых опциях — информация о владении. |
+
+Ownable synchronizer в смысле [LockInfo SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/LockInfo.html) — синхронизатор с исключительным владением, использующий AbstractOwnableSynchronizer для его учёта (например ReentrantLock и write lock RRWL, но не read lock RRWL).
 
 Циклы, включающие virtual threads (в том числе смешанные), не входят в область этих двух detector методов SE21. При поддерживаемом успешном поиске null означает, что подходящий цикл не найден, не отсутствие всех deadlock в программе. isSynchronizerUsageSupported и isObjectMonitorUsageSupported позволяют проверить поддержку соответствующих деталей; запрос неподдерживаемой информации может бросить UnsupportedOperationException. Отказ доступа (SecurityException) и неподдерживаемая диагностика — не отрицательный результат detector. Проверяем условия конкретной среды, включая разрешения и версию.
 
