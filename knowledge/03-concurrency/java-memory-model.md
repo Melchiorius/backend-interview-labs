@@ -446,7 +446,7 @@ JLS §17.5.3 описывает исключительные изменения 
 | Изменение harness | Что меняется в доказательстве |
 |---|---|
 | Controller join(A), затем start(B) | A.last SW detectA PO startB SW B.first, значит действия A до действий B: уже другой litmus. |
-| A: write payload PO countDown; B: successful await PO read payload | API HB через latch устраняет отсутствие нужного HB; нельзя исследовать plain publication этим сценарием. |
+| A: write payload PO countDown, реально уменьшающий положительный count; B: соответствующий successful await PO read payload | API HB через latch устраняет отсутствие нужного HB; нельзя исследовать plain publication этим сценарием. countDown на уже нулевом latch (например latch(0)) — no-op, сам не публикует такую запись; иные HB учитываются отдельно. |
 | Общий synchronized println между исследуемыми действиями, общий atomic outcome counter или lock | Нужно учесть конкретные синхронизационные действия и их порядок; нельзя заранее утверждать независимость workers. |
 | Два раздельных результата после обоих termination detections | Публикация результатов controller без нового обратного пути к уже исполненным actions workers. |
 

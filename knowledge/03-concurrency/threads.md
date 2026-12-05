@@ -93,6 +93,52 @@ class NamedWorker extends Thread {
 
 `new NamedWorker().start()` запускает экземпляр, а прямой вызов этого `run()` исполняет тело переопределённого метода в вызывающем потоке. Для обычной бизнес-логики предпочтительно передавать `Runnable`: её проще использовать независимо от механизма запуска. Наследование допустимо, если действительно нужна специализация `Thread`; не следует переносить свойства стандартной реализации `run()` на произвольное переопределение.
 
+### ThreadFactory: создание потока отдельно от запуска (TH-03)
+
+Интерфейс [ThreadFactory](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadFactory.html) задаёт метод `Thread newThread(Runnable task)`: создать новый **незапущенный** Thread для задачи либо вернуть null при отказе создавать поток. Фабрика задаёт политику создания (например, тип, имя, daemon или обработчик необработанных исключений); она не является исполнителем задач. Вызывающий код, получив null, должен обработать отказ, а не вызвать start на null. У executor своя политика обработки отказа фабрики и приёма задач.
+
+В Java 21 `Thread.ofPlatform().factory()` и `Thread.ofVirtual().factory()` получают ThreadFactory из соответствующего builder. Builder не потокобезопасен, полученная из него фабрика потокобезопасна. newThread создаёт объект, start — отдельное действие запуска; при передаче фабрики executor это действие принадлежит executor. Выбор platform/virtual относится к созданным потокам, не к произвольному Runnable и не к общей гарантии производительности. Virtual Thread всегда daemon; см. [Thread.Builder SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.Builder.html) и [Virtual threads](virtual-threads.md).
+
+Самостоятельный конечный пример (проверяем объект фактического исполнителя после join; незапущенный virtual Thread и отказ не считаются выполненной работой):
+
+```java
+import java.time.Duration;
+import java.util.concurrent.ThreadFactory;
+
+class FactoryDemo {
+    public static void main(String[] args) throws InterruptedException {
+        ThreadFactory factory = Thread.ofPlatform().name("worker-", 0).factory();
+        Thread[] actual = new Thread[1];
+        Thread worker = factory.newThread(() -> actual[0] = Thread.currentThread());
+        if (worker == null) {
+            throw new IllegalStateException("creation rejected");
+        }
+        if (worker.getState() != Thread.State.NEW || actual[0] != null) {
+            throw new AssertionError("factory started the task");
+        }
+        worker.start();
+        if (!worker.join(Duration.ofSeconds(2))) {
+            worker.interrupt();
+            throw new AssertionError("worker did not terminate");
+        }
+        if (actual[0] != worker || worker.isVirtual()) {
+            throw new AssertionError("wrong actor");
+        }
+        ThreadFactory rejecting = task -> null;
+        if (rejecting.newThread(() -> {}) != null) {
+            throw new AssertionError("creation not rejected");
+        }
+        Thread virtual = Thread.ofVirtual().factory().newThread(() -> {});
+        if (!virtual.isVirtual() || virtual.getState() != Thread.State.NEW) {
+            throw new AssertionError("wrong virtual factory");
+        }
+        System.out.println("PASS: ThreadFactory");
+    }
+}
+```
+
+Этот пример не заменяет стенд жизненного цикла: проверяются создание, раздельный запуск, идентичность, отказ и выбор типа; не проверяются все расписания, прерывание контроллера или политика executor. Задача конечная и не владеет ресурсами; положительный join ограничивает ожидание на нормальном пути.
+
 ### Идентичность и virtual threads в Java 21
 
 `Thread.currentThread()` возвращает объект **исполняющего вызов потока**, а не объект, у которого в этот момент вызван метод `run()`. Имя (`getName()`) полезно для диагностики, но не уникально и может меняться. Для сравнения конкретных потоков можно сравнивать ссылки; `threadId()` (с Java 19) возвращает идентификатор, уникальный в течение жизни потока, прежний `getId()` устарел. Статические методы пишите через имя класса.
@@ -249,7 +295,7 @@ class FailureDemo {
 
 ### Почему join способен зависнуть
 
-Если controller держит монитор m и вызывает бессрочный `worker.join()`, а worker для завершения должен войти в `synchronized(m)`, возникает цикл: controller ждёт termination worker, worker ждёт освобождения m контроллером. Никто не сможет выполнить необходимое действие. Аналогично бессрочный join самого себя не имеет нормального пути к завершению без внешнего вмешательства, а взаимные join двух потоков могут создать цикл. Не запускайте эти антипримеры; вынесите ожидание завершения из секции, нужной worker. Тайм-аут помогает обнаружить проблему, но не решает цикл зависимостей.
+Если controller держит отдельный прикладной монитор m (m != worker) и вызывает бессрочный `worker.join()`, а worker для завершения должен войти в `synchronized(m)`, возникает цикл: controller ждёт termination worker, worker ждёт освобождения m контроллером. Никто не сможет выполнить необходимое действие. Аналогично бессрочный join самого себя не имеет нормального пути к завершению без внешнего вмешательства, а взаимные join двух потоков могут создать цикл. Не запускайте эти антипримеры; вынесите ожидание завершения из секции, нужной worker. Тайм-аут помогает обнаружить проблему, но не решает цикл зависимостей. В закреплённом ниже platform join(long) ожидание через wait освобождает монитор самого receiver worker, но не отдельный m; поэтому условие m != worker существенно. Не переносим этот внутренний путь на virtual thread.
 
 > [!note]- Как устроен join в OpenJDK 21 GA
 > В закреплённой [реализации jdk-21+35](https://github.com/openjdk/jdk/blob/890adb6410dab4606a4f26a942aed02fb2f55387/src/java.base/share/classes/java/lang/Thread.java#L2054-L2082) platform join(long) синхронизируется на объекте Thread и использует цикл wait с проверкой isAlive и оставшегося времени. Для virtual thread используется другая ветка. Это implementation detail, не требование JLS к внутреннему устройству join. Не используйте Thread как собственный монитор и не вызывайте на нём wait/notify/notifyAll в прикладном протоколе. Гарантия видимости при обнаружении termination следует из JLS, а не из этого частного устройства.
@@ -477,7 +523,7 @@ T1:           reason = 67 --program order--> T2.interrupt()
 - Почему даже успешный `cancel(true)` не является доказательством завершения кода? Когда можно освобождать полученный permit?
 - В каких трёх случаях возникает HB-связь в этой статье и какие действия из неё не следуют?
 
-В [исполняемом примере жизненного цикла](../../examples/concurrency/thread-lifecycle/README.md) можно проверить запуск и публикацию результата, bounded join, прерывание joiner, операции с флагом, монитор, кооперативную отмену, обработчик исключения и daemon (R01–08, N01). [Concurrency Lab](../../labs/concurrency/README.md) с ограниченной блокирующей очередью и счётчиком не заменяет проверку этих контрактов.
+В [исполняемом примере жизненного цикла](../../examples/concurrency/thread-lifecycle/README.md) можно проверить запуск и публикацию результата, bounded join, прерывание joiner, операции с флагом, монитор, кооперативную отмену, обработчик исключения и daemon (R01–08, N01). [Concurrency Lab](../../labs/concurrency/README.md) с ограниченной блокирующей очередью и счётчиком не заменяет проверку этих контрактов. В R06 доставленная ошибка конкретного child учитывается один раз по идентичности и связи с участником; действительно отдельная ошибка сохраняется как suppressed, а не теряется из-за первичной. Проверяются фактические выходы и освобождение permit; число обёрток не равно числу отказов.
 
 ## Источники и границы
 
