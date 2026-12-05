@@ -81,6 +81,10 @@ public class FailureProbe {
             failures.putIfAbsent(e, false);
             labels.putIfAbsent(e, label);
         }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
         synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
         synchronized boolean requested(Body<?> b) { return stopActors.containsKey(b.actor); }
         synchronized Thread newPoolThread(Runnable task) {
@@ -176,12 +180,19 @@ public class FailureProbe {
                 throw error;
             }
             catch (ExecutionException | TimeoutException | CancellationException e) {
-                if (e instanceof ExecutionException failure) delivered(handle, failure);
+                if (owner == null && e instanceof ExecutionException failure) delivered(handle, failure);
                 try { activeFor(owner); }
                 catch (InterruptedException | RuntimeException | Error pendingError) {
+                    // A worker's expected cancellation may itself be omitted from
+                    // the final diagnostic. Do not mark the child's actual failure
+                    // delivered in that case: the original registry entry is needed.
+                    if (owner != null && e instanceof ExecutionException failure
+                            && !(pendingError instanceof Abort || pendingError == owner.expectedCancellation))
+                        delivered(handle, failure);
                     pendingError.addSuppressed(e);
                     throw pendingError;
                 }
+                if (owner != null && e instanceof ExecutionException failure) delivered(handle, failure);
                 throw e;
             }
             activeFor(owner);
@@ -354,7 +365,7 @@ public class FailureProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError(labels.get(failure), failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();

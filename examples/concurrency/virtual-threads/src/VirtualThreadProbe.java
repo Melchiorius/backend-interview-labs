@@ -82,6 +82,10 @@ public class VirtualThreadProbe {
             failures.putIfAbsent(e, false);
             labels.putIfAbsent(e, label);
         }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
         synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
         synchronized boolean requested(Body<?> b) { return stopActors.containsKey(b.actor); }
         void requestHandleStop(Future<?> f) {
@@ -396,7 +400,7 @@ public class VirtualThreadProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError(labels.get(failure), failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();

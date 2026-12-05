@@ -82,6 +82,10 @@ public class ThreadLocalProbe {
             failures.putIfAbsent(e, false);
             labels.putIfAbsent(e, label);
         }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
         synchronized void requestStop(Thread actor) { stopActors.put(actor, true); }
         synchronized boolean requested(Body<?> body) { return stopActors.containsKey(body.actor); }
         synchronized Thread newPoolThread(Runnable task) {
@@ -379,7 +383,7 @@ public class ThreadLocalProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError(labels.get(failure), failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
@@ -868,10 +872,12 @@ public class ThreadLocalProbe {
                         throw actual[0];
                     }
                 } finally {
-                    check(b.actor == Thread.currentThread() && key.get() == 67, "actual owner context");
-                    key.remove(); b.cleanups++;
-                    try { absent[0] = key.get() == null; }
-                    finally { key.remove(); }
+                    try { check(b.actor == Thread.currentThread() && key.get() == 67, "actual owner context"); }
+                    finally {
+                        key.remove(); b.cleanups++;
+                        try { absent[0] = key.get() == null; }
+                        finally { key.remove(); }
+                    }
                 }
             };
             if (cf) {

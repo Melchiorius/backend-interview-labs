@@ -127,6 +127,10 @@ public class ForkJoinProbe {
                     ? (e == body.independentInterrupt ? "independent interruption" : "interruption attribution unknown")
                     : "unexpected actual body failure");
         }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return labels.getOrDefault(error, "unexpected actual body failure");
+        }
         synchronized void requestStop(Thread actor) { stopActors.add(actor); }
         synchronized boolean requested(Body<?> body) { return stopActors.contains(body.actor); }
         Body<?> currentBody() {
@@ -325,7 +329,7 @@ public class ForkJoinProbe {
                 try { terminated(); }
                 catch (RuntimeException | Error e) { error = append(error, new AssertionError("actual settlement", e)); }
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError(labels.getOrDefault(failure, "unexpected actual body failure"), failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();

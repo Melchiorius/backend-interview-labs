@@ -83,6 +83,10 @@ public class FutureProbe {
             if (aborted && stopActors.containsKey(body.actor)) body.stopRequested = true;
             bodies.add(body);
         }
+        // Cleanup can report a failed join while a late actor still records an error.
+        synchronized String failureLabel(Throwable error) {
+            return failureLabels.getOrDefault(error, "unexpected actual body failure");
+        }
         synchronized void requestStop(Thread actor) {
             stopActors.put(actor, true);
             for (Body<?> body : bodies)
@@ -368,7 +372,7 @@ public class FutureProbe {
                 for (Future<?> f : handles) if (!f.isDone())
                     error = append(error, new AssertionError("unsettled handle"));
                 for (Throwable failure : unreported())
-                    error = append(error, new AssertionError(failureLabels.get(failure), failure));
+                    error = append(error, new AssertionError(failureLabel(failure), failure));
                 if (late) Thread.currentThread().interrupt();
             } finally {
                 interrupted |= Thread.interrupted();
