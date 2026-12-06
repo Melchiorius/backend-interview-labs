@@ -125,7 +125,9 @@ CONSTANT_Utf8 хранит закодированную текстовую ин�
 
 ### I07. Code и остальные атрибуты
 
-Каждый method_info содержит flags, name_index, descriptor_index и набор атрибутов. Метод, не помеченный abstract или native, имеет ровно один атрибут Code; у abstract/native метода Code отсутствует. Поэтому abstract Step.apply(int) объявляет тип вызова, но инструкции реализации следует искать в реализующем классе, а не в интерфейсе. Default/static методы интерфейса с Java-телом — не abstract.
+Каждый method_info содержит flags, name_index, descriptor_index и набор атрибутов. По [JVMS SE21 §4.7.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3) у обычного abstract или native метода (не метода инициализации класса или интерфейса) атрибут Code отсутствует; в остальных случаях требуется ровно один Code. Поэтому abstract Step.apply(int) объявляет тип вызова, но инструкции реализации следует искать в реализующем классе, а не в интерфейсе. Default/static методы интерфейса с Java-телом — не abstract.
+
+Специальный метод инициализации класса или интерфейса `<clinit>` (см. I11) требует Code даже при наличии игнорируемого флага ACC_NATIVE или ACC_ABSTRACT. По [JVMS SE21 §4.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.6) для такого метода JVM игнорирует флаги, кроме ACC_STATIC и, у форматов с major 46–60, ACC_STRICT; обычные ограничения на сочетания флагов к нему не применяются. Это правило бинарного формата, а не утверждение, что javac 21 генерирует такие флаги или что в Java можно объявить abstract/native `<clinit>`.
 
 | Атрибут | Содержание |
 |---|---|
