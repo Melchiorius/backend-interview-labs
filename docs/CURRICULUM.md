@@ -73,7 +73,7 @@
 - CON-PARK: LockSupport, park/unpark and permit semantics.
 
 ## 04 — JVM Internals & Performance
-- JVM-BYTECODE: javac, bytecode, verification.
+- **[JVM-BYTECODE: javac, bytecode, verification](../knowledge/04-jvm/bytecode.md)** — [G1 BC01–48](plans/JVM-BYTECODE.md), [Java 21 runnable](../examples/jvm/bytecode/README.md).
 - JVM-LOADING: loaders, delegation, loading/linking/initialization.
 - JVM-MEMORY: heap, stacks, metaspace, references, reachability, GC roots.
 - JVM-GC: collectors, generational behavior, STW, latency/throughput.
