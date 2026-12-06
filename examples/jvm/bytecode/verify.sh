@@ -120,7 +120,8 @@ for variant in out21 out17 nog; do
   [[ $cp =~ ^[0-9]+$ && $bootstrap =~ ^[0-9]+$ ]] || fail 'dynamic indexes'
   require "$listing" "^[[:space:]]*#$cp = InvokeDynamic[[:space:]]+#$bootstrap:#[0-9]+[[:space:]]+// #$bootstrap:applyAsInt:\(I\)Ljava/util/function/IntUnaryOperator;$"
   awk -v ordinal="$bootstrap" '/^BootstrapMethods:$/ {inboot=1;next} inboot && /^[^ ]/ {inboot=0} inboot && /^  [0-9]+:/ {active=($1==ordinal ":"); if(active) count++} inboot && active {print} END {if(count!=1) exit 1}' "$listing" > "$work/bootstrap" || fail 'bootstrap association'
-  require "$work/bootstrap" 'REF_invokeStatic java/lang/invoke/LambdaMetafactory\.metafactory:'
+  # Match bootstrap_method_ref on the selected entry header, not a handle in Method arguments.
+  require "$work/bootstrap" "^  $bootstrap: #[0-9]+ REF_invokeStatic java/lang/invoke/LambdaMetafactory\.metafactory:"
   ins "$work/lambda" invokestatic '.*// Method (BytecodeProbe\.)?capture:\(I\)Ljava/util/function/IntUnaryOperator;$'
   ins "$work/lambda" invokeinterface '.*// InterfaceMethod java/util/function/IntUnaryOperator\.applyAsInt:\(I\)I$'
   ins "$work/divide" idiv '.*'; ins "$work/divide" ireturn '.*'
