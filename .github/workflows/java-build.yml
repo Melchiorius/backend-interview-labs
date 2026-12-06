@@ -157,3 +157,6 @@ jobs:
 
       - name: Verify CON-FAILURES Java 21 liveness and diagnostic runnable
         run: bash examples/concurrency/failures/verify.sh
+
+      - name: Verify JVM-BYTECODE Java 21 classfile and javap runnable
+        run: bash examples/jvm/bytecode/verify.sh
