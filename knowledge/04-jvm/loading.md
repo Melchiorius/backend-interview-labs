@@ -50,13 +50,13 @@ JVM регистрирует результат для L1; L2 — определ
 
 Поэтому два разных запрашивающих загрузчика могут вернуть **один** Class. И наоборот, два определяющих загрузчика L2 и L3 могут определить два разных Token. В уже принятом [LoaderProbe](../../examples/core/modules-classloader/classloaders/src/LoaderProbe.java) с [эталоном](../../examples/core/modules-classloader/classloaders/loader.expected.stdout) наблюдались неравенство Class при разных определениях и ClassCastException (CL09–14), а CL19/20 подтверждают возврат родительского Class, но не измеряют все регистрации JVM. Это существующее свидетельство, не новый эксперимент.
 
-Стандартная реализация ClassLoader.loadClass(name, resolve) сначала обращается к findLoadedClass, затем делегирует parent (при null — bootstrap), затем при отсутствии результата вызывает findClass. При resolve=true вызывает resolveClass для результата. Это API-политика по умолчанию, которую подкласс может менять; resolveClass означает связывание, а не запуск статических инициализаторов. Подробности и примеры child-first в [CORE-CLASSLOADER](../01-java-core/classloaders.md).
+Стандартная реализация ClassLoader.loadClass(name, resolve) сначала обращается к findLoadedClass, затем делегирует parent (при null — bootstrap), затем при отсутствии результата вызывает findClass. При resolve=true вызывает resolveClass для результата. Это политика API по умолчанию, которую подкласс может менять; resolveClass означает связывание, а не запуск статических инициализаторов. Подробности и примеры child-first в [CORE-CLASSLOADER](../01-java-core/classloaders.md).
 
-Bootstrap — встроенный загрузчик JVM, который в API getClassLoader представлен null (например, String.class). Java 21 предоставляет platform loader и system loader через соответствующие методы ClassLoader; system обычно загружает код приложения. Не предполагаем неизменяемую цепочку для всех конфигураций, обязательное распределение каждого модуля между этими загрузчиками или старую extension architecture Java 8. Thread context class loader (TCCL) — контекстный выбор загрузчика библиотекой, а не замена defining loader уже созданного класса. См. [ClassLoader SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html).
+Bootstrap — встроенный загрузчик JVM, который в API getClassLoader представлен null (например, String.class). Java 21 предоставляет platform loader и system loader через соответствующие методы ClassLoader; system обычно загружает код приложения. В LoaderProbe сравнение defining loader sample.Token с загрузчиком приложения (CL20) дало true для конкретного запуска. Не предполагаем неизменяемую цепочку для всех конфигураций, обязательное распределение каждого модуля между этими загрузчиками или старую extension architecture Java 8. Thread context class loader (TCCL) — контекстный выбор загрузчика библиотекой, а не замена defining loader уже созданного класса. См. [ClassLoader SE21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html).
 
 ### I03. Массивы, пакеты и модули
 
-У Token[] нет отдельного внешнего class-файла массива. JVM создаёт массивный тип, для ссылочного компонента рекурсивно получает тип компонента с использованием контекста инициирующего загрузчика. Defining loader массива определяется загрузчиком компонента; для примитивного компонента — bootstrap. Например, Token из L2 даёт Token[] из L2, а int[] имеет bootstrap loader. Если Token из L3 отличен, то отличен и соответствующий массивный тип. Создание массива Token длины 1 не создаёт экземпляр Token и само по себе не требует инициализации Token.
+У Token[] нет отдельного внешнего class-файла массива. JVM создаёт массивный тип, для ссылочного компонента рекурсивно получает тип компонента с использованием контекста инициирующего загрузчика. Defining loader массива определяется загрузчиком компонента; для примитивного компонента — bootstrap. Например, Token из L2 даёт Token[] из L2, а int[] имеет bootstrap loader. Если Token из L3 отличен, то отличен и соответствующий массивный тип. JVM регистрирует инициирующий loader для массива; доступность массива ссылочного типа определяется доступностью его компонента. Создание массива Token длины 1 не создаёт экземпляр Token и само по себе не требует инициализации Token.
 
 Runtime package — пара из имени пакета и defining loader. Даже если два класса объявлены в package demo, разные defining loaders означают разные runtime packages. Package-private доступ между ними нельзя обосновать совпадением строки demo. Каждый такой тип принадлежит runtime module; несколько модулей могут обслуживаться одним loader. Module membership, reads и exports — отдельные отношения, не другое определение идентичности и не делегирование. В [CORE-MODULES](../01-java-core/modules.md) уже показаны читаемость, экспорт и открытие пакетов; здесь применим их при разрешении ссылок (I08). См. [JVMS §5.3.3, §5.3.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3.3).
 
@@ -149,7 +149,7 @@ api/Library.value:()I
 
 Она обозначает метод value без параметров с результатом int в контексте Library. Это пока условная запись, не извлечённый javap. Метод с результатом long имеет другой дескриптор ()J. Отсутствие нужного дескриптора нельзя компенсировать совпадением Java-имени или похожим поведением.
 
-Разрешение символического типа C из D: JVM получает C через defining loader D по правилам S1, для ссылочного массива разрешает тип его элементов, затем проверяет доступность C для D. Успешная загрузка C ещё не доказывает разрешимость всех членов и не требует сама по себе initialization C. Например, публичный тип в непрочитанном или неэкспортированном модуле может быть загружен, но недоступен для этой ссылки.
+Разрешение символического типа C из D: JVM получает C через defining loader D по правилам S1, для ссылочного массива разрешает тип его элементов, затем проверяет доступность C для D. Успешная загрузка C ещё не доказывает разрешимость всех членов и не требует сама по себе initialization C. Например, публичный тип в модуле, который вызывающий модуль не читает, либо в пакете, не экспортированном вызывающему модулю, может быть загружен, но недоступен для этой ссылки.
 
 У обычной символической ссылки успешное разрешение закрепляет найденную сущность; при предусмотренной §5.4.3 ошибке последующие попытки разрешить именно эту ссылку завершаются той же ошибкой. Не подразумеваем идентичность объекта Throwable или одинаковое сообщение/stack trace. Если первая попытка обращения к неэкспортированному public типу завершилась IllegalAccessError, поздний динамический export пакета не исправляет уже неудачно разрешавшуюся ссылку. Другие ссылки и определения могут иметь свою историю.
 
@@ -222,17 +222,17 @@ loadClass по своему обычному назначению не треб�
 
 Предположим, C уже verified и prepared. JVMS §5.5 описывает четыре состояния соответствующего Class. У C есть initialization lock LC, выбор конкретной реализации которого оставлен JVM; не утверждаем, что это обязательно monitor C.class.
 
-В диаграмме стрелки означают переходы состояния одного определения C. T — поток, начавший initialization. T2 — другой поток, которому требуется initialization того же C.
+В диаграмме сплошные стрелки между четырьмя основными состояниями означают изменение состояния C, пунктирные — действия ожидающего T2 и результаты его повторной проверки. T — поток, начавший initialization. T2 — другой поток, которому требуется initialization того же C.
 
 ```mermaid
 flowchart TD
-    A["Подготовлен, не инициализирован"] -->|"T записан как инициатор"| B["Инициализация идёт: T"]
+    A["Подготовлен, не инициализирован"] -->|"T записан как владелец"| B["Инициализация идёт: T"]
     B -->|"Успешное завершение, уведомить"| C["Инициализирован"]
     B -->|"Ошибка, уведомить"| E["Erroneous"]
-    B -->|"T2 ждёт завершения"| W["Ожидание T2, LC освобождён"]
-    W -->|"Повторная проверка"| Q["Проверить состояние C"]
-    Q --> C
-    Q --> E
+    B -.->|"T2 ждёт завершения"| W["Ожидание T2, LC освобождён"]
+    W -.->|"Повторная проверка"| Q["Проверить состояние C"]
+    Q -.-> C
+    Q -.-> E
     classDef initial fill:#e2e8f0,stroke:#64748b,color:#1e293b,font-size:13px;
     classDef active fill:#dcfce7,stroke:#15803d,color:#14532d,font-size:13px;
     classDef waiting fill:#fef3c7,stroke:#b45309,color:#78350f,font-size:13px;
@@ -313,47 +313,47 @@ Method area и runtime constant pool — абстрактные области J
 
 Интервью-вопросы из [PracHub](https://prachub.com/resources/java-classloader-interview-questions-delegation-initialization-and-class-conflicts), [Buggedbrains](https://buggedbrains.com/interview/java-interview-class-loading), Q-TEAMLEAD и Q-CHERNYSHOV — ориентиры, не нормативные источники. Не принимаем упрощения «всё загружается только при active use», «все загрузчики parent-first», «разные инициаторы всегда означают разные типы», «каждая ошибка initializer оборачивается» или «после ошибки любое использование невозможно». Источники, ограничения доступа и E01–08 описаны в [G1](../../docs/plans/JVM-LOADING.md). Для существующей практики см. также [JPMS/ClassLoader runner](../../examples/core/modules-classloader/verify.sh), [Initialization runner](../../examples/core/initialization/verify.sh) и [BYTECODE runner](../../examples/jvm/bytecode/verify.sh); их доказательства относятся к соответствующим проверенным сценариям. Новые обратные ссылки в прежние статьи вне текущего scope; их можно добавить в согласованной навигационной итерации.
 
-S — раздел, I — аналитическая модель или короткий пример, R — будущий исполняемый сценарий, E — прежнее свидетельство из G1. Карта не является независимым ревью; ссылка на R01 означает относящийся критерий, не доказательство всех свойств строки.
+S — раздел, I — аналитическая модель или короткий пример, R — будущий исполняемый сценарий (критерии, а не наблюдения), E — прежнее свидетельство из G1. Карта не является независимым ревью; ссылка на R01 означает относящийся критерий, не доказательство всех свойств строки.
 
 | ID | Приоритет | Место ответа и проверка |
 |---|---|---|
-| LO01 | P0 | S1 I01: draw prerequisites, not one linear global timeline. |
-| LO02 | P0 | S1 I01: name N in D, choose loader, no filesystem/JAR requirement. |
-| LO03 | P0 | S1 I02: L1→Lmid→L2, show return identity and distinguish direct loadClass call from VM registration. |
-| LO04 | P0 | S1 I02: two Token Class objects, cast fails; different initiating loaders can share definition. |
-| LO05 | P0 | S1 I02: distinguish parent-first default from unconditional VM requirement, resolve not initialization. |
-| LO06 | P0 | S1 I02: String null, app observed, avoid JDK8 extension architecture and mandatory fixed hierarchy. |
-| LO07 | P0 | S1 I03: Token[], int[], no array class file or component initialization merely from array creation. |
-| LO08 | P0 | S1 I03: same text package across loaders not same runtime package; multiple modules may share loader. |
-| LO09 | P0 | S2 I04: method descriptor Token argument, constraints imposed between defining loaders; no claim all same names must merge. |
-| LO10 | P0 | S2 I04: L1/L2 define distinct Token; crossing signature vs independent namespaces; LinkageError, not cast error. |
-| LO11 | P0 | S2 I05: distinguish missing parent, repeated definition, ClassCircularityError, format/version errors; no malformed fixture. |
-| LO12 | P0 | S3 I01/I05: resolution can continue after init, not all CP entries eagerly resolved. |
-| LO13 | P0 | S3 I05: malformed format vs VerifyError vs runtime error, no new verifier-rejection claim. |
-| LO14 | P0 | S3 I06: static int x=67 vs static final int K=67 and boxed final. |
-| LO15 | P0 | S3 I04: overriding signature Token in child vs parent, type agreement; no eager all-reference claim. |
-| LO16 | P0 | S4 I07/R01: actual client Methodref api/Library.value:()I. |
-| LO17 | P0 | S4 I07: class exists but is not accessible; no initialization merely by resolution. |
-| LO18 | P0 | S4 I08: two types of same field name, missing descriptor → NSFE, distinguish static/instance instruction mismatch. |
-| LO19 | P0 | S4 I08/R01: no matching value()I in replacement, NSME; exact lookup algorithm or qualified simplified subset, no wrong universal superclass-only rule. |
-| LO20 | P0 | S4 I08: public Object method vs interface default; keep lookup vs runtime selection distinction. |
-| LO21 | P0 | S4 I08: nonexported public type yields IllegalAccessError on resolution; opens not general linkage access. |
-| LO22 | P0 | S4 I08: Base reference Child receiver; NSME vs AbstractMethodError/ICCE conditions, avoid implying all are lookup failures. |
-| LO23 | P0 | S4 I07: dynamic export after failed reference not rescue that reference; no same Throwable object identity guarantee. |
-| LO24 | P0 | S4 R01: same compiled client, old/compatible/incompatible library outputs/error. |
-| LO25 | P0 | S5 I09: inherited static access initializes declaring type, not necessarily spelling in source. |
-| LO26 | P0 | S5 I09: Child.K vs Child.OWN; no universal assertion about side effects of arbitrary custom loader. |
-| LO27 | P0 | S5 I09: compare flags, not proof no earlier initialization or no loader work. |
-| LO28 | P0 | S5 I10: transitions labeled owner/wait/success/failure; separate from loader lock. |
-| LO29 | P0 | S5 I06/I09: JVM nonabstract/nonstatic method criterion (not simply a source keyword test), required order, synthetic defaults caveat; do not assert superclass precedes every constant. |
-| LO30 | P0 | S5 I10: recursive default read, two actors with wait; interrupt status unaffected by initialization procedure; no forced deadlock experiment or always-detect-deadlock claim. |
-| LO31 | P0 | S5 I10: holder ordinary field67 via successful use, not unsafe early publication. |
-| LO32 | P0 | S5 I10: first vs next with class identity; no wrapper/cause object universal across subsequent attempts. |
-| LO33 | P0 | S6 I11: first EIIE, later NCDFE, literal usable; ordinary method exception no state transition. |
-| LO34 | P0 | S6 I11/R01: identify first cause, actual binary owner/name/descriptor, loader, classpath, reproduce with exact versions; do not infer just from error name. |
-| LO35 | P1 | S4 short bridge: no blanket same CP index implies same indy binding; detailed bootstrap machinery outside. |
-| LO36 | P1 | S2 contrast lock purpose, no full concurrency/liveness proof. |
-| LO37 | P1 | S2 I02/I04: show endpoint records vs middle chain; analytical only. |
-| LO38 | P1 | S6 I11: long-lived reference to loader/Class can prevent eligibility; no time guarantee, hidden class special cases outside. |
-| LO39 | P2 | S6 boundary to JVM-MEMORY/GC; no HotSpot size/GC algorithm. |
-| LO40 | P2 | S6 explicitly exclude full implementation/security/unloading stress and vendor tuning; no imaginary results. |
+| LO01 | P0 | S1 I01: этапы и необходимые предшествования |
+| LO02 | P0 | S1 I01: запрос от D к определяющему загрузчику |
+| LO03 | P0 | S1 I02: цепочка L1–Lmid–L2, регистрация |
+| LO04 | P0 | S1 I02: идентичность и прежний LoaderProbe |
+| LO05 | P0 | S1 I02: порядок loadClass, resolveClass |
+| LO06 | P0 | S1 I02: bootstrap/platform/system, TCCL |
+| LO07 | P0 | S1 I03: создание массивов |
+| LO08 | P0 | S1 I03: runtime package и модуль |
+| LO09 | P0 | S2 I04: дескриптор accept и constraint |
+| LO10 | P0 | S2 I04: транзитивность и отказ добавления |
+| LO11 | P0 | S2 I05: ошибки создания определения |
+| LO12 | P0 | S1 I01, S3: порядок и момент linking |
+| LO13 | P0 | S2 I05, S3: verification и persistent failure |
+| LO14 | P0 | S3 I06: таблица x/K/BOX |
+| LO15 | P0 | S2 I04, S3 I06: constraints при preparation |
+| LO16 | P0 | S4 I07/R01: символическая ссылка value:()I |
+| LO17 | P0 | S4 I07: разрешение класса и доступ |
+| LO18 | P0 | S4 I08: поиск поля по дескриптору |
+| LO19 | P0 | S4 I08/R01: поиск метода класса |
+| LO20 | P0 | S4 I08: поиск интерфейсного метода |
+| LO21 | P0 | S4 I08: доступ, nest, reads/exports |
+| LO22 | P0 | S4 I08: resolution и selection |
+| LO23 | P0 | S4 I07: повторное разрешение ссылки |
+| LO24 | P0 | S4 R01, практика: три бинарные версии |
+| LO25 | P0 | S5 I09: активное использование объявителя |
+| LO26 | P0 | S5 I09: пассивные действия |
+| LO27 | P0 | S5 I09: варианты forName |
+| LO28 | P0 | S5 I10: состояния инициализации |
+| LO29 | P0 | S3 I06, S5 I09: порядок зависимостей |
+| LO30 | P0 | S5 I10: ожидание и рекурсия |
+| LO31 | P0 | S5 I10: HB и Holder |
+| LO32 | P0 | S5 I10: ошибочное состояние |
+| LO33 | P0 | S6 I11: разные истории отказа |
+| LO34 | P0 | S6 I11, R01: диагностика |
+| LO35 | P1 | S4 I07: handles, condy, indy |
+| LO36 | P1 | S2 I05: блокировки загрузчика |
+| LO37 | P1 | S1 I02, S2 I04: пределы VM-регистрации |
+| LO38 | P1 | S6: условие выгрузки |
+| LO39 | P2 | S6: абстрактные области памяти |
+| LO40 | P2 | S6: исключённые темы |
