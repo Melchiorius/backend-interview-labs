@@ -160,3 +160,6 @@ jobs:
 
       - name: Verify JVM-BYTECODE Java 21 classfile and javap runnable
         run: bash examples/jvm/bytecode/verify.sh
+
+      - name: Verify JVM-LOADING Java 21 binary compatibility runnable
+        run: bash examples/jvm/loading/verify.sh
