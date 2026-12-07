@@ -2,27 +2,27 @@
 
 Теория: [загрузка и связывание](../../../knowledge/04-jvm/loading.md), [байткод и дескрипторы](../../../knowledge/04-jvm/bytecode.md). План: [JVM-LOADING](../../../docs/plans/JVM-LOADING.md).
 
-Из корня репозитория:
+Команда запуска из корня репозитория:
 
 ```bash
 bash examples/jvm/loading/verify.sh
 ```
 
-Нужны JDK 21 (java/javac/javap из одного bin), Bash и обычные утилиты GNU/Linux: timeout, readlink, mktemp, find, awk, grep, sha256sum, diff, wc, cat. Gradle/JUnit не требуются. Runner печатает реальные пути, версии, команды, выбранные блоки javap, SHA-256 клиента, stdout/stderr и exit каждого JVM-процесса. Команды ограничены по времени; CLASSPATH и переменные внедрения JVM/javac options очищаются, locale C. Свежий приватный временный каталог удаляется при выходе.
+Для запуска в GNU/Linux нужны JDK 21 (java, javac и javap из одного каталога bin), Bash и стандартные утилиты: timeout, readlink, mktemp, find, awk, grep, sha256sum, diff, wc, cat. Gradle/JUnit не требуются. Скрипт печатает фактические пути, версии инструментов, команды, выбранные блоки javap, SHA-256 клиента, стандартный вывод (stdout), поток ошибок (stderr) и код завершения каждого процесса JVM. Команды ограничены по времени; CLASSPATH и переменные окружения, через которые можно передать дополнительные параметры JVM или javac, очищаются; используется локаль C. Свежий приватный временный каталог удаляется при выходе.
 
 ## R01: один клиент, три определения библиотеки
 
 | Исходник библиотеки | Объявление | Результат того же клиента |
 |---|---|---|
-| `src/v1/api/Library.java` | public static int value() | `value=67`, exit 0 |
-| `src/v2-compatible/api/Library.java` | public static int value() | `value=68`, exit 0 |
-| `src/v2-incompatible/api/Library.java` | public static int replacement() | NoSuchMethodError, ненулевой exit |
+| [`src/v1/api/Library.java`](src/v1/api/Library.java) | public static int value() | `value=67`, exit 0 |
+| [`src/v2-compatible/api/Library.java`](src/v2-compatible/api/Library.java) | public static int value() | `value=68`, exit 0 |
+| [`src/v2-incompatible/api/Library.java`](src/v2-incompatible/api/Library.java) | public static int replacement() | NoSuchMethodError, ненулевой exit |
 
-Три библиотеки компилируются отдельно с `--release 21 -encoding UTF-8 -Xlint:all -Werror`, пустыми classpath/sourcepath и разными выходными каталогами. `src/client/ClientProbe.java` компилируется **один раз** только с v1 на classpath и пустым sourcepath. Проверяется, что в выходе клиента только ClientProbe.class, а в каждом выходе библиотеки только api/Library.class. Каждый запуск получает только клиент и одну библиотеку. Контроль SHA-256 до и после каждого запуска подтверждает неизменность клиентского бинарника; это не фиксированный заранее хеш.
+Три библиотеки компилируются отдельно с `--release 21 -encoding UTF-8 -Xlint:all -Werror`, пустыми classpath/sourcepath и разными выходными каталогами. [`src/client/ClientProbe.java`](src/client/ClientProbe.java) компилируется **один раз** только с v1 на classpath и пустым sourcepath. Проверяется, что в выходе клиента только ClientProbe.class, а в каждом выходе библиотеки только api/Library.class. Каждый запуск получает только клиент и одну библиотеку. Контроль SHA-256 до и после каждого запуска подтверждает неизменность клиентского бинарника; это не фиксированный заранее хеш.
 
 `javap -v -c -p -s` читает точные class-файлы. В выбранном блоке `ClientProbe.callLibrary:()I` требуется `invokestatic` с символической ссылкой `api/Library.value:()I`; отдельно проверяются объявления и дескрипторы трёх библиотек. В несовместимой библиотеке есть `replacement:()I`, нет объявления value. Не сравниваем полный dump, CP-индексы или смещения.
 
-Две положительные JVM сверяются с отдельными expected.stdout, stderr пуст. Третья должна завершиться как необработанный NoSuchMethodError с отсутствующим `int api.Library.value()` (или эквивалентной записью дескриптора), кадрами callLibrary и main, без успешного stdout. Timeout, сбой старта, CNFE/NCDFE и иная ошибка не засчитываются. Проверяем тип и символ в заголовке ошибки, а не случайное совпадение в стеке; номер строки и полный vendor message не фиксированы.
+Стандартный вывод двух успешных запусков сверяется с отдельными эталонными файлами [v1.expected.stdout](v1.expected.stdout) и [v2-compatible.expected.stdout](v2-compatible.expected.stdout); поток ошибок должен быть пуст. Третий процесс должен завершиться с необработанной ошибкой NoSuchMethodError с отсутствующим `int api.Library.value()` (или эквивалентной записью дескриптора), кадрами callLibrary и main, без успешного stdout. Timeout, сбой старта, CNFE/NCDFE и иная ошибка не засчитываются. Проверяем тип и символ в заголовке ошибки, а не случайное совпадение в стеке; номер строки и полная формулировка сообщения конкретной JVM не фиксированы.
 
 ## Наблюдение
 
