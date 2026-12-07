@@ -6,7 +6,7 @@
 
 Ориентир: определения, базовая модель, контракты API, основные ошибки и типичные применения. Приоритет — то, что встречается в обычной разработке и помогает понимать остальной материал.
 
-- Java Core: `CORE-TYPES`, `CORE-CONVERSIONS`, `CORE-PARAMS`, `CORE-CLASSES`, `CORE-ACCESS`, `CORE-INHERITANCE`, `CORE-INTERFACES`, `CORE-EQUALITY`, `CORE-EXCEPTIONS`, `CORE-GENERICS`. Подробные статьи и «хвосты» — в [карте Java Core](JAVA_CORE_PLAN.md).
+- Java Core: `CORE-TYPES`, `CORE-CONVERSIONS`, `CORE-PARAMS`, `CORE-CLASSES`, `CORE-ACCESS`, `CORE-INHERITANCE`, `CORE-INTERFACES`, `CORE-EQUALITY`, `CORE-EXCEPTIONS`, `CORE-GENERICS`. [Полное оглавление и порядок чтения Java Core](../knowledge/01-java-core/README.md). Подробные статьи и «хвосты» — в [карте Java Core](JAVA_CORE_PLAN.md).
 - Коллекции: `COL-CONTRACTS`, `COL-SEQUENTIAL`, `COL-HASH`, `COL-ITER`.
 - Concurrency: `CON-THREAD`, `CON-RACE`, базовая `CON-JMM`, `CON-MONITOR`, `CON-VOLATILE`, `CON-SEM`, `CON-LATCH`, `CON-QUEUE`, `CON-EXEC`.
 - JVM: `JVM-MEMORY`, базовая `JVM-GC`.
