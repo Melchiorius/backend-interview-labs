@@ -98,7 +98,11 @@ for variant in v1 v2-compatible v2-incompatible; do
     # Match type and missing target on the exception header, not a random stack line.
     IFS= read -r first < "$work/$variant.stderr" || fail 'missing exception header'
     [[ $first =~ ^Exception\ in\ thread\ \"main\"[[:space:]]+java\.lang\.NoSuchMethodError: ]] || fail 'not uncaught NoSuchMethodError'
-    [[ $first =~ int[[:space:]]+api\.Library\.value\(\) || $first =~ api[./]Library\.value:\(\)I ]] || fail 'wrong missing method or descriptor'
+    # Bind the entire missing-member message, with either balanced quotes or no quotes.
+    missing=${first#*java.lang.NoSuchMethodError:}
+    target='(int[[:blank:]]+api\.Library\.value\(\)|api[./]Library\.value:\(\)I)'
+    target_pattern="^[[:blank:]]+($target|'$target')$"
+    [[ $missing =~ $target_pattern ]] || fail 'wrong missing method or descriptor'
     grep -Eq '^[[:space:]]+at ClientProbe\.callLibrary\(ClientProbe\.java(:[0-9]+)?\)$' "$work/$variant.stderr" || fail 'missing client call frame'
     grep -Eq '^[[:space:]]+at ClientProbe\.main\(ClientProbe\.java(:[0-9]+)?\)$' "$work/$variant.stderr" || fail 'missing client main frame'
     if grep -Eq 'ClassNotFoundException|NoClassDefFoundError|Could not create the Java Virtual Machine|^Caused by:|^Suppressed:' "$work/$variant.stderr"; then fail 'unexpected runtime failure'; fi
