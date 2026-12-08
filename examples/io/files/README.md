@@ -1,0 +1,46 @@
+# IO-FILES — файлы, каналы и ByteBuffer
+
+Теория: [файлы и каналы](../../../knowledge/05-io/files.md), [байты и текст](../../../knowledge/05-io/bytes.md). Контракт: [план IO-FILES, §5](../../../docs/plans/IO-FILES.md).
+
+Запуск из корня репозитория:
+
+```bash
+bash examples/io/files/verify.sh
+```
+
+Целевая среда: HotSpot Temurin JDK 21, Linux x86-64, default file provider со схемой file и обычные регулярные файлы в приватном /tmp. Bash, GNU/Linux утилиты dirname, readlink, uname, mktemp, mkdir, rm, timeout, wc, cat, awk, diff, find. Неподдерживаемая среда — отказ, не skip/PASS. Gradle/JUnit и внешние зависимости не нужны. Не передавайте произвольные пользовательские пути напрямую Java-программе: команда runner сама создаёт пустые абсолютные рабочие каталоги.
+
+## R01: шесть связанных случаев
+
+[FileBufferProbe.java](src/FileBufferProbe.java) выполняет явные проверки независимо от -ea. Используются собственные короткие массивы, известные файлы и ограниченные операции.
+
+| Случай | Что проверяется |
+|---|---|
+| C01 | CREATE_NEW и повторный отказ по IOException с неизменными байтами; normalize/relativize, реальная идентичность, атрибуты, отсортированный список в TWR, copy/move/delete. |
+| C02 | UTF8 writeString, append, truncate, default readString (включая é), точные массивы и размеры, IOException на отдельном неполном C3. |
+| C03 | Шесть состояний position/limit, сохранённый диапазон compact, mark/reset и инвалидирование mark, clear/rewind без обнуления, абсолютный доступ и реальные overflow/underflow/index errors. |
+| C04 | wrap/slice и arrayOffset, alias, независимые позиции, read-only sharing и отказ записи, hasArray=false, big/little endian, три новых ByteBuffer view с BIG_ENDIAN и typed view с захваченным LITTLE_ENDIAN. |
+| C05 | Реальный FileChannel: суммарные write/read, оба курсора, размер, точные данные, EOF с доступной областью, позиционный patch/read без сдвига общего курсора, seek/truncate, closed channel. Разбиение реальных вызовов не фиксируется. |
+| C06 | Алгоритм I10 с тем же управлением бюджетом, clear/flip/drain, добавлены явные проверки счётчиков/позиций и лимиты итераций. Caller-owned buffer3, maxBytes8, cap2 read/cap1 write, один отказ на нулевом write с сохранением pending 4344 и состояния 0/2. Обе пары каналов остаются открытыми внутри области владельца и закрываются TWR. |
+
+C05 и C06 используют конечные бюджеты, до 32 read и 32 write (включая EOF); нулевой прогресс — отказ только в этих ограниченных сценариях. Для C01/C02 проверяется IOException без требования необязательного подтипа; остальные обозначенные ошибки проверяются по точному классу. Все поля выводятся из наблюдаемых значений или только после явных проверок соответствующих предикатов. [Fixture](expected.stdout) — шесть строк ASCII LF, включая завершающий LF.
+
+## Владение и проверка отказа
+
+Runner создаёт приватный workspace через mktemp с umask077, отдельные пустые каталоги normal и failure, классы и журналы. Java проверяет абсолютный путь, default file provider и пустоту каталога. Внутри создаёт собственного ребёнка, не удаляет предоставленный корень, закрывает открытые ресурсы через TWR и удаляет только известные имена в обратном порядке, затем своего ребёнка. Ошибки cleanup не игнорируются; дополнительная ошибка сохраняется через suppressed. Незнакомое содержимое приводит к отказу при удалении ребёнка. Не рекурсивно обходить пользовательский путь.
+
+В нормальном режиме требуются exit0, stderr0, полное совпадение fixture, пустой normal. Отдельный процесс получает --intentional-failure, создаёт и проверяет failure.bin, бросает отдельное IntentionalFailure, проходит закрытие и cleanup. Только при отсутствии suppressed и пустом рабочем каталоге распознаётся намеренный отказ: exit67, stdout0 и ровно строка stderr:
+
+```text
+INTENTIONAL_OPERATION_FAILURE_CLEANUP_OK
+```
+
+Это намеренный отказ операции, не намеренный отказ очистки. Guard, timeout, неожиданные исключения или ошибки очистки не принимаются за успешный контроль. [verify.sh](verify.sh) независимо проверяет существование и пустоту обоих каталогов до и после Java, включая скрытые имена, до shell cleanup. Трап удаляет только принадлежащий runner workspace, не служит доказательством Java cleanup. Успех публикуется только после отдельной проверки обоих режимов и явного удаления workspace.
+
+## Среда и локальные свидетельства
+
+Runner разрешает java/javac из одной установки, очищает JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS, CLASSPATH, JDK_JAVAC_OPTIONS, устанавливает LC_ALL=C. Отдельные javac -version и java -XshowSettings:properties -version проверяют фактический runtime build/vendor/VM/OS/arch/home. Одна строгая компиляция --release 21 -encoding UTF-8 -Xlint:all -Werror с пустыми classpath/sourcepath, две отдельные foreground JVM probe (нормальная и намеренный отказ), timeout 60s/kill-after2s только аварийный предел. Реальные команды/exit/stdout/stderr фиксируются в stderr runner, компилятор stdout/stderr пустые, итог stdout ровно fixture.
+
+Локально: Linux x86_64, Bash 5.2.37, Debian OpenJDK 21.0.12.1+1-1-deb13u1-Debian, javac21.0.12.1. bash -n exit0; полный runner отклонил java.vendor Debian после диагностики версии, exit1, stdout0, workspace удалён. Отдельно в приватном temp с чистыми launcher options/LC_ALL=C тот же Java-файл строго скомпилирован (exit0, stdout/stderr0), normal probe exit0, stdout720 bytes точно совпал с fixture, stderr0; intentional probe exit67, stdout0, stderr41 bytes точно совпал с маркером выше и LF. Проверены пустые normal/failure до удаления shell temp, temp удалён. Это дополнительные локальные результаты Debian, не полный целевой Temurin PASS. Целевая проверка CI требуется отдельно.
+
+Не выполняются mapping, force, lock, symlink, permission, crash, OS timing, network, benchmark или arbitrary external paths. Аналитические I07/I12 (double flip/direct buffer) и контрпример register не превращаются в дополнительные тесты. Проверка не гарантирует универсальную сегментацию реального файла, атомарность, долговечность или производительность. I12/R1/N0/H0/newExercise0; контроль намеренного отказа входит в R01.
