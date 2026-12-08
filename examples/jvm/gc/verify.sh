@@ -57,5 +57,5 @@ startup() {
 startup Serial -XX:+UseSerialGC serial.log >&2
 startup G1 -XX:+UseG1GC g1.log >&2
 diff -u "$fixture" normalized.stdout >&2 || fail 'stdout mismatch'
-printf 'PASS: JVM-GC R01; two measured startup commands; one separate version diagnostic; fixture matched; N0/H0\n' >&2
+printf 'PASS: JVM-GC R01; two verified startup commands; one separate version diagnostic; fixture matched; N0/H0\n' >&2
 cat normalized.stdout
