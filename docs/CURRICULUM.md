@@ -77,7 +77,7 @@
 - **[JVM-LOADING: loaders, delegation, loading/linking/initialization](../knowledge/04-jvm/loading.md)** — [G1 LO01–40](plans/JVM-LOADING.md), [Java 21 runnable R01](../examples/jvm/loading/README.md).
 - **[JVM-MEMORY: heap, stacks, metaspace, references, reachability, GC roots](../knowledge/04-jvm/memory.md)** — [G1 ME01–44](plans/JVM-MEMORY.md), [Java 21 runnable R01](../examples/jvm/memory/README.md).
 - **[JVM-GC: collectors, generational behavior, STW, latency/throughput](../knowledge/04-jvm/gc.md)** — [G1 GC01–38](plans/JVM-GC.md), [Java 21 runnable R01](../examples/jvm/gc/README.md).
-- JVM-JIT: interpreter, tiers, JIT, escape analysis, deoptimization.
+- **[JVM-JIT: interpreter, tiers, JIT, escape analysis, deoptimization](../knowledge/04-jvm/jit.md)** — [G1 JT01–34](plans/JVM-JIT.md), [Java 21 runnable R01](../examples/jvm/jit/README.md).
 - JVM-DIAG: jcmd, JFR, thread/heap dumps, profiling, leaks.
 - **[JVM-MODELS: runtime memory areas vs Java Memory Model](../knowledge/04-jvm/models.md)** — [G1 MO01–24](plans/JVM-MODELS.md); аналитическая тема, без отдельного runnable.
 
