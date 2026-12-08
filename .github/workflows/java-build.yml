@@ -178,3 +178,6 @@ jobs:
 
       - name: Verify IO-BYTES Java 21 byte and text stream runnable
         run: bash examples/io/bytes/verify.sh
+
+      - name: Verify IO-FILES Java 21 file and buffer runnable
+        run: bash examples/io/files/verify.sh
