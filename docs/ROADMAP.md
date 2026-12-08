@@ -9,7 +9,7 @@
 - Java Core: `CORE-TYPES`, `CORE-CONVERSIONS`, `CORE-PARAMS`, `CORE-CLASSES`, `CORE-ACCESS`, `CORE-INHERITANCE`, `CORE-INTERFACES`, `CORE-EQUALITY`, `CORE-EXCEPTIONS`, `CORE-GENERICS`. [Полное оглавление и порядок чтения Java Core](../knowledge/01-java-core/README.md). Подробные статьи и «хвосты» — в [карте Java Core](JAVA_CORE_PLAN.md).
 - Коллекции: `COL-CONTRACTS`, `COL-SEQUENTIAL`, `COL-HASH`, `COL-ITER`. [Полное оглавление и порядок чтения Collections](../knowledge/02-collections/README.md).
 - Concurrency: `CON-THREAD`, `CON-RACE`, базовая `CON-JMM`, `CON-MONITOR`, `CON-VOLATILE`, `CON-SEM`, `CON-LATCH`, `CON-QUEUE`, `CON-EXEC`. [Полное оглавление и порядок чтения Concurrency](../knowledge/03-concurrency/README.md).
-- JVM: `JVM-MEMORY`, базовая `JVM-GC`.
+- JVM: `JVM-MEMORY`, базовая `JVM-GC`. [Полное оглавление и порядок чтения JVM](../knowledge/04-jvm/README.md).
 - Тестирование: `TEST-JUNIT`, базовая `TEST-MOCKITO` и `TEST-DESIGN`.
 - Backend: основные `IO-HTTP`, `DB-SQL`, `DB-TX`, `SPR-DI`, `SPR-WEB`, `DESIGN-REQ`, `DESIGN-API`.
 
