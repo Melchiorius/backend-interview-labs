@@ -169,3 +169,6 @@ jobs:
 
       - name: Verify JVM-GC Java 21 collector selection runnable
         run: bash examples/jvm/gc/verify.sh
+
+      - name: Verify JVM-JIT Java 21 execution mode runnable
+        run: bash examples/jvm/jit/verify.sh
