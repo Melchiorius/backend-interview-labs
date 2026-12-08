@@ -1,0 +1,41 @@
+# IO-BYTES — байты, текст и потоки: конечные примеры
+
+Теория: [байты и текст](../../../knowledge/05-io/bytes.md). Контракт: [план IO-BYTES, §5](../../../docs/plans/IO-BYTES.md).
+
+Запуск из корня репозитория:
+
+```bash
+bash examples/io/bytes/verify.sh
+```
+
+Целевая среда: HotSpot Temurin JDK 21, Linux x86-64, Bash и GNU/Linux утилиты dirname, readlink, uname, mktemp, mkdir, rm, timeout, wc, cat, awk, diff. Неподдерживаемая среда — отказ, не skip/PASS. Gradle/JUnit и внешние зависимости не нужны.
+
+## R01: пять связанных случаев
+
+[ByteTextProbe.java](src/ByteTextProbe.java) выполняет все проверки явно (не зависит от -ea). Входы — короткие собственные массивы и строки; нет внешних файлов, сети или устройств. CappedInput ограничивает положительные bulk reads, проверяет null/range даже для len0, возвращает ноль для допустимой нулевой длины и -1 при положительном чтении в EOF. available всегда 0, skip ограничен остатком, close отмечает флаг. Sink хранит данные в BAOS и отмечает close; это наблюдаемые учебные свойства, не универсальная реализация потоков.
+
+| Случай | Что проверяется |
+|---|---|
+| C01 | FF как 255, EOF -1; реальные counts 2/1/-1, stale tail, точный prefix FF4344, available0 с данными, null/range, custom/BAIS zero-at-EOF, Reader U+FFFF и EOF, low bits byte/char write. |
+| C02 | readNBytes и EOF, обычный skip, точный EOFException после skipNBytes с потреблённым входом, transferTo count/data и реальные флаги до/после закрытия. BAIS alias и BAOS независимый snapshot, обе операции после no-op close. |
+| C03 | Явный UTF8, один REPORT decoder с cap1, фактический максимум bulk read и суммарные прочитанные байты, равенство текста и units/points. Отдельно декодированные C3/A9 не восстанавливают é; один REPORT encoder принимает surrogate units разными write, сравнение байтов после close. |
+| C04 | Replacement U+FFFD, точные реальные классы MalformedInputException и UnmappableCharacterException, отдельный валидный US_ASCII контроль 67. |
+| C05 | Буфер4: данные после flush и close, флаг закрытия sink; mark/read/reset в пределах limit и IOException для неподдерживаемого reset. Mixed line endings с пустой строкой и null; PrintWriter над failing Writer и нормальным StringWriter, checkError и данные нормального sink. |
+
+Поля строк собираются из фактических значений; все пять случаев проходят явные проверки до печати. Вывод кодируется US_ASCII с явным LF. [Эталон stdout](expected.stdout) содержит ровно пять строк:
+
+```text
+R01-C01=255,-1;2,1,-1;FF4344;0,-1;65535,-1;43,0143
+R01-C02=3,-1;3,EOFException;3;false,false;true,true;68,67
+R01-C03=41C3A9F09F9880;4,3;1;F09F9880
+R01-C04=FFFD;MalformedInputException;UnmappableCharacterException
+R01-C05=4344,434445;true;67;IOException;A|""|B|C|null;true,false
+```
+
+[verify.sh](verify.sh) разрешает java/javac из одной установки, очищает JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS, CLASSPATH, JDK_JAVAC_OPTIONS, устанавливает LC_ALL=C, umask077, приватный временный каталог и trap. Отдельные javac -version и java -XshowSettings:properties -version проверяют фактический build/vendor/VM/OS/arch/home; это диагностика версии, не второй запуск probe. Единственная строгая компиляция --release 21 -encoding UTF-8 -Xlint:all -Werror с пустыми classpath/sourcepath, один foreground java -cp classes ByteTextProbe. Действительные команды, статусы и сырой вывод идут в stderr runner, stderr приложения и stdout/stderr компилятора должны быть пустыми. Полный diff с fixture, явное удаление временного каталога перед итоговым PASS и нормализованными строками. Timeout — только защита от нештатного запуска.
+
+## Фактические локальные проверки и границы
+
+Linux x86_64, Bash 5.2.37, Debian OpenJDK 21.0.12.1+1-1-deb13u1-Debian: bash -n exit0; полный runner корректно отклонил vendor Debian после диагностики версии, exit1, stdout0 bytes, приватный каталог удалён. Дополнительный локальный запуск того же Java-файла с теми же строгими флагами, изолированными пустыми classpath/sourcepath и timeout: compile exit0 (stdout/stderr0 bytes), probe exit0 (stdout278 bytes, stderr0 bytes), полный diff fixture exit0; временный каталог удалён. Все C01–05 реально прошли на этой сборке. Это дополнительное свидетельство, не целевой Temurin PASS. Целевая проверка CI требуется отдельно.
+
+Не проверяются универсальные размеры внутренних чтений адаптера, тексты исключений, pre-flush visibility, durability, внешний ввод/вывод, тайминги, benchmark, поведение другой ОС или default charset. Никаких unbounded reads на неизвестном источнике. Проверка конкретных in-memory случаев не заменяет контракты Java SE и не доказывает переносимость любой реализации. I11/R1/N0/H0/newExercise0; исключения внутри R01 — runtime controls, не новый compile-negative.
