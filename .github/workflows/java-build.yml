@@ -172,3 +172,6 @@ jobs:
 
       - name: Verify JVM-JIT Java 21 execution mode runnable
         run: bash examples/jvm/jit/verify.sh
+
+      - name: Verify JVM-DIAG Java 21 JFR roundtrip runnable
+        run: bash examples/jvm/diag/verify.sh
