@@ -79,7 +79,7 @@
 - JVM-GC: collectors, generational behavior, STW, latency/throughput.
 - JVM-JIT: interpreter, tiers, JIT, escape analysis, deoptimization.
 - JVM-DIAG: jcmd, JFR, thread/heap dumps, profiling, leaks.
-- JVM-MODELS: runtime memory areas vs Java Memory Model.
+- **[JVM-MODELS: runtime memory areas vs Java Memory Model](../knowledge/04-jvm/models.md)** — [G1 MO01–24](plans/JVM-MODELS.md); аналитическая тема, без отдельного runnable.
 
 ## 05 — I/O, Networking & Asynchrony
 - IO-BYTES: encodings, streams/readers/writers, buffering.
