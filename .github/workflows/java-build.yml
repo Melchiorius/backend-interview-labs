@@ -166,3 +166,6 @@ jobs:
 
       - name: Verify JVM-MEMORY Java 21 reference API runnable
         run: bash examples/jvm/memory/verify.sh
+
+      - name: Verify JVM-GC Java 21 collector selection runnable
+        run: bash examples/jvm/gc/verify.sh
