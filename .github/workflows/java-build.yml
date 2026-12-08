@@ -163,3 +163,6 @@ jobs:
 
       - name: Verify JVM-LOADING Java 21 binary compatibility runnable
         run: bash examples/jvm/loading/verify.sh
+
+      - name: Verify JVM-MEMORY Java 21 reference API runnable
+        run: bash examples/jvm/memory/verify.sh
