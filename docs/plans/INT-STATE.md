@@ -97,7 +97,7 @@ Deterministic negative tests T02–06 reject common mutants independently of sch
 
 ## 7. Exact proposed files and build choice (not authorized yet)
 
-One coherent navigable unit. W is example README with explanations; no standalone theory article in knowledge/ or mandatory curriculum addition. Five prior indexes untouched; propose one local root README entry near existing routes (“Интеграционная практика: [Согласованное состояние склада](examples/integration/int-state/README.md)”), and links from worked README to exercise and both ways to actual prerequisites. Minimal reciprocal links proposed at CON-RACE §4 after L195 and COL-CONCURRENT §65–79 after multi-key paragraph, single sentence per article pointing via `../../examples/integration/int-state/README.md`; no rewrite, only if 00 explicitly accepts navigation scope. G1 no active links to future paths.
+One coherent navigable unit. W is example README with explanations; no standalone theory article in knowledge/ or mandatory curriculum addition. Five prior indexes untouched; propose one local root README entry near existing routes (`Интеграционная практика: [Согласованное состояние склада](examples/integration/int-state/README.md)`), and links from worked README to exercise and both ways to actual prerequisites. Minimal reciprocal links proposed at CON-RACE §4 after L195 and COL-CONCURRENT §65–79 after multi-key paragraph, single sentence per article pointing via `../../examples/integration/int-state/README.md`; no rewrite, only if 00 explicitly accepts navigation scope. G1 no active links to future paths.
 
 | Proposed exact path | Purpose |
 |---|---|
