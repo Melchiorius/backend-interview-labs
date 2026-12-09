@@ -88,7 +88,7 @@
 - **[IO-FILES: Files, channels, ByteBuffer, NIO](../knowledge/05-io/files.md)** — [G1 IF01–42](plans/IO-FILES.md), [Java 21 runnable R01](../examples/io/files/README.md).
 - **[IO-NET: sockets, TCP, connection lifecycle and timeouts](../knowledge/05-io/network.md)** — [G1 IN01–42](plans/IO-NET.md), [Java 21 runnable R01](../examples/io/network/README.md).
 - **[IO-HTTP: HTTP semantics, status, caching, client/server](../knowledge/05-io/http.md)** — [G1 IH01–39](plans/IO-HTTP.md), [Java 21 runnable R01](../examples/io/http/README.md).
-- IO-ASYNC: blocking/non-blocking, selectors, async IO and cancellation.
+- **[IO-ASYNC: blocking/non-blocking, selectors, async IO and cancellation](../knowledge/05-io/async.md)** — [G1 IA01–40](plans/IO-ASYNC.md), [Java 21 runnable R01](../examples/io/async/README.md).
 - IO-PRESSURE: buffering, backpressure, resource limits.
 
 ## 06 — SQL, Databases & Persistence
