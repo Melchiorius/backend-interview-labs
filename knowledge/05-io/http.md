@@ -434,7 +434,7 @@ flowchart TD
 
 ## S6. Границы темы
 
-Рассмотрены семантика HTTP, представление и границы сообщений, правила caching/validation, владение Java21 клиентом и небольшим JDK сервером. Не реализуем собственный wire parser, TLS/certificate provisioning, прокси, cookies/authenticator policy, диапазоны/advanced cache, HTTP/3 client, промышленную REST архитектуру или Spring MVC/security. Детальная архитектура selector/event loop, асинхронных каналов и CompletableFuture pipelines — [IO-ASYNC](async.md); системные бюджеты, очереди, admission, backpressure и согласованная политика повторов — IO-PRESSURE. Не делаем выводов о задержках, throughput, количестве TCP-соединений, глобальной идемпотентности или реализации cache на основе одного локального примера.
+Рассмотрены семантика HTTP, представление и границы сообщений, правила caching/validation, владение Java21 клиентом и небольшим JDK сервером. Не реализуем собственный wire parser, TLS/certificate provisioning, прокси, cookies/authenticator policy, диапазоны/advanced cache, HTTP/3 client, промышленную REST архитектуру или Spring MVC/security. Детальная архитектура selector/event loop, асинхронных каналов и CompletableFuture pipelines — [IO-ASYNC](async.md); системные бюджеты, очереди, admission, backpressure и согласованная политика повторов — [IO-PRESSURE](pressure.md). Не делаем выводов о задержках, throughput, количестве TCP-соединений, глобальной идемпотентности или реализации cache на основе одного локального примера.
 
 ## R01. Один локальный HTTP сервер и клиент — контракт практики
 
