@@ -1,0 +1,3 @@
+C01 outcome=APPLIED stock=60,7,7 sumP=67 sumQ=7 total=74 equalKeys=true sameProduct=true old=true valid=true
+C02 owned=true immutable=UnsupportedOperationException self=IllegalArgumentException cross=IllegalArgumentException zero=IllegalArgumentException unknown=UNKNOWN_KEY insufficient=INSUFFICIENT overflow=OVERFLOW rejectedUnchanged=true totalOverflow=2147483648 boundary=APPLIED reverse=APPLIED maxBoundary=true totalBoundary=2147483647 valid=true
+C03 accepted=1 rejected=1 source=27 winner=40 loser=0 total=67 winnerMatch=true valid=true joined=true

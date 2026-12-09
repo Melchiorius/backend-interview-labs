@@ -4,7 +4,7 @@
 
 Здесь соединяем знакомые механизмы в одном небольшом объекте: идентичность ключей, владение данными, проверяемую арифметику, коллекции, взаимное исключение и наблюдение результата. После разобранного одиночного переноса переходите к [самостоятельному пакетному упражнению](../../../exercises/integration/stock-batch/README.md). Его требования шире; простое повторение одиночного переноса не будет решением.
 
-> Текущий этап — учебное описание G2. Исполняемый пример, runner и его эталон будут добавлены ролью 03 в этом же PR. Числа ниже — расчёты и ожидаемые результаты, не вывод выполненной программы.
+> [Исполняемый пример](src/InventoryTransferDemo.java), [runner](verify.sh) и [fixture](expected.stdout) реализованы. Аналитические трассы I01–04 остаются расчётами; фактическое исполнение R01 подтверждается отдельно.
 
 ## I01. Сначала определяем состояние и обещание объекта
 
@@ -138,7 +138,7 @@ Map.copyOf возвращает unmodifiable map; она не отражает �
 
 ## R01. Проверяем одиночный перенос
 
-Будущий InventoryTransferDemo — один standalone Java 21 файл с вложенными доменными типами. Никаких внешних зависимостей. C01/C02 выполняются последовательно, C03 использует два реальных потока. Каждая проверка создаёт собственное начальное состояние, сравнивает полные карты (equals, не порядок итерации) и проверяет фактические результаты; нет успеха по одной сумме или выключенным assert. Для каждого проверяемого состояния контролируем набор ключей, диапазон остатков, суммы по товарам и global long total.
+InventoryTransferDemo — один standalone Java 21 файл с вложенными доменными типами. Никаких внешних зависимостей. C01/C02 выполняются последовательно, C03 использует два реальных потока. Каждая проверка создаёт собственное начальное состояние, сравнивает полные карты (equals, не порядок итерации) и проверяет фактические результаты; нет успеха по одной сумме или выключенным assert. Для каждого проверяемого состояния контролируем набор ключей, диапазон остатков, суммы по товарам и global long total.
 
 | Случай | Вход и обязательные проверки |
 |---|---|
@@ -152,9 +152,9 @@ Map.copyOf возвращает unmodifiable map; она не отражает �
 
 Два именованных non-daemon Thread регистрируются у контроллера до start. Каждый записывает готовность в CountDownLatch непосредственно перед bounded ожиданием общего gate. Контроллер открывает gate только после готовности обоих; это причинная координация, не доказательство одновременного входа в метод. Каждый actor сохраняет собственный outcome или Throwable. Контроллер читает результаты после фактического завершения обоих (положительный bounded join(Duration) и !isAlive), не после одного вызова interrupt. Thread.start, latch и успешное обнаружение termination обеспечивают требуемую публикацию. Проверки в actor не должны потеряться.
 
-Предлагаемый общий рабочий бюджет C03 — 8 s от System.nanoTime, положительный остаток для всех ready/gate/join, без выдачи нового полного timeout на каждом шаге. Проверить остаток и после ожиданий. При ошибке пометить abort до открытия gate, затем открыть его, попытаться interrupt всех started live actors и выполнить независимые bounded joins в отдельном cleanup budget 3 s. Actor проверяет abort перед операцией; это не гарантия остановки уже начавшего её потока. Сохранить primary и независимые cleanup failures как suppressed, при обработанном interrupt восстановить статус контроллера после cleanup. Если поток не завершён — FAIL, не успешный результат; монитор не становится interruptible от вызова interrupt. Внешний watchdog ограничивает зависший процесс, не доказывает исполнение finally при kill. [Потоки](../../../knowledge/03-concurrency/threads.md), [CountDownLatch](../../../knowledge/03-concurrency/countdown-latch.md), [владение ресурсами](../../../knowledge/01-java-core/resources.md).
+Общий рабочий бюджет C03 — 8 s от System.nanoTime, положительный остаток для всех ready/gate/join, без выдачи нового полного timeout на каждом шаге. Проверить остаток и после ожиданий. При ошибке пометить abort до открытия gate, затем открыть его, попытаться interrupt всех started live actors и выполнить независимые bounded joins в отдельном cleanup budget 3 s. Actor проверяет abort перед операцией; это не гарантия остановки уже начавшего её потока. Сохранить primary и независимые cleanup failures как suppressed, при обработанном interrupt восстановить статус контроллера после cleanup. Если поток не завершён — FAIL, не успешный результат; монитор не становится interruptible от вызова interrupt. Внешний watchdog ограничивает зависший процесс, не доказывает исполнение finally при kill. [Потоки](../../../knowledge/03-concurrency/threads.md), [CountDownLatch](../../../knowledge/03-concurrency/countdown-latch.md), [владение ресурсами](../../../knowledge/01-java-core/resources.md).
 
-### Точный предлагаемый stdout
+### Точный ожидаемый stdout
 
 Три строки ASCII, LF после каждой, включая последнюю. Не печатаем победителя, время или имена потоков. Все counts, значения, типы и enum names берутся из проверенных actual observations. Поля sameProduct/old/owned/rejectedUnchanged/maxBoundary/winnerMatch/valid — результат соответствующих проверок выше, не безусловные литералы. sameProduct означает сохранение суммы P при неизменном Q и различимости двух товаров; valid — полные invariant checks. joined — фактическое !isAlive обоих после join. В C02 totalOverflow и totalBoundary — actual long sums для двух отдельных карт до/после; boundary/reverse — actual enum outcomes. Печатать все три записи только после успешных проверок и cleanup.
 
@@ -164,17 +164,17 @@ C02 owned=true immutable=UnsupportedOperationException self=IllegalArgumentExcep
 C03 accepted=1 rejected=1 source=27 winner=40 loser=0 total=67 winnerMatch=true valid=true joined=true
 ```
 
-Поля stock/source/winner/loser и суммы выводятся из реальных карт, включая связь destination с outcome. maxBoundary проверяет обе полные карты на границе MAX и обратном переносе. valid C02 включает все проверенные карты, включая состояние после попытки изменить snapshot. Отсутствие лишних ключей проверяется отдельно даже без отдельного поля. Это предложенный эталон, ещё не наблюдавшийся.
+Поля stock/source/winner/loser и суммы выводятся из реальных карт, включая связь destination с outcome. maxBoundary проверяет обе полные карты на границе MAX и обратном переносе. valid C02 включает все проверенные карты, включая состояние после попытки изменить snapshot. Отсутствие лишних ключей проверяется отдельно даже без отдельного поля. Это зафиксированный oracle; до получения лога целевого запуска не считаем его наблюдавшимся выводом.
 
-### Запуск после реализации
+### Запуск
 
-Планируемые файлы (пока не существуют): `src/InventoryTransferDemo.java`, `expected.stdout`, `verify.sh`. Из корня репозитория предполагается команда:
+Файлы: [InventoryTransferDemo.java](src/InventoryTransferDemo.java), [expected.stdout](expected.stdout), [verify.sh](verify.sh). Из корня репозитория:
 
 ```bash
 bash examples/integration/int-state/verify.sh
 ```
 
-Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка java/javac, private mktemp workspace, umask077, LC_ALL=C, очистка launcher options и CLASSPATH. Строгий isolated compile `javac --release 21 -encoding UTF-8 -Xlint:all -Werror -classpath <empty> -sourcepath <empty> -d <classes> <source>`, один foreground `java -cp <classes> InventoryTransferDemo`. GNU timeout60s/kill-after2s на каждую фазу только как failure containment. Требуются actual commands/env/exits, compile stdout/stderr0, probe exit0/stderr0, точный fixture и проверенное удаление workspace до PASS. Это предложение команды до появления runner, не утверждение о её выполнении. Windows shell/IDE/clean clone/Obsidian не проверены.
+Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка java/javac, private mktemp workspace, umask077, LC_ALL=C, очистка launcher options и CLASSPATH. Строгий isolated compile `javac --release 21 -encoding UTF-8 -Xlint:all -Werror -classpath <empty> -sourcepath <empty> -d <classes> <source>`, один foreground `java -cp <classes> InventoryTransferDemo`. GNU timeout60s/kill-after2s на каждую фазу только как failure containment. Требуются actual commands/env/exits, compile stdout/stderr0, probe exit0/stderr0, точный fixture и проверенное удаление workspace до PASS. Runner реализован с указанными guard, строгим compile, oracle и cleanup. Целевой CI ещё не завершён; PASS не заявлен. Windows shell/IDE/clean clone/Obsidian не проверены.
 
 ## Что дальше
 
@@ -190,7 +190,7 @@ Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка
 | IS04 | P0 | I01, C02, EX T01/T02/T04 |
 | IS05 | P0 | I02–03, C02, EX T04/T05 |
 | IS06 | P0 | I02: две аналитические контртрассы |
-| IS07 | P0 | I03, C01–03, будущий reference |
+| IS07 | P0 | I03, C01–03, reference |
 | IS08 | P0 | I03, C01–02, EX T06/T07 |
 | IS09 | P0 | I03, C03, EX T07/T08 |
 | IS10 | P0 | EX контракт, T03/T04 |
@@ -198,9 +198,9 @@ Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка
 | IS12 | P0 | C03, EX T07 |
 | IS13 | P0 | EX T08, I03–04 |
 | IS14 | P0 | R01 coordination, EX T07/T08 |
-| IS15 | P0 | EX команды и planned verification |
+| IS15 | P0 | EX команды и verification |
 | IS16 | P1 | I04: whole-state CAS |
 | IS17 | P1 | I04: порядок locks и snapshot |
 | IS18 | P2 | Границы обеих README |
 
-I4/R1/N0/H0/newExercise1. INT-STATE — рабочий ID интеграционного задания, не новый curricular ID. Таблица отражает запланированное соответствие принятому G1, не выполненные проверки G4.
+I4/R1/N0/H0/newExercise1. INT-STATE — рабочий ID интеграционного задания, не новый curricular ID. Таблица отражает соответствие принятому G1, не выполненные проверки G4.

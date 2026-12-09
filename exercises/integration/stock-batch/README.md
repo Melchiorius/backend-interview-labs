@@ -4,7 +4,7 @@
 
 Вам нужно реализовать объект BatchInventory, соблюдая контракт при обычных и конкурентных вызовах. Не требуется повторять устройство разобранного примера; выбор алгоритма ваш. Тесты проверяют публичное поведение, а не название коллекции, наличие synchronized или конкретную стратегию блокировки.
 
-> Сейчас описаны условия и план проверок G2. Заготовка, эталон, тесты и Gradle-файлы ещё не добавлены. Команды ниже предназначены для запуска после их реализации; фактического student-red/reference-green пока нет.
+> Заготовка, эталон, тесты и Gradle-файлы реализованы. Выполнение student-red/reference-green, проверка classpath и мутационные контроли подтверждаются только фактическими результатами ниже.
 
 ## Предварительные знания
 
@@ -12,7 +12,7 @@
 
 ## Публичный контракт
 
-В пакете edu.labs.stock будут предоставлены следующие типы:
+В пакете edu.labs.stock предоставлены следующие типы:
 
 ```java
 record StockKey(String location, String product) { /* предоставлен */ }
@@ -72,19 +72,19 @@ snapshot возвращает полную unmodifiable map, отделённу�
 
 ## Где писать и как запускать
 
-Будущие файлы (имена до появления реализации, не активные ссылки):
+Файлы относительно этой папки:
 
 | Путь относительно этой папки | Назначение |
 |---|---|
-| `src/common/java/edu/labs/stock/{StockKey,Move,Outcome}.java` | Предоставленные типы |
-| `src/main/java/edu/labs/stock/BatchInventory.java` | Ученическая заготовка — редактируйте её |
-| `src/test/java/edu/labs/stock/BatchInventoryTest.java` | Один общий набор контрактных тестов |
-| `src/reference/java/edu/labs/stock/BatchInventory.java` | Доступный эталон — открывайте после собственной попытки |
-| `settings.gradle.kts`, `build.gradle.kts` | Изолированный Gradle build |
+| [StockKey.java](src/common/java/edu/labs/stock/StockKey.java), [Move.java](src/common/java/edu/labs/stock/Move.java), [Outcome.java](src/common/java/edu/labs/stock/Outcome.java) | Предоставленные типы |
+| [src/main/java/edu/labs/stock/BatchInventory.java](src/main/java/edu/labs/stock/BatchInventory.java) | Ученическая заготовка — редактируйте её |
+| [src/test/java/edu/labs/stock/BatchInventoryTest.java](src/test/java/edu/labs/stock/BatchInventoryTest.java) | Один общий набор контрактных тестов |
+| [src/reference/java/edu/labs/stock/BatchInventory.java](src/reference/java/edu/labs/stock/BatchInventory.java) | Доступный эталон — открывайте после собственной попытки |
+| [settings.gradle.kts](settings.gradle.kts), [build.gradle.kts](build.gradle.kts) | Изолированный Gradle build |
 
-Заготовка должна компилироваться с предоставленными типами, но незавершённая логика обозначается TODO/UnsupportedOperationException, не фиктивным APPLIED. Конструктор может быть минимальной TODO-заготовкой; его тесты тогда красные по контракту. Не изменяйте предоставленные типы, тесты или Gradle, чтобы обойти требования.
+В заготовке незавершённая логика, включая конструктор, обозначена TODO/UnsupportedOperationException, не фиктивным APPLIED. Ожидается компилируемая заготовка с функционально красными тестами; это ещё не результат исполнения. Не изменяйте предоставленные типы, тесты или Gradle, чтобы обойти требования.
 
-Планируемые команды из корня репозитория (JDK21, wrapper Gradle8.8, JUnit Jupiter с BOM5.11.4; первая загрузка зависимостей может требовать интернет):
+Команды из корня репозитория (JDK21, wrapper Gradle8.8, JUnit Jupiter с BOM5.11.4; первая загрузка зависимостей может требовать интернет):
 
 ```bash
 ./gradlew -p exercises/integration/stock-batch clean test --rerun-tasks --no-daemon
@@ -99,9 +99,9 @@ PowerShell в корне:
 .\gradlew.bat -p exercises/integration/stock-batch clean test -Preference=true --rerun-tasks --no-daemon
 ```
 
-Не запускайте обе clean-команды параллельно в одном working tree. Ожидается, что starter компилируется и падает именно на функциональном TODO/нарушенном контракте, а не на настройке, компиляции или таймауте; тот же набор тестов проходит с reference. Счётчики тестов и фактические результаты появятся только после исполнения. Другие упражнения не должны компилироваться в этом запуске. План: common, main, reference и test source sets, каждый каталог один раз; test compileClasspath и runtimeClasspath содержат common и только выбранную реализацию BatchInventory с одним binary name. Не полагаемся на перекрытие одного класса другим во время запуска. Для подтверждения нужны фактические task graph, обе classpath и CodeSource загруженного класса, а не просто dry-run или BUILD SUCCESSFUL корневой сборки.
+Не запускайте обе clean-команды параллельно в одном working tree. Ожидается, что starter компилируется и падает именно на функциональном TODO/нарушенном контракте, а не на настройке, компиляции или таймауте; тот же набор тестов проходит с reference. Счётчики тестов и фактические результаты появятся только после исполнения. Другие упражнения не должны компилироваться в этом запуске. Реализованы common, main, reference и test source sets, каждый каталог один раз; test compileClasspath и runtimeClasspath содержат common и только выбранную реализацию BatchInventory с одним binary name. Не полагаемся на перекрытие одного класса другим во время запуска. Для подтверждения нужны фактические task graph, обе classpath и CodeSource загруженного класса, а не просто dry-run или BUILD SUCCESSFUL корневой сборки.
 
-Планируемые конфигурации IntelliJ в корне: `.run/Stock batch - student tests.run.xml` и `.run/Stock batch - reference tests.run.xml`, без абсолютных путей. После реализации и обновления Gradle используйте Reload All Gradle Projects, если IDE не видит source roots; `./gradlew projects` должен показать оба composite builds. Фактический импорт IDE, clean clone и рендеринг Obsidian пока NOT RUN; при проблеме используйте явные CLI-команды после реализации. Не изменяйте вручную общие source roots ради теста одного варианта.
+Конфигурации IntelliJ в корне: [student](../../../.run/Stock%20batch%20-%20student%20tests.run.xml) и [reference](../../../.run/Stock%20batch%20-%20reference%20tests.run.xml), без абсолютных путей. После обновления Gradle используйте Reload All Gradle Projects, если IDE не видит source roots; `./gradlew projects` должен показать оба composite builds. Фактический импорт IDE, clean clone и рендеринг Obsidian пока NOT RUN; при проблеме используйте явные CLI-команды выше. Не изменяйте вручную общие source roots ради теста одного варианта.
 
 ## Что проверят тесты
 
@@ -124,8 +124,13 @@ T02–06 специально различают важные неправиль
 
 Перед запуском сформулируйте инвариант и аргумент, почему любая разрешённая операция сохраняет его. Укажите, где у вашего метода логическая граница изменения, почему отклонённая заявка ничего не меняет и почему snapshot не наблюдает части операции. Объясните, как исключаются замкнутые зависимости и как безопасно публикуется результат. Тесты не заменяют эти рассуждения.
 
-План проверки T07/T08: actual non-daemon actors, bounded ready/start gate и joins, observer ровно 64 записи, без sleep/проверок мгновенного отсутствия сигнала. Общий монотонный рабочий бюджет 8 s на тест, отдельный 3 s cleanup budget; после фактического termination читаем результаты и ошибки. При failure контроллер открывает gate с abort, прерывает started live actors, предпринимает bounded joins для всех, сохраняет primary/suppressed и interrupt status. Если ошибочное решение навсегда захватило монитор, interrupt не гарантирует завершение: фиксируем FAIL, внешнее ограничение времени процесса/job необходимо, не daemon escape. Не утверждаем, что такой контроль доказывает отсутствие deadlock для всех возможных алгоритмов.
+Проверка T07/T08: actual non-daemon actors, bounded ready/start gate и joins, observer ровно 64 записи, без sleep/проверок мгновенного отсутствия сигнала. Общий монотонный рабочий бюджет 8 s на тест, отдельный 3 s cleanup budget; после фактического termination читаем результаты и ошибки. При failure контроллер открывает gate с abort, прерывает started live actors, предпринимает bounded joins для всех, сохраняет primary/suppressed и interrupt status. Если ошибочное решение навсегда захватило монитор, interrupt не гарантирует завершение: фиксируем FAIL, внешнее ограничение времени процесса/job необходимо, не daemon escape. Не утверждаем, что такой контроль доказывает отсутствие deadlock для всех возможных алгоритмов.
 
-Для автора/ревью: после появления реализации отдельно подтвердить student functional red и reference green тем же набором тестов, реальную изоляцию compile/runtime, тестовые имена/counts/XML без skipped. Три временных semantic mutation controls на отдельной копии (ошибка identity lookup, частичный prefix commit, live mutable-backed view) с actual contract failures, восстановлением эталона и повторной зелёной проверкой; не оставлять мутанты в репозитории. Это проверка дискриминирующей силы тестов, не дополнительное задание ученику. Обычная зелёная CI должна запускать выбранный reference в изоляции и worked runner, плюс сохранять регрессии; незавершённая student не должна делать её красной. Отдельная применимая проверка существующего semaphore pilot при изменении корневых settings не заменяется root build. Пока эти результаты не получены, не объявляем их PASS.
+Для автора/ревью: отдельно подтвердить student functional red и reference green тем же набором тестов, реальную изоляцию compile/runtime, тестовые имена/counts/XML без skipped. Три временных semantic mutation controls на отдельной копии (ошибка identity lookup, частичный prefix commit, live mutable-backed view) с actual contract failures, восстановлением эталона и повторной зелёной проверкой; не оставлять мутанты в репозитории. Это проверка дискриминирующей силы тестов, не дополнительное задание ученику. Обычная зелёная CI должна запускать выбранный reference в изоляции и worked runner, плюс сохранять регрессии; незавершённая student не должна делать её красной. Отдельная применимая проверка существующего semaphore pilot при изменении корневых settings не заменяется root build. Пока эти результаты не получены, не объявляем их PASS.
 
 Не требуются Mockito, новые зависимости, внешние сервисы, БД, платежи, распределённые транзакции или измерения масштабируемости. Контракт намеренно ограничен корректным стабильным входом и конечным реестром. [План INT-STATE](../../../docs/plans/INT-STATE.md) задаёт критерии IS01–18 и точную область работ; это одно упражнение, не новый curricular ID.
+
+
+### Фактические результаты на момент реализации
+
+Локальная среда автора: Debian OpenJDK 21.0.12.1, Gradle 8.8 и JUnit 5.11.4 не установлены/не кэшированы; DNS-запросы к services.gradle.org и repo.maven.apache.org не разрешаются. Поэтому локальный запуск student/reference и трёх временных мутационных контролей пока NOT RUN; чистый клон, IDE и Obsidian также NOT RUN. Целевой CI для worked/reference и отдельно semaphore pilot ожидается после подключения разрешённых шагов. Не объявляем результаты PASS до получения фактических логов.
