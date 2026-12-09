@@ -190,3 +190,6 @@ jobs:
 
       - name: Verify IO-ASYNC Java 21 readiness and completion runnable
         run: bash examples/io/async/verify.sh
+
+      - name: Verify IO-PRESSURE Java 21 backpressure and resource limits runnable
+        run: bash examples/io/pressure/verify.sh
