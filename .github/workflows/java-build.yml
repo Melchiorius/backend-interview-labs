@@ -193,3 +193,9 @@ jobs:
 
       - name: Verify IO-PRESSURE Java 21 backpressure and resource limits runnable
         run: bash examples/io/pressure/verify.sh
+
+      - name: Verify INT-STATE Java 21 inventory transfer runnable
+        run: bash examples/integration/int-state/verify.sh
+
+      - name: Test stock-batch reference implementation in isolation
+        run: ./gradlew -p exercises/integration/stock-batch clean test -Preference=true --rerun-tasks --no-daemon
