@@ -181,3 +181,6 @@ jobs:
 
       - name: Verify IO-FILES Java 21 file and buffer runnable
         run: bash examples/io/files/verify.sh
+
+      - name: Verify IO-NET Java 21 loopback framing runnable
+        run: bash examples/io/network/verify.sh
