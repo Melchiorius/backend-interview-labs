@@ -164,7 +164,7 @@ C02 owned=true immutable=UnsupportedOperationException self=IllegalArgumentExcep
 C03 accepted=1 rejected=1 source=27 winner=40 loser=0 total=67 winnerMatch=true valid=true joined=true
 ```
 
-Поля stock/source/winner/loser и суммы выводятся из реальных карт, включая связь destination с outcome. maxBoundary проверяет обе полные карты на границе MAX и обратном переносе. valid C02 включает все проверенные карты, включая состояние после попытки изменить snapshot. Отсутствие лишних ключей проверяется отдельно даже без отдельного поля. Это зафиксированный oracle; до получения лога целевого запуска не считаем его наблюдавшимся выводом.
+Поля stock/source/winner/loser и суммы выводятся из реальных карт, включая связь destination с outcome. maxBoundary проверяет обе полные карты на границе MAX и обратном переносе. valid C02 включает все проверенные карты, включая состояние после попытки изменить snapshot. Отсутствие лишних ключей проверяется отдельно даже без отдельного поля. Это зафиксированный oracle; целевой запуск подтвердил все три строки (556 ASCII bytes, включая последний LF).
 
 ### Запуск
 
@@ -174,7 +174,7 @@ C03 accepted=1 rejected=1 source=27 winner=40 loser=0 total=67 winnerMatch=true 
 bash examples/integration/int-state/verify.sh
 ```
 
-Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка java/javac, private mktemp workspace, umask077, LC_ALL=C, очистка launcher options и CLASSPATH. Строгий isolated compile `javac --release 21 -encoding UTF-8 -Xlint:all -Werror -classpath <empty> -sourcepath <empty> -d <classes> <source>`, один foreground `java -cp <classes> InventoryTransferDemo`. GNU timeout60s/kill-after2s на каждую фазу только как failure containment. Требуются actual commands/env/exits, compile stdout/stderr0, probe exit0/stderr0, точный fixture и проверенное удаление workspace до PASS. Runner реализован с указанными guard, строгим compile, oracle и cleanup. Целевой CI ещё не завершён; PASS не заявлен. Windows shell/IDE/clean clone/Obsidian не проверены.
+Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка java/javac, private mktemp workspace, umask077, LC_ALL=C, очистка launcher options и CLASSPATH. Строгий isolated compile `javac --release 21 -encoding UTF-8 -Xlint:all -Werror -classpath <empty> -sourcepath <empty> -d <classes> <source>`, один foreground `java -cp <classes> InventoryTransferDemo`. GNU timeout60s/kill-after2s на каждую фазу только как failure containment. Требуются actual commands/env/exits, compile stdout/stderr0, probe exit0/stderr0, точный fixture и проверенное удаление workspace до PASS. Фактический [целевой CI run48318045377/job148352698590](https://github.com/Melchiorius/backend-interview-labs/actions/runs/48318045377/job/148352698590), HEAD `4b31b7e4db2aceba48dcf9c4d2d9c5efd5dcf4e0`, combined checkout `3114918256edf7deff84ab0cd0ed1c635f31b607` (L124), SUCCESS. Actual java/javac одной установки /usr/lib/jvm/temurin-21-jdk-amd64/bin, Temurin 21.0.13.1+2-LTS HotSpot Linux x86_64 (L3016–3082); одна строгая компиляция exit0 с пустыми stdout/stderr (L3083–3086), один foreground probe exit0, stdout556 bytes, stderr0 (L3087–3093). Сырые L3090–3092 и итоговые L3096–3098 записи совпали с fixture, L3094–3095 подтверждают проверки и cleanup до PASS L3099. Сравнение восстановленных LF records из лога, не отдельный binary capture; непечатные условия проверяет код. C03 joined=true получено после actual join/!isAlive, не универсальная гарантия завершения при любом расписании. Windows shell/IDE/clean clone/Obsidian не проверены.
 
 ## Что дальше
 
