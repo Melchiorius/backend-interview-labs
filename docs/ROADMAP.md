@@ -11,7 +11,7 @@
 - Concurrency: `CON-THREAD`, `CON-RACE`, базовая `CON-JMM`, `CON-MONITOR`, `CON-VOLATILE`, `CON-SEM`, `CON-LATCH`, `CON-QUEUE`, `CON-EXEC`. [Полное оглавление и порядок чтения Concurrency](../knowledge/03-concurrency/README.md).
 - JVM: `JVM-MEMORY`, базовая `JVM-GC`. [Полное оглавление и порядок чтения JVM](../knowledge/04-jvm/README.md).
 - Тестирование: `TEST-JUNIT`, базовая `TEST-MOCKITO` и `TEST-DESIGN`.
-- Backend: основные `IO-HTTP`, `DB-SQL`, `DB-TX`, `SPR-DI`, `SPR-WEB`, `DESIGN-REQ`, `DESIGN-API`.
+- Backend: основные `IO-HTTP`, `DB-SQL`, `DB-TX`, `SPR-DI`, `SPR-WEB`, `DESIGN-REQ`, `DESIGN-API`. [Полное оглавление и порядок чтения I/O](../knowledge/05-io/README.md).
 
 Это **примеры приоритетов**, а не утверждение, что каждую тему обязан знать каждый Middle.
 

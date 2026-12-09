@@ -10,6 +10,7 @@
 - [Collections](knowledge/02-collections/README.md) — коллекции и структуры данных.
 - [Concurrency](knowledge/03-concurrency/README.md) — многопоточность и Java Memory Model.
 - [JVM Internals & Performance](knowledge/04-jvm/README.md) — устройство JVM, память, исполнение и диагностика.
+- [I/O & Networking](knowledge/05-io/README.md) — байты, файлы, сеть, HTTP, асинхронный ввод-вывод и ограничения ресурсов.
 
 1. Выберите тему в [каталоге](docs/CURRICULUM.md) либо посмотрите [необязательные маршруты для нескольких проходов](docs/ROADMAP.md).
 2. Прочитайте основное определение и объяснение. При необходимости перейдите по ссылке к связанному понятию; дополнительные Obsidian-callout и специализированные статьи можно оставить на потом.
