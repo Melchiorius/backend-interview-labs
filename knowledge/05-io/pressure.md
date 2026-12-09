@@ -355,7 +355,7 @@ Oldest age может расти при почти постоянной depth, �
 
 ## R01. PressureProbe — ограниченное владение и фактический demand
 
-> Предлагаемый точный контракт для принятия и реализации роли 03. Ни PressureProbe, ни его stdout здесь ещё не исполнены. I11/R1/N0/H0/newExercise0. Один runnable, четыре группы проверок, только java.base. Никакой внешней сети, измерения производительности, искусственной гонки таймеров или реального исчерпания памяти.
+> Реализованный контракт R01 и результаты целевой проверки ниже. I11/R1/N0/H0/newExercise0. Один runnable, четыре группы проверок, только java.base. Никакой внешней сети, измерения производительности, искусственной гонки таймеров или реального исчерпания памяти.
 
 ### Общая среда и правила наблюдения
 
@@ -407,7 +407,7 @@ Fresh publisher с owned executor, requested max4 (guard actual [4,8]), один
 
 На failure path прекратить публикацию, независимо попытаться closeExceptionally(primary) каждого приобретённого publisher и cancel известных ещё активных subscriptions из их сериализованного owner context (terminal может завершиться одновременно; не ждать новый terminal). Затем shutdownNow и bounded await/join в оставшемся отдельном бюджете, учесть возвращённые задачи как диагностику прекращённой работы, не успешную обработку. Если не подтверждено завершение, зафиксировать failure. Даже при ошибке одной очистки предпринимать остальные; сохранить primary и suppressed, при обработанном interrupt восстановить status после необходимых попыток cleanup, не повторять бесконечно прерванные ожидания. Нельзя использовать ExecutorService.close как неограниченное ожидание в этом probe. Принудительный kill watchdog не доказывает выполнение finally. Эти требования к ordinary/failure paths, не заявление, что все возможные аварии индуцированы и проверены.
 
-### Точный предлагаемый fixture
+### Точный fixture и наблюдаемый вывод
 
 Четыре строки ASCII с LF после каждой (включая последнюю). Имена исключений — actual class simple name после соответствующих проверок; counts/permits/sums — фактические числа; boolean — только после проверки всех связанных predicates. В C01 admits/processed — observed identities in order, ok — actual results A,D,C, bytes — число отказов BYTE_LIMIT, queue/invalid — отдельные actual counters, reserved/released — общие весовые суммы, rollback — actual returned E weight, invariant — проверка всех указанных устойчивых границ, final empty — очередь и ownership. В C02 request/values — реальные журналы, complete/error/drops — counts; в C03 offer — actual last offer return, drops/target/item — реальная запись, normalized flags проверяют actual k/lists/counts и ledger. В C04 invalid/exceptional — actual onError causes, identity — две identity проверки uniqueCause, normal/errors — actual final aggregate terminal counts, noItems — обе отрицательные подписки, closed — actual all four publisher flags, shutdown/terminated/joined — actual executor/thread state, failures — count unexpected records (0). Дополнительные predicates в контракте обязательны, даже без отдельного поля в stdout.
 
@@ -418,11 +418,11 @@ C03 offer=-1 drops=1 dropTarget=slow dropItem=last fastExtra=true slowFull=true 
 C04 invalid=IllegalArgumentException exceptional=IllegalStateException identity=true noItems=true normal=3 errors=2 closed=true shutdown=true terminated=true joined=true failures=0
 ```
 
-Это не фактический вывод. Выбранные 8 s рабочий и cleanup budget, capacity16 executor/наблюдений, маленькие веса и local exception types — предложенные защитные настройки и oracle, не benchmark. Любое несовпадение или неподдерживаемая фактическая capacity — диагностический отказ, не skip/изменение fixture после запуска.
+Эти четыре строки совпали с фактическим выводом целевого запуска (612 байт, включая последний LF). Выбранные 8 s рабочий и cleanup budget, capacity16 executor/наблюдений, маленькие веса и local exception types — защитные настройки и oracle, не benchmark. Любое несовпадение или неподдерживаемая фактическая capacity — диагностический отказ, не skip/изменение fixture после запуска.
 
 ### Runner и пределы проверки
 
-После принятия контракта планируются `examples/io/pressure/README.md`, `examples/io/pressure/src/PressureProbe.java`, `examples/io/pressure/expected.stdout`, `examples/io/pressure/verify.sh` (executable); пока это имена будущих файлов. Очистить JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS, JDK_JAVAC_OPTIONS, CLASSPATH; LC_ALL=C, umask077, private mktemp workspace/trap. Одно строгое compile и один foreground probe на одной разрешённой JDK:
+Пример: [README](../../examples/io/pressure/README.md), [PressureProbe.java](../../examples/io/pressure/src/PressureProbe.java), [expected.stdout](../../examples/io/pressure/expected.stdout), [verify.sh](../../examples/io/pressure/verify.sh) (executable). Runner очищает JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS, JDK_JAVAC_OPTIONS, CLASSPATH; LC_ALL=C, umask077, private mktemp workspace/trap. Одно строгое compile и один foreground probe на одной разрешённой JDK:
 
 ```bash
 javac --release 21 -encoding UTF-8 -Xlint:all -Werror \
@@ -430,7 +430,7 @@ javac --release 21 -encoding UTF-8 -Xlint:all -Werror \
 java -cp <classes> PressureProbe
 ```
 
-Runner подставляет фактические изолированные пути. Внешний GNU timeout 60s/kill-after2s для каждого compile/run — failure-only containment, не измерение задержек. Фиксировать команды, exits, stdout/stderr. Normal exit0, compile stdout/stderr0, probe stderr0, exact four ASCII LF fixture, workspace removal проверен до PASS. Нет отдельных compile-negative runs/H harnesses, новых зависимостей или modules. Никаких реально заблокированных submit, timed offer, cancel race, TCP, VT, HTTP, load tests. Нормативные контракты описаны отдельно от фактических будущих наблюдений.
+Runner подставляет фактические изолированные пути. Внешний GNU timeout 60s/kill-after2s для каждого compile/run — failure-only containment, не измерение задержек. Фактический [целевой CI, run 48252625801/job 148126498116](https://github.com/Melchiorius/backend-interview-labs/actions/runs/48252625801/job/148126498116), HEAD `487c7dcdd2dd429e4d350517e9e251fccd8bb17c`, checkout `9e913af20942f4ce1e4096fb1bf538b139ff3e1a` (лог L124), завершился SUCCESS. Разрешённые java/javac одной установки, Temurin 21.0.13.1+2-LTS HotSpot Linux x86_64 (L2917–2983); строгая компиляция exit0 с пустыми stdout/stderr (L2984–2987), один probe exit0, stdout612 bytes, stderr0 (L2988–2995). Сырые L2991–2994 и итоговые L2999–3002 записи совпадают с fixture, L2996–2998 — проверка инвариантов/завершения и удаления workspace перед PASS. Непечатные predicates проверяются самим кодом, не являются отдельными наблюдениями лога. Нет отдельных compile-negative runs/H harnesses, новых зависимостей или modules. Никаких реально заблокированных submit, timed offer, cancel race, TCP, VT, HTTP, load tests. Аварийные cleanup paths отдельно не индуцировались; это не TCK, не доказательство всех расписаний и не гарантия жёсткого срока освобождения ресурсов.
 
 ## Источники и пределы свидетельств
 
@@ -481,4 +481,4 @@ Runner подставляет фактические изолированные 
 | IP39 | P2 | S6: границы моделей/фреймворков |
 | IP40 | P2 | S6: отдельные section audit/navigation/FINAL GO |
 
-Карта указывает объяснения и предлагаемые проверки, а не независимый вердикт G4 или статус Implemented.
+Карта указывает объяснения и предусмотренные проверки, а не независимый вердикт G4 или статус Implemented.
