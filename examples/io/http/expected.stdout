@@ -1,0 +1,4 @@
+C01 get=200 bytes=C3A9 version=HTTP_1_1 type=utf8 tag="v1" cache=no-cache head=200 headBody=- metadata=true post=405 allow=GET,HEAD,PUT error=3637
+C02 none=304,304,200 noneBodies=-,-,C3A9 match=412,412 rejectedBodies=3637,3637 unchanged=C3A9,C3A9 put=204 putBody=- old=200 bytes=3637 tag="v2" current=304 currentBody=- retained=C3A9 metadata=true
+C03 redirect=303 location=/value body=- historyEmpty=true target=true follow=200 bytes=3637 eof=true error=500 errorBody=3637 metadata=true
+C04 zero=IllegalArgumentException validation=ValidationException actual=54 expected=55 suppressed=0 clientTerminated=true executorTerminated=true handlerFailure=false

@@ -184,3 +184,6 @@ jobs:
 
       - name: Verify IO-NET Java 21 loopback framing runnable
         run: bash examples/io/network/verify.sh
+
+      - name: Verify IO-HTTP Java 21 HTTP semantics runnable
+        run: bash examples/io/http/verify.sh
