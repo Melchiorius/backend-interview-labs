@@ -1,3 +1,10 @@
+// Theory: knowledge/03-concurrency/executors.md
+// Theory: knowledge/03-concurrency/futures.md
+// Theory: knowledge/03-concurrency/countdown-latch.md
+// Theory: knowledge/03-concurrency/threads.md
+// Theory: knowledge/03-concurrency/blocking-queues.md
+// Theory: knowledge/01-java-core/exceptions.md
+
 package edu.labs.tasks;
 
 import org.junit.jupiter.api.BeforeAll;

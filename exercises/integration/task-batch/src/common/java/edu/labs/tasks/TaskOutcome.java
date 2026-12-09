@@ -1,3 +1,7 @@
+// Theory: knowledge/01-java-core/records.md
+// Theory: knowledge/01-java-core/immutability.md
+// Theory: knowledge/01-java-core/exceptions.md
+
 package edu.labs.tasks;
 
 import java.util.Objects;

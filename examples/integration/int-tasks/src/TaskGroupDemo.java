@@ -1,3 +1,11 @@
+// Theory: knowledge/01-java-core/records.md
+// Theory: knowledge/01-java-core/exceptions.md
+// Theory: knowledge/02-collections/contracts.md
+// Theory: knowledge/03-concurrency/executors.md
+// Theory: knowledge/03-concurrency/futures.md
+// Theory: knowledge/03-concurrency/threads.md
+// Theory: knowledge/03-concurrency/countdown-latch.md
+
 import java.util.*;
 import java.util.concurrent.*;
 import java.io.IOException;

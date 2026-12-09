@@ -1,3 +1,6 @@
+// Theory: knowledge/01-java-core/records.md
+// Theory: knowledge/03-concurrency/executors.md
+
 package edu.labs.tasks;
 
 import java.util.Objects;

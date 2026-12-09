@@ -1,3 +1,12 @@
+// Theory: knowledge/03-concurrency/executors.md
+// Theory: knowledge/03-concurrency/futures.md
+// Theory: knowledge/03-concurrency/blocking-queues.md
+// Theory: knowledge/03-concurrency/threads.md
+// Theory: knowledge/01-java-core/exceptions.md
+// Theory: knowledge/01-java-core/resources.md
+// Theory: knowledge/01-java-core/generics.md
+// Theory: knowledge/02-collections/contracts.md
+
 package edu.labs.tasks;
 
 import java.util.*;

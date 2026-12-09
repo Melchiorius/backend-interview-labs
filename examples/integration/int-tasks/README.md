@@ -4,7 +4,7 @@
 
 В [INT-STATE](../int-state/README.md) мы объединяли несколько изменений состояния в одну операцию. Здесь работы независимы: уже выполненное вычисление не откатывается, если подача другой задачи не удалась. Общая обязанность — вести учёт принятых задач, связать их результаты с исходными идентификаторами и закончить жизненный цикл исполнителя. После этого разбора переходите к [EX-INT-TASKS-01](../../../exercises/integration/task-batch/README.md), где размер партии больше окна допуска.
 
-> Учебное описание G2. TaskGroupDemo, runner и fixture ещё не реализованы. Трассы и ожидаемый вывод ниже — аналитические примеры и контракт будущей проверки, не результаты выполнения.
+> Учебное описание G2. TaskGroupDemo, runner и fixture реализованы. Аналитические трассы ниже не являются измерениями; фактическое наблюдение двух runnable сценариев приведено в разделе R01.
 
 ## I01. Кто владеет работой и результатом?
 
@@ -202,6 +202,12 @@ bash examples/integration/int-tasks/verify.sh
 ```
 
 Target: resolved Temurin JDK21 HotSpot Linux x86_64, одна установка java/javac, private mktemp workspace, umask077, LC_ALL=C, очистка JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS, JDK_JAVAC_OPTIONS, CLASSPATH. Строгий isolated compile `javac --release 21 -encoding UTF-8 -Xlint:all -Werror -classpath <empty> -sourcepath <empty> -d <classes> <source>`; один foreground `java -cp <classes> TaskGroupDemo`. GNU timeout60s/kill-after2s для каждого compile/run — failure-only containment. Фиксировать actual env/commands/exits, compile stdout/stderr0, probe exit0/stderr0, exact ASCII LF fixture, проверенное удаление workspace до PASS. Windows/IDE/clean clone/Obsidian не проверены.
+
+### Фактическое выполнение R01
+
+[Первый целевой PR CI run48421615014/job148724090299](https://github.com/Melchiorius/backend-interview-labs/actions/runs/48421615014/job/148724090299), HEAD `2b10d87d82c8515fa147ff973603ca2b0c7b78bd`, checkout `3f6c087b455e6a31631234a5e2cb1e0933372ef4` (L124, ordered BASE/HEAD parents, root равен HEAD). Root 67/67 workflow steps SUCCESS. Step 62: actual Temurin JDK21 HotSpot Linux x86_64, build 21.0.13.1+2-LTS (L3258); strict isolated compile exit0 и пустые compile stdout/stderr (L3259–3262), foreground probe exit0 L3264, stdout404 bytes L3265, две ASCII LF записи L3266–3267, stderr0 L3268, verification L3269, cleanup L3270, derived records L3271–3272 и PASS L3273. Timestamp-stripped raw/derived записи совпали с committed fixture `d2495ef498f07c91dca54676f1e8b1459194f516`; это сравнение записей лога, не внешнее побайтное снятие stdout. Внутренние проверенные predicates включают фактический B handle до разрешения A, точные cause identity и счётчики, rejection/actual IE на закрытом ожидании, exits, shutdown/termination и joins. Порядок перемешанных потоков лога не доказывает порядок stdout/stderr.
+
+[One-off hosted run48422061198/job148725690073](https://github.com/Melchiorius/backend-interview-labs/actions/runs/48422061198/job/148725690073) также SUCCESS68/68, worked и reference постоянные шаги success. Временный validator для упражнения удалён после свидетельства; постоянный workflow восстановлен точно. В Java-файлы после этих запусков добавлены только комментарии Theory с путями от корня; ранее испытанный текст программы без этого префикса сохранён полностью. Новый итоговый прогон проверяется отдельно. Не выполнялись clean clone, IntelliJ, Obsidian; локальный Debian JDK21 не является target Temurin.
 
 ## Следующий шаг и пределы
 
