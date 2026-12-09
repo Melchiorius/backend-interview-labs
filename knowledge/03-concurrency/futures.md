@@ -108,6 +108,8 @@ flowchart TD
 
 ### I05. FutureTask: отмена до и после входа в тело
 
+Различие отмены handle, фактического выхода тела и завершения принадлежащего группе executor показано в [INT-TASKS](../../examples/integration/int-tasks/README.md).
+
 Future.cancel(mayInterruptIfRunning) запрашивает отмену. Если успешно отменена ещё не начатая задача, она не должна выполняться. Возвращаемый boolean интерфейса не заменяет isCancelled для проверки итогового статуса.
 
 ```java

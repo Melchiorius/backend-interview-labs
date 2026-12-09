@@ -1,0 +1,2 @@
+C01 PASS order=A,B,C values=null,67,FAILED failure=IOException cause=true calls=1,1,1 accepted=3 beforeA=true immutable=UnsupportedOperationException exited=true closed=true terminated=true joined=true
+C02 PASS rejected=RejectedExecutionException identity=true attempts=2 accepted=1 calls=1,0,0 entered=true interrupted=true exited=true noReturn=true suppressed=0 closed=true terminated=true joined=true

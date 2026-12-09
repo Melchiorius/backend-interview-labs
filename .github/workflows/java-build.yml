@@ -199,3 +199,9 @@ jobs:
 
       - name: Test stock-batch reference implementation in isolation
         run: ./gradlew -p exercises/integration/stock-batch clean test -Preference=true --rerun-tasks --no-daemon
+
+      - name: Verify INT-TASKS Java 21 task group lifecycle runnable
+        run: bash examples/integration/int-tasks/verify.sh
+
+      - name: Test task-batch reference implementation in isolation
+        run: ./gradlew -p exercises/integration/task-batch clean test -Preference=true --rerun-tasks --no-daemon

@@ -182,7 +182,7 @@ Fresh real ThreadPoolExecutor с core=max=2, queue2, AbortPolicy, fixture-local 
 
 При failure тест помечает abort прежде, чем открыть permission gates (не открывать C02 interruption latch для имитации отмены), пытается interrupt started live controller, выполняет emergency shutdownNow принадлежащего fixture пула, независимо bounded joins/await из одного teardown budget. Проверяет actual termination и !isAlive, сохраняет primary/suppressed и дополнительные interrupt signals. Работы проверяют abort до обычного действия; не засчитывать прогресс при teardown. Не использовать daemon escape или forced kill как PASS. Это конечные наблюдения, не доказательство корректности всех аварийных путей или всех расписаний. [CountDownLatch](../../../knowledge/03-concurrency/countdown-latch.md), I06/I10.
 
-### Предлагаемый точный stdout
+### Точный ожидаемый stdout
 
 Две ASCII LF записи, включая последнюю LF. Поля выводятся из actual values/counts/causes либо из проверенных predicates: order — список actual id, values — null/67/маркер FAILED после проверки value null и причины C; failure — actual simple class name; cause — identity sentinel. calls — actual body counts; accepted — число successful submits; beforeA — actual B get и exit до выдачи разрешения A; immutable — actual expected exception type; closed/terminated — проверенные executor flags, exited — все ожидаемые body exits, joined — реальный join контроллера и started factory workers. C02 rejected — actual exception class, identity — exact sentinel, attempts/accepted/calls — реальные счётчики, entered/interrupted/exited — наблюдения A, noReturn — отсутствие нормального списка, suppressed — actual count. Печатать только после всех проверок обоих сценариев, включая cleanup и отсутствие unexpected errors.
 
@@ -193,9 +193,9 @@ C02 PASS rejected=RejectedExecutionException identity=true attempts=2 accepted=1
 
 Не печатаем время, thread IDs, порядок начала/окончания C относительно B или внутреннюю структуру очереди. Никакого искусственного task deadline в API; test budget и watchdog только защитные границы. Не выводим literal PASS при несовпадении наблюдений.
 
-### Запуск после реализации
+### Запуск
 
-Планируемые файлы (ещё не существуют): `src/TaskGroupDemo.java`, `expected.stdout`, `verify.sh`. Из корня:
+Файлы: [TaskGroupDemo.java](src/TaskGroupDemo.java), [expected.stdout](expected.stdout), [verify.sh](verify.sh). Из корня:
 
 ```bash
 bash examples/integration/int-tasks/verify.sh

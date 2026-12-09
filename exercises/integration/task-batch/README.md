@@ -4,7 +4,7 @@
 
 Реализуйте BoundedTaskBatch. Требуется один collect-all контракт, а не два режима fail-fast/collect-all. Тесты проверяют публичное поведение, а не выбор конкретного класса очереди, полей или вида блокировки.
 
-> Сейчас описаны условия и план проверок G2. Заготовка, reference, тесты и Gradle-файлы ещё не добавлены. Команды предназначены для запуска после реализации; фактического student RED/reference GREEN пока нет.
+> Заготовка, reference, тесты и Gradle-файлы добавлены. Фактическое выполнение проверок G2 пока NOT RUN; ожидаемый результат не заменяет наблюдение.
 
 ## Предварительные знания
 
@@ -73,17 +73,17 @@ accepted - consumed <= limit
 
 ## Где писать и как запускать
 
-Будущие файлы (пока не существуют, не активные ссылки):
+Файлы упражнения:
 
 | Путь относительно этой папки | Назначение |
 |---|---|
-| `src/common/java/edu/labs/tasks/{Job,TaskOutcome}.java` | Предоставленные типы |
-| `src/main/java/edu/labs/tasks/BoundedTaskBatch.java` | Ученическая заготовка — редактируйте её |
-| `src/test/java/edu/labs/tasks/BoundedTaskBatchTest.java` | Один общий контрактный набор тестов |
-| `src/reference/java/edu/labs/tasks/BoundedTaskBatch.java` | Доступный эталон после собственной попытки |
-| `settings.gradle.kts`, `build.gradle.kts` | Изолированный build |
+| [Job.java](src/common/java/edu/labs/tasks/Job.java), [TaskOutcome.java](src/common/java/edu/labs/tasks/TaskOutcome.java) | Предоставленные типы |
+| [Ученический BoundedTaskBatch.java](src/main/java/edu/labs/tasks/BoundedTaskBatch.java) | Ученическая заготовка — редактируйте её |
+| [BoundedTaskBatchTest.java](src/test/java/edu/labs/tasks/BoundedTaskBatchTest.java) | Один общий контрактный набор тестов |
+| [Эталонный BoundedTaskBatch.java](src/reference/java/edu/labs/tasks/BoundedTaskBatch.java) | Доступный эталон после собственной попытки |
+| [settings.gradle.kts](settings.gradle.kts), [build.gradle.kts](build.gradle.kts) | Изолированный build |
 
-Starter компилируется, публичный метод обозначает TODO через UnsupportedOperationException, не возвращает фиктивный успех. Не изменяйте common types, тесты или Gradle ради обхода задачи. Планируемые команды из корня (JDK21, wrapper Gradle8.8, JUnit Jupiter BOM5.11.4; первая загрузка зависимостей может требовать интернет):
+Starter компилируется, публичный метод обозначает TODO через UnsupportedOperationException, не возвращает фиктивный успех. Не изменяйте common types, тесты или Gradle ради обхода задачи. Команды из корня (JDK21, wrapper Gradle8.8, JUnit Jupiter BOM5.11.4; первая загрузка зависимостей может требовать интернет):
 
 ```bash
 ./gradlew -p exercises/integration/task-batch clean test --rerun-tasks --no-daemon
@@ -100,7 +100,7 @@ PowerShell:
 
 Не запускайте обе clean-команды параллельно в одном working tree. Ожидается functional student RED из-за TODO, не compilation/dependency/watchdog error, и reference GREEN того же набора. Один common source directory, main/reference с одним binary name, tests compileClasspath и runtimeClasspath содержат common и только выбранную реализацию плюс нужные зависимости/test output; explicit dependency выбранных classes. Не полагаемся на перекрытие классов. Нужны actual task graph, обе classpath, CodeSource BoundedTaskBatch, test JDK и XML-derived counts/names/no skips. Строгий JavaCompile release21/UTF-8/Xlint:all/Werror для нового упражнения. Корневой BUILD SUCCESSFUL или dry-run не подтверждает эти требования.
 
-Будущие конфигурации IntelliJ: `.run/Task batch - student tests.run.xml` и `.run/Task batch - reference tests.run.xml`, без абсолютных путей. После подключения в root settings команда `./gradlew projects` должна показать три composite builds (Semaphore, Stock Batch, Task Batch); выбранный запуск не должен компилировать другие упражнения. Reload All Gradle Projects при необходимости. IDE import, clean clone и Obsidian пока NOT RUN; при проблеме используйте явные CLI-команды после реализации. Не изменяйте общие source roots вручную.
+Конфигурации IntelliJ: [student](../../../.run/Task%20batch%20-%20student%20tests.run.xml) и [reference](../../../.run/Task%20batch%20-%20reference%20tests.run.xml), без абсолютных путей. После импорта root settings команда `./gradlew projects` должна показать три composite builds (Semaphore, Stock Batch, Task Batch); выбранный запуск не должен компилировать другие упражнения. Reload All Gradle Projects при необходимости. IDE import, clean clone и Obsidian пока NOT RUN; при проблеме используйте явные CLI-команды. Не изменяйте общие source roots вручную.
 
 ## Что проверят тесты
 
