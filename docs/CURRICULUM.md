@@ -85,7 +85,7 @@
 
 ## 05 — I/O, Networking & Asynchrony
 - **[IO-BYTES: encodings, streams/readers/writers, buffering](../knowledge/05-io/bytes.md)** — [G1 IB01–40](plans/IO-BYTES.md), [Java 21 runnable R01](../examples/io/bytes/README.md).
-- IO-FILES: Files, channels, ByteBuffer, NIO.
+- **[IO-FILES: Files, channels, ByteBuffer, NIO](../knowledge/05-io/files.md)** — [G1 IF01–42](plans/IO-FILES.md), [Java 21 runnable R01](../examples/io/files/README.md).
 - IO-NET: sockets, TCP, connection lifecycle and timeouts.
 - IO-HTTP: HTTP semantics, status, caching, client/server.
 - IO-ASYNC: blocking/non-blocking, selectors, async IO and cancellation.
