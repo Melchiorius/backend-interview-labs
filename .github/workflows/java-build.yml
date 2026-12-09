@@ -187,3 +187,6 @@ jobs:
 
       - name: Verify IO-HTTP Java 21 HTTP semantics runnable
         run: bash examples/io/http/verify.sh
+
+      - name: Verify IO-ASYNC Java 21 readiness and completion runnable
+        run: bash examples/io/async/verify.sh
