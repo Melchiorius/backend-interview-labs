@@ -1,0 +1,4 @@
+C01 blocking=IllegalBlockingModeException invalid=IllegalArgumentException acceptNull=true sameKey=true attachment=true connected=true childBlocking=true endpoints=true sent=434445 reply=4647 totals=3/3,2/2 eof=true,true delta=true interests=true removed=true
+C02 keysRemove=UnsupportedOperationException cancelled=true deregistered=true freshKey=true invalidated=true deregisteredAll=true selectorClosed=true open=true,true,true closed=true,true,true
+C03 acceptPending=AcceptPendingException readPending=ReadPendingException endpoints=true sent=434445 reply=4647 totals=3/3,2/2 eof=true,true delta=true callbacks=true attachment=true groupThread=true
+C04 pending=true cause=AsynchronousCloseException attachment=true groupThread=true closed=true,true,true groupShutdown=true groupTerminated=true rejected=ShutdownChannelGroupException
