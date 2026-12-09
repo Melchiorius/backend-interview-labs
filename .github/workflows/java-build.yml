@@ -199,3 +199,237 @@ jobs:
 
       - name: Test stock-batch reference implementation in isolation
         run: ./gradlew -p exercises/integration/stock-batch clean test -Preference=true --rerun-tasks --no-daemon
+
+      - name: TEMPORARY INT-STATE student-red and three mutation controls (PR 574 only)
+        if: github.event.pull_request.number == 574
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          PROJECT="exercises/integration/stock-batch"
+          SOURCE="$PROJECT/src/reference/java/edu/labs/stock/BatchInventory.java"
+          EXPECTED_BLOB="5396a00373854181ff595df9c5d3aea39a52a557"
+          BACKUP="$(mktemp)"
+          WORK="$(mktemp -d)"
+          cp "$SOURCE" "$BACKUP"
+          cleanup() {
+            cp "$BACKUP" "$SOURCE"
+            rm -f "$BACKUP"
+            rm -rf "$WORK"
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          
+          assert_original() {
+            local actual
+            actual="$(git hash-object "$SOURCE")"
+            echo "STOCK_BATCH_REFERENCE_BLOB=$actual"
+            test "$actual" = "$EXPECTED_BLOB"
+          }
+          
+          assert_original
+          echo "STOCK_BATCH_VALIDATION_JDK=$(java -version 2>&1 | head -n 1)"
+          echo "STOCK_BATCH_VALIDATION_GRADLE=$(./gradlew --version | grep '^Gradle ' | head -n 1)"
+          
+          run_suite() {
+            local label="$1"
+            local selection="$2"
+            local kind="$3"
+            local target="$4"
+            local log="$WORK/$label.log"
+            local status
+            echo "===== INT-STATE $label ====="
+            if [[ "$selection" == "reference" ]]; then
+              set +e
+              ./gradlew -p "$PROJECT" clean test --rerun-tasks --no-daemon --stacktrace -Preference=true >"$log" 2>&1
+              status=$?
+              set -e
+            else
+              set +e
+              ./gradlew -p "$PROJECT" clean test --rerun-tasks --no-daemon --stacktrace >"$log" 2>&1
+              status=$?
+              set -e
+            fi
+            echo "STOCK_BATCH_COMMAND_EXIT label=$label status=$status"
+            cat "$log"
+            python3 - "$log" "$PROJECT/build/test-results/test" "$status" "$selection" "$kind" "$target" "$label" <<'PY'
+          import glob
+          import os
+          import pathlib
+          import sys
+          import xml.etree.ElementTree as ET
+          
+          log_path, results_dir, status_text, selection, kind, target, label = sys.argv[1:]
+          status = int(status_text)
+          log = pathlib.Path(log_path).read_text(encoding="utf-8", errors="replace")
+          def demand(condition, message):
+              if not condition:
+                  raise SystemExit("STOCK_BATCH_VALIDATION_ERROR=" + message)
+          def extract(prefix):
+              values = [line.split(prefix, 1)[1].strip()
+                        for line in log.splitlines() if prefix in line]
+              demand(len(values) == 1, label + ": expected one " + prefix + ", got " + str(len(values)))
+              return values[0]
+          
+          selected = extract("STOCK_BATCH_SELECTED=")
+          task_graph = extract("STOCK_BATCH_TASK_GRAPH=")
+          compile_cp = extract("STOCK_BATCH_COMPILE_CLASSPATH=")
+          runtime_cp = extract("STOCK_BATCH_RUNTIME_CLASSPATH=")
+          code_source = extract("STOCK_BATCH_CODESOURCE=")
+          demand(selected == selection, label + ": selected source set " + selected)
+          expected_path = "/build/classes/java/" + selection
+          excluded = "reference" if selection == "main" else "main"
+          excluded_path = "/build/classes/java/" + excluded
+          for name, cp in (("compile", compile_cp), ("runtime", runtime_cp)):
+              demand(expected_path in cp, label + ": " + name + " classpath misses " + expected_path)
+              demand("/build/classes/java/common" in cp, label + ": " + name + " classpath misses common")
+              demand(excluded_path not in cp, label + ": " + name + " classpath leaks " + excluded)
+          demand(expected_path + "/" in code_source,
+                 label + ": wrong loaded BatchInventory CodeSource " + code_source)
+          expected_compile = ":compileJava" if selection == "main" else ":compileReferenceJava"
+          excluded_compile = ":compileReferenceJava" if selection == "main" else ":compileJava"
+          demand(expected_compile in task_graph, label + ": task graph misses " + expected_compile)
+          demand(excluded_compile not in task_graph, label + ": task graph contains " + excluded_compile)
+          demand(":compileCommonJava" in task_graph and ":compileTestJava" in task_graph and ":test" in task_graph,
+                 label + ": incomplete task graph")
+          
+          xml_files = sorted(glob.glob(os.path.join(results_dir, "TEST-*.xml")))
+          demand(len(xml_files) == 1, label + ": expected one fresh JUnit XML, got " + str(xml_files))
+          root = ET.parse(xml_files[0]).getroot()
+          cases = root.findall(".//testcase")
+          tests = int(root.get("tests", "-1"))
+          failures = int(root.get("failures", "-1"))
+          errors = int(root.get("errors", "-1"))
+          skipped = int(root.get("skipped", "-1"))
+          names = [case.get("name", "") for case in cases]
+          expected_names = {
+              "t01ConstructorAndValueTypes",
+              "t02SingleMovesAndPrecedence",
+              "t03OrderedChainAndDuplicateLeg",
+              "t04RollbackAndWholeShapeValidation",
+              "t05OverflowAtIntermediateLegAndBoundary",
+              "t06OwnershipAndDetachedSnapshots",
+              "t07CompetingBatchesAndObserver",
+              "t08OpposingBatchesComplete",
+          }
+          demand(tests == 8 and len(cases) == 8 and set(names) == expected_names,
+                 label + ": unexpected suite inventory tests=" + str(tests) + " names=" + repr(names))
+          skipped_names = [case.get("name") for case in cases if case.find("skipped") is not None]
+          demand(skipped == 0 and not skipped_names, label + ": skipped tests " + repr(skipped_names))
+          failed = []
+          failure_details = {}
+          for case in cases:
+              failure = case.find("failure")
+              error = case.find("error")
+              if failure is not None or error is not None:
+                  failed.append(case.get("name"))
+                  element = failure if failure is not None else error
+                  failure_details[case.get("name")] = (
+                      element.get("type", "") + " " + element.get("message", "") + " " + (element.text or "")
+                  )
+          print("STOCK_BATCH_VALIDATION_CASES=" + ",".join(names))
+          print("STOCK_BATCH_VALIDATION_FAILED=" + ",".join(failed))
+          print("STOCK_BATCH_VALIDATION_COUNTS label=" + label + " tests=" + str(tests) +
+                " failures=" + str(failures) + " errors=" + str(errors) + " skipped=" + str(skipped))
+          print("STOCK_BATCH_VALIDATION_SELECTED=" + selected)
+          print("STOCK_BATCH_VALIDATION_COMPILE_CLASSPATH=" + compile_cp)
+          print("STOCK_BATCH_VALIDATION_RUNTIME_CLASSPATH=" + runtime_cp)
+          print("STOCK_BATCH_VALIDATION_CODESOURCE=" + code_source)
+          print("STOCK_BATCH_VALIDATION_TASK_GRAPH=" + task_graph)
+          
+          if kind == "student":
+              demand(status != 0, label + ": student unexpectedly GREEN")
+              demand(failures + errors == 8, label + ": expected all eight TODO constructor failures")
+              for case in cases:
+                  element = case.find("failure")
+                  if element is None:
+                      element = case.find("error")
+                  detail = (element.get("type", "") + " " + element.get("message", "") +
+                            " " + (element.text or ""))
+                  demand("UnsupportedOperationException" in detail and "TODO: constructor" in detail,
+                         label + ": failure not explained by TODO constructor in " + case.get("name", ""))
+          elif kind == "mutant":
+              demand(status != 0, label + ": mutant unexpectedly GREEN")
+              demand(errors == 0 and failures >= 1, label + ": expected assertion failure, not runtime/compile error")
+              demand(target in failed, label + ": expected discriminator did not fail: " + target)
+              allowed = {target}
+              if label == "MUTANT_LIVE_SNAPSHOT":
+                  allowed.add("t07CompetingBatchesAndObserver")
+              demand(set(failed).issubset(allowed),
+                     label + ": unexpected failed cases " + repr(failed))
+              for name in failed:
+                  detail = failure_details[name]
+                  demand("AssertionFailedError" in detail,
+                         label + ": failure is not a JUnit assertion in " + name + ": " + detail[:400])
+          else:
+              demand(kind == "reference", label + ": unknown run kind")
+              demand(status == 0, label + ": restored reference command failed with " + str(status))
+              demand(failures == 0 and errors == 0 and skipped == 0,
+                     label + ": restored reference not 8/0/0/0")
+              demand("STOCK_BATCH_XML tests=8 failures=0 errors=0 skipped=0" in log,
+                     label + ": Gradle XML verification summary missing")
+          print("STOCK_BATCH_VALIDATION_RESULT=" + label + " PASS")
+          PY
+          }
+          
+          apply_mutation() {
+            local mutation="$1"
+            python3 - "$SOURCE" "$mutation" <<'PY'
+          import pathlib
+          import sys
+          path = pathlib.Path(sys.argv[1])
+          mode = sys.argv[2]
+          text = path.read_text(encoding="utf-8")
+          def once(old, new):
+              global text
+              if text.count(old) != 1:
+                  raise SystemExit("mutation anchor count mismatch for " + old[:100])
+              text = text.replace(old, new, 1)
+          if mode == "identity":
+              once("import java.util.HashMap;", "import java.util.HashMap;\nimport java.util.IdentityHashMap;")
+              if text.count("new HashMap<") != 2:
+                  raise SystemExit("identity mutation expected exactly two HashMap constructors")
+              text = text.replace("new HashMap<", "new IdentityHashMap<")
+          elif mode == "prefix":
+              once(
+                  "candidate.put(move.to(), (int) nextTo);\n            }\n            // Only here is the complete batch published.",
+                  "candidate.put(move.to(), (int) nextTo);\n                state = candidate; // INTENTIONAL MUTANT: publish an accepted prefix.\n            }\n            // Only here is the complete batch published."
+              )
+          elif mode == "live":
+              once("import java.util.HashMap;", "import java.util.Collections;\nimport java.util.HashMap;")
+              once("            state = candidate;\n            return Outcome.APPLIED;",
+                   "            state.clear();\n            state.putAll(candidate);\n            return Outcome.APPLIED;")
+              once("return Map.copyOf(state);", "return Collections.unmodifiableMap(state);")
+          else:
+              raise SystemExit("unknown mutation " + mode)
+          path.write_text(text, encoding="utf-8")
+          PY
+            local mutated
+            mutated="$(git hash-object "$SOURCE")"
+            echo "STOCK_BATCH_MUTANT_BLOB_$mutation=$mutated"
+            test "$mutated" != "$EXPECTED_BLOB"
+          }
+          
+          run_suite "STUDENT_RED" "main" "student" ""
+          assert_original
+          
+          apply_mutation "identity"
+          run_suite "MUTANT_IDENTITY" "reference" "mutant" "t02SingleMovesAndPrecedence"
+          cp "$BACKUP" "$SOURCE"
+          assert_original
+          
+          apply_mutation "prefix"
+          run_suite "MUTANT_PREFIX_COMMIT" "reference" "mutant" "t04RollbackAndWholeShapeValidation"
+          cp "$BACKUP" "$SOURCE"
+          assert_original
+          
+          apply_mutation "live"
+          run_suite "MUTANT_LIVE_SNAPSHOT" "reference" "mutant" "t06OwnershipAndDetachedSnapshots"
+          cp "$BACKUP" "$SOURCE"
+          assert_original
+          
+          run_suite "RESTORED_REFERENCE" "reference" "reference" ""
+          assert_original
+          git diff --exit-code -- "$SOURCE"
+          echo "STOCK_BATCH_ONE_OFF_VALIDATION=PASS"
+          
