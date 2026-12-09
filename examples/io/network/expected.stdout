@@ -1,0 +1,4 @@
+C01 endpoints=true frames=C3A9,- emptyPresent=true text=true serverEof=true response=3637 clientEof=true afterShutdown=IOException streamClosed=true listenerOpen=true closed=true,true,true clientConnected=true
+C02 accept=SocketTimeoutException acceptOpen=true read=SocketTimeoutException readOpen=true beforeFrame=true recovered=3637 text=true open=true,true,true
+C03 caps=1,2,all frames=C3A9,-,F09F9880 lengths=2,0,4 points=1,0,1 text=true consumed=18,18,18 eof=true,true,true malformed=MalformedInputException
+C04 cleanEof=true truncated=EOFException,EOFException,EOFException,EOFException consumed=1,2,3,6 invalid=-1,65,2147483647 invalidConsumed=4,4,4 sentinel=true actualInvalid=65 suppressed=0 closed=true,true,true
