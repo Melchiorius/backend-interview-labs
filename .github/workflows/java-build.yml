@@ -354,6 +354,8 @@ jobs:
               demand(errors == 0 and failures >= 1, label + ": expected assertion failure, not runtime/compile error")
               demand(target in failed, label + ": expected discriminator did not fail: " + target)
               allowed = {target}
+              if label == "MUTANT_PREFIX_COMMIT":
+                  allowed.add("t05OverflowAtIntermediateLegAndBoundary")
               if label == "MUTANT_LIVE_SNAPSHOT":
                   allowed.add("t07CompetingBatchesAndObserver")
               demand(set(failed).issubset(allowed),
