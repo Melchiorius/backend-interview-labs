@@ -301,7 +301,7 @@ jobs:
           failures = int(root.get("failures", "-1"))
           errors = int(root.get("errors", "-1"))
           skipped = int(root.get("skipped", "-1"))
-          names = [case.get("name", "") for case in cases]
+          names = [case.get("name", "").removesuffix("()") for case in cases]
           expected_names = {
               "t01ConstructorAndValueTypes",
               "t02SingleMovesAndPrecedence",
@@ -319,12 +319,13 @@ jobs:
           failed = []
           failure_details = {}
           for case in cases:
+              case_name = case.get("name", "").removesuffix("()")
               failure = case.find("failure")
               error = case.find("error")
               if failure is not None or error is not None:
-                  failed.append(case.get("name"))
+                  failed.append(case_name)
                   element = failure if failure is not None else error
-                  failure_details[case.get("name")] = (
+                  failure_details[case_name] = (
                       element.get("type", "") + " " + element.get("message", "") + " " + (element.text or "")
                   )
           print("STOCK_BATCH_VALIDATION_CASES=" + ",".join(names))
