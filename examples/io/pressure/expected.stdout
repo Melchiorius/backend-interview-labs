@@ -1,0 +1,4 @@
+C01 admits=A,B,D,C processed=A,B,D,C ok=20,10,10 bytes=2 queue=1 invalid=1 error=ProcessingException suppressed=0 reserved=8 released=8 rollback=1 invariant=true permits=5 empty=true
+C02 request=1,2 values=67,68,69 credit=true complete=1 error=0 drops=0 closed=true rejected=IllegalStateException
+C03 offer=-1 drops=1 dropTarget=slow dropItem=last fastExtra=true slowFull=true lists=true credit=true complete=2 error=0 closed=true
+C04 invalid=IllegalArgumentException exceptional=IllegalStateException identity=true noItems=true normal=3 errors=2 closed=true shutdown=true terminated=true joined=true failures=0
