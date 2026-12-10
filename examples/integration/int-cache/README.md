@@ -138,7 +138,7 @@ C02 PASS observations=32 finalSize=1 allowed=true detached=true joined=true
 
 Фактическое локальное свидетельство 02: исходник Git blob 14d7a9284b8e3da7a4914181e163acee275da864 строго скомпилирован (exit 0, stdout/stderr 0) и запущен одним JVM (exit 0, stdout 190, stderr 0) на Debian OpenJDK 21.0.12.1, Linux amd64. Пустые classpath/sourcepath, -Xlint:all -Werror, очищенные launcher env, LC_ALL=C и GNU timeout применены; Git hash-object stdout = e48b3d6acceae6c28fe74a269778f4a107f53dbb, равный blob эталона. Это отдельное наблюдение другого поставщика, не PASS строгого Temurin runner, который намеренно требует Eclipse Adoptium. Целевой runner и новая CI интеграция ожидают этапа 03; локальный Gradle/JUnit, student/reference/mutation, clean clone и IDE/Obsidian не проверялись.
 
-Следующая практика: EX-INT-CACHE-01 (будущий каталог `exercises/integration/loading-cache`). Ссылка и команды будут добавлены после создания упражнения. Требования T01–07, узкая диагностическая точка actual join selection и границы доказательства зафиксированы в [принятом плане INT-CACHE](../../../docs/plans/INT-CACHE.md). Не считать их фактическим результатом новых тестов.
+Следующая практика: [EX-INT-CACHE-01 — кэш с загрузкой по требованию](../../../exercises/integration/loading-cache/README.md). Условие, исходники и команды запуска находятся в README упражнения. Требования T01–07, узкая диагностическая точка actual join selection и границы доказательства зафиксированы в [принятом плане INT-CACHE](../../../docs/plans/INT-CACHE.md). Не считать их фактическим результатом новых тестов.
 
 ## Самопроверка
 

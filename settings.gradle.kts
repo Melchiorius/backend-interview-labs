@@ -12,3 +12,4 @@ include(
 includeBuild("exercises/concurrency/semaphore-limited-service")
 includeBuild("exercises/integration/stock-batch")
 includeBuild("exercises/integration/task-batch")
+includeBuild("exercises/integration/loading-cache")
