@@ -205,3 +205,9 @@ jobs:
 
       - name: Test task-batch reference implementation in isolation
         run: ./gradlew -p exercises/integration/task-batch clean test -Preference=true --rerun-tasks --no-daemon
+
+      - name: Verify INT-CACHE Java 21 local LRU runnable
+        run: bash examples/integration/int-cache/verify.sh
+
+      - name: Test loading-cache reference implementation in isolation
+        run: ./gradlew -p exercises/integration/loading-cache clean test -Preference=true --rerun-tasks --no-daemon
