@@ -17,7 +17,7 @@
 
 ## Второй проход — инженерные взаимосвязи
 
-Уточнять ограничения, варианты реализации, взаимодействие механизмов и диагностику. Для Java Core здесь уместны `CORE-INIT`, `CORE-ERASURE`, `CORE-IMMUTABLE`, `CORE-STREAM-ADV`, `CORE-PATTERNS`; для остальных областей — `CON-LOCK`, `CON-BARRIER`, `CON-ATOM`, `CON-FUTURE`, `COL-CONCURRENT`, `DB-INDEX`, `DB-JDBC`, `SPR-AOP`, `SPR-TX`, `DIST-FAIL`, `TEST-CONCURRENT`. При желании разбирать интеграционные Java-примеры и упражнения, объединяющие несколько тем.
+Уточнять ограничения, варианты реализации, взаимодействие механизмов и диагностику. Для Java Core здесь уместны `CORE-INIT`, `CORE-ERASURE`, `CORE-IMMUTABLE`, `CORE-STREAM-ADV`, `CORE-PATTERNS`; для остальных областей — `CON-LOCK`, `CON-BARRIER`, `CON-ATOM`, `CON-FUTURE`, `COL-CONCURRENT`, `DB-INDEX`, `DB-JDBC`, `SPR-AOP`, `SPR-TX`, `DIST-FAIL`, `TEST-CONCURRENT`. При желании разбирать интеграционные Java-примеры и упражнения, объединяющие несколько тем: [оглавление интеграционной практики](../examples/integration/README.md).
 
 ## Третий проход — факультативные углубления
 
